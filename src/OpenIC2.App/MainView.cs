@@ -111,6 +111,9 @@ public sealed partial class MainView : UserControl, IGameEvents
     /// <summary>For tests: the start of the random numbers of the next new game.</summary>
     public uint? Seed { get; set; }
 
+    /// <summary>For tests: leaves out all pauses and sounds.</summary>
+    public bool Hurry { get; init; }
+
     private uint NewSeed() => Seed ?? (uint)Random.Shared.NextInt64(uint.MaxValue);
     private short ScreenHeight => (short)Math.Clamp(Bounds.Height / settingsScale + DeskTop, 600, 2000);
     private int settingsScale = 1;
@@ -594,7 +597,10 @@ public sealed partial class MainView : UserControl, IGameEvents
 
     public bool Confirm(string question) => Message(question, question: true);
     public void Refuse(string message) => Tell(message);
-    public void PlaySound(int number) => Sounds.Play(files.Sound(number));
+    public void PlaySound(int number)
+    {
+        if (!Hurry) Sounds.Play(files.Sound(number));
+    }
     public void NationEnabled(int nation) => SetNation(nation, true);
     public void NationDisabled(int nation) => SetNation(nation, false);
 
@@ -620,7 +626,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void Pause(int tenths)
     {
         ShowBattle();
-        if (tenths <= 0) return;
+        if (tenths <= 0 || Hurry) return;
         var frame = new DispatcherFrame();
         DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(tenths * 100));
         Dispatcher.UIThread.PushFrame(frame);

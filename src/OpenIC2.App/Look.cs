@@ -21,6 +21,9 @@ public static class Look
     public static readonly FontFamily Letters = new("Book Antiqua, avares://OpenIC2/Fonts#TeX Gyre Pagella");
     public const double LetterSize = 13;
 
+    /// <summary>Windows leaves some room above the letters, which these fonts do not.</summary>
+    public const double Drop = 2;
+
     public static Styles Styles =>
     [
         new Style(x => x.OfType<Button>())

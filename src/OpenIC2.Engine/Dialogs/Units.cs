@@ -171,6 +171,8 @@ public sealed partial class Game
             go = (short)(army.Unit(unit, Unit.Troops) - stay);
         }
 
+        public string UnitName => army.UnitName(unit);
+
         public override IReadOnlyList<int> Numbers => [unit, stay, go];
 
         public override IReadOnlyList<string> Figures => [Money(stay), Money(go)];

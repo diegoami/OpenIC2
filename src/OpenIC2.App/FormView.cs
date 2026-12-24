@@ -80,7 +80,7 @@ public sealed class FormView : Canvas
                 // Labels are as wide as their text was in the original's font; a little more does no harm.
                 return new TextBlock
                 {
-                    Text = Caption(o), ClipToBounds = false, TextAlignment = o.Text("Alignment") switch
+                    Text = Caption(o), ClipToBounds = false, Padding = new Thickness(0, Look.Drop, 0, 0), TextAlignment = o.Text("Alignment") switch
                     {
                         "taCenter" => TextAlignment.Center,
                         "taRightJustify" => TextAlignment.Right,
@@ -103,7 +103,7 @@ public sealed class FormView : Canvas
             case "TPanel" or "TGroupBox":
                 var inside = new Canvas();
                 foreach (FormObject part in o.Parts) Add(inside, part);
-                if (o.Class == "TPanel" && Caption(o) is { Length: > 0 } text) inside.Children.Insert(0, Look.At(new TextBlock { Text = text, FontSize = Size(o) }, 0, 3));
+                if (o.Class == "TPanel" && Caption(o) is { Length: > 0 } text) inside.Children.Insert(0, Look.At(new TextBlock { Text = text, FontSize = Size(o), Padding = new Thickness(0, Look.Drop, 0, 0) }, 0, 3));
                 var box = new Bevel { Sunken = o.Class == "TGroupBox" || o.Text("BorderStyle") == "bsSingle", Child = inside, Background = Look.Face };
                 parts[o.Name + " inside"] = inside;
                 return box;

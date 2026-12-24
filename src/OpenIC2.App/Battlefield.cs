@@ -125,7 +125,7 @@ public sealed partial class MainView
     public void BattleTurnEnds() => ShowBattle();
     public bool TakeOver()
     {
-        Avalonia.Threading.Dispatcher.UIThread.RunJobs();
+        Avalonia.Threading.Dispatcher.UIThread.RunJobs(Avalonia.Threading.DispatcherPriority.Input);
         bool now = takeOver;
         takeOver = false;
         return now;

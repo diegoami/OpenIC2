@@ -293,7 +293,7 @@ public sealed partial class MainView
             d.Split(Chosen(units));
             Open(d.Child as Game.SplitDialog is { Closed: false } child ? child : null, "TSplitArmyUnit", (v, c) =>
             {
-                v.SetLabel("lbl_oldunit", d.Lists[0][Math.Clamp(units.SelectedIndex, 0, d.Lists[0].Count - 1)]);
+                v.SetLabel("lbl_oldunit", c.UnitName);
                 Steps(v, "ud_100s", "ud_1000s", c.Change);
                 v.On("btn_ok", c.Accept);
                 return () => SetLabels(v, c.Figures, "lbl_unit1", "lbl_unit2");
