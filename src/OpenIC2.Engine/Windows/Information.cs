@@ -63,7 +63,7 @@ public sealed partial class Game
             int line = 11 + other, o = Nation.At(other);
             short relation = m.I16(n + Nation.Relations + other * 2);
             if (m.I16(o + Nation.Unity) == 0)
-                SetLine(line, Text("   ( "), NationName(other), Text(" conquerred by "), NationName(m.I16(o + Nation.Conqueror)), Text(" )"));
+                SetLine(line, Text("   ( "), NationName(other), Text(Spelled(" conquerred by ")), NationName(m.I16(o + Nation.Conqueror)), Text(" )"));
             else if (other == nation) SetLine(line, Text("  "));
             else SetLine(line, NationName(other), Text("  -"), relation > 0 ? StringAt(RelationNames + relation * 6) : []);
         }

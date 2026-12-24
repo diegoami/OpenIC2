@@ -35,7 +35,7 @@ public sealed partial class Game
 
         // Only the first eight columns: an original bug. Both sides of a pair within them cool twice.
         for (int n = 0; n < NationCount; n++)
-            for (int other = 0; other < 8; other++)
+            for (int other = Fixed(Fixes.Resentment) ? n + 1 : 0; other < (Fixed(Fixes.Resentment) ? NationCount : 8); other++)
             {
                 short relation = m.I16(Nation.At(n) + Nation.Relations + other * 2);
                 if (relation >= 0) continue;

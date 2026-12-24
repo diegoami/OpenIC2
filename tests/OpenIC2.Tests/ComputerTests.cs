@@ -166,6 +166,45 @@ public class ComputerTests
         Assert.Empty(game.EndTurnWarnings());
     }
 
+    [Theory]
+    [InlineData(Fixes.None, 60, true)]
+    [InlineData(Fixes.Spending, 60, false)]
+    [InlineData(Fixes.Spending, 5000, true)]
+    public void MercenariesAreHiredByArmiesThatCanPay(Fixes fixes, int money, bool hired)
+    {
+        game.Fixes = fixes;
+        game.SetRelation(1, 2, Relation.War);
+        m.SetI16(UnitType.At(0) + UnitType.Price, 10);
+        int a = AddArmy(1, 41, 40, units: 2), offer = Addresses.Mercenaries;
+        m.SetI16(Army.At(a) + Army.Money, money);
+        m.SetI32(Nation.At(1) + Nation.Treasury, 0);     // or its city would give the army 500 talents first
+        foreach (var (field, value) in ((int, int)[])[(0, 40), (2, 40), (4, 1), (6, 0), (8, 4000), (10, 8)]) m.SetI16(offer + field, value);
+        m.SetI16(Addresses.CurrentNation, 1);
+        game.PlayComputerTurn();
+        Assert.Equal(hired, m.I16(offer + 8) < 0);
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, 0)]
+    [InlineData(Fixes.Hunger, 1)]
+    public void HungryArmiesThatLoseAMoveAreRecognised(Fixes fixes, int warnings)
+    {
+        game.Fixes = fixes;
+        int a = AddArmy(0, 30, 40, units: 15);
+        m.SetI16(Army.At(a) + Army.Supplies, 14);       // nine tons for every ten thousand men: one move less
+        m.SetI16(Army.At(a) + Army.Moves, 9);
+        Assert.Equal(warnings, game.EndTurnWarnings().Count);
+    }
+
+    [Fact]
+    public void AWatchedGameWithAllFixesGoesOn()
+    {
+        game.Fixes = Fixes.All;
+        m.SetU8(Nation.At(0) + Nation.Human, 0);
+        for (int i = 0; i < 48; i++) game.PlayRound();         // two years
+        Assert.Equal(268, m.I16(Addresses.Year));
+    }
+
     [Fact]
     public void AWatchedGameGoesOnWithoutPlayers()
     {

@@ -2,7 +2,7 @@
 
 This repository holds **OpenIC2**: an open port of *Imperial Conquest 2* (1996) that behaves as the original does and reads
 the player's own copy of the game. The owner changed its scope from evidence checks only on 2026-12-24. Read
-[README.md](README.md), [the plan](docs/openic2-plan.md) and the milestone reports ([M1](docs/m1.md), [M2](docs/m2.md), [M3](docs/m3.md), [M4](docs/m4.md), [M5](docs/m5.md), [M6](docs/m6.md)).
+[README.md](README.md), [the plan](docs/openic2-plan.md) and the milestone reports ([M1](docs/m1.md), [M2](docs/m2.md), [M3](docs/m3.md), [M4](docs/m4.md), [M5](docs/m5.md), [M6](docs/m6.md), [M7](docs/m7.md)).
 
 ## Porting
 
@@ -14,6 +14,7 @@ the player's own copy of the game. The owner changed its scope from evidence che
   code. Add a deliberate mistake to `harness/mutants.py` for each new rule, and see it caught. If catching it
   takes luck, set the situation up on purpose.
 - Keep the original's bugs. A deviation needs a stated reason in the code and in the milestone report.
+- Corrections are options in `Fixes`, off by default. With all of them off every comparison with the original must still hold.
 - "Matched" means on the inputs tried. Say which. Never claim equality in general.
 
 ## Windows

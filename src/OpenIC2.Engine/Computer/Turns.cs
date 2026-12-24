@@ -160,7 +160,11 @@ public sealed partial class Game
         {
             int fleet = Fleet.At(f);
             if (m.I16(fleet + Fleet.Owner) != m.I16(CurrentNation) || m.I16(fleet + Fleet.Countdown) != -1 || HasSailed(f)) continue;
-            if (m.I16(fleet + Fleet.Condition) < 65) warnings.Add("A fleet of yours needs repairing.");
+            if (m.I16(fleet + Fleet.Condition) < 65)
+            {
+                warnings.Add("A fleet of yours needs repairing.");
+                ask |= Fixed(Fixes.FleetWarning);
+            }
             if (CityOfNationNextTo(m.I16(CurrentNation), m.I16(fleet + Fleet.X), m.I16(fleet + Fleet.Y)) == -1) Warn("One of your fleets is not docked at its own city.");
             bool harbour = FindHarbour(f) > -1;
             if (m.I16(fleet + Fleet.Supplies) < m.I16(fleet + Fleet.Ships) / 5 && harbour) Warn("A fleet of yours needs supplies.");
@@ -204,7 +208,8 @@ public sealed partial class Game
     {
         int troops = ArmyTroops(a);
         short moves = (short)(10 - Math.Min((short)5, (short)(troops / 20000)));
-        if ((short)(m.I16(Army.At(a) + Army.Supplies) * troops / 10000) < 10) moves--;
+        int supplies = m.I16(Army.At(a) + Army.Supplies);
+        if ((short)(Fixed(Fixes.Hunger) ? supplies * 10000 / troops : supplies * troops / 10000) < 10) moves--;
         return moves != m.I16(Army.At(a) + Army.Moves);
     }
 

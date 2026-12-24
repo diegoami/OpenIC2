@@ -38,7 +38,7 @@ public sealed partial class Game
                     wayLeft = true;
                 }
             }
-            if (!HasMoved(a)) GoHome(a, wayLeft);
+            if (!HasMoved(a)) GoHome(a, wayLeft || Fixed(Fixes.Leftovers));
         }
     }
 
@@ -107,6 +107,7 @@ public sealed partial class Game
             {
                 int offer = Mercenaries + i * MercenaryBytes;
                 if (m.I16(offer + 8) < 0 || PlaceAt(offer) != CityPlace(c) || m.I16(Army.UnitAt(a, Army.UnitCount - 1) + Unit.Troops) != 0) continue;
+                if (Fixed(Fixes.Spending) && Wages(a) + m.I16(offer + 8) / 200 * m.I16(UnitType.At(m.I16(offer + 6)) + UnitType.Price) * m.I16(offer + 10) / 5 > m.I16(army + Army.Money)) continue;
                 units = ArmyUnits(a);
                 int unit = Army.UnitAt(a, units);
                 m.SetI16(unit + Unit.Label, m.I16(offer + 4));
@@ -226,8 +227,8 @@ public sealed partial class Game
             else if (m.I16(fleet + Fleet.Moves) > 0)
             {
                 (int enemy, short value, int lastDistance) = FindFleetToAttack(f);
-                if (value > Worthwhile) Sail(f, FleetPlace(enemy), lastDistance > 0);
-                else if (harbour > -1) Sail(f, CityPlace(harbour), lastDistance > 0);
+                if (value > Worthwhile) Sail(f, FleetPlace(enemy), lastDistance > 0 || Fixed(Fixes.Leftovers));
+                else if (harbour > -1) Sail(f, CityPlace(harbour), lastDistance > 0 || Fixed(Fixes.Leftovers));
             }
         }
     }
