@@ -4,7 +4,8 @@ An open port of *Imperial Conquest 2* (1996). It aims to play exactly as the ori
 sounds and saves from **your own copy** of the game. No original file is included here.
 
 **Early days: there is nothing to play yet.** So far it loads the game's data, sets up a new game
-and reads and writes saved games ([M1](docs/m1.md)), and runs the rules at the end of a turn ([M2](docs/m2.md)). [The plan](docs/openic2-plan.md) lists what follows, and
+and reads and writes saved games ([M1](docs/m1.md)), runs the rules at the end of a turn ([M2](docs/m2.md)),
+and carries out moves and attacks ([M3](docs/m3.md), in progress). [The plan](docs/openic2-plan.md) lists what follows, and
 [the ledger](docs/ledger.csv) shows the state of each of the original's 444 game functions.
 
 Not to be confused with [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2), a modern remake with its own
@@ -30,4 +31,4 @@ python3 -m unittest discover -s tests -v
 dotnet test OpenIC2.slnx -c Release
 ```
 
-Comparing with the original needs private inputs; see [docs/m1.md](docs/m1.md) and [docs/m2.md](docs/m2.md).
+Comparing with the original needs private inputs; see the milestone reports, starting with [docs/m1.md](docs/m1.md).

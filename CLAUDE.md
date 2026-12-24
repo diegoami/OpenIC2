@@ -2,7 +2,7 @@
 
 This repository holds **OpenIC2**: an open port of *Imperial Conquest 2* (1996) that behaves as the original does and reads
 the player's own copy of the game. The owner changed its scope from evidence checks only on 2026-12-24. Read
-[README.md](README.md), [the plan](docs/openic2-plan.md) and the milestone reports ([M1](docs/m1.md), [M2](docs/m2.md)).
+[README.md](README.md), [the plan](docs/openic2-plan.md) and the milestone reports ([M1](docs/m1.md), [M2](docs/m2.md), [M3](docs/m3.md)).
 
 ## Porting
 
@@ -11,7 +11,8 @@ the player's own copy of the game. The owner changed its scope from evidence che
 - Work from the instructions, not only the decompiler's text, wherever sign, width or rounding matters.
 - Use `harness/m2.py --coverage` or the like to see which of the original's instructions the cases reach, and explain the rest.
 - A function is `matched` in [the ledger](docs/ledger.csv) only when a check in `harness/` compares it with the original's own
-  code. Add a deliberate mistake to `harness/mutants.py` for each new rule, and see it caught.
+  code. Add a deliberate mistake to `harness/mutants.py` for each new rule, and see it caught. If catching it
+  takes luck, set the situation up on purpose.
 - Keep the original's bugs. A deviation needs a stated reason in the code and in the milestone report.
 - "Matched" means on the inputs tried. Say which. Never claim equality in general.
 

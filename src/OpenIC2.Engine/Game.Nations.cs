@@ -76,6 +76,16 @@ public sealed partial class Game
 
     private static int LeaderName(int nation, int name) => LeaderNames + (nation * LeaderNamesPerNation + name) * LeaderNameBytes;
 
+    /// <summary>The part shared by 0x44BED8 and 0x44BB18: recruits of a city that is lost disappear.</summary>
+    private void RemoveRecruitsOf(int nation, int c)
+    {
+        for (int i = Nation.RecruitCount - 1; i >= 0; i--)
+        {
+            int recruit = Nation.RecruitAt(nation, i);
+            if (m.I16(recruit + Recruit.Troops) > 0 && m.I16(recruit + Recruit.City) == c) RemoveRecruit(nation, i);
+        }
+    }
+
     /// <summary>Takes one entry out of the recruitment queue, original 0x44A610.</summary>
     private void RemoveRecruit(int nation, int slot)
     {

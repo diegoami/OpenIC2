@@ -187,27 +187,27 @@ address,name,kind,floating_point,state,port,check
 004462ac,TUnitMap_AreaMapClicked,handler,no,unported,,
 00446348,TUnitMap_UnitMapScrolled,handler,no,unported,,
 00446354,TUnitMap_ResizeForm,handler,no,unported,,
-00446420,TUnitMap_UnitMapClick,handler,no,unported,,
+00446420,TUnitMap_UnitMapClick,handler,no,matched,Game.ClickOnMap,orders
 004465a8,,internal,no,unported,,
-004466cc,TUnitMap_SelectUnit,handler,no,unported,,
-00446ca4,TUnitMap_CheckForMove,handler,no,unported,,
-00446d9c,TUnitMap_MoveHumanArmy,handler,no,unported,,
-00446e24,TUnitMap_MoveHumanFleet,handler,no,unported,,
-00446eac,TUnitMap_EndUMSelection,handler,no,unported,,
+004466cc,TUnitMap_SelectUnit,handler,no,matched,Game.SelectOnMap,orders
+00446ca4,TUnitMap_CheckForMove,handler,no,matched,Game.MoveOnMap,orders
+00446d9c,TUnitMap_MoveHumanArmy,handler,no,matched,Game.MoveTwice,orders
+00446e24,TUnitMap_MoveHumanFleet,handler,no,matched,Game.MoveTwice,orders
+00446eac,TUnitMap_EndUMSelection,handler,no,matched,Game.ClearSelection,orders
 00446ef4,TUnitMap_UpdateUMSelection,handler,no,unported,,
 00446f50,TUnitMap_SupplyArmy,handler,no,unported,,
 00446ff4,TUnitMap_RecruitMercenaries,handler,no,unported,,
 00447288,TUnitMap_ArmyToArmyTransfer,handler,no,unported,,
-004472fc,TUnitMap_JoinArmies,handler,no,unported,,
+004472fc,TUnitMap_JoinArmies,handler,no,matched,Game.JoinArmies,orders
 0044755c,TUnitMap_SplitArmy,handler,no,unported,,
 00447644,TUnitMap_ChangeUnitDetails,handler,no,unported,,
-004476ac,TUnitMap_DisbandArmy,handler,no,unported,,
+004476ac,TUnitMap_DisbandArmy,handler,no,matched,Game.DisbandArmy,orders
 004477fc,TUnitMap_SupplyFleet,handler,no,unported,,
 004478c8,TUnitMap_RepairFlt,handler,no,unported,,
 004479f4,TUnitMap_FleetToFleetTransfer,handler,no,unported,,
-00447a48,TUnitMap_JoinFleets,handler,no,unported,,
+00447a48,TUnitMap_JoinFleets,handler,no,matched,Game.JoinFleets,orders
 00447cac,TUnitMap_SplitFleet,handler,no,unported,,
-00447e34,TUnitMap_ScuttleFleet,handler,no,unported,,
+00447e34,TUnitMap_ScuttleFleet,handler,no,matched,Game.ScuttleFleet,orders
 00448004,TUnitMap_Fortify,handler,no,unported,,
 00448170,TUnitMap_CancelSelection,handler,no,unported,,
 00448178,TUnitMap_KeyPressed,handler,no,unported,,
@@ -216,9 +216,9 @@ address,name,kind,floating_point,state,port,check
 004484d0,SaveGame,internal,no,matched,GameFiles.SaveGame,saved games
 004487c4,LoadGame,internal,no,matched,GameFiles.LoadGame,saved games
 00448aa4,InitialiseNewGame,internal,no,matched,Game.InitialiseNewGame,new game
-00448e74,,internal,no,unported,,
-00448f18,,internal,no,unported,,
-00448f3c,,internal,no,unported,,
+00448e74,Amount,internal,no,matched,Game.Amount,orders
+00448f18,Amount,internal,no,matched,Game.Amount,orders
+00448f3c,Amount,internal,no,matched,Game.Amount,orders
 00448f9c,,internal,no,unported,,
 00448fd0,Min,internal,no,matched,Math.Min,mercenaries and storms
 00448fd8,Max,internal,no,matched,Math.Max,mercenaries and storms
@@ -230,9 +230,9 @@ address,name,kind,floating_point,state,port,check
 00449078,,internal,no,unported,,
 00449130,RefreshMercenaries,internal,no,matched,Game.RefreshMercenaries,mercenaries and storms
 00449240,AddNews,internal,no,matched,Game.AddNews,played on
-004492a0,,internal,no,unported,,
-004492c0,,internal,no,unported,,
-0044939c,FindSeaNear,internal,no,partial,Game.FindSeaNear,stressed
+004492a0,NextTo,internal,no,matched,Game.NextTo,orders
+004492c0,LandNextTo,internal,no,partial,Game.LandNextTo,orders
+0044939c,FindNear,internal,no,matched,Game.FindNear,stressed
 004494e4,CityOfNationNextTo,internal,no,matched,Game.CityOfNationNextTo,stressed
 004495c8,,internal,no,unported,,
 004496bc,IsClosedSea,internal,no,matched,Game.IsClosedSea,stressed
@@ -248,10 +248,10 @@ address,name,kind,floating_point,state,port,check
 00449b40,SetRelation,internal,no,matched,Game.SetRelation,diplomacy
 00449cd8,,internal,no,unported,,
 00449d08,,internal,no,unported,,
-00449d64,,internal,no,unported,,
-00449dd8,,internal,no,unported,,
+00449d64,OwnArmyNextTo,internal,no,matched,Game.OwnArmyNextTo,orders
+00449dd8,OwnFleetNextTo,internal,no,matched,Game.OwnFleetNextTo,orders
 00449e50,,internal,no,unported,,
-00449f08,,internal,no,unported,,
+00449f08,CreateArmy,internal,no,matched,Game.CreateArmy,orders
 0044a004,,internal,no,unported,,
 0044a050,LaunchFleet,internal,no,matched,Game.LaunchFleet,stressed
 0044a120,,internal,no,unported,,
@@ -264,36 +264,36 @@ address,name,kind,floating_point,state,port,check
 0044a794,DrawCity,internal,no,matched,Game.DrawCity,stressed
 0044a80c,DrawArmy,internal,no,matched,Game.DrawArmy,stressed
 0044a878,DrawFleet,internal,no,matched,Game.DrawFleet,stressed
-0044a8cc,,internal,no,unported,,
-0044a930,,internal,no,unported,,
+0044a8cc,FieldStrength,internal,no,matched,Game.FieldStrength,orders
+0044a930,SiegeStrength,internal,no,matched,Game.SiegeStrength,orders
 0044a98c,CityStrength,internal,no,matched,Game.CityStrength,stressed
-0044aa54,,internal,no,unported,,
+0044aa54,FleetStrength,internal,no,matched,Game.FleetStrength,orders
 0044aab4,,internal,no,unported,,
 0044ab0c,,internal,no,unported,,
 0044ab90,RemoveArmy,internal,no,matched,Game.RemoveArmy,stressed
 0044abe0,,internal,no,unported,,
 0044ac3c,RemoveUnit,internal,no,matched,Game.RemoveUnit,stressed
-0044acb4,,internal,no,unported,,
+0044acb4,MoveUnit,internal,no,matched,Game.MoveUnit,orders
 0044ad38,RemoveFleet,internal,no,matched,Game.RemoveFleet,stressed
 0044ad7c,,internal,no,unported,,
 0044adb0,,internal,no,unported,,
 0044ae20,DamageArmy,internal,no,matched,Game.DamageArmy,stressed
-0044aee4,,internal,no,unported,,
-0044b230,,internal,no,unported,,
-0044b27c,,internal,no,unported,,
+0044aee4,AttackArmy,internal,no,matched,Game.AttackArmy,orders
+0044b230,Batter,internal,no,matched,Game.Batter,orders
+0044b27c,AttackCity,internal,no,matched,Game.AttackCity,orders
 0044b4f8,DamageFleet,internal,no,matched,Game.DamageFleet,stressed
-0044b5d0,,internal,no,unported,,
-0044b79c,,internal,no,unported,,
-0044b840,,internal,no,unported,,
+0044b5d0,AttackFleet,internal,no,matched,Game.AttackFleet,orders
+0044b79c,Embark,internal,no,matched,Game.Embark,orders
+0044b840,Disembark,internal,no,matched,Game.Disembark,orders
 0044b8d0,IsCapital,internal,no,matched,Game.IsCapital,stressed
 0044b8f4,MoveCityBetweenLists,internal,no,matched,Game.MoveCityBetweenLists,stressed
-0044ba1c,,internal,no,unported,,
-0044bb18,,internal,no,unported,,
-0044bd2c,,internal,no,unported,,
+0044ba1c,FrightenNeighbours,internal,no,matched,Game.FrightenNeighbours,orders
+0044bb18,CaptureCity,internal,no,matched,Game.CaptureCity,orders
+0044bd2c,MoveCapital,internal,no,matched,Game.MoveCapital,orders
 0044bed8,ChangeAllegiance,internal,no,matched,Game.ChangeAllegiance,stressed
 0044c204,Rebel,internal,no,matched,Game.Rebel,stressed
 0044c360,ReviveNation,internal,no,matched,Game.ReviveNation,stressed
-0044c528,,internal,no,unported,,
+0044c528,ConquerNation,internal,no,matched,Game.ConquerNation,orders
 0044c8f0,DeposeLeader,internal,no,matched,Game.DeposeLeader,stressed
 0044ca30,,internal,no,unported,,
 0044cab4,,internal,no,unported,,
@@ -302,16 +302,16 @@ address,name,kind,floating_point,state,port,check
 0044cec8,,internal,no,unported,,
 0044d010,,internal,no,unported,,
 0044d174,,internal,no,unported,,
-0044d31c,,internal,no,unported,,
-0044d420,,internal,no,unported,,
-0044d734,,internal,no,unported,,
+0044d31c,ArmyStepCost,internal,no,matched,Game.ArmyStepCost,orders
+0044d420,StepArmy,internal,no,matched,Game.StepArmy,orders
+0044d734,MoveArmy,internal,no,matched,Game.MoveArmy,orders
 0044d9a8,,internal,no,unported,,
 0044da88,,internal,no,unported,,
 0044db38,,internal,no,unported,,
 0044dba8,,internal,no,unported,,
-0044dcac,,internal,no,unported,,
-0044dd70,,internal,no,unported,,
-0044e094,,internal,no,unported,,
+0044dcac,FleetStepCost,internal,no,matched,Game.FleetStepCost,orders
+0044dd70,StepFleet,internal,no,matched,Game.StepFleet,orders
+0044e094,MoveFleet,internal,no,matched,Game.MoveFleet,orders
 0044e1fc,,internal,no,unported,,
 0044e41c,,internal,no,unported,,
 0044e5dc,,internal,no,unported,,
@@ -328,9 +328,9 @@ address,name,kind,floating_point,state,port,check
 0044f31c,,internal,no,unported,,
 0044f4f8,,internal,no,unported,,
 0044f608,,internal,no,unported,,
-0044f6d8,,internal,no,unported,,
+0044f6d8,SupplyFromCity,internal,no,matched,Game.SupplyFromCity,orders
 0044f7e4,,internal,no,unported,,
-0044f8fc,,internal,no,unported,,
+0044f8fc,LeaveBehind,internal,no,matched,Game.LeaveBehind,orders
 0044fa20,,internal,no,unported,,
 0044faa0,,internal,no,unported,,
 0044fb50,,internal,no,unported,,
@@ -343,7 +343,7 @@ address,name,kind,floating_point,state,port,check
 00450858,,internal,no,unported,,
 004509f0,,internal,no,unported,,
 00450b30,,internal,no,unported,,
-00450c68,,internal,no,unported,,
+00450c68,MakePeace,internal,no,matched,Game.MakePeace,orders
 004511bc,PlaceStorm,internal,no,matched,Game.PlaceStorm,storms on a crowded sea
 00451304,MoveStorms,internal,no,matched,Game.MoveStorms,mercenaries and storms
 004514ec,AdvanceCalendar,internal,no,matched,Game.AdvanceCalendar,played on

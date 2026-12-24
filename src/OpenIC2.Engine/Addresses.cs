@@ -13,6 +13,7 @@ public static class Addresses
     public const int NationCount = 16, NationBytes = 0x494;
 
     public const int UnitTypes = 0x478FB0;      // 5 records of 0x28 bytes
+    public const int MoveCosts = 0x4792F0;      // one word every 14 bytes, by terrain code
     public const int Seasons = 0x4794A0;        // 4 records of 10 bytes: name, then forage
     public const int StormCentres = 0x479540;   // 20 (x, y) word pairs
     public const int StormCentreCount = 20;
@@ -57,7 +58,7 @@ public static class Addresses
 
     public const int BattleUnits = 0x4A0344, BattleUnitsBytes = 0x6E0;
     public const int BattleGrid = 0x4A0A24, BattleGridBytes = 0x150;
-    public const int BattleWords = 0x4A0B74;         // four words
+    public const int BattleWords = 0x4A0B74;         // four words, the first two the armies
     public const int InBattle = 0x4A0B7C;
     public const int BattleFlag = 0x4A0B7D;
 }

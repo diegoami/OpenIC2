@@ -62,7 +62,8 @@ public static class Recruit
 
 public static class UnitType
 {
-    public const int StandardSize = 0x1A, Price = 0x24;
+    public const int StandardSize = 0x1A, Price = 0x24, FieldStrength = 0x26;
+    public const int Archers = 2;
 
     public static int At(int type) => Addresses.UnitTypes + type * 0x28;
 }
@@ -70,4 +71,18 @@ public static class UnitType
 public static class Relation
 {
     public const int Peace = 0, Trade = 1, Alliance = 2, War = 3;   // negative: too soon after a break
+}
+
+/// <summary>Map cells hold a terrain code, or the sign of what stands there.</summary>
+public static class MapCode
+{
+    public const int FirstLand = 2, LastLand = 11;      // 0 is sea and 1 a storm
+    public const int FirstCity = 20, LastCity = 99;
+    public const int FirstArmy = 200, LastArmy = 247;
+    public const int FirstFleet = 300, LastFleet = 347;
+
+    public static bool IsLand(int code) => code is >= FirstLand and <= LastLand;
+    public static bool IsCity(int code) => code is >= FirstCity and <= LastCity;
+    public static bool IsArmy(int code) => code is >= FirstArmy and <= LastArmy;
+    public static bool IsFleet(int code) => code is >= FirstFleet and <= LastFleet;
 }

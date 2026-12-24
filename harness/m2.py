@@ -271,7 +271,8 @@ def main():
     cases = [("played on", s, 0, a.turns) for s in saves]
     cases += [("stressed", saves[i % len(saves)], i, 4) for i in range(a.stress)]
     cases += [("diplomacy", saves[i % len(saves)], -i, 1) for i in range(a.stress // 4)]
-    jobs = [(str(a.probe), cases[i::a.jobs * 4], a.coverage and i % 4 == 0, a.fail_fast) for i in range(a.jobs * 4) if cases[i::a.jobs * 4]]
+    parts = a.jobs * (1 if a.fail_fast else 4)
+    jobs = [(str(a.probe), cases[i::parts], a.coverage and i % 4 == 0, a.fail_fast) for i in range(parts) if cases[i::parts]]
     total, blocks = {}, {}
     with ProcessPoolExecutor(a.jobs) as pool:
         for results, ran in pool.map(work, jobs):
