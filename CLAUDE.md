@@ -2,7 +2,7 @@
 
 This repository holds **OpenIC2**: an open port of *Imperial Conquest 2* (1996) that behaves as the original does and reads
 the player's own copy of the game. The owner changed its scope from evidence checks only on 2026-12-24. Read
-[README.md](README.md), [the plan](docs/openic2-plan.md) and the milestone reports ([M1](docs/m1.md), [M2](docs/m2.md), [M3](docs/m3.md)).
+[README.md](README.md), [the plan](docs/openic2-plan.md) and the milestone reports ([M1](docs/m1.md), [M2](docs/m2.md), [M3](docs/m3.md), [M4](docs/m4.md)).
 
 ## Porting
 

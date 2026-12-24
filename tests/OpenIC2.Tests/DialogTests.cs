@@ -16,6 +16,10 @@ public class DialogTests
         public void RefreshWindows() { }
         public void HumanLeaderFalls(int nation) { }
         public void StartBattle() { }
+        public void Pause(int tenths) { }
+        public void BattleTurnEnds() { }
+        public bool TakeOver() => false;
+        public void BattleEnds() { }
         public void Refuse(string message) => Heard.Add(message);
         public bool Confirm(string question)
         {

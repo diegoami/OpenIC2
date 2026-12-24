@@ -30,7 +30,7 @@ public sealed partial class Game
         m.SetI16(Week, 1);
         m.SetI16(Year, 270);
         m.SetI16(PendingOffer, -1);
-        m.SetI16(SelectedNews, -1);
+        m.SetI16(LastInfoLine, -1);
         m.SetI16(LastNews, 26);
         RefreshMercenaries();
         MoveStorms();

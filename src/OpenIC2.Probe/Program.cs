@@ -126,6 +126,40 @@ while ((line = Console.ReadLine()) != null)
                     reply["stopped"] = e.GetType().Name + " " + e.StackTrace?.Split('\n')[0];
                 }
                 break;
+            case "battle":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                Poke();
+                log.MostAsked = Int("asked");
+                foreach (JsonElement t in q.GetProperty("take over").EnumerateArray()) log.TakeOverAt.Add(t.GetInt32());
+                List<object> moves = [];
+                reply["steps"] = moves;
+                reply["events"] = log.Entries;
+                try
+                {
+                    var battle = new BattleRunner(game);
+                    foreach (JsonElement o in q.GetProperty("orders").EnumerateArray())
+                    {
+                        log.Answer = true;
+                        moves.Add(new object?[] { battle.Do(o), Hash(m.Image), log.Entries.Count });
+                    }
+                }
+                catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException or DivideByZeroException or IndexOutOfRangeException
+                    or InvalidCastException or NullReferenceException)       // an order that makes no sense here
+                {
+                    reply["stopped"] = e.GetType().Name + " " + e.StackTrace?.Split('\n')[0];
+                }
+                break;
+            case "recorded battle":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                (List<int[]> differences, List<uint> seeds) = RecordedBattle.Play(m, game, log,
+                    [.. q.GetProperty("turns").EnumerateArray().Select(t => t.GetString()!)], q.GetProperty("after").GetString());
+                reply["differences"] = differences;
+                reply["seeds"] = seeds;
+                break;
             case "weeks":
                 GameFiles.LoadData(m, Input("data"));
                 GameFiles.LoadGame(m, Input("file"));
@@ -172,6 +206,19 @@ sealed class EventLog : IGameEvents
 {
     public List<string> Entries { get; } = [];
     public void PlaySound(int number) => Entries.Add($"sound {number}");
+    public HashSet<int> TakeOverAt { get; init; } = [];
+    private int asked;
+    public void Pause(int tenths) => Entries.Add($"pause {tenths}");
+    public Action? OnTurnEnd { get; set; }
+    public void BattleTurnEnds()
+    {
+        Entries.Add("turn ends");
+        OnTurnEnd?.Invoke();
+    }
+    /// <summary>The original was not asked more often than this. A port that is has gone astray, and might never stop.</summary>
+    public int MostAsked { get; set; } = int.MaxValue;
+    public bool TakeOver() => asked >= MostAsked || TakeOverAt.Contains(asked++);
+    public void BattleEnds() => Entries.Add("battle ends");
     public void NationEnabled(int nation) => Entries.Add($"enabled {nation}");
     public void NationDisabled(int nation) => Entries.Add($"disabled {nation}");
     public void RefreshWindows() => Entries.Add("refresh");
