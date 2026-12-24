@@ -59,6 +59,12 @@ public static class Addresses
     public const int GameSaved = 0x4A0334;           // name inferred from its uses
     public const int WindowLeft = 0x4A0338, WindowTop = 0x4A033A, WindowHeight = 0x4A033C, WindowWidth = 0x4A033E;
 
+    public const int FleetsMove = 0x4A0340;          // the computer moves its fleets, not its armies
+    public const int Junctions = 0x4790A8;           // 59 places on the computer's roads and sea lanes
+    public const int Roads = 0x479194;               // 4 regions of 7 roads of 8 junctions, -1 for none
+    public const int Islands = 0x4794E8;             // 8 rectangles: left, right, top, bottom, all exclusive
+    public const int NorthernShores = 0x479528;      // 6 corners: everything up and left of one is the north-west
+
     public const int BattleUnits = 0x4A0344, BattleUnitsBytes = 0x6E0;
     public const int BattleGrid = 0x4A0A24, BattleGridBytes = 0x150;
     public const int BattleWords = 0x4A0B74;         // four words, the first two the armies

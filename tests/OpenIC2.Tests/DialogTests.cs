@@ -16,6 +16,7 @@ public class DialogTests
         public void RefreshWindows() { }
         public void HumanLeaderFalls(int nation) { }
         public void StartBattle() { }
+        public void TurnStarts() { }
         public void Pause(int tenths) { }
         public void BattleTurnEnds() { }
         public bool TakeOver() => false;

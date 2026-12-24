@@ -26,6 +26,7 @@ CONTROLS, CONTROL, FORM_CONTROLS = 0x720000, 0x200, 0x20000
 BATTLE_WINDOW = 0x700C00
 # The original's own references to its windows.
 MAP_POINTER, DIALOG_POINTER, BATTLE_POINTER = 0x45E740, 0x45E73C, 0x45E6A0
+END_TURN_DIALOG = 0x4595D8
 CALLEE_SAVED = (UC_X86_REG_EBX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 
 
@@ -71,16 +72,18 @@ class Original:
         u.mem_map(DIALOG, 0x10000)
         u.mem_map(CONTROLS, 2 * FORM_CONTROLS)
         u.mem_map(0x800000, 0x10000)
+        self.sections = []
         pe = struct.unpack_from("<I", exe, 0x3C)[0]
         count, optional = struct.unpack_from("<H", exe, pe + 6)[0], struct.unpack_from("<H", exe, pe + 20)[0]
         for i in range(count):
             _, va, size, offset = struct.unpack_from("<4I", exe, pe + 24 + optional + 40 * i + 8)
             if size:
                 u.mem_write(0x400000 + va, exe[offset:offset + size])
+                self.sections.append((0x400000 + va, exe[offset:offset + size]))
         self.input, self.position, self.output = b"", 0, bytearray()
         self.window, self.screen, self.top, self.asked = (0, 0, 0, 0), 600, 0, {}
         self.fault, self.events, self.answer = None, [], True
-        self.peeks, self.take_over = 0, set()
+        self.peeks, self.take_over, self.outside = 0, set(), False
         self.controls, self.opened, self.next_string, self.hidden = {}, [], STRINGS, {}
         # Library and Windows calls: address -> (Python answer, bytes of stack arguments).
         for address, answer, args in (
@@ -218,6 +221,59 @@ class Original:
             self.hidden.setdefault(address, bytes(self.u.mem_read(address, 4)))
             self.u.mem_write(address, struct.pack("<I", window))
 
+    def _no_city(self):
+        """Stops at supplies from city -1, which happens on impossible maps: the original would write outside its tables."""
+        if self.u.reg_read(UC_X86_REG_EAX) & 0x8000:
+            self.outside = True
+            self.fault = RuntimeError("outside its tables")
+            self.u.emu_stop()
+
+    def why_stopped(self):
+        """After a call that failed: "stack" for a recursion without end, "division" by zero, "outside" its memory, or "hang"."""
+        if self.outside:
+            return "outside"
+        eip, esp = self.u.reg_read(UC_X86_REG_EIP), self.u.reg_read(UC_X86_REG_ESP)
+        if esp < STACK - 0x2000:
+            return "stack"
+        code = self.u.mem_read(eip, 2)
+        if code[0] == 0xF7 and code[1] >> 3 & 7 == 7:
+            return "division"
+        return "hang"
+
+    def exe_bytes(self, address, length):
+        """The program as it is on disk."""
+        start, data = next((start, data) for start, data in self.sections if start <= address < start + len(data))
+        return data[address - start:address - start + length]
+
+    def play_for_real(self, state_hash):
+        """From here on battles open, leaders fall and turns end through the original's own code, windows aside."""
+        self.state_hash = state_hash
+        whole = {0x45C178: "battle", 0x45C238: "falls"}
+        for address, name in whole.items():
+            self.u.mem_write(address, self.exe_bytes(address, 3))
+        for address in (0x43ba7c, 0x45BAE0, 0x45BA8C, 0x40FAC0, 0x412E34, 0x40FB64, 0x40FA38, 0x41439C, 0x42F474, 0x424950, 0x4211BC, 0x419524,
+                        0x419584):
+            self._answer(address, None, 0)
+        self._answer(0x412CDC, self._caption, 0)
+        for address in (0x44F6D8, 0x44F7E4):
+            self.u.hook_add(UC_HOOK_CODE, lambda *_: self._no_city(), None, address, address)
+        # Diplomacy can use a variable it never set. It holds a letter of the title made just before, or for a title of less than
+        # 48 letters something left from earlier calls; only then the harness settles on a value.
+        self.u.hook_add(UC_HOOK_CODE, lambda u, *_: self.title_length < 48 and u.mem_write(u.reg_read(UC_X86_REG_ESP) + 1, b"\1"),
+                        None, 0x44FB83, 0x44FB83)
+        self._answer(0x424608, self._dialog, 0)
+
+    def _caption(self):
+        text = self.text(self._registers()[0])
+        self._control().text = text
+        if text.endswith(")"):                                  # the main window's title tells whose turn it is
+            self.title_length = len(text)
+            self.events.append(f"title {text} {self.state_hash()}")
+
+    def _dialog(self):
+        if self._registers()[0] == END_TURN_DIALOG:             # the player goes on in spite of the warnings
+            self.u.mem_write(FORM + 0x434, b"\1")
+
     def watch(self):
         """Starts recording which of the game's instructions run, as {block start: length}."""
         self.blocks = {}
@@ -263,7 +319,7 @@ class Original:
         self.u.mem_write(START, bytes(state))
         self.u.mem_write(SEED, struct.pack("<I", seed))
         self.events, self.opened, self.hidden = [], [], {}
-        self.peeks, self.take_over = 0, set()
+        self.peeks, self.take_over, self.outside = 0, set(), False
         self.u.mem_write(MAP_WINDOW + 0x21A, struct.pack("<6h", -1, -1, 0, -1, -1, -1))
         self.u.mem_write(0x4A0BD0, struct.pack("<I", FORM))
 
@@ -290,7 +346,7 @@ class Original:
         for i, register in enumerate(CALLEE_SAVED):
             u.reg_write(register, 0x11110000 + i)
         self.fault = None
-        u.emu_start(address, RETURN, timeout=20_000_000)
+        u.emu_start(address, RETURN, timeout=int(os.environ.get("IC2_CALL_SECONDS", "20")) * 1_000_000)
         if self.fault:
             raise self.fault
         if u.reg_read(UC_X86_REG_EIP) != RETURN or u.reg_read(UC_X86_REG_ESP) != STACK + 4 + 4 * len(stack):

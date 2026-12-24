@@ -1,4 +1,4 @@
-"""Checks that harness/m1.py, m2.py, m3.py, m3_dialogs.py and m4.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Checks that harness/m1.py, m2.py, m3.py, m3_dialogs.py, m4.py and m5.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
 
   python3 harness/mutants.py --saves DIR ...
 
@@ -225,6 +225,64 @@ BATTLES = [
     ("pauses: computer's", "Battles/AfterBattle.cs", "Nation.Human) == 0) Set(", "Nation.Human) > 1) Set("),
 ]
 
+COMPUTER = [
+    ("turns: seat order", "Computer/Turns.cs", "m.I16(SeatOrder + m.I16(CurrentSeat) * 2)", "m.I16(CurrentSeat)"),
+    ("turns: army that moves up", "Computer/Turns.cs", "== last) m.SetI16(Fleet.At(f) + Fleet.Army, a);", "== last) { }"),
+    ("turns: offers of trade", "Computer/Turns.cs", "poorest < TaxBase(other)", "poorest <= TaxBase(other) + 200"),
+    ("turns: offers of alliances", "Computer/Turns.cs", "AreNeighbours(nation, other) && !IsAtWar(nation)", "!IsAtWar(nation)"),
+    ("turns: overthrown", "Computer/Turns.cs", "Nation.Unity) < 400", "Nation.Unity) < 300"),
+    ("turns: debts", "Computer/Turns.cs", "Nation.Wealth) / -500 || treasury", "Nation.Wealth) / -5 || treasury"),
+    ("turns: warning about supplies", "Computer/Turns.cs", "SupplyRate(a) < 20", "SupplyRate(a) < 5"),
+    ("turns: warning about wages", "Computer/Turns.cs", "* m.I16(unit + Unit.Quality) / 5);", "* m.I16(unit + Unit.Quality) / 50);"),
+    ("turns: five warnings", "Computer/Turns.cs", "warnings.Take(5)", "warnings.Take(3)"),
+    ("turns: fallen player's nation", "Computer/Turns.cs", "if (AnyHuman && !humansTurn) Play();", ""),
+    ("roads: line's last square", "Computer/Roads.cs", ".Take(length - 1)", ".Take(length)"),
+    ("roads: shore", "Computer/Roads.cs", "SetRoute(nearest, beyond);", "SetRoute(nearest, shore);"),
+    ("roads: closed seas", "Computer/Roads.cs", "&& (water || !IsClosedSea(at.X, at.Y))", ""),
+    ("roads: fleets in any water", "Computer/Roads.cs", " || (IsWater(Ahead(i)) && (m.U8(FleetsMove) & 1) != 0)", ""),
+    ("roads: islands", "Computer/Roads.cs", "m.I16(r) < at.X && at.X", "m.I16(r) <= at.X && at.X"),
+    ("roads: north and south", "Computer/Roads.cs", "at.Y < m.I16(NorthernShores + i * 4 + 2)) south", "at.Y <= m.I16(NorthernShores + i * 4 + 2)) south"),
+    ("roads: nearest junction", "Computer/Roads.cs", "distance < commonDistance", "distance <= commonDistance"),
+    ("roads: towards the goal", "Computer/Roads.cs", "return toGoal > -1 ? toGoal : toHub;", "return toHub > -1 ? toHub : toGoal;"),
+    ("roads: sea hub", "Computer/Roads.cs", "0 => (1, 25, 9)", "0 => (1, 25, 14)"),
+    ("roads: stuck", "Computer/Roads.cs", "            if (way is { } next) MoveArmy(a, next.X, next.Y);\n            Add16(army + Army.Moves, -1);", "            Add16(army + Army.Moves, -1);"),
+    ("roads: old way", "Computer/Roads.cs", "bool hasWay = oldWay;", "bool hasWay = false;"),
+    ("roads: sailing on", "Computer/Roads.cs", "way is not null && to.X > -1) Sail(f, to);", "way is not null && to.X > -1) { }"),
+    ("roads: supplies for a fleet", "Computer/Roads.cs", "Fleet.Ships) * 8 -", "Fleet.Ships) * 9 -"),
+    ("roads: repairs", "Computer/Roads.cs", "condition < 95", "condition < 90"),
+    ("armies: siege or battle", "Computer/Armies.cs", "enemyDistance <= moves * 2)) March", "enemyDistance <= moves * 3)) March"),
+    ("armies: hungry", "Computer/Armies.cs", "ArmyTroops(a) / 500 >= supplies", "ArmyTroops(a) / 400 >= supplies"),
+    ("armies: second thoughts", "Computer/Armies.cs", "cityValue > 85)", "cityValue > 95)"),
+    ("armies: threats at home", "Computer/Armies.cs", "war ? 20 : 10", "war ? 15 : 10"),
+    ("armies: how many turn back", "Computer/Armies.cs", "threats.Count + 2", "threats.Count + 1"),
+    ("armies: mercenaries", "Computer/Armies.cs", "money <= 50 ||", "money <= 200 ||"),
+    ("armies: supplies at the capital", "Computer/Armies.cs", "IsCapital(c) ? -20 : 0", "IsCapital(c) ? -10 : 0"),
+    ("armies: value of a capital", "Computer/Armies.cs", "if (IsCapital(c) && defence * 2 / 3 < strength) value *= 2;", ""),
+    ("armies: overseas", "Computer/Armies.cs", "if (IsOverseas(CityPlace(c), ArmyPlace(a))) value -= value / 2;", ""),
+    ("armies: weak enemy", "Computer/Armies.cs", "value += 1000;", "value += 100;"),
+    ("armies: guarded capital", "Computer/Armies.cs", "ArmyPlace(other)) < 10);", "ArmyPlace(other)) < 5);"),
+    ("fleets: harbour", "Computer/Armies.cs", "distance += 50;", "distance += 5;"),
+    ("fleets: in port", "Computer/Armies.cs", "Fleet.Supplies) > 0) distance = -1;", "Fleet.Supplies) > 0) distance = 40;"),
+    ("fleets: enemy in port", "Computer/Armies.cs", "            if (CityOfNationNextTo(owner, m.I16(fleet + Fleet.X), m.I16(fleet + Fleet.Y)) != -1) continue;\n", ""),
+    ("state: no war in winter", "Computer/Statecraft.cs", " || m.I16(Season) == Winter", ""),
+    ("state: strongest pretext", "Computer/Statecraft.cs", "advantage > best)", "advantage >= best)"),
+    ("state: strong allies", "Computer/Statecraft.cs", "&& !strongAlly &&", "&&"),
+    ("state: title of 48 letters", "Computer/Statecraft.cs", "TurnTitle.Length != 48", "true"),
+    ("state: richer partners", "Computer/Statecraft.cs", "Nation.TaxBase) >= m.I16(Nation.At(n) + Nation.TaxBase)", "Nation.TaxBase) > m.I16(Nation.At(n) + Nation.TaxBase)"),
+    ("state: danger near the capital", "Computer/Statecraft.cs", "danger += strength / 4;", "danger += strength / 3;"),
+    ("state: taxes", "Computer/Statecraft.cs", "Nation.Wealth) / 2000)", "Nation.Wealth) / 1000)"),
+    ("state: hard times", "Computer/Statecraft.cs", "m.I16(tax) + 9)", "m.I16(tax) + 8)"),
+    ("state: waiting recruits", "Computer/Statecraft.cs", "ready > 3)", "ready > 2)"),
+    ("state: eight recruits", "Computer/Statecraft.cs", "hired < 8;", "hired < 9;"),
+    ("state: kinds of recruits", "Computer/Statecraft.cs", "< 75 => 2, < 90 => 3", "< 76 => 2, < 90 => 3"),
+    ("state: recruiting near the enemy", "Computer/Statecraft.cs", "all / 3 >= atCapital", "all / 2 >= atCapital"),
+    ("state: second fleet", "Computer/Statecraft.cs", "fleets == 1 && cities > 50", "fleets == 1 && cities > 30"),
+    ("state: small units", "Computer/Statecraft.cs", "StandardSize(unit) * 2 / 3)", "StandardSize(unit) / 2)"),
+    ("state: weak mercenaries", "Computer/Statecraft.cs", "StandardSize(unit) / 6) RemoveUnit", "StandardSize(unit) / 8) RemoveUnit"),
+    ("state: small armies", "Computer/Statecraft.cs", "ArmyPlace(b)) >= 18", "ArmyPlace(b)) >= 12"),
+    ("state: small fleets", "Computer/Statecraft.cs", "FleetPlace(g)) >= 34", "FleetPlace(g)) >= 24"),
+]
+
 
 def run(mutant, saves):
     name, file, old, new = mutant
@@ -243,8 +301,8 @@ def run(mutant, saves):
         if build.returncode:
             return name, "DOES NOT BUILD"
         shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
-        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m4.py" if mutant in BATTLES else "m3_dialogs.py"
-        options = ["--fail-fast", "--games", "400"] if mutant in BATTLES else ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
+        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m4.py" if mutant in BATTLES else "m5.py" if mutant in COMPUTER else "m3_dialogs.py"
+        options = ["--fail-fast", "--games", "400"] if mutant in BATTLES else ["--fail-fast", "--games", "360"] if mutant in COMPUTER else ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
             "--fail-fast", "--limit", "20", "--turns", "2", "--stress", "400"]
         check = subprocess.run([sys.executable, str(ROOT / "harness" / script), "--jobs", "1",
                                 *options, "--probe", str(work / "probe/OpenIC2.Probe.dll"), "--saves", *saves],
@@ -258,12 +316,12 @@ def run(mutant, saves):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--saves", nargs="+", required=True)
-    parser.add_argument("--milestone", type=int, choices=(1, 2, 3, 4), help="only the mistakes in one milestone's rules")
+    parser.add_argument("--milestone", type=int, choices=(1, 2, 3, 4, 5), help="only the mistakes in one milestone's rules")
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
     parser.add_argument("--part", default="1/1", help="run a share of them, such as 2/3")
     a = parser.parse_args()
     part, parts = map(int, a.part.split("/"))
-    chosen = [m for m in ([M1, M2, M3 + DIALOGS, BATTLES][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS + BATTLES) if a.only in m[0]]
+    chosen = [m for m in ([M1, M2, M3 + DIALOGS, BATTLES, COMPUTER][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS + BATTLES + COMPUTER) if a.only in m[0]]
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda m: run(m, a.saves), chosen[part - 1::parts]))
     for name, outcome in results:

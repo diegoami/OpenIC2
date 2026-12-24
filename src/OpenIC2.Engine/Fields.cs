@@ -49,6 +49,8 @@ public static class Nation
     public const int Recruits = 0x2E4, RecruitCount = 40, RecruitBytes = 8;
     public const int Wealth = 0x430, Treasury = 0x438, Unity = 0x440, Mobilization = 0x442, Capital = 0x444;
     public const int Cities = 0x446, Tax = 0x44A, TaxBase = 0x44C, Conqueror = 0x44E, Human = 0x490;
+    public const int Hints = 0x46B;     // hints are on
+    public const int ShownNation = 0x48A;
     public const int AttackPause = 0x48C, ShotPause = 0x48E;   // tenths of a second in battles
 
     public static int At(int nation) => Addresses.Nations + nation * Addresses.NationBytes;
