@@ -97,6 +97,35 @@ while ((line = Console.ReadLine()) != null)
                     steps.Add(new object[] { Hash(m.Image), map.X, map.Y, map.Code, map.City, map.Army, map.Fleet });
                 }
                 break;
+            case "dialog":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                Poke();
+                JsonElement chosen = q.GetProperty("select");
+                var selection = new MapSelection { City = chosen[0].GetInt32(), Army = chosen[1].GetInt32(), Fleet = chosen[2].GetInt32() };
+                List<object> views = [];
+                reply["steps"] = views;
+                reply["events"] = log.Entries;
+                try
+                {
+                    Dialog? dialog = DialogRunner.Open(game, selection, q.GetProperty("open").GetString()!);
+                    See();
+                    foreach (JsonElement o in q.GetProperty("orders").EnumerateArray())
+                    {
+                        if (dialog is null || dialog.Closed) break;
+                        log.Answer = o[1].GetBoolean();
+                        DialogRunner.Press(dialog, o);
+                        See();
+                    }
+                    void See() => views.Add(new object[]
+                        { Hash(m.Image), DialogRunner.Describe(dialog), new[] { selection.City, selection.Army, selection.Fleet } });
+                }
+                catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException or DivideByZeroException or IndexOutOfRangeException)
+                {
+                    reply["stopped"] = e.GetType().Name + " " + e.StackTrace?.Split('\n')[0];
+                }
+                break;
             case "weeks":
                 GameFiles.LoadData(m, Input("data"));
                 GameFiles.LoadGame(m, Input("file"));

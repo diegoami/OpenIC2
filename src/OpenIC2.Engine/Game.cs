@@ -7,9 +7,10 @@ namespace OpenIC2.Engine;
 /// The ported rules, working on one game state. The class is split by subject over several files.
 /// Arithmetic follows the original: words wrap at 16 bits where its instructions use words.
 /// </summary>
-public sealed partial class Game(GameMemory memory, IGameEvents events)
+public sealed partial class Game(GameMemory memory, IGameEvents gameEvents)
 {
     private readonly GameMemory m = memory;
+    private readonly IGameEvents events = gameEvents;
 
     private int Random(int limit) => DelphiRandom.Next(m, limit);
 

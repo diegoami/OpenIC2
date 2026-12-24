@@ -26,7 +26,7 @@ public static class Army
 public static class Unit
 {
     public const int Label = 0;         // 0 for regulars, otherwise the mercenaries' origin
-    public const int Type = 2, Troops = 4, Quality = 6;
+    public const int Type = 2, Troops = 4, Quality = 6, Name = 8;
 }
 
 public static class Fleet
@@ -62,7 +62,9 @@ public static class Recruit
 
 public static class UnitType
 {
-    public const int StandardSize = 0x1A, Price = 0x24, FieldStrength = 0x26;
+    public const int Name = 0x10, StandardSize = 0x1A, RecruitPrice = 0x22;
+    public const int Price = 0x24;      // each season
+    public const int FieldStrength = 0x26;
     public const int Archers = 2;
 
     public static int At(int type) => Addresses.UnitTypes + type * 0x28;

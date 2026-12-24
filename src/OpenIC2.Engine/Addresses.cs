@@ -13,6 +13,7 @@ public static class Addresses
     public const int NationCount = 16, NationBytes = 0x494;
 
     public const int UnitTypes = 0x478FB0;      // 5 records of 0x28 bytes
+    public const int Grades = 0x47938C;         // names of qualities and of a recruit's readiness, 11 bytes each
     public const int MoveCosts = 0x4792F0;      // one word every 14 bytes, by terrain code
     public const int Seasons = 0x4794A0;        // 4 records of 10 bytes: name, then forage
     public const int StormCentres = 0x479540;   // 20 (x, y) word pairs
@@ -27,6 +28,7 @@ public static class Addresses
     public const int Fleets = 0x49C26C;
     public const int FleetBytes = 0x1A, FleetCapacity = 100;
 
+    public const int MercenaryNames = 0x49CC94;      // 20 bytes each
     public const int MercenaryTemplates = 0x49D0A4;  // 200 records
     public const int MercenaryTemplateCount = 200;
     public const int Mercenaries = 0x49DA10;         // 50 records
@@ -36,7 +38,7 @@ public static class Addresses
     public const int LeaderNamesPerNation = 12, LeaderNameBytes = 0x1A;
 
     public const int SeatOrder = 0x49EFE8;           // 16 words
-    public const int PendingOffer = 0x49F008;
+    public const int PendingOffer = 0x49F008;       // a nation, then the relation it offers
 
     public const int News = 0x49F994;
     public const int NewsBytes = 0x3D, NewsCapacity = 40;
