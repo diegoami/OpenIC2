@@ -49,6 +49,7 @@ public static class Nation
     public const int Recruits = 0x2E4, RecruitCount = 40, RecruitBytes = 8;
     public const int Wealth = 0x430, Treasury = 0x438, Unity = 0x440, Mobilization = 0x442, Capital = 0x444;
     public const int Cities = 0x446, Tax = 0x44A, TaxBase = 0x44C, Conqueror = 0x44E, Human = 0x490;
+    public const int AttackPause = 0x48C, ShotPause = 0x48E;   // tenths of a second in battles
 
     public static int At(int nation) => Addresses.Nations + nation * Addresses.NationBytes;
     public static int RecruitAt(int nation, int slot) => At(nation) + Recruits + slot * RecruitBytes;
@@ -62,7 +63,10 @@ public static class Recruit
 
 public static class UnitType
 {
-    public const int Name = 0x10, StandardSize = 0x1A, RecruitPrice = 0x22;
+    public const int LongName = 0, Name = 0x10, Moves = 0x18, StandardSize = 0x1A;
+    public const int Shots = 0x1C, Range = 0x1E;
+    public const int Exposure = 0x20;   // to being shot at
+    public const int RecruitPrice = 0x22;
     public const int Price = 0x24;      // each season
     public const int FieldStrength = 0x26;
     public const int Archers = 2;
@@ -87,4 +91,15 @@ public static class MapCode
     public static bool IsCity(int code) => code is >= FirstCity and <= LastCity;
     public static bool IsArmy(int code) => code is >= FirstArmy and <= LastArmy;
     public static bool IsFleet(int code) => code is >= FirstFleet and <= LastFleet;
+}
+
+/// <summary>A unit on the battle map. Units 0 to 19 are the attacker's, 20 to 39 the defender's.</summary>
+public static class BattleUnit
+{
+    public const int X = 0, Y = 2, Label = 4, Type = 6, Troops = 8, Quality = 0xA, Morale = 0xC, Moves = 0xE, Shots = 0x10;
+    public const int Target = 0x12;     // the unit it attacks when the turn ends, or -1
+    public const int Name = 0x14;
+    public const int Count = 40, Bytes = 0x2C;
+
+    public static int At(int u) => Addresses.BattleUnits + u * Bytes;
 }

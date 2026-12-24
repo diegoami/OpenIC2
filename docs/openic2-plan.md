@@ -5,7 +5,8 @@ RollerCoaster Tycoon 2: the logic is ported from the original program function b
 their own copy of the game's data, help, sounds and saves. No original file is shipped.
 
 **Status (2026-12-24):** the owner approved the change of scope. [M1](m1.md) and [M2](m2.md) are complete.
-[M3](m3.md) is done: all orders on the map and in dialogs.
+[M3](m3.md) is done: all orders on the map and in dialogs. [M4](m4.md) is done too: battles, checked against recordings of the
+running original. M5, the computer nations' turn, is next.
 
 ## How it differs from the remake
 

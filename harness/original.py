@@ -23,7 +23,9 @@ MAP_WINDOW = 0x700400    # stands in for the unit map window; only its selection
 # Two dialogs, one on top of the other. Their controls are stand-ins at fixed distances, found from the slot in the window.
 DIALOG, CHILD, STRINGS = 0x710000, 0x711000, 0x712000
 CONTROLS, CONTROL, FORM_CONTROLS = 0x720000, 0x200, 0x20000
-MAP_POINTER, DIALOG_POINTER = 0x45E740, 0x45E73C       # the original's own references to its windows
+BATTLE_WINDOW = 0x700C00
+# The original's own references to its windows.
+MAP_POINTER, DIALOG_POINTER, BATTLE_POINTER = 0x45E740, 0x45E73C, 0x45E6A0
 CALLEE_SAVED = (UC_X86_REG_EBX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 
 
@@ -78,6 +80,7 @@ class Original:
         self.input, self.position, self.output = b"", 0, bytearray()
         self.window, self.screen, self.top, self.asked = (0, 0, 0, 0), 600, 0, {}
         self.fault, self.events, self.answer = None, [], True
+        self.peeks, self.take_over = 0, set()
         self.controls, self.opened, self.next_string, self.hidden = {}, [], STRINGS, {}
         # Library and Windows calls: address -> (Python answer, bytes of stack arguments).
         for address, answer, args in (
@@ -114,9 +117,17 @@ class Original:
             (0x424608, lambda: self.opened.append(self._registers()[0]), 0),
             *((address, None, 0) for address in (0x412C08, 0x412C44, 0x4298C0, 0x4127E0, 0x42313C, 0x4338BC, 0x433904, 0x4339A8,
                                                  0x422F40, 0x4330DC)),
+            # The battle map: drawing, windows, waiting, and a click that takes over from the computer.
+            *((address, None, 0) for address in (0x4371E4, 0x437294, 0x4376E4, 0x422EF4, 0x422EEC, 0x412800, 0x4174D0,
+                                                 0x417200, 0x417194, 0x44A6C8)),
+            (0x41CDD8, lambda: 0, 0), (0x416360, lambda: 0, 0), (0x404E6C, self._peek, 20),
+            (0x448FFC, lambda: self.events.append(f"pause {self.u.reg_read(UC_X86_REG_EAX) & 0xFFFF}"), 0),
+            (0x45C1C8, lambda: self.events.append("battle ends"), 0),
             (0x45C238, lambda: self.events.append(f"falls {self.word(0x4A032C)}"), 0),
         ):
             self._answer(address, answer, args)
+        # The original goes on from here; this only takes note.
+        u.hook_add(UC_HOOK_CODE, lambda *_: self.events.append("turn ends"), None, 0x439C20, 0x439C20)
         for i, (slot, answer) in enumerate((
             (FILE_METHODS, self._read), (FILE_METHODS + 4, self._write), (FILE_METHODS - 4, None),
             (FORM_METHODS + 0x28, self._origin), (LIST_METHODS + 0x10, lambda: len(self._items().items)),
@@ -140,6 +151,15 @@ class Original:
                     self.fault = e
                     u.emu_stop()
             self.u.hook_add(UC_HOOK_CODE, hook, None, address, address)
+
+    def _peek(self):
+        """Windows' PeekMessage: finds a click if the harness has planned one for this time."""
+        self.peeks += 1
+        if self.peeks - 1 not in self.take_over:
+            return 0
+        message = struct.unpack("<I", self.u.mem_read(self.u.reg_read(UC_X86_REG_ESP) + 4, 4))[0]
+        self.u.mem_write(message + 4, struct.pack("<I", 0x201))
+        return 1
 
     def _string(self):
         """A Delphi string from a zero-terminated buffer; an empty one is a null pointer."""
@@ -194,7 +214,7 @@ class Original:
 
     def show_windows(self):
         """Fills in the original's references to its windows. They lie among the game state, so state() hides them."""
-        for address, window in ((MAP_POINTER, MAP_WINDOW), (DIALOG_POINTER, DIALOG)):
+        for address, window in ((MAP_POINTER, MAP_WINDOW), (DIALOG_POINTER, DIALOG), (BATTLE_POINTER, BATTLE_WINDOW)):
             self.hidden.setdefault(address, bytes(self.u.mem_read(address, 4)))
             self.u.mem_write(address, struct.pack("<I", window))
 
@@ -243,6 +263,7 @@ class Original:
         self.u.mem_write(START, bytes(state))
         self.u.mem_write(SEED, struct.pack("<I", seed))
         self.events, self.opened, self.hidden = [], [], {}
+        self.peeks, self.take_over = 0, set()
         self.u.mem_write(MAP_WINDOW + 0x21A, struct.pack("<6h", -1, -1, 0, -1, -1, -1))
         self.u.mem_write(0x4A0BD0, struct.pack("<I", FORM))
 

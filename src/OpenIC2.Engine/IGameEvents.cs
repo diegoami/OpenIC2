@@ -27,6 +27,24 @@ public interface IGameEvents
     /// </summary>
     void StartBattle();
 
+    /// <summary>
+    /// Something on the battle map or in the information window has changed, and the player should have time to see it, in
+    /// tenths of a second, original 0x448FFC.
+    /// </summary>
+    void Pause(int tenths);
+
+    /// <summary>One side has made its moves in a battle; its attacks follow. The start of original 0x439C20.</summary>
+    void BattleTurnEnds();
+
+    /// <summary>
+    /// The computer is moving a human player's army: true if the player has clicked to take over. The original looks for a
+    /// waiting click on the information window.
+    /// </summary>
+    bool TakeOver();
+
+    /// <summary>A battle is over, original 0x45C1C8. <see cref="Game.EndBattle"/> has the result.</summary>
+    void BattleEnds();
+
     /// <summary>Tells the player why an order cannot be carried out, original 0x42D750.</summary>
     void Refuse(string message);
 
@@ -43,6 +61,10 @@ public sealed class NoGameEvents : IGameEvents
     public void RefreshWindows() { }
     public void HumanLeaderFalls(int nation) { }
     public void StartBattle() { }
+    public void Pause(int tenths) { }
+    public void BattleTurnEnds() { }
+    public bool TakeOver() => false;
+    public void BattleEnds() { }
     public void Refuse(string message) { }
     public bool Confirm(string question) => true;
 }

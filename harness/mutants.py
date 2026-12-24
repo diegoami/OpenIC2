@@ -1,4 +1,4 @@
-"""Checks that harness/m1.py, m2.py, m3.py and m3_dialogs.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Checks that harness/m1.py, m2.py, m3.py, m3_dialogs.py and m4.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
 
   python3 harness/mutants.py --saves DIR ...
 
@@ -171,6 +171,60 @@ DIALOGS = [  # the first word or two name the dialog to try
     ("supply fleet: treasury", "Dialogs/Supply.cs", "bool fromFleet = forArmy && fleet > -1;", "bool fromFleet = fleet > -1;"),
 ]
 
+BATTLES = [
+    ("placing: attacker's rows", "Battles/Battle.cs", "at.Y < 3", "at.Y < 4"),
+    ("placing: thirteen in a row", "Battles/Battle.cs", "i % 13", "i % 14"),
+    ("placing: morale", "Battles/Battle.cs", "Math.Min((short)90, morale)", "Math.Min((short)91, morale)"),
+    ("placing: computer's morale", "Battles/Battle.cs", "Army.Morale, 3);", "Army.Morale, 2);"),
+    ("placing: line-up", "Battles/Battle.cs", "if (Value(j) > Value(best))", "if (Value(j) >= Value(best))"),
+    ("placing: formations", "Battles/BattleComputer.cs", "(9, 1)", "(9, -1)"),
+    ("placing: third row", "Battles/BattleComputer.cs", "if (y + back != front + back * 3) y += back;", "y += back;"),
+    ("turn: slow advance", "Battles/Battle.cs", "nearest > 2 &&", "nearest > 3 &&"),
+    ("turn: ten turns", "Battles/Battle.cs", "m.I16(BattleTurn) < 10) Set", "m.I16(BattleTurn) < 11) Set"),
+    ("turn: who starts", "Battles/Battle.cs", "else m.SetU8(BattleFlag, 1);", "else { m.SetU8(BattleFlag, 1); m.SetI16(BattleSide, 1); }"),
+    ("click: range", "Battles/Battle.cs", "Distance(at, Place(selected)) <= TypeOf", "Distance(at, Place(selected)) < TypeOf"),
+    ("click: attack without moves", "Battles/Battle.cs", "Get(selected, BattleUnit.Moves) < 1 ||", ""),
+    ("click: second try", "Battles/Battle.cs", "if (Distance(Place(u), at) > 0 && Get(u, BattleUnit.Moves) > 0) Move(u, at);", ""),
+    ("walk: diagonal lines", "Battles/Battle.cs", "bool steep = dx < dy;", "bool steep = dx <= dy;"),
+    ("walk: detours", "Battles/Battle.cs", "next = second < first ? other : one;", "next = second <= first ? other : one;"),
+    ("walk: caution", "Battles/Battle.cs", "Strength(u, enemy) <= Strength(enemy, u)", "Strength(u, enemy) < Strength(enemy, u) / 2"),
+    ("walk: archers stop", "Battles/Battle.cs", "&& (!archers || !shots))", ")"),
+    ("shot: double when close", "Battles/Battle.cs", "< TypeOf(u, UnitType.Range)) strength += strength;", "<= TypeOf(u, UnitType.Range)) strength += strength;"),
+    ("shot: limit", "Battles/Battle.cs", "(short)(troops / 3)", "(short)(troops / 4)"),
+    ("shot: morale", "Battles/Battle.cs", "losses * 35 /", "losses * 40 /"),
+    ("attack: helpers", "Battles/Battle.cs", "Math.Min((short)4, (short)Attackers(target))", "Math.Min((short)3, (short)Attackers(target))"),
+    ("attack: attacker's losses", "Battles/Battle.cs", "defence / attack / 12 + 1", "defence / attack / 11 + 1"),
+    ("attack: most losses", "Battles/Battle.cs", "(short)(targetTroops * 4 / 10)", "(short)(targetTroops * 4 / 9)"),
+    ("attack: morale", "Battles/Battle.cs", "targetTroops / targetLosses < troops / losses", "targetTroops / targetLosses <= troops / losses"),
+    ("rout: smallest unit", "Battles/Battle.cs", "/ 25 <= Get", "/ 24 <= Get"),
+    ("rout: test", "Battles/Battle.cs", "Random(morale) > 29", "Random(morale) > 30"),
+    ("rout: friends", "Battles/Battle.cs", "BattleUnit.Morale) < 30) Remove", "BattleUnit.Morale) < 29) Remove"),
+    ("rout: enemies' targets", "Battles/Battle.cs", "                if (Get(i, BattleUnit.Target) == u) Set(i, BattleUnit.Target, -1);\n", ""),
+    ("computer: favourite enemies", "Battles/BattleComputer.cs", "ChooseTarget(type, 2, 0, -1)", "ChooseTarget(type, 0, 2, -1)"),
+    ("computer: crowded target", "Battles/BattleComputer.cs", "others < 4 ?", "others < 5 ?"),
+    ("computer: archers' distance", "Battles/BattleComputer.cs", "Place(target)) < 3) ShootAll", "Place(target)) < 2) ShootAll"),
+    ("computer: last move", "Battles/BattleComputer.cs", "Get(u, BattleUnit.Moves) != 1 &&", "Get(u, BattleUnit.Moves) != 0 &&"),
+    ("computer: clear line", "Battles/BattleComputer.cs", "while (++count < dx);", "while (++count <= dx);"),
+    ("computer: shots run out", "Battles/BattleComputer.cs", "while (Get(u, BattleUnit.Moves) != 0 && Get(target, BattleUnit.Troops) != 0);",
+     "while (Get(u, BattleUnit.Moves) != 0 && Get(u, BattleUnit.Shots) > 0 && Get(target, BattleUnit.Troops) != 0);"),
+    ("computer: brave attacks", "Battles/BattleComputer.cs", "strength * 2 / 3 <", "strength * 3 / 4 <"),
+    ("computer: archers as targets", "Battles/BattleComputer.cs", "strength += (short)(strength / 4);", "strength += (short)(strength / 400);"),
+    ("computer: idle order", "Battles/BattleComputer.cs", "if (values[j] < values[least])", "if (values[j] <= values[least])"),
+    ("computer: way round", "Battles/BattleComputer.cs", "roomOnRight ? -1 : 1", "roomOnRight ? 1 : -1"),
+    ("computer: rows", "Battles/BattleComputer.cs", "below < 1 ? -1 : 1", "below < 0 ? -1 : 1"),
+    ("computer: taking over", "Battles/BattleComputer.cs", "            m.SetU8(BattleInterrupted, 1);\n", ""),
+    ("information: enemy's morale", "Battles/BattleInfo.cs", "if (nation == m.I16(BattleNation))", "if (nation >= 0)"),
+    ("information: morale's name", "Battles/BattleInfo.cs", "BattleUnit.Morale) - 27)", "BattleUnit.Morale) - 28)"),
+    ("information: two-digit shots", "Battles/BattleInfo.cs", "if (shots > 9)", "if (shots > 99)"),
+    ("result: experience", "Battles/AfterBattle.cs", "Math.Max((short)6,", "Math.Max((short)5,"),
+    ("result: supplies", "Battles/AfterBattle.cs", "(short)(troops / 100)));", "(short)(troops / 99)));"),
+    ("result: peace offers", "Battles/AfterBattle.cs", "Nation.Cities) > 7", "Nation.Cities) > 8"),
+    ("terms: limit", "Battles/AfterBattle.cs", "Nation.Cities) * 20 +", "Nation.Cities) * 21 +"),
+    ("terms: who pays", "Battles/AfterBattle.cs", "Nation.Treasury, -sum);", "Nation.Treasury, sum);"),
+    ("pauses: limit", "Battles/AfterBattle.cs", "Math.Min((short)30,", "Math.Min((short)31,"),
+    ("pauses: computer's", "Battles/AfterBattle.cs", "Nation.Human) == 0) Set(", "Nation.Human) > 1) Set("),
+]
+
 
 def run(mutant, saves):
     name, file, old, new = mutant
@@ -189,25 +243,27 @@ def run(mutant, saves):
         if build.returncode:
             return name, "DOES NOT BUILD"
         shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
-        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m3_dialogs.py"
-        options = ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
+        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m4.py" if mutant in BATTLES else "m3_dialogs.py"
+        options = ["--fail-fast", "--games", "400"] if mutant in BATTLES else ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
             "--fail-fast", "--limit", "20", "--turns", "2", "--stress", "400"]
         check = subprocess.run([sys.executable, str(ROOT / "harness" / script), "--jobs", "1",
                                 *options, "--probe", str(work / "probe/OpenIC2.Probe.dll"), "--saves", *saves],
                                capture_output=True, text=True)
         failed = [line[5:].split(":")[0] for line in check.stdout.splitlines() if line.startswith("FAIL")]
-        return name, "caught by: " + ", ".join(failed) if check.returncode == 1 and failed else "MISSED"
+        if check.returncode and not failed:
+            return name, "CRASHED: " + (check.stderr.strip().splitlines() or ["?"])[-1]
+        return name, "caught by: " + ", ".join(failed) if failed else "MISSED"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--saves", nargs="+", required=True)
-    parser.add_argument("--milestone", type=int, choices=(1, 2, 3), help="only the mistakes in one milestone's rules")
+    parser.add_argument("--milestone", type=int, choices=(1, 2, 3, 4), help="only the mistakes in one milestone's rules")
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
     parser.add_argument("--part", default="1/1", help="run a share of them, such as 2/3")
     a = parser.parse_args()
     part, parts = map(int, a.part.split("/"))
-    chosen = [m for m in ([M1, M2, M3 + DIALOGS][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS) if a.only in m[0]]
+    chosen = [m for m in ([M1, M2, M3 + DIALOGS, BATTLES][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS + BATTLES) if a.only in m[0]]
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda m: run(m, a.saves), chosen[part - 1::parts]))
     for name, outcome in results:

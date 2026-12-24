@@ -43,7 +43,8 @@ public static class Addresses
     public const int News = 0x49F994;
     public const int NewsBytes = 0x3D, NewsCapacity = 40;
 
-    public const int SelectedNews = 0x4A031C;        // purpose not confirmed; reset by a new game
+    public const int InfoLines = 0x49F00C;           // the text of the information window, 0x3D bytes a line
+    public const int LastInfoLine = 0x4A031C;        // -1 for none
     public const int LastNews = 0x4A031E;            // index of the last news line
     public const int CurrentNation = 0x4A0320;
     public const int CurrentSeat = 0x4A0322;
@@ -61,6 +62,31 @@ public static class Addresses
     public const int BattleUnits = 0x4A0344, BattleUnitsBytes = 0x6E0;
     public const int BattleGrid = 0x4A0A24, BattleGridBytes = 0x150;
     public const int BattleWords = 0x4A0B74;         // four words, the first two the armies
+    public const int BattleSide = 0x4A0B78;          // whose turn it is: 0 for the attacker, 1 for the defender
+    public const int BattleTurn = 0x4A0B7A;
     public const int InBattle = 0x4A0B7C;
-    public const int BattleFlag = 0x4A0B7D;
+    public const int BattleFlag = 0x4A0B7D;          // the armies are placed, and fight
+
+    // What the battle map remembers between clicks. None of it is saved.
+    public const int DelayNation = 0x45E698, DelayAttack = 0x45E69A, DelayShot = 0x45E69C;
+    public const int ComputerGeneral = 0x45E6A4;     // a flag for each side: the computer leads a human player's army
+    public const int BattleOver = 0x45E6A6;
+    public const int BattleInterrupted = 0x45E6A7;
+    public const int BattleSelected = 0x45E6A8;      // a unit, or -1
+    public const int BattleNation = 0x45E6AA;
+    public const int BattleEnemies = 0x45E6AC, BattleOwn = 0x45E6AE;       // the first unit of each side
+    public const int BattleTargets = 0x45E6B0;       // for each unit, the enemy the computer sends it to
+    public const int BattleCursor = 0x45E700;        // a square, x -1 for none
+
+    public const int Matchups = 0x47946C;            // strength of one unit type against another, 5 rows of 5 words
+    public const int MoraleNames = 0x4793FC;         // 11 bytes each
+    public const int Formations = 0x479078;          // 5 rows of 4 unit types
+    public const int ComputerOrder = 0x4790A0;       // 5 unit types
+
+    // The result of a battle and the terms after it, kept while their dialogs are open.
+    public const int TermsWinner = 0x4A0BB0, TermsLoser = 0x4A0BB2, TermsSum = 0x4A0BB4;
+    public const int TermsWinnerLimit = 0x4A0BB6, TermsLoserLimit = 0x4A0BB8;
+    public const int ResultWinner = 0x4A0BC0, ResultLoser = 0x4A0BC2;       // armies
+    public const int ResultFirstUnit = 0x4A0BC4;
+    public const int ResultWinnerNation = 0x4A0BC6, ResultLoserNation = 0x4A0BC8;
 }

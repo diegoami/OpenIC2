@@ -16,6 +16,10 @@ public class OrderTests
         public void RefreshWindows() { }
         public void HumanLeaderFalls(int nation) { }
         public void StartBattle() => Heard.Add("battle");
+        public void Pause(int tenths) { }
+        public void BattleTurnEnds() { }
+        public bool TakeOver() => false;
+        public void BattleEnds() { }
         public void Refuse(string message) => Heard.Add(message);
         public bool Confirm(string question)
         {

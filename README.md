@@ -5,7 +5,7 @@ sounds and saves from **your own copy** of the game. No original file is include
 
 **Early days: there is nothing to play yet.** So far it loads the game's data, sets up a new game
 and reads and writes saved games ([M1](docs/m1.md)), runs the rules at the end of a turn ([M2](docs/m2.md)),
-and carries out all orders, on the map and in dialogs ([M3](docs/m3.md)). [The plan](docs/openic2-plan.md) lists what follows, and
+carries out all orders, on the map and in dialogs ([M3](docs/m3.md)), and fights battles ([M4](docs/m4.md)). [The plan](docs/openic2-plan.md) lists what follows, and
 [the ledger](docs/ledger.csv) shows the state of each of the original's 444 game functions.
 
 Not to be confused with [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2), a modern remake with its own
