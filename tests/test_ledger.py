@@ -12,8 +12,8 @@ class LedgerTests(unittest.TestCase):
     def setUp(self):
         with open(ROOT / "docs/ledger.csv", newline="", encoding="utf-8") as f:
             self.rows = list(csv.DictReader(f))
-        self.source = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "src/OpenIC2.Engine").glob("*.cs"))
-        self.harness = "".join((ROOT / "harness" / f).read_text(encoding="utf-8") for f in ("m1.py", "m2.py", "m3.py"))
+        self.source = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "src/OpenIC2.Engine").rglob("*.cs") if "obj" not in p.parts)
+        self.harness = "".join((ROOT / "harness" / f).read_text(encoding="utf-8") for f in ("m1.py", "m2.py", "m3.py", "m3_dialogs.py"))
 
     def test_every_game_function_is_listed_once(self):
         self.assertEqual(max(Counter(r["address"] for r in self.rows).values()), 1)
@@ -29,7 +29,7 @@ class LedgerTests(unittest.TestCase):
                 if r["check"]:
                     self.assertTrue(re.search(rf"\b{r['check']}\b", self.harness), "no such check in harness/")
                 if re.fullmatch(r"\w+\.\w+", r["port"]) and not r["port"].startswith("Math."):
-                    self.assertTrue(re.search(r"\b" + r["port"].split(".")[1] + r"\(", self.source), "no such method")
+                    self.assertTrue(re.search(r"\b" + r["port"].split(".")[1] + r"(\(|\s*=>|\s*\{|\s*:|\n)", self.source), "no such method")
                     self.assertTrue(f'riginal 0x{r["address"][2:].upper()}' in self.source, "address not cited in the port")
 
 

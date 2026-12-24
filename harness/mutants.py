@@ -1,4 +1,4 @@
-"""Checks that harness/m1.py, m2.py and m3.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Checks that harness/m1.py, m2.py, m3.py and m3_dialogs.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
 
   python3 harness/mutants.py --saves DIR ...
 
@@ -109,6 +109,68 @@ M3 = [
     ("disband: goods", "Game.Orders.cs", "Add16(City.At(city) + City.Supplies, m.I16(army + Army.Supplies));", ""),
 ]
 
+DIALOGS = [  # the first word or two name the dialog to try
+    ("fortify: siege", "Dialogs/Works.cs", "if (IsBesieged(s.City))", "if (IsBesieged(s.City) && fort > 101)"),
+    ("fortify: limit", "Dialogs/Works.cs", "(short)(100 - m.I16(Record + City.Fort))", "(short)(101 - m.I16(Record + City.Fort))"),
+    ("fortify: takes time", "Dialogs/Works.cs", "points * 100);", "points);"),
+    ("repair: price", "Dialogs/Works.cs", "* points / 5;", "/ 5 * points;"),
+    ("repair: moves", "Dialogs/Works.cs", "                m.SetI16(Record + Fleet.Moves, 0);\n", ""),
+    ("repair: army aboard", "Dialogs/Works.cs", "Fleet.Army) >= 0) events.Refuse(\"A fleet", "Fleet.Army) > 0) events.Refuse(\"A fleet"),
+    ("tax: income on show", "Dialogs/Works.cs", "* rate / 100", "/ 100 * rate"),
+    ("build: city in use", "Dialogs/Works.cs", "distance = 2000;", "distance = 900;"),
+    ("build: nearest", "Dialogs/Works.cs", "if (distance < nearest)", "if (distance <= nearest)"),
+    ("build: least size", "Dialogs/Works.cs", "Math.Max((short)10,", "Math.Max((short)9,"),
+    ("build: time", "Dialogs/Works.cs", "Fleet.Countdown, 24)", "Fleet.Countdown, 23)"),
+    ("recruits: weak city", "Dialogs/Recruits.cs", "fort % 100 : fort) <= 74", "fort % 100 : fort) <= 75"),
+    ("recruits: capital first", "Dialogs/Recruits.cs", "+ (c == capital ? 1 : 0)", ""),
+    ("recruits: all cities", "Dialogs/Recruits.cs", "if (withRecruits > 1)", "if (withRecruits > 2)"),
+    ("recruits: mobilisation", "Dialogs/Recruits.cs", "Nation.Mobilization) + 1);", "Nation.Mobilization));"),
+    ("recruits: price", "Dialogs/Recruits.cs", "troops / 200 * m.I16(UnitType.At(type) + UnitType.RecruitPrice)));", "troops * m.I16(UnitType.At(type) + UnitType.RecruitPrice) / 200));"),
+    ("recruits: stale line", "Dialogs/Recruits.cs", "                unitLines.Add(Line(type,", "                slots[unitLines.Count] = (short)slot;\n                unitLines.Add(Line(type,"),
+    ("recruits: too early", "Dialogs/Recruits.cs", "Recruit.State) > 15", "Recruit.State) > 14"),
+    ("recruits: last army only", "Dialogs/Recruits.cs", "distance < 6)) found = a;", "distance < 6)) { found = a; break; }"),
+    ("recruits: computer's reach", "Dialogs/Recruits.cs", "distance < 6", "distance < 5"),
+    ("recruits: names run out", "Dialogs/Recruits.cs", "number < 99", "number < 100"),
+    ("recruits: numbers in names", "Dialogs/Recruits.cs", "return minus ? -(int)value : (int)value;", "return (int)value;"),
+    ("recruits: 11th to 13th", "Dialogs/Dialog.cs", "is >= 11 and <= 13", "is >= 11 and <= 12"),
+    ("mercenaries: wages", "Dialogs/Mercenaries.cs", "(short)((short)(troops * m.I16(UnitType.At(Offer(offer, 6)) + UnitType.Price) / 1000) * Offer(offer, 10))",
+     "(short)(troops * m.I16(UnitType.At(Offer(offer, 6)) + UnitType.Price) * Offer(offer, 10) / 1000)"),
+    ("mercenaries: supplies", "Dialogs/Mercenaries.cs", "/ troops < 15", "/ troops < 16"),
+    ("mercenaries: fleet", "Dialogs/Mercenaries.cs", "+ troops) / 500 >", "+ troops) / 500 >="),
+    ("mercenaries: next in line", "Dialogs/Mercenaries.cs", "for (int i = chosen; i < 9; i++)", "for (int i = chosen; i < 8; i++)"),
+    ("mercenaries: last place", "Dialogs/Mercenaries.cs", "u == Army.UnitCount - 1 || ", ""),
+    ("politics: offered trade", "Dialogs/Politics.cs", "partners == 3 && !offered", "partners == 3"),
+    ("politics: former partner", "Dialogs/Politics.cs", "wanted[nation] != Relation.Trade) partners--;", "wanted[nation] != Relation.Trade) { }"),
+    ("politics: ally at war", "Dialogs/Politics.cs", "Relation.Alliance && game.IsAtWar(n))", "Relation.Alliance && n > 99)"),
+    ("politics: poorest partner", "Dialogs/Politics.cs", "taxBase < least", "taxBase <= least"),
+    ("politics: old grudges", "Dialogs/Politics.cs", "(Current(n) > -1 || wanted[n] == Relation.War)", "true"),
+    ("units: split limit", "Dialogs/Units.cs", "* 2 / 5)", "* 2 / 5 + 1)"),
+    ("units: split sizes", "Dialogs/Units.cs", "UnitType.StandardSize) / 5);", "UnitType.StandardSize) / 6);"),
+    ("units: new name", "Dialogs/Units.cs", "Ordinal(count + 1)", "Ordinal(count)"),
+    ("units: joined quality", "Dialogs/Units.cs", "quality / units.Count);", "(quality + 1) / units.Count);"),
+    ("units: joined size", "Dialogs/Units.cs", "UnitType.StandardSize))\n                game.events.Refuse(\"These", "UnitType.StandardSize) + 999)\n                game.events.Refuse(\"These"),
+    ("units: disband far from home", "Dialogs/Units.cs", "if (city == -1 && regular)", "if (city == -1)"),
+    ("units: mobilisation", "Dialogs/Dialog.cs", "(short)(mobilization - 1 -", "(short)(mobilization -"),
+    ("armies: supplies", "Dialogs/Transfers.cs", "army[Army.Supplies] + 1)", "army[Army.Supplies])"),
+    ("armies: purse", "Dialogs/Transfers.cs", "(short)(1000 - second[Army.Money])", "(short)(1001 - second[Army.Money])"),
+    ("armies: moves", "Dialogs/Transfers.cs", "                    to[Army.Moves] = 0;\n", ""),
+    ("armies: fleet's room", "Dialogs/Transfers.cs", "(to.Troops + troops) / 500 >", "(to.Troops + troops) / 501 >"),
+    ("armies: leftover supplies", "Dialogs/Transfers.cs", "            PassOnSupplies(secondNumber, firstNumber);\n", ""),
+    ("armies: selection", "Dialogs/Transfers.cs", "                map.Army = secondNumber;\n", ""),
+    ("split army: cancel", "Dialogs/Transfers.cs", "if (splitting) game.RemoveArmy(secondNumber);", ""),
+    ("split army: new one first", "Dialogs/Transfers.cs", "Army.UnitAt(a, 0) + Unit.Troops) == 0;", "Army.UnitAt(a, 0) + Unit.Troops) < 0;"),
+    ("fleets: supplies", "Dialogs/Transfers.cs", "(short)(second[Fleet.Ships / 2] * 8)", "(short)(second[Fleet.Ships / 2] * 8 - second[Fleet.Supplies / 2])"),
+    ("fleets: emptied", "Dialogs/Transfers.cs", "            if (m.I16(Fleet.At(secondNumber) + Fleet.Ships) == 0) Empty(secondNumber, firstNumber);\n", ""),
+    ("split fleet: least size", "Dialogs/Transfers.cs", "< 20)", "< 19)"),
+    ("split fleet: condition", "Dialogs/Transfers.cs", "Fleet.Condition, m.I16(fleet + Fleet.Condition)", "Fleet.Condition, 100"),
+    ("supply army: fleet's room", "Dialogs/Supply.cs", "if (forArmy && fleet > -1) moved = Math.Max(", "if (self > 999) moved = Math.Max("),
+    ("supply army: price", "Dialogs/Supply.cs", "int price = buying / 5;", "int price = (buying + 4) / 5;"),
+    ("supply army: money", "Dialogs/Supply.cs", "(short)(m.I16(OurMoney) * 5)", "(short)(m.I16(OurMoney) * 5 + 5)"),
+    ("supply fleet: wrong fleet", "Dialogs/Supply.cs", "line == 3 ? (first == 2 ? 2 : 1)", "line == 3 ? (first == 2 ? 1 : 2)"),
+    ("supply fleet: better city first", "Dialogs/Supply.cs", "City.Supplies) < m.I16(City.At(cities[1])", "City.Supplies) > m.I16(City.At(cities[1])"),
+    ("supply fleet: treasury", "Dialogs/Supply.cs", "bool fromFleet = forArmy && fleet > -1;", "bool fromFleet = fleet > -1;"),
+]
+
 
 def run(mutant, saves):
     name, file, old, new = mutant
@@ -127,8 +189,8 @@ def run(mutant, saves):
         if build.returncode:
             return name, "DOES NOT BUILD"
         shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
-        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py"
-        options = ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
+        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m3_dialogs.py"
+        options = ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
             "--fail-fast", "--limit", "20", "--turns", "2", "--stress", "400"]
         check = subprocess.run([sys.executable, str(ROOT / "harness" / script), "--jobs", "1",
                                 *options, "--probe", str(work / "probe/OpenIC2.Probe.dll"), "--saves", *saves],
@@ -142,9 +204,12 @@ def main():
     parser.add_argument("--saves", nargs="+", required=True)
     parser.add_argument("--milestone", type=int, choices=(1, 2, 3), help="only the mistakes in one milestone's rules")
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
+    parser.add_argument("--part", default="1/1", help="run a share of them, such as 2/3")
     a = parser.parse_args()
+    part, parts = map(int, a.part.split("/"))
+    chosen = [m for m in ([M1, M2, M3 + DIALOGS][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS) if a.only in m[0]]
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(lambda m: run(m, a.saves), [m for m in ([M1, M2, M3][a.milestone - 1] if a.milestone else M1 + M2 + M3) if a.only in m[0]]))
+        results = list(pool.map(lambda m: run(m, a.saves), chosen[part - 1::parts]))
     for name, outcome in results:
         print(f"{name}: {outcome}")
     caught = sum(outcome.startswith("caught") for _, outcome in results)

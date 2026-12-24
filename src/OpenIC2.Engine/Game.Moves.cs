@@ -281,7 +281,7 @@ public sealed partial class Game
     /// </summary>
     private int CreateArmy(int owner, int nearX, int nearY)
     {
-        (int x, int y) = LandNextTo(nearX, nearY);
+        (int x, int y) = FreeCellNextTo(nearX, nearY, land: true);
         if (x < 0 || m.I16(ArmyCount) >= 198) return -1;
         int a = m.I16(ArmyCount), army = Army.At(a);
         Add16(ArmyCount, 1);
@@ -302,16 +302,15 @@ public sealed partial class Game
         return a;
     }
 
-    /// <summary>The last free land cell next to a cell, itself included, or (-1, -1), original 0x4492C0 looking for land.</summary>
-    private (int X, int Y) LandNextTo(int x, int y)
+    /// <summary>The last cell of free land or open water next to a cell, itself included, or (-1, -1), original 0x4492C0.</summary>
+    private (int X, int Y) FreeCellNextTo(int x, int y, bool land)
     {
         (int, int) found = (-1, -1);
-        for (int dx = -1; dx <= 1; dx++)
-            for (int dy = -1; dy <= 1; dy++)
-            {
-                (int cx, int cy) = Clamp(x + dx, y + dy);
-                if (MapCode.IsLand(m.I16(Cell(cx, cy)))) found = (cx, cy);
-            }
+        foreach ((int cx, int cy) in CellsAround(x, y))
+        {
+            short code = m.I16(Cell(cx, cy));
+            if (land ? MapCode.IsLand(code) : code is 0 or 1) found = (cx, cy);
+        }
         return found;
     }
 

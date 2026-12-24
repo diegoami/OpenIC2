@@ -18,7 +18,12 @@ START, END = 0x45E000, 0x4A0BD0   # must equal GameMemory.Start and GameMemory.E
 SEED = 0x45E030
 RETURN, STACK = 0x600000, 0x80F000
 FILE, FILE_METHODS, FORM, FORM_METHODS, STUBS = 0x700000, 0x700110, 0x700200, 0x700300, 0x700800
+LIST_METHODS = 0x700380           # room for its methods up to MAP_WINDOW
 MAP_WINDOW = 0x700400    # stands in for the unit map window; only its selection fields are used
+# Two dialogs, one on top of the other. Their controls are stand-ins at fixed distances, found from the slot in the window.
+DIALOG, CHILD, STRINGS = 0x710000, 0x711000, 0x712000
+CONTROLS, CONTROL, FORM_CONTROLS = 0x720000, 0x200, 0x20000
+MAP_POINTER, DIALOG_POINTER = 0x45E740, 0x45E73C       # the original's own references to its windows
 CALLEE_SAVED = (UC_X86_REG_EBX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 
 
@@ -43,6 +48,16 @@ def fill(seed):
     return (unit * ((END - START) // 256 + 1))[:END - START]
 
 
+class Control:
+    """A list box, label or input field."""
+
+    def __init__(self):
+        self.text, self.items, self.index, self.chosen = "", [], -1, set()
+
+    def clear(self):
+        self.items, self.index = [], -1
+
+
 class Original:
     def __init__(self):
         exe = private_file("Imperial Conquest 2.exe", SHA256).read_bytes()
@@ -51,6 +66,8 @@ class Original:
         u.mem_map(0x400000, 0x170000)
         u.mem_map(RETURN, 0x1000)
         u.mem_map(0x700000, 0x1000)
+        u.mem_map(DIALOG, 0x10000)
+        u.mem_map(CONTROLS, 2 * FORM_CONTROLS)
         u.mem_map(0x800000, 0x10000)
         pe = struct.unpack_from("<I", exe, 0x3C)[0]
         count, optional = struct.unpack_from("<H", exe, pe + 6)[0], struct.unpack_from("<H", exe, pe + 20)[0]
@@ -61,9 +78,10 @@ class Original:
         self.input, self.position, self.output = b"", 0, bytearray()
         self.window, self.screen, self.top, self.asked = (0, 0, 0, 0), 600, 0, {}
         self.fault, self.events, self.answer = None, [], True
+        self.controls, self.opened, self.next_string, self.hidden = {}, [], STRINGS, {}
         # Library and Windows calls: address -> (Python answer, bytes of stack arguments).
         for address, answer, args in (
-            (0x403458, None, 0),            # string from buffer
+            (0x403458, self._string, 0),    # string from buffer
             (0x4032FC, None, 0),            # release string
             (0x402744, None, 0),            # Randomize: the caller has set the seed
             (0x40A75C, lambda: FILE, 4),    # open file
@@ -83,12 +101,27 @@ class Original:
             # Drawing, buttons and the information window.
             *((address, None, 0) for address in (0x445B38, 0x445D38, 0x4465A8, 0x4460A8, 0x446128, 0x446188, 0x446268,
                                                  0x43B940, 0x43B9F4, 0x43BE5C, 0x43C33C, 0x43C890, 0x43CC40, 0x43CDD8, 0x43CF0C)),
+            # What dialogs ask of their lists, labels and buttons; see Window.
+            (0x429E14, lambda: self._control().clear(), 0),
+            (0x429E9C, lambda: self._control().index, 0),
+            (0x429EB8, lambda: len(self._control().chosen), 0),
+            (0x429FB4, lambda: int(self._registers()[0] in self._control().chosen), 0),
+            (0x429ED4, lambda: setattr(self._control(), "index", self._registers()[0]), 0),
+            (0x412CDC, lambda: setattr(self._control(), "text", self.text(self._registers()[0])), 0),
+            (0x412CAC, self._get_text, 0),
+            (0x40E09C, lambda: (self.u.reg_read(UC_X86_REG_EAX) - CONTROLS) % FORM_CONTROLS // CONTROL, 0),
+            (0x40E0B8, lambda: CONTROLS + self._registers()[0] * CONTROL, 0),
+            (0x424608, lambda: self.opened.append(self._registers()[0]), 0),
+            *((address, None, 0) for address in (0x412C08, 0x412C44, 0x4298C0, 0x4127E0, 0x42313C, 0x4338BC, 0x433904, 0x4339A8,
+                                                 0x422F40, 0x4330DC)),
             (0x45C238, lambda: self.events.append(f"falls {self.word(0x4A032C)}"), 0),
         ):
             self._answer(address, answer, args)
         for i, (slot, answer) in enumerate((
             (FILE_METHODS, self._read), (FILE_METHODS + 4, self._write), (FILE_METHODS - 4, None),
-            (FORM_METHODS + 0x28, self._origin),
+            (FORM_METHODS + 0x28, self._origin), (LIST_METHODS + 0x10, lambda: len(self._items().items)),
+            (LIST_METHODS + 0x2C, lambda: self._items().items.append(self.text(self._registers()[0]))),
+            (LIST_METHODS + 0x3C, self._delete_item), (LIST_METHODS + 0x4C, self._insert_item),
         )):
             u.mem_write(slot, struct.pack("<I", STUBS + i * 16))
             self._answer(STUBS + i * 16, answer, 0)
@@ -108,11 +141,68 @@ class Original:
                     u.emu_stop()
             self.u.hook_add(UC_HOOK_CODE, hook, None, address, address)
 
+    def _string(self):
+        """A Delphi string from a zero-terminated buffer; an empty one is a null pointer."""
+        source, length = self._registers()
+        data = bytes(self.u.mem_read(source, length)).split(b"\0")[0]
+        at = 0
+        if data:
+            at = self.next_string + 8
+            if at + length + 8 > CONTROLS:
+                self.next_string, at = STRINGS, STRINGS + 8
+            self.u.mem_write(at - 4, struct.pack("<I", len(data)) + data + b"\0")
+            self.next_string = (at + len(data) + 8) & ~3
+        self.u.mem_write(self.u.reg_read(UC_X86_REG_EAX), struct.pack("<I", at))
+
+    def text(self, address):
+        return bytes(self.u.mem_read(address, 200)).split(b"\0")[0].decode("latin1") if address else ""
+
+    def control(self, form, slot):
+        return self.controls.setdefault(CONTROLS + (form == CHILD) * FORM_CONTROLS + slot // 4 * CONTROL, Control())
+
+    def _control(self):
+        return self.controls.setdefault(self.u.reg_read(UC_X86_REG_EAX), Control())
+
+    def _items(self):
+        return self.controls.setdefault(self.u.reg_read(UC_X86_REG_EAX) - CONTROL // 2, Control())
+
+    def _get_text(self):
+        data = self._control().text.encode("latin1")
+        self.u.mem_write(STRINGS + 0xD000, struct.pack("<I", len(data)) + data + b"\0")
+        self.u.mem_write(self._registers()[0], struct.pack("<I", STRINGS + 0xD004))
+
+    def _delete_item(self):
+        items, index = self._items().items, self._registers()[0]
+        if index < len(items):
+            del items[index]
+
+    def _insert_item(self):
+        index, text = self._registers()
+        self._items().items.insert(index, self.text(text))
+
+    def open_window(self, form, controls_end):
+        """Clears a window's memory and gives it controls in the slots before its own data."""
+        first = CONTROLS + (form == CHILD) * FORM_CONTROLS
+        self.controls = {k: v for k, v in self.controls.items() if not first <= k < first + FORM_CONTROLS}
+        memory = bytearray(0x1000)
+        for slot in range(0x1B0, controls_end, 4):
+            struct.pack_into("<I", memory, slot, first + slot // 4 * CONTROL)
+        self.u.mem_write(form, bytes(memory))
+        for i in range(FORM_CONTROLS // CONTROL):
+            self.u.mem_write(first + i * CONTROL + 0xFC, struct.pack("<I", first + i * CONTROL + CONTROL // 2))
+            self.u.mem_write(first + i * CONTROL + CONTROL // 2, struct.pack("<I", LIST_METHODS))
+
+    def show_windows(self):
+        """Fills in the original's references to its windows. They lie among the game state, so state() hides them."""
+        for address, window in ((MAP_POINTER, MAP_WINDOW), (DIALOG_POINTER, DIALOG)):
+            self.hidden.setdefault(address, bytes(self.u.mem_read(address, 4)))
+            self.u.mem_write(address, struct.pack("<I", window))
+
     def watch(self):
         """Starts recording which of the game's instructions run, as {block start: length}."""
         self.blocks = {}
-        self.u.hook_add(UC_HOOK_BLOCK, lambda u, address, size, _: self.blocks.__setitem__(address, size),
-                        None, 0x4367E0, 0x45C300)
+        for first, last in ((0x4367E0, 0x45C300), (0x4028D0, 0x402980)):        # the game, and the library's Val
+            self.u.hook_add(UC_HOOK_BLOCK, lambda u, address, size, _: self.blocks.__setitem__(address, size), None, first, last)
 
     def _registers(self):
         return self.u.reg_read(UC_X86_REG_EDX), self.u.reg_read(UC_X86_REG_ECX)
@@ -152,7 +242,7 @@ class Original:
     def reset(self, state, seed=0):
         self.u.mem_write(START, bytes(state))
         self.u.mem_write(SEED, struct.pack("<I", seed))
-        self.events = []
+        self.events, self.opened, self.hidden = [], [], {}
         self.u.mem_write(MAP_WINDOW + 0x21A, struct.pack("<6h", -1, -1, 0, -1, -1, -1))
         self.u.mem_write(0x4A0BD0, struct.pack("<I", FORM))
 
@@ -164,7 +254,10 @@ class Original:
             self.poke(address, struct.pack("<H", value & 0xFFFF))
 
     def state(self):
-        return bytes(self.u.mem_read(START, END - START))
+        image = bytearray(self.u.mem_read(START, END - START))
+        for address, value in self.hidden.items():
+            image[address - START:address - START + 4] = value
+        return bytes(image)
 
     def call(self, address, eax=0, edx=0, ecx=0, stack=()):
         """Calls a function with arguments in registers and, last pushed first, on the stack."""
