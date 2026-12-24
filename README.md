@@ -1,20 +1,33 @@
-# Imperial Conquest 2 reference research
+# OpenIC2
 
-Independent verification of reported behaviour using reproducible observations. The eventual executable here is an offline **evidence checker**. It compares records and reports where they diverge. It does not simulate the game.
+An open port of *Imperial Conquest 2* (1996). It aims to play exactly as the original does, on modern systems, using the data,
+sounds and saves from **your own copy** of the game. No original file is included here.
 
-Start with [the plan](docs/plan.md) and [session instructions](CLAUDE.md). The source index points to three earlier projects. No sibling checkout, game installation, network access or third-party packages are needed for checks.
+**Early days: there is nothing to play yet.** The [first milestone](docs/m1.md) covers loading the game's data, setting up a new
+game, and reading and writing saved games. [The plan](docs/openic2-plan.md) lists what follows, and
+[the ledger](docs/ledger.csv) shows the state of each of the original's 444 game functions.
 
-## Quick start
+Not to be confused with [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2), a modern remake with its own
+data, campaigns and interface. OpenIC2 follows the original program instead of a written description of its rules.
 
-From the repository root with Python 3.10 or later, run
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/OpenIC2.Engine` | The ported game logic, with no window or graphics code |
+| `src/OpenIC2.Probe` | A command-line program that runs engine functions for the harness |
+| `harness` | Runs the original's own functions in a CPU emulator and compares results |
+| `tests` | Tests on invented data |
+| `docs/plan.md`, `sources.json`, `check_sources.py` | The evidence plan and index this project started from |
+
+## Checks
+
+These need the .NET 10 SDK and Python 3.10 or later, and no original files:
 
 ```sh
 python3 check_sources.py
 python3 -m unittest discover -s tests -v
+dotnet test OpenIC2.slnx -c Release
 ```
 
-These checks validate local metadata and synthetic cases only. A passing run establishes no behaviour of the original. Source paths were checked at the pinned revisions during bootstrap.
-
-## Evidence boundary
-
-Keep originals, saves and captures outside this repository. Only publish reviewed, non-sensitive metadata and synthetic examples. Distinguish original runs, instrumented runs, historical claims and candidate results throughout. Never resolve a disagreement by silently changing expected results.
+Comparing with the original needs private inputs; see [docs/m1.md](docs/m1.md).

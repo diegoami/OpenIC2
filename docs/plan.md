@@ -1,5 +1,8 @@
 # R0–R6 verification plan
 
+> Since 2026-12-24 this repository also holds the [OpenIC2 port](openic2-plan.md). R0 to R3 below remain its evidence layer.
+> R4 to R6 are proposed to become part of the port's own milestones.
+
 The first useful result is a reliable answer to "Which observations can we reproduce, on which build, and where does the comparison first fail?" Every later result must identify its evidence and scope.
 
 ## Work order

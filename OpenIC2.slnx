@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/OpenIC2.Engine/OpenIC2.Engine.csproj" />
+  <Project Path="src/OpenIC2.Probe/OpenIC2.Probe.csproj" />
+  <Project Path="tests/OpenIC2.Tests/OpenIC2.Tests.csproj" />
+</Solution>

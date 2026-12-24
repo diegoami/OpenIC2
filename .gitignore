@@ -14,3 +14,7 @@ local/
 *.zip
 *.png
 *.jpg
+bin/
+obj/
+*.ram
+all_app_functions*
