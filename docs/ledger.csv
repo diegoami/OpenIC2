@@ -1,6 +1,7 @@
 address,name,kind,floating_point,state,port,check
 0040284c,Random,library,no,matched,DelphiRandom.Next,random numbers
-00405b00,StrCopy,library,no,matched,NewGame.CopyString,new game
+00405b00,StrCopy,library,no,matched,Game.CopyString,new game
+00405c08,StrComp,library,no,matched,Game.CompareStrings,stressed
 004367e0,TBattleDelays_InitializeForm,handler,no,unported,,
 00436920,TBattleDelays_PrintNumbers,handler,maybe,unported,,
 00436a54,TBattleDelays_ChangeDelay,handler,no,unported,,
@@ -214,37 +215,37 @@ address,name,kind,floating_point,state,port,check
 004481a0,LoadData,internal,no,matched,GameFiles.LoadData,data file
 004484d0,SaveGame,internal,no,matched,GameFiles.SaveGame,saved games
 004487c4,LoadGame,internal,no,matched,GameFiles.LoadGame,saved games
-00448aa4,InitialiseNewGame,internal,no,matched,NewGame.Initialise,new game
+00448aa4,InitialiseNewGame,internal,no,matched,Game.InitialiseNewGame,new game
 00448e74,,internal,no,unported,,
 00448f18,,internal,no,unported,,
 00448f3c,,internal,no,unported,,
 00448f9c,,internal,no,unported,,
 00448fd0,Min,internal,no,matched,Math.Min,mercenaries and storms
 00448fd8,Max,internal,no,matched,Math.Max,mercenaries and storms
-00448fe0,Swap,internal,no,matched,inline swap in NewGame.Initialise,new game
+00448fe0,Swap,internal,no,matched,inline swap in Game.InitialiseNewGame,new game
 00448ff0,,internal,no,unported,,
 00448ffc,,internal,no,unported,,
-00449018,,internal,no,unported,,
+00449018,Distance,internal,no,matched,Game.Distance,stressed
 00449050,,internal,no,unported,,
 00449078,,internal,no,unported,,
-00449130,RefreshMercenaries,internal,no,matched,NewGame.RefreshMercenaries,mercenaries and storms
-00449240,,internal,no,unported,,
+00449130,RefreshMercenaries,internal,no,matched,Game.RefreshMercenaries,mercenaries and storms
+00449240,AddNews,internal,no,matched,Game.AddNews,played on
 004492a0,,internal,no,unported,,
 004492c0,,internal,no,unported,,
-0044939c,,internal,no,unported,,
-004494e4,,internal,no,unported,,
+0044939c,FindSeaNear,internal,no,partial,Game.FindSeaNear,stressed
+004494e4,CityOfNationNextTo,internal,no,matched,Game.CityOfNationNextTo,stressed
 004495c8,,internal,no,unported,,
-004496bc,,internal,no,unported,,
+004496bc,IsClosedSea,internal,no,matched,Game.IsClosedSea,stressed
 004496e0,,internal,no,unported,,
-004497cc,,internal,no,unported,,
-004498b0,,internal,no,unported,,
-004498d8,,internal,no,unported,,
-00449920,,internal,no,unported,,
-00449970,FindFleet,internal,no,matched,NewGame.FindFleet,storms on a crowded sea
+004497cc,IsBesieged,internal,no,matched,Game.IsBesieged,stressed
+004498b0,CityTribute,internal,no,matched,Game.CityTribute,stressed
+004498d8,FindCity,internal,no,matched,Game.FindCity,stressed
+00449920,FindArmy,internal,no,matched,Game.FindArmy,stressed
+00449970,FindFleet,internal,no,matched,Game.FindFleet,storms on a crowded sea
 004499c0,,internal,no,unported,,
-004499ec,,internal,no,unported,,
-00449a44,,internal,no,unported,,
-00449b40,,internal,no,unported,,
+004499ec,TradeIncome,internal,no,matched,Game.TradeIncome,stressed
+00449a44,AnnounceRelation,internal,no,matched,Game.AnnounceRelation,diplomacy
+00449b40,SetRelation,internal,no,matched,Game.SetRelation,diplomacy
 00449cd8,,internal,no,unported,,
 00449d08,,internal,no,unported,,
 00449d64,,internal,no,unported,,
@@ -252,48 +253,48 @@ address,name,kind,floating_point,state,port,check
 00449e50,,internal,no,unported,,
 00449f08,,internal,no,unported,,
 0044a004,,internal,no,unported,,
-0044a050,,internal,no,unported,,
+0044a050,LaunchFleet,internal,no,matched,Game.LaunchFleet,stressed
 0044a120,,internal,no,unported,,
 0044a218,,internal,no,unported,,
 0044a4e0,,internal,no,unported,,
-0044a610,,internal,no,unported,,
-0044a66c,,internal,no,unported,,
-0044a698,,internal,no,unported,,
+0044a610,RemoveRecruit,internal,no,matched,Game.RemoveRecruit,stressed
+0044a66c,ArmyUnits,internal,no,matched,Game.ArmyUnits,stressed
+0044a698,ArmyTroops,internal,no,matched,Game.ArmyTroops,stressed
 0044a6c8,,internal,no,unported,,
-0044a794,,internal,no,unported,,
-0044a80c,,internal,no,unported,,
-0044a878,,internal,no,unported,,
+0044a794,DrawCity,internal,no,matched,Game.DrawCity,stressed
+0044a80c,DrawArmy,internal,no,matched,Game.DrawArmy,stressed
+0044a878,DrawFleet,internal,no,matched,Game.DrawFleet,stressed
 0044a8cc,,internal,no,unported,,
 0044a930,,internal,no,unported,,
-0044a98c,,internal,no,unported,,
+0044a98c,CityStrength,internal,no,matched,Game.CityStrength,stressed
 0044aa54,,internal,no,unported,,
 0044aab4,,internal,no,unported,,
 0044ab0c,,internal,no,unported,,
-0044ab90,,internal,no,unported,,
+0044ab90,RemoveArmy,internal,no,matched,Game.RemoveArmy,stressed
 0044abe0,,internal,no,unported,,
-0044ac3c,,internal,no,unported,,
+0044ac3c,RemoveUnit,internal,no,matched,Game.RemoveUnit,stressed
 0044acb4,,internal,no,unported,,
-0044ad38,,internal,no,unported,,
+0044ad38,RemoveFleet,internal,no,matched,Game.RemoveFleet,stressed
 0044ad7c,,internal,no,unported,,
 0044adb0,,internal,no,unported,,
-0044ae20,,internal,no,unported,,
+0044ae20,DamageArmy,internal,no,matched,Game.DamageArmy,stressed
 0044aee4,,internal,no,unported,,
 0044b230,,internal,no,unported,,
 0044b27c,,internal,no,unported,,
-0044b4f8,,internal,no,unported,,
+0044b4f8,DamageFleet,internal,no,matched,Game.DamageFleet,stressed
 0044b5d0,,internal,no,unported,,
 0044b79c,,internal,no,unported,,
 0044b840,,internal,no,unported,,
-0044b8d0,,internal,no,unported,,
-0044b8f4,,internal,no,unported,,
+0044b8d0,IsCapital,internal,no,matched,Game.IsCapital,stressed
+0044b8f4,MoveCityBetweenLists,internal,no,matched,Game.MoveCityBetweenLists,stressed
 0044ba1c,,internal,no,unported,,
 0044bb18,,internal,no,unported,,
 0044bd2c,,internal,no,unported,,
-0044bed8,,internal,no,unported,,
-0044c204,,internal,no,unported,,
-0044c360,,internal,no,unported,,
+0044bed8,ChangeAllegiance,internal,no,matched,Game.ChangeAllegiance,stressed
+0044c204,Rebel,internal,no,matched,Game.Rebel,stressed
+0044c360,ReviveNation,internal,no,matched,Game.ReviveNation,stressed
 0044c528,,internal,no,unported,,
-0044c8f0,,internal,no,unported,,
+0044c8f0,DeposeLeader,internal,no,matched,Game.DeposeLeader,stressed
 0044ca30,,internal,no,unported,,
 0044cab4,,internal,no,unported,,
 0044cb40,,internal,no,unported,,
@@ -343,10 +344,10 @@ address,name,kind,floating_point,state,port,check
 004509f0,,internal,no,unported,,
 00450b30,,internal,no,unported,,
 00450c68,,internal,no,unported,,
-004511bc,PlaceStorm,internal,no,matched,NewGame.PlaceStorm,storms on a crowded sea
-00451304,MoveStorms,internal,no,matched,NewGame.MoveStorms,mercenaries and storms
-004514ec,,internal,no,unported,,
-00451b40,,internal,no,unported,,
+004511bc,PlaceStorm,internal,no,matched,Game.PlaceStorm,storms on a crowded sea
+00451304,MoveStorms,internal,no,matched,Game.MoveStorms,mercenaries and storms
+004514ec,AdvanceCalendar,internal,no,matched,Game.AdvanceCalendar,played on
+00451b40,EndSeason,internal,no,matched,Game.EndSeason,stressed
 00451fdc,,internal,no,unported,,
 00452034,,internal,maybe,unported,,
 00452b48,TPolitics_InitialiseForm,handler,no,unported,,

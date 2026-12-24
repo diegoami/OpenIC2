@@ -8,7 +8,7 @@ import os
 import struct
 from pathlib import Path
 
-from unicorn import UC_ARCH_X86, UC_HOOK_CODE, UC_MODE_32, Uc
+from unicorn import UC_ARCH_X86, UC_HOOK_BLOCK, UC_HOOK_CODE, UC_MODE_32, Uc
 from unicorn.x86_const import (UC_X86_REG_EAX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_EIP, UC_X86_REG_ESP,
                                UC_X86_REG_EBX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 
@@ -59,7 +59,7 @@ class Original:
                 u.mem_write(0x400000 + va, exe[offset:offset + size])
         self.input, self.position, self.output = b"", 0, bytearray()
         self.window, self.screen, self.top, self.asked = (0, 0, 0, 0), 600, 0, {}
-        self.fault = None
+        self.fault, self.events = None, []
         # Library and Windows calls: address -> (Python answer, bytes of stack arguments).
         for address, answer, args in (
             (0x403458, None, 0),            # string from buffer
@@ -73,6 +73,11 @@ class Original:
             (0x420C58, lambda: self._ask("width"), 0),
             (0x4128C4, lambda: self.window[2], 0),
             (0x412880, lambda: self.window[3], 0),
+            (0x45BF28, lambda: self._event("sound"), 0),
+            (0x45BE94, lambda: self._event("enabled"), 0),
+            (0x45BED4, lambda: self._event("disabled"), 0),
+            (0x45BA6C, lambda: self.events.append("refresh"), 0),
+            (0x45C238, lambda: self.events.append(f"falls {self._word(0x4A032C)}"), 0),
         ):
             self._answer(address, answer, args)
         for i, (slot, answer) in enumerate((
@@ -97,8 +102,20 @@ class Original:
                     u.emu_stop()
             self.u.hook_add(UC_HOOK_CODE, hook, None, address, address)
 
+    def watch(self):
+        """Starts recording which of the game's instructions run, as {block start: length}."""
+        self.blocks = {}
+        self.u.hook_add(UC_HOOK_BLOCK, lambda u, address, size, _: self.blocks.__setitem__(address, size),
+                        None, 0x4367E0, 0x45C300)
+
     def _registers(self):
         return self.u.reg_read(UC_X86_REG_EDX), self.u.reg_read(UC_X86_REG_ECX)
+
+    def _word(self, address):
+        return struct.unpack("<h", self.u.mem_read(address, 2))[0]
+
+    def _event(self, name):
+        self.events.append(f"{name} {self._registers()[0] & 0xFFFF}")
 
     def _ask(self, name):
         value = self._registers()[0]
@@ -122,6 +139,7 @@ class Original:
     def reset(self, state, seed=0):
         self.u.mem_write(START, bytes(state))
         self.u.mem_write(SEED, struct.pack("<I", seed))
+        self.events = []
         self.u.mem_write(0x4A0BD0, struct.pack("<I", FORM))
 
     def poke(self, address, data):
@@ -143,7 +161,7 @@ class Original:
         for i, register in enumerate(CALLEE_SAVED):
             u.reg_write(register, 0x11110000 + i)
         self.fault = None
-        u.emu_start(address, RETURN, count=50_000_000)
+        u.emu_start(address, RETURN, timeout=20_000_000)
         if self.fault:
             raise self.fault
         if u.reg_read(UC_X86_REG_EIP) != RETURN or u.reg_read(UC_X86_REG_ESP) != STACK + 4:

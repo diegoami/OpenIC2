@@ -11,12 +11,15 @@ while ((line = Console.ReadLine()) != null)
     JsonElement q = doc.RootElement;
     Dictionary<string, object> reply = [];
     var m = new GameMemory();
+    var log = new EventLog();
+    var game = new Game(m, log);
     try
     {
         // A pattern in untouched memory shows any byte that one side writes and the other does not.
         int fill = Int("fill");
         for (int i = 0; fill >= 0 && i < m.Image.Length; i++) m.Image[i] = (byte)(fill + i * 7);
-        m.SetU32(Addresses.RandomSeed, q.TryGetProperty("seed", out JsonElement s) ? s.GetUInt32() : 0);
+        uint seed = q.TryGetProperty("seed", out JsonElement s) ? s.GetUInt32() : 0;
+        m.SetU32(Addresses.RandomSeed, seed);
         switch (q.GetProperty("op").GetString())
         {
             case "random":
@@ -46,12 +49,28 @@ while ((line = Console.ReadLine()) != null)
                 {
                     m.SetI16(Addresses.Season, season.GetInt32());
                     m.SetI16(Addresses.Week, Int("week"));
-                    NewGame.RefreshMercenaries(m);
-                    NewGame.MoveStorms(m);
-                    NewGame.RefreshMercenaries(m);
-                    NewGame.MoveStorms(m);
+                    game.RefreshMercenaries();
+                    game.MoveStorms();
+                    game.RefreshMercenaries();
+                    game.MoveStorms();
                 }
-                else NewGame.Initialise(m, (short)Int("screen"), (short)Int("top"));
+                else game.InitialiseNewGame((short)Int("screen"), (short)Int("top"));
+                break;
+            case "weeks":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                Poke();
+                foreach (JsonElement r in q.GetProperty("relations").EnumerateArray())
+                    game.SetRelation(r[0].GetInt32(), r[1].GetInt32(), r[2].GetInt16());
+                List<string> states = [];
+                for (int i = Int("turns"); i > 0; i--)
+                {
+                    game.AdvanceCalendar();
+                    states.Add(Hash(m.Image));
+                }
+                reply["states"] = states;
+                reply["events"] = log.Entries;
                 break;
             default:
                 throw new ArgumentException("unknown op");
@@ -59,7 +78,7 @@ while ((line = Console.ReadLine()) != null)
         reply["state"] = Hash(m.Image);
         if (q.TryGetProperty("dump", out JsonElement dump)) File.WriteAllBytes(dump.GetString()!, m.Image.ToArray());
     }
-    catch (InvalidDataException e)
+    catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException)
     {
         reply = new() { ["error"] = e.Message };
     }
@@ -77,3 +96,14 @@ while ((line = Console.ReadLine()) != null)
 }
 
 static string Hash(ReadOnlySpan<byte> data) => Convert.ToHexStringLower(SHA256.HashData(data));
+
+/// <summary>Records requests in the form the harness records the original's calls.</summary>
+sealed class EventLog : IGameEvents
+{
+    public List<string> Entries { get; } = [];
+    public void PlaySound(int number) => Entries.Add($"sound {number}");
+    public void NationEnabled(int nation) => Entries.Add($"enabled {nation}");
+    public void NationDisabled(int nation) => Entries.Add($"disabled {nation}");
+    public void RefreshWindows() => Entries.Add("refresh");
+    public void HumanLeaderFalls(int nation) => Entries.Add($"falls {nation}");
+}

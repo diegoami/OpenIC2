@@ -13,6 +13,7 @@ public static class Addresses
     public const int NationCount = 16, NationBytes = 0x494;
 
     public const int UnitTypes = 0x478FB0;      // 5 records of 0x28 bytes
+    public const int Seasons = 0x4794A0;        // 4 records of 10 bytes: name, then forage
     public const int StormCentres = 0x479540;   // 20 (x, y) word pairs
     public const int StormCentreCount = 20;
 
@@ -24,7 +25,6 @@ public static class Addresses
 
     public const int Fleets = 0x49C26C;
     public const int FleetBytes = 0x1A, FleetCapacity = 100;
-    public const int FleetCoveredCell = 0x8, FleetInStorm = 0x18;
 
     public const int MercenaryTemplates = 0x49D0A4;  // 200 records
     public const int MercenaryTemplateCount = 200;
@@ -48,6 +48,7 @@ public static class Addresses
     public const int FleetCount = 0x4A0326;
     public const int SelectedArmy = 0x4A0328;
     public const int SelectedFleet = 0x4A032A;
+    public const int FallenLeader = 0x4A032C;        // nation whose human player is being overthrown
     public const int Season = 0x4A032E;
     public const int Week = 0x4A0330;
     public const int Year = 0x4A0332;

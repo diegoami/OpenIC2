@@ -1,12 +1,13 @@
-"""Checks that harness/m1.py notices mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Checks that harness/m1.py and harness/m2.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
 
   python3 harness/mutants.py --saves DIR ...
 
 The folders must include saves made during a battle, or mistakes in the battle block go unnoticed.
 
-The working tree is not changed; copies are built in a temporary folder.
+Build the solution in Release first. The working tree is not changed; copies are built in a temporary folder.
 """
 import argparse
+import os
 import shutil
 import subprocess
 import sys
@@ -14,8 +15,10 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+os.environ.setdefault("DOTNET_CLI_TELEMETRY_OPTOUT", "1")
 ROOT = Path(__file__).resolve().parent.parent
-MUTANTS = [  # description, file, original text, wrong text
+PROBE = ROOT / "src/OpenIC2.Probe/bin/Release/net10.0"
+M1 = [  # description, file, original text, wrong text
     ("random: multiplier", "DelphiRandom.cs", "0x08088405u", "0x08088404u"),
     ("random: signed limit", "DelphiRandom.cs", "(ulong)(uint)limit * seed) >> 32", "(ulong)((long)limit * seed)) >> 32"),
     ("data: forgotten copy", "GameFiles.cs", "            m.Copy(n + 0x446, n + 0x448, 2);\n", ""),
@@ -24,16 +27,51 @@ MUTANTS = [  # description, file, original text, wrong text
      "f.Block(BattleWords + 6, 2);\n        f.Block(BattleFlag, 1);"),
     ("save: window size swapped", "GameFiles.cs", "m.SetI16(WindowHeight, window.Height);", "m.SetI16(WindowHeight, window.Width);"),
     ("save: selection kept", "GameFiles.cs", "        m.SetI16(SelectedFleet, -1);\n    }", "    }"),
-    ("mercenaries: rounding", "NewGame.cs", "* 3 / 2", "* 3 / 2 + 1"),
-    ("mercenaries: empty slot chance", "NewGame.cs", "Next(m, 6) < 5", "Next(m, 6) < 4"),
-    ("mercenaries: quality ceiling", "NewGame.cs", "(short)9", "(short)10"),
-    ("storms: week boundary", "NewGame.cs", "week <= 5", "week < 5"),
-    ("storms: coast ignored", "NewGame.cs", "near is >= 20 and <= 99", "near is >= 21 and <= 99"),
-    ("storms: fleets missed", "NewGame.cs", "* FleetBytes + FleetInStorm, 1);", "* FleetBytes + FleetInStorm, 0);"),
-    ("storms: first code past the coast", "NewGame.cs", "near is >= 20 and <= 99", "near is >= 20 and <= 100"),
-    ("storms: fleet at last code", "NewGame.cs", "here is >= 300 and <= 347", "here is >= 300 and <= 346"),
-    ("storms: covered fleet", "NewGame.cs", " && m.I16(fleet + FleetCoveredCell) > -1", ""),
-    ("new game: small screen", "NewGame.cs", "screenHeight < 600", "screenHeight <= 600"),
+    ("mercenaries: rounding", "Game.New.cs", "* 3 / 2", "* 3 / 2 + 1"),
+    ("mercenaries: empty slot chance", "Game.New.cs", "Random(6) < 5", "Random(6) < 4"),
+    ("mercenaries: quality ceiling", "Game.New.cs", "(short)9", "(short)10"),
+    ("storms: week boundary", "Game.New.cs", "week <= 5", "week < 5"),
+    ("storms: coast ignored", "Game.New.cs", "is >= 20 and <= 99) return", "is >= 21 and <= 99) return"),
+    ("storms: fleets missed", "Game.New.cs", "Fleet.At(FindFleet(x, y)) + Fleet.Cell, 1);", "Fleet.At(FindFleet(x, y)) + Fleet.Cell, 0);"),
+    ("storms: first code past the coast", "Game.New.cs", "is >= 20 and <= 99) return", "is >= 20 and <= 100) return"),
+    ("storms: fleet at last code", "Game.New.cs", "here is >= 300 and <= 347", "here is >= 300 and <= 346"),
+    ("storms: lost fleet", "Game.Units.cs", " && m.I16(Fleet.At(f) + Fleet.Owner) > -1) return f;", ") return f;"),
+    ("new game: small screen", "Game.New.cs", "screenHeight < 600", "screenHeight <= 600"),
+]
+M2 = [
+    ("week: length of the season", "Game.Week.cs", "+ 2) % 12", "+ 2) % 14"),
+    ("week: year changes in spring", "Game.Week.cs", "if (m.I16(Season) == 0) Add16(Year, -1);", "if (m.I16(Season) == 1) Add16(Year, -1);"),
+    ("week: recruits wait", "Game.Week.cs", "(short)24, ", "(short)26, "),
+    ("city: harvest", "Game.Week.cs", "Forage - 40", "Forage - 41"),
+    ("city: harvest under siege", "Game.Week.cs", "harvest = Math.Min(harvest, (short)0);", "harvest = 0;"),
+    ("city: siege of building work", "Game.Week.cs", "m.SetI16(fort, m.I16(fort) % 100);", "m.SetI16(fort, m.I16(fort) / 100);"),
+    ("city: building order", "Game.Week.cs", "if (m.I16(fort) <= 100) return;", "if (m.I16(fort) < 100) return;"),
+    ("army: food aboard", "Game.Week.cs", "troops / 200)", "troops / 201)"),
+    ("army: hunger limit", "Game.Week.cs", "if (fed < 10)", "if (fed <= 10)"),
+    ("army: morale floor", "Game.Week.cs", "(short)51", "(short)50"),
+    ("fleet: winter", "Game.Week.cs", "Math.Min((short)5, (short)(wear * 2))", "Math.Min((short)6, (short)(wear * 2))"),
+    ("fleet: shelter", "Game.Week.cs", "> -1) wear /= 2;", "> 0) wear /= 2;"),
+    ("fleet: draws", "Game.Week.cs", "&& Random(20) == 0) wear = 30", "&& Random(21) == 0) wear = 30"),
+    ("fleet: moves when worn", "Game.Week.cs", ") / 4));", ") / 5));"),
+    ("fleet: launch in closed sea", "Game.Units.cs", "x > 213 && y > 98", "x > 213 && y > 99"),
+    ("fleet: army lost with it", "Game.Units.cs", "i <= lost", "i < lost"),
+    ("army: small units", "Game.Units.cs", "label == 0 ? 10 : 5", "label == 0 ? 10 : 6"),
+    ("season: mercenary pay", "Game.Season.cs", "else if (m.I16(army + Army.Money) > 0)", "else if (m.I16(army + Army.Money) >= 0)"),
+    ("season: original relations bug fixed", "Game.Season.cs", "other < 8", "other < 16"),
+    ("season: taxes", "Game.Season.cs", "taxBase / 4", "taxBase / 5"),
+    ("season: trade", "Game.Season.cs", "Relation.Trade or Relation.Alliance", "Relation.Trade"),
+    ("season: leader deposed", "Game.Season.cs", "< 400 ||", "<= 400 ||"),
+    ("unrest: distance", "Game.Cities.cs", "< 10\n", "<= 10\n"),
+    ("unrest: neighbours", "Game.Cities.cs", ">> owner & 1) == 0 || ", ">> owner & 1) != 0 || "),
+    ("defection: loyalty", "Game.Cities.cs", "(short)65", "(short)66"),
+    ("defection: list order", "Game.Cities.cs", "))) < 0) position = i;", "))) > 0) position = i;"),
+    ("defection: fleets of a fallen nation", "Game.Cities.cs", "if (m.I16(fleet + Fleet.Countdown) == -1) RemoveFleet(f);", "if (m.I16(fleet + Fleet.Countdown) < 100) RemoveFleet(f);"),
+    ("revival: number of cities", "Game.Cities.cs", "rising <= 7", "rising <= 6"),
+    ("revival: capital", "Game.Cities.cs", "strength > best", "strength >= best"),
+    ("relations: ally's wars", "Game.Nations.cs", "relation == Relation.Alliance ? Relation.War : Relation.Alliance", "Relation.Alliance"),
+    ("relations: capitals", "Game.Nations.cs", "relation == Relation.War && human", "human"),
+    ("leader: same name again", "Game.Nations.cs", "while (CompareStrings(name, n + Nation.Leader) == 0);", "while (false);"),
+    ("news: full page", "Game.cs", "m.I16(LastNews) == NewsCapacity - 1", "m.I16(LastNews) == NewsCapacity"),
 ]
 
 
@@ -42,19 +80,22 @@ def run(mutant, saves):
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
         shutil.copy(ROOT / "Directory.Build.props", work)
-        shutil.copytree(ROOT / "src", work / "src", ignore=shutil.ignore_patterns("bin", "obj"))
-        source = work / "src/OpenIC2.Engine" / file
+        shutil.copytree(ROOT / "src/OpenIC2.Engine", work / "engine", ignore=shutil.ignore_patterns("bin", "obj"))
+        shutil.copytree(PROBE, work / "probe")
+        source = work / "engine" / file
         text = source.read_text(encoding="utf-8")
         if text.count(old) != 1:
             return name, f"STALE: text found {text.count(old)} times"
         source.write_text(text.replace(old, new), encoding="utf-8")
-        build = subprocess.run(["dotnet", "build", "src/OpenIC2.Probe", "-c", "Release", "--nologo", "-v", "q",
-                                "-nodeReuse:false", "-p:UseSharedCompilation=false"],
-                               cwd=work, capture_output=True, text=True)
+        build = subprocess.run(["dotnet", "build", "engine/OpenIC2.Engine.csproj", "-c", "Release", "--nologo", "-v", "q",
+                                "-o", str(work / "out")], cwd=work, capture_output=True, text=True)
         if build.returncode:
             return name, "DOES NOT BUILD"
-        check = subprocess.run([sys.executable, str(ROOT / "harness/m1.py"), "--jobs", "1", "--quick", "--limit", "20", "--probe",
-                                str(work / "src/OpenIC2.Probe/bin/Release/net10.0/OpenIC2.Probe.dll"), "--saves", *saves],
+        shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
+        options = ["--quick", "--limit", "20"] if mutant in M1 else [
+            "--fail-fast", "--limit", "20", "--turns", "2", "--stress", "400"]
+        check = subprocess.run([sys.executable, str(ROOT / "harness" / ("m1.py" if mutant in M1 else "m2.py")), "--jobs", "1",
+                                *options, "--probe", str(work / "probe/OpenIC2.Probe.dll"), "--saves", *saves],
                                capture_output=True, text=True)
         failed = [line[5:].split(":")[0] for line in check.stdout.splitlines() if line.startswith("FAIL")]
         return name, "caught by: " + ", ".join(failed) if check.returncode == 1 and failed else "MISSED"
@@ -66,7 +107,7 @@ def main():
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
     a = parser.parse_args()
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(lambda m: run(m, a.saves), [m for m in MUTANTS if a.only in m[0]]))
+        results = list(pool.map(lambda m: run(m, a.saves), [m for m in M1 + M2 if a.only in m[0]]))
     for name, outcome in results:
         print(f"{name}: {outcome}")
     caught = sum(outcome.startswith("caught") for _, outcome in results)

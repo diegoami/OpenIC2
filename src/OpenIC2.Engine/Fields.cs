@@ -1,0 +1,73 @@
+namespace OpenIC2.Engine;
+
+// Offsets inside the original's records. Names follow the save-format research in diegoami/ic2-conquest.
+
+public static class City
+{
+    public const int Count = 334, Bytes = 0x22;
+    public const int X = 0x0E, Y = 0x10, Owner = 0x12, Allegiance = 0x14, Loyalty = 0x16, Supplies = 0x18;
+    public const int Fort = 0x1A;       // above 100: work in progress, 100 per point still to build plus the present level
+    public const int Population = 0x1C, MaxPopulation = 0x1E, Tribute = 0x20;
+
+    public static int At(int city) => Addresses.Cities + city * Bytes;
+}
+
+public static class Army
+{
+    public const int X = 0, Y = 2, Owner = 4, Moves = 6;
+    public const int Cell = 8;          // the map cell it stands on; negative while aboard a fleet
+    public const int Supplies = 0xA, Money = 0xC, Morale = 0xE;
+    public const int Units = 0x10, UnitCount = 20, UnitBytes = 0x20;
+
+    public static int At(int army) => Addresses.Armies + army * Addresses.ArmyBytes;
+    public static int UnitAt(int army, int unit) => At(army) + Units + unit * UnitBytes;
+}
+
+public static class Unit
+{
+    public const int Label = 0;         // 0 for regulars, otherwise the mercenaries' origin
+    public const int Type = 2, Troops = 4, Quality = 6;
+}
+
+public static class Fleet
+{
+    public const int X = 0, Y = 2, RouteX = 4, Owner = 8;
+    public const int Countdown = 0xA;   // weeks to completion; -1 once launched
+    public const int Moves = 0xC, Supplies = 0xE, Money = 0x10, Ships = 0x12;
+    public const int Condition = 0x14;  // the building city while under construction
+    public const int Army = 0x16;       // the army aboard, or -1
+    public const int Cell = 0x18;       // the map cell it stands on: 0 sea, 1 storm
+
+    public static int At(int fleet) => Addresses.Fleets + fleet * Addresses.FleetBytes;
+}
+
+public static class Nation
+{
+    public const int Name = 0, Leader = 0xB, Relations = 0x26;
+    public const int Neighbours = 0x46; // one bit per nation
+    public const int CityList = 0x48;
+    public const int Recruits = 0x2E4, RecruitCount = 40, RecruitBytes = 8;
+    public const int Wealth = 0x430, Treasury = 0x438, Unity = 0x440, Mobilization = 0x442, Capital = 0x444;
+    public const int Cities = 0x446, Tax = 0x44A, TaxBase = 0x44C, Conqueror = 0x44E, Human = 0x490;
+
+    public static int At(int nation) => Addresses.Nations + nation * Addresses.NationBytes;
+    public static int RecruitAt(int nation, int slot) => At(nation) + Recruits + slot * RecruitBytes;
+}
+
+/// <summary>An entry in a nation's recruitment queue.</summary>
+public static class Recruit
+{
+    public const int State = 0, Type = 2, Troops = 4, City = 6;
+}
+
+public static class UnitType
+{
+    public const int StandardSize = 0x1A, Price = 0x24;
+
+    public static int At(int type) => Addresses.UnitTypes + type * 0x28;
+}
+
+public static class Relation
+{
+    public const int Peace = 0, Trade = 1, Alliance = 2, War = 3;   // negative: too soon after a break
+}

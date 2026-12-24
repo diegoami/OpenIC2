@@ -26,6 +26,10 @@ public sealed class GameMemory
 
     public short I16(int address) => BinaryPrimitives.ReadInt16LittleEndian(At(address, 2));
 
+    public ushort U16(int address) => BinaryPrimitives.ReadUInt16LittleEndian(At(address, 2));
+
+    public int I32(int address) => (int)U32(address);
+
     public uint U32(int address) => BinaryPrimitives.ReadUInt32LittleEndian(At(address, 4));
 
     public void SetU8(int address, byte value) => bytes[address - Start] = value;
@@ -35,5 +39,8 @@ public sealed class GameMemory
 
     public void SetU32(int address, uint value) => BinaryPrimitives.WriteUInt32LittleEndian(At(address, 4), value);
 
+    public void SetI32(int address, int value) => SetU32(address, (uint)value);
+
+    /// <summary>Copies bytes; the ranges may overlap.</summary>
     public void Copy(int from, int to, int length) => At(from, length).CopyTo(At(to, length));
 }
