@@ -77,7 +77,7 @@ public sealed class InformationView : DockPanel
                 Write(split < 0 ? line : line[..split], 3);
                 if (split >= 0) Write(line[(split + 1)..], 3 + SecondColumn);
                 void Write(string text, double x) => context.DrawText(new FormattedText(text, System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                    new Typeface(Look.Letters), Look.LetterSize, colour), new Point(x, y + Look.Drop));
+                    new Typeface(Look.Letters), Look.SmallLetterSize, colour), new Point(x, y + Look.Drop));
             }
         }
     }

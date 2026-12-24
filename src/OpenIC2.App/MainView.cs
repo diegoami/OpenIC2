@@ -397,7 +397,11 @@ public sealed partial class MainView : UserControl, IGameEvents
     private void SelectNation(int nation)
     {
         game.SelectNation(nation);
-        for (int n = 0; n < nations.Length; n++) menu["mn_" + nations[n]].Icon = n == nation ? new TextBlock { Text = "•" } : null;
+        for (int n = 0; n < nations.Length; n++)
+        {
+            menu["mn_" + nations[n]].Icon = n == nation ? new TextBlock { Text = "•" } : null;
+            tools.Part<Button>("sb_" + nations[n]).Classes.Set("down", n == nation);
+        }
         if (nation < Addresses.NationCount) ShowNation(nation);
     }
 
@@ -583,7 +587,8 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         bool end = false;
         var view = new FormView(files.Resources.Form("TToEndTurn"));
-        for (int i = 0; i < warnings.Count; i++) view.Children.Add(Look.At(new TextBlock { Text = warnings[i] }, 30, 30 + i * 35));
+        view.Children.Add(Look.At(new Border { Background = Brushes.White, Width = 376, Height = 116 }, 22, 22));
+        for (int i = 0; i < warnings.Count; i++) view.Children.Add(Look.At(new TextBlock { Text = warnings[i], FontSize = Look.SmallLetterSize, Padding = new Thickness(0, Look.Drop, 0, 0) }, 28, 24 + i * 16));
         ShowModal(view, close =>
         {
             view.On("btn_ok", () =>

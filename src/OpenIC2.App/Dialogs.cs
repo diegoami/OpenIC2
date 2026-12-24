@@ -15,15 +15,15 @@ public sealed partial class MainView
         switch (name)
         {
             case "mn_Supplyarmy" or "sb_supplyarmy": Open(game.SupplyArmy(selection), "TAFSupply", ShowSupply); break;
-            case "mn_Supplyfleet" or "sb_supplyfleet": Open(game.SupplyFleet(selection), "TAFSupply", ShowSupply); break;
+            case "mn_Supplyfleet" or "sb_supplyfleet": Open(game.SupplyFleet(selection), "TAFSupply", ShowSupply, "Supply fleet"); break;
             case "mn_Recruitmercs" or "sb_recruitmercs": Open(game.HireMercenaries(selection), "TRecruitMercs", ShowMercenaries); break;
             case "mn_Transferunit" or "sb_transferunit": Open(game.TransferBetweenArmies(selection), "TArmyToArmy", ShowArmies); break;
-            case "mn_Splitarmy" or "sb_splitarmy": Open(game.SplitArmy(selection), "TArmyToArmy", ShowArmies); break;
+            case "mn_Splitarmy" or "sb_splitarmy": Open(game.SplitArmy(selection), "TArmyToArmy", ShowArmies, "Split army"); break;
             case "mn_Transferships" or "sb_transferships": Open(game.TransferBetweenFleets(selection), "TFleetToFleet", ShowFleets); break;
-            case "mn_Splitfleet" or "sb_splitfleet": Open(game.SplitFleet(selection), "TFleetToFleet", ShowFleets); break;
+            case "mn_Splitfleet" or "sb_splitfleet": Open(game.SplitFleet(selection), "TFleetToFleet", ShowFleets, "Split fleet"); break;
             case "mn_Changeunits" or "sb_changeunit": Open(game.ChangeUnits(selection), "TChangeArmyUnits", ShowUnits); break;
             case "mn_Repairfleet" or "sb_repairfleet": Open(game.RepairFleet(selection), "TRepairFleet", ShowRepair); break;
-            case "mn_Fortifycity" or "sb_fortifycity": Open(game.Fortify(selection), "TFortifyCity", ShowFortify); break;
+            case "mn_Fortifycity" or "sb_fortifycity": Open(game.Fortify(selection), "TFortifyCity", ShowFortify, $"Fortify {(selection.City < 0 ? "city" : game.CityNameOf(selection.City))}"); break;
             case "mn_Buildfleet" or "sb_Newfleet": Open(game.BuildNewFleet(), "TBuildFleet", ShowBuildFleet); break;
             case "mn_Newunit" or "sb_Newunit": Open(game.Recruiting(), "TArmyRecruits", ShowRecruits); break;
             case "mn_Politics" or "sb_Pols": Open(game.Politics(), "TPolitics", ShowPolitics); break;
@@ -218,7 +218,6 @@ public sealed partial class MainView
         if (!forArmy)
         {
             SetLabels(view, ["Fleet's", "Fleet's"], "lbl_armyfleet", "lbl_afmoney");
-            if (view.Parent is not null) view.Name = "SupplyFleet";
         }
         var providers = view.Part<ListBox>("lbx_providers");
         Fill(providers, d.Lists[0]);

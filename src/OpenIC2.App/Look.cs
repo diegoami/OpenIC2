@@ -21,6 +21,9 @@ public static class Look
     public static readonly FontFamily Letters = new("Book Antiqua, avares://OpenIC2/Fonts#TeX Gyre Pagella");
     public const double LetterSize = 13;
 
+    /// <summary>The information window and the warnings at the end of a turn have letters of 9 points, original 0x43B394 and original 0x459828.</summary>
+    public const double SmallLetterSize = 12;
+
     /// <summary>Windows leaves some room above the letters, which these fonts do not.</summary>
     public const double Drop = 2;
 
@@ -42,10 +45,16 @@ public static class Look
                 })),
             },
         },
+        new Style(x => x.OfType<Button>().Class("down").Template().OfType<Bevel>()) { Setters = { new Setter(Bevel.SunkenProperty, true), new Setter(Visual.OpacityProperty, 0.6) } },
+        new Style(x => x.OfType<ListBoxItem>().Class(":selected").Template().OfType<ContentPresenter>())
+        {
+            Setters = { new Setter(ContentPresenter.BackgroundProperty, Title), new Setter(ContentPresenter.ForegroundProperty, Brushes.White) },
+        },
+        new Style(x => x.OfType<ListBox>()) { Setters = { new Setter(TemplatedControl.PaddingProperty, new Thickness(0)) } },
         new Style(x => x.OfType<RadioButton>()) { Setters = { new Setter(TemplatedControl.TemplateProperty, Tick<RadioButton>(true)) } },
         new Style(x => x.OfType<CheckBox>()) { Setters = { new Setter(TemplatedControl.TemplateProperty, Tick<CheckBox>(false)) } },
         new Style(x => x.OfType<Button>().Class(":disabled")) { Setters = { new Setter(Visual.OpacityProperty, 0.45) } },
-        new Style(x => x.OfType<ListBoxItem>()) { Setters = { new Setter(TemplatedControl.PaddingProperty, new Thickness(2, 0)), new Setter(Layoutable.HeightProperty, 16.0) } },
+        new Style(x => x.OfType<ListBoxItem>()) { Setters = { new Setter(TemplatedControl.PaddingProperty, new Thickness(2, Drop, 2, 0)), new Setter(Layoutable.HeightProperty, 16.0) } },
     ];
 
     /// <summary>A box or circle of 13 points that fits into the original's narrow rows.</summary>

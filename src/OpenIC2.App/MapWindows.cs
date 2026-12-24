@@ -183,12 +183,14 @@ public sealed class AreaMapView : DockPanel
     {
         if (Memory is null || Marks is null) return;
         surface = new Surface((int)Width, (int)Height - Buttons);
+        frame = null;
         bool coloured = Memory.U8(Nation.At(Memory.I16(Addresses.CurrentNation)) + Nation.ColouredAreaMap) != 0;
         surface.Draw(maps[coloured ? 0 : 1], 0, 0, surface.Picture.Width, surface.Picture.Height);
+        PaintFrame();
         Add(Marks.Repaint());
     }
 
-    /// <summary>Adds marks, original 0x43E114.</summary>
+    /// <summary>Adds marks, original 0x43E114, also on top of the frame.</summary>
     public void Add(IEnumerable<MapMark> marks)
     {
         if (surface is null) return;
@@ -196,22 +198,37 @@ public sealed class AreaMapView : DockPanel
         foreach (MapMark k in marks)
             surface.Draw(points[k.Picture], w * (k.X - 4) / Addresses.MapWidth, h * (k.Y - 4) / Addresses.MapHeight, w * 8 / Addresses.MapWidth,
                 h * 8 / Addresses.MapHeight, k.White ? Blend.MergePaint : Blend.And);
-        PaintFrame();
+        Show();
     }
 
-    /// <summary>The part of the world on the unit map, original 0x43E760.</summary>
+    private (int X, int Y, int Width, int Height)? frame;
+
+    /// <summary>
+    /// The part of the world on the unit map, original 0x43E760. It inverts the points below, so painting it once more takes it away. Marks made in
+    /// between leave a trace, as they do in the original.
+    /// </summary>
     public void PaintFrame()
     {
         if (surface is null || Memory is null || UnitMap is null) return;
-        Picture below = surface.Picture;
-        var with = new Surface(below.Width, below.Height);
-        below.Points.CopyTo(with.Picture.Points, 0);
+        (int w, int h) = (surface.Picture.Width, surface.Picture.Height);
         int nation = Nation.At(Memory.I16(Addresses.CurrentNation));
-        with.Draw(points[9], below.Width * Memory.I16(nation + Nation.MapX) / Addresses.MapWidth, below.Height * Memory.I16(nation + Nation.MapY) / Addresses.MapHeight,
-            (int)UnitMap.Width / 32 * below.Width / Addresses.MapWidth + 1, (int)UnitMap.Height / 32 * below.Height / Addresses.MapHeight, Blend.Invert);
-        Shown = with.Picture;
+        Invert();
+        frame = (w * Memory.I16(nation + Nation.MapX) / Addresses.MapWidth, h * Memory.I16(nation + Nation.MapY) / Addresses.MapHeight,
+            (int)UnitMap.Width / 32 * w / Addresses.MapWidth + 1, (int)UnitMap.Height / 32 * h / Addresses.MapHeight);
+        Invert();
+        Show();
+        void Invert()
+        {
+            if (frame is { } f) surface.Draw(points[9], f.X, f.Y, f.Width, f.Height, Blend.Invert);
+        }
+    }
+
+    private void Show()
+    {
+        if (surface is null) return;
+        Shown = surface.Picture;
         image.Source = Surface.ToBitmap(Shown);
-        (image.Width, image.Height) = (below.Width, below.Height);
+        (image.Width, image.Height) = (Shown.Width, Shown.Height);
     }
 
     public void Click(int x, int y) => Clicked?.Invoke(x, y);

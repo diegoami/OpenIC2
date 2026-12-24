@@ -99,7 +99,7 @@ public sealed class FormView : Canvas
                 VerticalContentAlignment = VerticalAlignment.Center };
             case "TListBox": return new ListBox { SelectionMode = o.Flag("MultiSelect", false) ? SelectionMode.Multiple : SelectionMode.Single, FontSize = Size(o) };
             case "TUpDown": return new Arrows();
-            case "TTrackBar": return new Slider { Minimum = o.Number("Min"), Maximum = o.Number("Max", 10), TickFrequency = 1, IsSnapToTickEnabled = true };
+            case "TTrackBar": return new Slider { Minimum = o.Number("Min"), Maximum = o.Number("Max", 10), TickFrequency = 1, IsSnapToTickEnabled = true, TickPlacement = TickPlacement.BottomRight };
             case "TPanel" or "TGroupBox":
                 var inside = new Canvas();
                 foreach (FormObject part in o.Parts) Add(inside, part);
