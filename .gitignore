@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+.env*
+private/
+captures/
+local/
+*.[Ee][Xx][Ee]
+*.[Dd][Ll][Ll]
+*.[Ss][Aa][Vv]
+*.[Dd][Aa][Tt]
+*.[Hh][Ll][Pp]
+*.log
+*.dmp
+*.zip
+*.png
+*.jpg
