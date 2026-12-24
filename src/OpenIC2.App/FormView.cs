@@ -57,7 +57,7 @@ public sealed class FormView : Canvas
     public void SetLabel(string name, string text) => Part<TextBlock>(name).Text = text;
 
     /// <summary>What to do when a button is pressed.</summary>
-    public void On(string name, Action action) => Part<Button>(name).Click += (_, _) => action();
+    public void On(string name, Action action) => Part<Button>(name).Click += (_, _) => Look.Later(action);
 
     private void Add(Canvas on, FormObject o)
     {

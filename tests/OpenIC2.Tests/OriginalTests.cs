@@ -89,6 +89,8 @@ public class OriginalTests
     [Fact]
     public void DamagedFilesAreRefused()
     {
+        Assert.Throws<InvalidDataException>(() => new HelpFile([]));
+        Assert.Throws<InvalidDataException>(() => new HelpFile([0x3F, 0x5F, 3, 0, 100, 0, 0, 0]));
         byte[] window = Window(), program = Program(window);
         for (int length = 0; length < window.Length; length++)
             Assert.Throws<InvalidDataException>(() => FormReader.Read(window[..length]));

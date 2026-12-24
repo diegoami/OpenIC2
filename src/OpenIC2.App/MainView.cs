@@ -5,6 +5,7 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using OpenIC2.Engine;
 using OpenIC2.Original;
 
@@ -91,7 +92,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         var toolbar = new Border { Background = Look.Face, Child = tools, Height = ButtonsHeight };
         DockPanel.SetDock(bar, Dock.Top);
         DockPanel.SetDock(toolbar, Dock.Top);
-        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, desk } }, modals } };
+        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, desk } }, modals, helpLayer } };
         Content = zoom;
         SetScale(settings.Scale);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
@@ -121,6 +122,8 @@ public sealed partial class MainView : UserControl, IGameEvents
 
     // ---- Menu, buttons and keys
 
+    private readonly List<MenuItem> dropDown = [];
+
     private Menu MakeMenu(FormObject main)
     {
         var bar = new Menu { Background = Look.Face };
@@ -130,6 +133,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         {
             int s = scale;
             var item = new MenuItem { Header = $"{s * 100} %" };
+            dropDown.Add(item);
             item.Click += (_, _) => SetScale(s);
             size.Items.Add(item);
         }
@@ -141,6 +145,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             if (o.Text("Caption") == "-") return new Separator();
             var item = new MenuItem { Header = o.Text("Caption") };
             menu[o.Name] = item;
+            if (!o.Name.StartsWith("mt_", StringComparison.Ordinal)) dropDown.Add(item);
             if (o.Number("ShortCut") is > 0 and var code && (code & 0x2000) != 0)
             {
                 char letter = (char)(code & 0xFF);
@@ -148,7 +153,7 @@ public sealed partial class MainView : UserControl, IGameEvents
                 item.InputGesture = new KeyGesture(char.IsDigit(letter) ? Key.D0 + letter - '0' : Key.A + letter - 'A', KeyModifiers.Shift);
             }
             foreach (FormObject part in o.Parts) item.Items.Add(Item(part));
-            if (o.Parts.Count == 0) item.Click += (_, _) => Do(o.Name);
+            if (o.Parts.Count == 0) item.Click += (_, _) => Look.Later(() => Do(o.Name));
             return item;
         }
     }
@@ -157,12 +162,19 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         settingsScale = Math.Clamp(scale, 1, 4);
         zoom.LayoutTransform = new ScaleTransform(settingsScale, settingsScale);
+        // Menus that drop down are windows of their own, which the transformation does not reach.
+        foreach (MenuItem item in dropDown) item.FontSize = Look.LetterSize * settingsScale;
         if (settingsScale != settings.Scale) (settings with { Folder = files.Folder, Scale = settingsScale }).Save(settingsFile);
     }
 
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
+        if (!e.Handled && e.Key == Key.F1)
+        {
+            ShowHelp(HelpNumber());
+            e.Handled = true;
+        }
         if (e.Handled || Modal is not null || !Playing || battle is not null) return;
         string? command = keys.GetValueOrDefault((e.Key, e.KeyModifiers));
         if (e.KeyModifiers == KeyModifiers.Control)         // original 0x45B950
@@ -172,7 +184,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             int nation = e.KeyModifiers == KeyModifiers.Control ? Current : m.I16(Record + Nation.ShownNation);
             if (nation < Addresses.NationCount) ShowNation(nation);
         }
-        else if (command is not null) Do(command);
+        else if (command is not null) Look.Later(() => Do(command));
         else return;
         e.Handled = true;
     }
@@ -213,6 +225,7 @@ public sealed partial class MainView : UserControl, IGameEvents
                 marks.Clear();
                 Area.Paint();
                 break;
+            case "mn_Helptopics": ShowHelp(); break;
             case "mn_Cancelselection" or "sb_cancel": ClearSelection(); break;
             case "mn_Showhints":
                 hints = !hints;
@@ -232,21 +245,39 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         if (running > 0) return;
         running++;
+        byte[] before = m.Image.ToArray();
         try
         {
             order();
             while (battleOver) ConcludeBattle();
         }
-        catch (DivideByZeroException)
+        catch (Exception e) when (e is DivideByZeroException or ArgumentOutOfRangeException or IndexOutOfRangeException or InvalidDataException)
         {
-            // An army without any strength, where the original stops with an error as well. See docs/m5.md.
-            Tell("The game has run into a fault of the original, an army without any strength. The order was not finished. It is best to go back to a saved game.");
-            RefreshWindows();
+            Recover(before, e);
         }
         finally
         {
             running--;
         }
+    }
+
+    /// <summary>What stopped the last order that could not be finished.</summary>
+    public Exception? Fault { get; private set; }
+
+    /// <summary>
+    /// The original has faults that stop it, such as an army without any strength, see docs/m5.md. Here the game goes back to the time before
+    /// the order. The random numbers start anew, or the same would happen again.
+    /// </summary>
+    private void Recover(byte[] before, Exception fault)
+    {
+        Fault = fault;
+        before.CopyTo(m.Image);
+        m.SetU32(Addresses.RandomSeed, NewSeed() + 1);
+        CloseBattle();
+        UpdateMenus();
+        if (m.U8(Addresses.InBattle) != 0) ResumeBattle();
+        else if (Playing && m.U8(Record + Nation.Human) != 0) TurnStarts();
+        Tell("The game has run into a fault that also stops the original. Everything is as it was before your last order. If you try again, chance will decide differently.");
     }
 
     private void UpdateMenus()
@@ -283,9 +314,10 @@ public sealed partial class MainView : UserControl, IGameEvents
         void Place(InnerWindow w, int field, Func<double, double, (int, int)> fit)
         {
             double Word(int i) => m.I16(Record + field + i * 2);
-            (double height, double width) = (Math.Clamp(Word(2), 60, 2000), Math.Clamp(Word(3), 60, 4000));
-            (w.Inside.Width, w.Inside.Height) = fit(width, height);
             w.Place = new Point(Math.Clamp(Word(0), 0, Math.Max(0, desk.Bounds.Width - 60)), Math.Clamp(Word(1) - DeskTop, 0, Math.Max(0, desk.Bounds.Height - 60)));
+            double room = desk.Bounds.Height - w.Place.Y - InnerWindow.TitleHeight - 2 * InnerWindow.Frame;
+            (double height, double width) = (Math.Clamp(Word(2), 60, Math.Max(60, room)), Math.Clamp(Word(3), 60, 4000));
+            (w.Inside.Width, w.Inside.Height) = fit(width, height);
             w.IsVisible = true;
         }
     }
@@ -542,7 +574,12 @@ public sealed partial class MainView : UserControl, IGameEvents
         prepare(() => frame.Continue = false);
         modals.Children.Add(cover);
         cover.KeyDown += (_, e) => e.Handled |= e.Key == Key.Escape;
-        inside.Focus();
+        // Return presses OK, unless the player is typing.
+        Look.Later(() =>
+        {
+            if (window.IsAttachedToVisualTree() && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not TextBox)
+                window.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.Content is "OK" or "Yes" or "Make more moves")?.Focus();
+        });
         try
         {
             Dispatcher.UIThread.PushFrame(frame);

@@ -75,6 +75,12 @@ public static class Look
         return control;
     }
 
+    /// <summary>
+    /// Does something once the present click is over. An order can open a window and wait for it, and a click that is not over yet keeps its menu
+    /// open and holds on to the mouse.
+    /// </summary>
+    public static void Later(Action action) => Avalonia.Threading.Dispatcher.UIThread.Post(action);
+
     public static T At<T>(T control, double left, double top) where T : Control
     {
         Canvas.SetLeft(control, left);

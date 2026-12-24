@@ -34,8 +34,9 @@ public sealed class UnitMapView : DockPanel
         image.PointerPressed += (_, e) =>
         {
             Point p = e.GetPosition(image);
-            Clicked?.Invoke(m!.I16(Nation0 + Nation.MapX) + (int)p.X / Square, m.I16(Nation0 + Nation.MapY) + (int)p.Y / Square,
-                e.GetCurrentPoint(image).Properties.IsRightButtonPressed);
+            bool right = e.GetCurrentPoint(image).Properties.IsRightButtonPressed;
+            (int x, int y) = (m!.I16(Nation0 + Nation.MapX) + (int)p.X / Square, m.I16(Nation0 + Nation.MapY) + (int)p.Y / Square);
+            Look.Later(() => Clicked?.Invoke(x, y, right));
         };
         PointerWheelChanged += (_, e) =>
         {
@@ -157,7 +158,7 @@ public sealed class AreaMapView : DockPanel
         image.PointerPressed += (_, e) =>
         {
             Point p = e.GetPosition(image);
-            Clicked?.Invoke((int)p.X, (int)p.Y + Buttons);
+            Look.Later(() => Clicked?.Invoke((int)p.X, (int)p.Y + Buttons));
         };
     }
 

@@ -44,6 +44,8 @@ public sealed class OriginalFiles
         string Need(string name) => Find(folder, name) ?? throw new InvalidDataException($"There is no \"{name}\" in this folder.");
     }
 
+    public string? Help => Find(Folder, "Imperial Conquest 2.hlp");
+
     public string? Sound(int number) => Directory.EnumerateDirectories(Folder)
         .Where(d => Path.GetFileName(d).Equals("WAVS", StringComparison.OrdinalIgnoreCase)).Select(d => Find(d, $"Sound{number}.wav")).FirstOrDefault();
 

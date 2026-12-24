@@ -7,7 +7,7 @@ their own copy of the game's data, help, sounds and saves. No original file is s
 **Status (2026-12-24):** the owner approved the change of scope. [M1](m1.md) and [M2](m2.md) are complete.
 [M3](m3.md) is done: all orders on the map and in dialogs. [M4](m4.md) is done too: battles, checked against recordings of the
 running original. [M5](m5.md) is done: the computer nations, checked against recorded games of up to 150 rounds.
-M6, a game to play, is [proposed here](m6-plan.md).
+[M6](m6.md), a game to play, is built and awaits its first players.
 
 ## How it differs from the remake
 

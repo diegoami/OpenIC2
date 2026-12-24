@@ -97,7 +97,7 @@ public sealed partial class MainView
             foreach (Control part in view.All())
             {
                 if (part is Arrows arrows) arrows.Pressed += _ => After();
-                if (part is Button button) button.Click += (_, _) => After();
+                if (part is Button button) button.Click += (_, _) => Look.Later(After);
                 if (part is ListBox list) list.SelectionChanged += (_, _) => After();
                 if (part is Slider slider) slider.ValueChanged += (_, _) => After();
             }
@@ -315,7 +315,7 @@ public sealed partial class MainView
             {
                 (int nation, int relation) = (n, r);
                 rows[n][r].IsEnabled = open;
-                rows[n][r].Click += (_, _) => d.Propose(nation, relation);
+                rows[n][r].Click += (_, _) => Look.Later(() => d.Propose(nation, relation));
             }
         }
         view.On("btn_ok", d.Accept);

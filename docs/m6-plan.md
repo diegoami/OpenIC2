@@ -1,6 +1,6 @@
 # M6: a game to play – plan
 
-**Status:** proposal, 2026-12-24. The toolkit below awaits the owner's decision.
+**Status:** the owner chose Avalonia on 2026-12-24. This is the plan as proposed; [m6.md](m6.md) says what became of it.
 
 M6 turns the engine into a game: the map, windows, sounds and help, all read from the player's own files. It is done when a person can
 play a full game on Windows and Linux.

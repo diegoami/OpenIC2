@@ -30,8 +30,11 @@ TEXTS = {"nation": 0x43BA7C, "city": 0x43BE5C, "army": 0x43C33C, "fleet": 0x43C8
 MARKS = (0x43E210, 0x43E288, 0x43E31C, 0x43E3AC, 0x43E4D8, 0x43E4E0, 0x43E4EC, 0x43E4F8, 0x43E504, 0x43E510)
 LISTS = (0x1B0, 0x1C4, 0x1C8, 0x1CC, 0x1D0, 0x1D4, 0x1B4, 0x1B8)      # of pictures, in the port's order
 LEADERS = 0x457404
+BALANCE, FALLS, CITIES, FIND = 0x45376C, 0x455E38, 0x43D7DC, 0x43D93C
+BALANCE_LABELS = (0x228, 0x22C, 0x230, 0x234, 0x244, 0x248, 0x24C, 0x250, 0x254, 0x240, 0x238, 0x23C)
+FALLS_LABELS = (0x1BC, 0x1B8, 0x1D0, 0x1F4, 0x1F8, 0x1FC, 0x200, 0x204, 0x208, 0x20C, 0x210)
 SQUARE, MAP, AREA_PAINT, TOGGLE, ALL, FOUND, CLICK, CENTRE = (0x445B38, 0x445D38, 0x43DE0C, 0x43DFD4, 0x43E440, 0x43E534, 0x43E63C, 0x4462AC)
-FUNCTIONS = (*TEXTS.values(), *MARKS, 0x43E470, SQUARE, MAP, AREA_PAINT, TOGGLE, ALL, FOUND, CLICK, CENTRE, 0x43E594, 0x448F9C, LEADERS)
+FUNCTIONS = (*TEXTS.values(), *MARKS, 0x43E470, SQUARE, MAP, AREA_PAINT, TOGGLE, ALL, FOUND, CLICK, CENTRE, 0x43E594, 0x448F9C, LEADERS, BALANCE, FALLS, CITIES, FIND)
 
 
 class Windows:
@@ -97,6 +100,7 @@ class Windows:
         for address, window in ((0x45E70C, INFORMATION), (0x45E718, AREA), (0x45E740, MAP_WINDOW)):
             self.o.hidden[address] = bytes(u.mem_read(address, 4))
             u.mem_write(address, struct.pack("<I", window))
+        self.nothing = self.o.word(0x45E714)                    # a variable of the window that finds cities, unused by the port
         self.sizes = {AREA: (320, 170), MAP_WINDOW: (271, 301)}
 
     def step(self, kind, *a):
@@ -114,6 +118,38 @@ class Windows:
         elif kind == "repaint":
             o.call(AREA_PAINT, AREA)
             self.seen = [k for k in self.seen]
+        elif kind == "set":
+            o.poke_words([(a[0], a[1])])
+        elif kind in ("balance", "falls"):
+            o.open_window(INFORMATION, 0x258)
+            if kind == "falls":
+                o.poke_words([(0x4A032C, a[0])])
+            copy = o.word(0x4A0B98)                             # the falling leader's window keeps the nation there for itself
+            o.call(BALANCE if kind == "balance" else FALLS, INFORMATION)
+            o.poke_words([(0x4A0B98, copy)])
+            self.seen = [o.control(INFORMATION, slot).text for slot in (BALANCE_LABELS if kind == "balance" else FALLS_LABELS)]
+        elif kind in ("cities", "find"):
+            o.open_window(INFORMATION, 0x258)
+            o.poke_words([(0x45E714, a[0])])
+            o.call(CITIES, INFORMATION)
+            box = o.control(INFORMATION, 0x1C0)
+            lines = o.controls.setdefault(next(k for k, v in o.controls.items() if v is box), box).items or [
+                line for k, v in o.controls.items() for line in v.items]
+            if kind == "cities":
+                self.seen = list(lines)
+            elif lines:
+                box.index = a[1] % len(lines)
+                self.sizes[MAP_WINDOW] = a[2:]
+                self._patch(b"\xC3")
+                o.call(FIND, INFORMATION)
+                self._patch(o.exe_bytes(MAP, 1))
+                n = NATION[0] + o.word(0x4A0320) * NATION[1]
+                o.u.mem_write(CONTROLS + 0x100, struct.pack("<i", o.word(n + 0x488)))
+                o.u.mem_write(CONTROLS + 0x300, struct.pack("<i", o.word(n + 0x486)))
+                marks = list(self.seen)
+                o.call(MAP, MAP_WINDOW)
+                self.seen = marks
+            o.poke_words([(0x45E714, self.nothing)])
         elif kind == "leaders":
             self.leaders = a[0]
             o.call(LEADERS, INFORMATION)
@@ -142,7 +178,7 @@ class Windows:
         last = o.word(AREA + 0x2B8)
         words = struct.unpack("<100h", o.u.mem_read(AREA + 0x1F0, 200))
         drawn = " ".join(f"{words[i * 2]},{words[i * 2 + 1]}" for i in range(last + 1))
-        return [sha(o.state()), sha(json.dumps(self.seen, separators=(",", ":")).encode()), drawn]
+        return [sha(o.state()), sha(json.dumps(self.seen, separators=(",", ":"), ensure_ascii=False).encode()), drawn]
 
 
 def steps(rng, s, count):
@@ -153,7 +189,7 @@ def steps(rng, s, count):
     result = []
     for _ in range(count):
         kind = rng.choice(("nation", "city", "city", "army", "army", "fleet", "fleet", "mercenaries", "army units", "fleet units", "view",
-                           "mark", "mark", "mark", "mark all", "mark city", "repaint", "toggle", "square", "map", "centre", "leaders"))
+                           "mark", "mark", "mark", "mark all", "mark city", "repaint", "toggle", "square", "map", "centre", "leaders", "balance", "falls", "cities", "find"))
         side = [rng.randrange(256, 1200), rng.randrange(286, 900)]
         if kind in ("nation", "view"):
             result.append([kind, rng.randrange(16 if kind == "nation" else 17)])
@@ -170,6 +206,16 @@ def steps(rng, s, count):
             result.append([kind, rng.choice([s.get(NATION, n, 0x444) for n in range(16) if s.get(NATION, n, 0x444) >= 0] + [rng.randrange(334)] * 9)])
         elif kind in ("mark all", "repaint", "toggle"):
             result.append([kind])
+        elif kind == "falls":                           # for each of the reasons and lengths of a reign
+            n = rng.randrange(16)
+            field = lambda at: NATION[0] + n * NATION[1] + at
+            for address, value in ((0x4A0332, rng.choice((250, 255, 268, 269, 270))), (field(0x446), rng.choice((5, 333, 334))),
+                                   (field(0x44E), rng.choice((-1, 3))), (field(0x440), rng.choice((300, 399, 400, 700)))):
+                if rng.random() < 0.5:
+                    result.append(["set", address, value])
+            result.append([kind, n])
+        elif kind in ("balance", "cities", "find"):
+            result.append([kind, *([rng.randrange(16)] if kind != "balance" else []), *([rng.randrange(999), *side] if kind == "find" else [])])
         elif kind == "leaders":
             result.append([kind, [rng.choice(("Hannibal", "A", "x" * 24, "y" * 25, "z" * 26, "\u00c9lan"))
                                   if s.get(NATION, n, 0x440) and s.get(NATION, n, 0x444) >= 0 and rng.random() < 0.4 else None for n in range(16)]])

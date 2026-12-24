@@ -58,15 +58,21 @@ public sealed partial class Game
             $"The game is over for {TextAt(n + Nation.Leader)} the leader of {name}.", why,
             $"Your {(year < 269 ? $"{270 - year} years " : " short time ")}in power in {name} produced these changes.",
             $"{name} in 270 BC.", "Population" + Padded(m.I32(n + 0x434)), $"Cities   {m.I16(n + 0x448)}", $"Treasury {Padded(m.I32(n + 0x43C))} talents",
-            $"{name} in {year} BC.", "Population" + Padded(m.I32(n + Nation.Wealth)), $"Cities   {m.I16(n + Nation.Cities)}",
+            $"{name} in {year} BC.", "Population" + Padded(m.I32(n + Nation.Wealth)).PadRight(13), $"Cities   {m.I16(n + Nation.Cities)}",
             $"Treasury {Padded(m.I32(n + Nation.Treasury))} talents",
         ];
     }
 
-    /// <summary>A nation's cities for the window that finds one, with a capital in capitals, original 0x43D7DC.</summary>
-    public IReadOnlyList<(int City, string Name)> CitiesOf(int nation) =>
-        [.. Enumerable.Range(0, City.Count).Select(i => (int)m.I16(Nation.At(nation) + Nation.CityList + i * 2)).Where(c => c > -1)
-            .Select(c => (c, IsCapital(c) ? RecruitsDialog.Capitals(TextAt(City.At(c))) : TextAt(City.At(c))))];
+    /// <summary>
+    /// A nation's cities for the window that finds one, with a capital in capitals, original 0x43D7DC. The names leave out gaps in the
+    /// nation's list, but the original takes the number of a line as a place in the list itself; with a gap it finds another city.
+    /// </summary>
+    public IReadOnlyList<(int City, string Name)> CitiesOf(int nation)
+    {
+        short Entry(int i) => m.I16(Nation.At(nation) + Nation.CityList + i * 2);
+        return [.. Enumerable.Range(0, City.Count).Select(i => (int)Entry(i)).Where(c => c > -1)
+            .Select((c, line) => ((int)Entry(line), IsCapital(c) ? RecruitsDialog.Capitals(TextAt(City.At(c))) : TextAt(City.At(c))))];
+    }
 
     /// <summary>Shows a city on the unit map, original 0x43D93C: more or less in the middle.</summary>
     public void CentreOnCity(int city, int width, int height)

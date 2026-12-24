@@ -1,6 +1,6 @@
 // Plays OpenIC2 without a screen, with the player's own copy of the original, by pressing its buttons at random.
 //
-//   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--pictures FOLDER]
+//   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--saves FOLDER] [--pictures FOLDER]
 //
 // It looks for errors, windows that do not close, texts that do not fit, and saved games that change when they are loaded. What the rules do is checked
 // elsewhere, by the harness. The pictures show the original's artwork: they are private and do not belong in the repository.
@@ -18,6 +18,8 @@ int Option(string name, int otherwise) => Array.IndexOf(args, name) is >= 0 and 
 string? pictures = Array.IndexOf(args, "--pictures") is >= 0 and var p ? args[p + 1] : null;
 AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
 OriginalFiles files = OriginalFiles.Open(args[0]);
+string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s
+    ? [.. Directory.EnumerateFiles(args[s + 1], "*", SearchOption.AllDirectories).Where(f => f.EndsWith(".sav", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal)] : [];
 int first = Option("--first", 0), games = Option("--games", 4), failures = 0;
 var seen = new SortedDictionary<string, int>();
 for (int game = first; game < first + games; game++)
@@ -25,6 +27,7 @@ for (int game = first; game < first + games; game++)
     var player = new RandomPlayer(files, game, pictures is not null && game == first ? pictures : null, seen);
     try
     {
+        if (saves.Length > 0) player.Open(saves[game % saves.Length]);
         player.Play(Option("--turns", 10));
     }
     catch (Exception e)
@@ -34,14 +37,14 @@ for (int game = first; game < first + games; game++)
     }
 }
 Console.WriteLine($"{(failures == 0 ? "ok  " : "FAIL")} window: {games - failures}/{games} games");
-Console.WriteLine(string.Join(", ", seen.Select(s => $"{s.Key} {s.Value}")));
+Console.WriteLine(string.Join(", ", seen.Select(e => $"{e.Key} {e.Value}")));
 return failures == 0 ? 0 : 1;
 
 /// <summary>One game with random orders.</summary>
 sealed class RandomPlayer
 {
     private static readonly string[] Orders = ["mn_Showcities", "mn_Showcapital", "mn_Showarmies", "mn_Showfleets", "mn_Showall", "mn_Allmercs", "sb_areatog", "mn_News",
-        "sb_Pols", "sb_Tax", "sb_Balance", "sb_Newunit", "sb_Newunit", "sb_Newfleet", "mn_Findcity", "mn_About", "mn_Showhints", "sb_Carthage", "sb_Gaul", "sb_Allnations"];
+        "sb_Pols", "sb_Tax", "sb_Balance", "sb_Newunit", "sb_Newunit", "sb_Newfleet", "mn_Findcity", "mn_About", "mn_Helptopics", "mn_Showhints", "sb_Carthage", "sb_Gaul", "sb_Allnations"];
     private readonly Random random;
     private readonly SortedDictionary<string, int> seen;
     private readonly MainView view;
@@ -76,6 +79,16 @@ sealed class RandomPlayer
     private GameMemory M => view.Memory;
     private int Nation0 => Nation.At(M.I16(Addresses.CurrentNation));
 
+    /// <summary>Opens a saved game of the original, and lets a player join if nobody plays.</summary>
+    public void Open(string save)
+    {
+        Doing = "open a saved game";
+        view.LoadGame(save);
+        Count(view.Battlefield is null ? "saved games" : "saved battles");
+        After();
+        for (int i = 0; i < 20 && !view.Game.AnyHuman; i++) Do("mn_Newplayer");
+    }
+
     public void Play(int turns)
     {
         while (!view.Game.AnyHuman) Do("mn_Newgame");
@@ -86,9 +99,23 @@ sealed class RandomPlayer
             Do("sb_Endturn");
         }
         Fight();
+        ReadHelp();
         timer.Stop();
         window.Close();
         Directory.Delete(folder, true);
+    }
+
+    /// <summary>Every page of the help must open.</summary>
+    private void ReadHelp()
+    {
+        Doing = "help";
+        for (int number = 1; number < 30; number++)
+        {
+            view.ShowHelp(number);
+            Dispatcher.UIThread.RunJobs();
+            Count("help " + view.Help!.Topic);
+            Picture("help " + view.Help.Topic);
+        }
     }
 
     private void Do(string name)
@@ -105,6 +132,7 @@ sealed class RandomPlayer
     {
         Dispatcher.UIThread.RunJobs();
         if (error is not null) throw new InvalidOperationException("in a window", error);
+        if (view.Fault is { } fault and not DivideByZeroException) throw new InvalidOperationException("an order failed", fault);
         if (view.Modal is not null) throw new InvalidOperationException("a window stayed open");
         Fight();
     }

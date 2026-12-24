@@ -26,7 +26,8 @@ public sealed class BattleView : DockPanel
         image.PointerPressed += (_, e) =>
         {
             Point p = e.GetPosition(image);
-            Clicked?.Invoke((int)p.X / Square, (int)p.Y / Square, e.GetCurrentPoint(image).Properties.IsRightButtonPressed);
+            bool right = e.GetCurrentPoint(image).Properties.IsRightButtonPressed;
+            Look.Later(() => Clicked?.Invoke((int)p.X / Square, (int)p.Y / Square, right));
         };
     }
 
