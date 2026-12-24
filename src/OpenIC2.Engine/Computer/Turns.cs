@@ -128,7 +128,7 @@ public sealed partial class Game
     }
 
     /// <summary>Original 0x45AC5C, without the windows.</summary>
-    private void OpenHumanTurn()
+    public void OpenHumanTurn()
     {
         SelectNation(m.I16(CurrentNation));
         events.TurnStarts();

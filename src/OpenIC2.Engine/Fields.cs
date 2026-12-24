@@ -50,6 +50,11 @@ public static class Nation
     public const int Wealth = 0x430, Treasury = 0x438, Unity = 0x440, Mobilization = 0x442, Capital = 0x444;
     public const int Cities = 0x446, Tax = 0x44A, TaxBase = 0x44C, Conqueror = 0x44E, Human = 0x490;
     public const int Hints = 0x46B;     // hints are on
+    public const int Colours = 0x424;   // three, as 0x00BBGGRR: for the ground, the figure and its shade
+    public const int ColouredAreaMap = 0x46C;
+    /// <summary>Four words each: left, top, height, width of the area map, the unit map and the information window.</summary>
+    public const int AreaMapPlace = 0x46E, UnitMapPlace = 0x476, InformationPlace = 0x47E;
+    public const int MapY = 0x486, MapX = 0x488;       // the unit map's first square
     public const int ShownNation = 0x48A;
     public const int AttackPause = 0x48C, ShotPause = 0x48E;   // tenths of a second in battles
 

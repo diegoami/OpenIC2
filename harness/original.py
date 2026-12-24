@@ -96,8 +96,8 @@ class Original:
             (0x4127C0, lambda: self._ask("top"), 0),
             (0x420C84, lambda: self._ask("height"), 0),
             (0x420C58, lambda: self._ask("width"), 0),
-            (0x4128C4, lambda: self.window[2], 0),
-            (0x412880, lambda: self.window[3], 0),
+            (0x4128C4, lambda: self.size(2), 0),
+            (0x412880, lambda: self.size(3), 0),
             (0x45BF28, lambda: self._event("sound"), 0),
             (0x45BE94, lambda: self._event("enabled"), 0),
             (0x45BED4, lambda: self._event("disabled"), 0),
@@ -154,6 +154,10 @@ class Original:
                     self.fault = e
                     u.emu_stop()
             self.u.hook_add(UC_HOOK_CODE, hook, None, address, address)
+
+    def size(self, which):
+        """Height (2) or width (3) of a window's inside; the window is in EAX."""
+        return self.window[which]
 
     def _peek(self):
         """Windows' PeekMessage: finds a click if the harness has planned one for this time."""

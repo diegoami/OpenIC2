@@ -97,6 +97,74 @@ while ((line = Console.ReadLine()) != null)
                     steps.Add(new object[] { Hash(m.Image), map.X, map.Y, map.Code, map.City, map.Army, map.Fleet });
                 }
                 break;
+            case "look":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                Poke();
+                var area = new AreaMap(game);
+                List<object> looks = [];
+                reply["steps"] = looks;
+                try
+                {
+                    foreach (JsonElement o in q.GetProperty("orders").EnumerateArray())
+                    {
+                        int A(int i) => o[i].GetInt32();
+                        List<int[]> seen = [];
+                        IReadOnlyList<string>? texts = null;
+                        void Marks(List<MapMark> marks) => seen.AddRange(marks.Select(k => new[] { k.X, k.Y, k.Picture, k.White ? 1 : 0 }));
+                        switch (o[0].GetString())
+                        {
+                            case "nation": game.ShowNation(A(1)); break;
+                            case "city": game.ShowCity(A(1), A(2)); break;
+                            case "army": game.ShowArmy(A(1), A(2)); break;
+                            case "fleet": game.ShowFleet(A(1), A(2)); break;
+                            case "mercenaries": game.ShowMercenaries(A(1), A(2)); break;
+                            case "army units": game.ShowArmyUnits(A(1), A(2)); break;
+                            case "fleet units": game.ShowFleetUnits(A(1), A(2)); break;
+                            case "view": game.SelectNation(A(1)); break;
+                            case "mark": Marks(area.Show(A(1))); break;
+                            case "mark all": Marks(area.ShowAll()); break;
+                            case "mark city": Marks(area.ShowCity(A(1))); break;
+                            case "repaint": Marks(area.Repaint()); break;
+                            case "set": m.SetI16(A(1), A(2)); break;
+                            case "balance": texts = game.BalanceSheet(); break;
+                            case "falls":
+                                m.SetI16(Addresses.FallenLeader, A(1));
+                                texts = game.FallenLeaderReport();
+                                break;
+                            case "cities": texts = [.. game.CitiesOf(A(1)).Select(c => c.Name)]; break;
+                            case "find" when game.CitiesOf(A(1)) is { Count: > 0 } cities:
+                                int city = cities[A(2) % cities.Count].City;
+                                game.CentreOnCity(city, A(3), A(4));
+                                Marks(area.ShowCity(city));
+                                break;
+                            case "find": break;
+                            case "leaders": game.SetLeaders([.. o[1].EnumerateArray().Select(n => n.GetString())]); break;
+                            case "toggle": game.ToggleAreaMap(); area.Clear(); break;
+                            case "centre": game.CentreMap(A(1), A(2), A(3), A(4), A(5), A(6)); break;
+                            case "square": See(A(1), A(2), 0, 0); break;
+                            case "map":
+                                game.ScrollMap(A(1), A(2), A(3), A(4));
+                                int nation = Nation.At(m.I16(Addresses.CurrentNation)), left = m.I16(nation + Nation.MapX), top = m.I16(nation + Nation.MapY);
+                                for (int x = 0; x <= (A(3) - 15) / 32; x++)
+                                    for (int y = 0; y <= (A(4) - 45) / 32; y++) See(left + x, top + y, x, y);
+                                break;
+                            default: throw new ArgumentException("unknown look");
+                        }
+                        void See(int x, int y, int column, int row)
+                        {
+                            if (game.TileAt(x, y) is { } t) seen.Add([column, row, (int)t.Set, t.Picture, t.Nation]);
+                        }
+                        looks.Add(new object[] { Hash(m.Image), Hash(texts is null ? JsonSerializer.SerializeToUtf8Bytes(seen) : JsonSerializer.SerializeToUtf8Bytes(texts, new JsonSerializerOptions { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping })),
+                            string.Join(' ', area.Drawn.Select(d => $"{d.Kind},{d.Subject}")) });
+                    }
+                }
+                catch (Exception e) when (e is ArgumentOutOfRangeException or DivideByZeroException or IndexOutOfRangeException)
+                {
+                    reply["stopped"] = e.GetType().Name;
+                }
+                break;
             case "dialog":
                 GameFiles.LoadData(m, Input("data"));
                 GameFiles.LoadGame(m, Input("file"));

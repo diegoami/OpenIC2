@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>OpenIC2</AssemblyName>
+    <RootNamespace>OpenIC2.App</RootNamespace>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OpenIC2.Engine/OpenIC2.Engine.csproj" />
+    <ProjectReference Include="../OpenIC2.Original/OpenIC2.Original.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <AvaloniaResource Include="Fonts/*.otf" />
+    <Content Include="Fonts/*.txt" CopyToOutputDirectory="PreserveNewest" LinkBase="Fonts" />
+  </ItemGroup>
+</Project>

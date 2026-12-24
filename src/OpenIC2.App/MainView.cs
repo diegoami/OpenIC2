@@ -1,0 +1,680 @@
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using OpenIC2.Engine;
+using OpenIC2.Original;
+
+namespace OpenIC2.App;
+
+/// <summary>
+/// The main window's inside: menu, buttons, and the desk on which the game's windows lie. It also answers the rules' requests.
+/// The rules run on the window's own thread. While they wait for an answer or a pause, the window goes on in a nested loop.
+/// </summary>
+public sealed partial class MainView : UserControl, IGameEvents
+{
+    /// <summary>Saved games keep places on the whole screen. This is the height of the title, menu and buttons above the desk.</summary>
+    private const int DeskTop = 70, ButtonsHeight = 29;
+    private static readonly string[] AlwaysOn = ["mn_Newgame", "mn_Open", "mn_Exit", "mt_Help"];
+    private readonly OriginalFiles files;
+    private readonly Settings settings;
+    private readonly string settingsFile;
+    private readonly GameMemory m = new();
+    private readonly Game game;
+    private readonly AreaMap marks;
+    private readonly MapSelection selection = new();
+    private readonly Dictionary<string, MenuItem> menu = [];
+    private readonly Dictionary<(Key, KeyModifiers), string> keys = [];
+    private readonly Canvas desk = new() { Background = Look.Shadow, ClipToBounds = true };
+    private readonly Panel modals = new();
+    private readonly LayoutTransformControl zoom = new();
+    private readonly FormView tools;
+    private readonly InnerWindow areaWindow, mapWindow, infoWindow;
+    private readonly string[] nations;
+    private string? savedAs;
+    private bool hints = true;
+
+    /// <summary>The main window's title has changed.</summary>
+    public event Action<string>? TitleChanged;
+    public event Action? QuitWanted;
+
+    public MainView(OriginalFiles files, Settings settings, string settingsFile)
+    {
+        (this.files, this.settings, this.settingsFile) = (files, settings, settingsFile);
+        game = new Game(m, this);
+        marks = new AreaMap(game);
+        FontFamily = Look.Letters;
+        FontSize = Look.LetterSize;
+        Foreground = Brushes.Black;
+        Focusable = true;
+
+        FormObject main = files.Resources.Form("TPremierForm");
+        tools = new FormView(new FormObject("", "buttons", new Dictionary<string, object?>(), main.Part("Panel1").Parts)) { Height = ButtonsHeight, HorizontalAlignment = HorizontalAlignment.Left };
+        nations = [.. main.Part("mt_Nations").Parts.Select(n => n.Name["mn_".Length..])];
+        foreach (FormObject button in main.Part("Panel1").Parts) tools.On(button.Name, () => Do(button.Name));
+
+        Information = new InformationView();
+        UnitMap = new UnitMapView(files.Resources.Form("TUnitMap")) { Game = game, Memory = m, Selection = selection };
+        Area = new AreaMapView(files.Resources.Form("TAreaMap")) { Memory = m, Marks = marks, UnitMap = UnitMap };
+        UnitMap.Clicked += (x, y, right) => Run(() => ClickOnMap(x, y, right));
+        Area.Clicked += (x, y) => Run(() =>
+        {
+            game.CentreMap(x, y, (int)Area.Width, (int)Area.Height, (int)UnitMap.Width, (int)UnitMap.Height);
+            UnitMap.Restore();
+        });
+        UnitMap.Painted += Area.PaintFrame;
+        foreach (FormObject button in files.Resources.Form("TAreaMap").Part("Panel1").Parts) Area.Tools.On(button.Name, () => Do(button.Name));
+        foreach (FormObject button in files.Resources.Form("TUnitMap").Part("Panel1").Parts) UnitMap.Tools.On(button.Name, () => Do(button.Name));
+        UnitMap.ShowTools(false, false, false);
+
+        areaWindow = new InnerWindow("Area map", Area, canResize: true) { IsVisible = false };
+        mapWindow = new InnerWindow("Unit map", UnitMap, canResize: true) { IsVisible = false };
+        infoWindow = new InnerWindow("Information", Information, canResize: true) { IsVisible = false };
+        areaWindow.Resized += () =>
+        {
+            (Area.Width, Area.Height) = AreaMapView.Fit(Area.Width, Area.Height);
+            marks.Clear();
+            Area.Paint();
+        };
+        mapWindow.Resized += () =>
+        {
+            (UnitMap.Width, UnitMap.Height) = UnitMapView.Fit(UnitMap.Width, UnitMap.Height);
+            UnitMap.Paint();
+        };
+        infoWindow.Resized += () => Information.Show(Information.Lines, Information.ShowsNews);
+        desk.Children.AddRange([mapWindow, areaWindow, infoWindow]);
+
+        Menu bar = MakeMenu(main);
+        var toolbar = new Border { Background = Look.Face, Child = tools, Height = ButtonsHeight };
+        DockPanel.SetDock(bar, Dock.Top);
+        DockPanel.SetDock(toolbar, Dock.Top);
+        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, desk } }, modals, helpLayer } };
+        Content = zoom;
+        SetScale(settings.Scale);
+        GameFiles.LoadData(m, new MemoryStream(files.Data));
+        m.SetU32(Addresses.RandomSeed, NewSeed());
+        game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
+        UpdateMenus();
+    }
+
+    public UnitMapView UnitMap { get; }
+    public AreaMapView Area { get; }
+    public InformationView Information { get; }
+    public GameMemory Memory => m;
+    public Game Game => game;
+    /// <summary>The window that has to be answered before anything else, if any.</summary>
+    public InnerWindow? Modal => modals.Children.LastOrDefault() is Canvas { Children: [InnerWindow w] } ? w : null;
+
+    /// <summary>For tests: the start of the random numbers of the next new game.</summary>
+    public uint? Seed { get; set; }
+
+    /// <summary>For tests: leaves out all pauses and sounds.</summary>
+    public bool Hurry { get; init; }
+
+    private uint NewSeed() => Seed ?? (uint)Random.Shared.NextInt64(uint.MaxValue);
+    private short ScreenHeight => (short)Math.Clamp(Bounds.Height / settingsScale + DeskTop, 600, 2000);
+    private int settingsScale = 1;
+    private bool Playing => game.AnyHuman;
+
+    // ---- Menu, buttons and keys
+
+    private readonly List<MenuItem> dropDown = [];
+
+    private Menu MakeMenu(FormObject main)
+    {
+        var bar = new Menu { Background = Look.Face };
+        foreach (FormObject o in main.Part("MainMenu").Parts) bar.Items.Add(Item(o));
+        var size = new MenuItem { Header = "Size" };
+        for (int scale = 1; scale <= 4; scale++)
+        {
+            int s = scale;
+            var item = new MenuItem { Header = $"{s * 100} %" };
+            dropDown.Add(item);
+            item.Click += (_, _) => SetScale(s);
+            size.Items.Add(item);
+        }
+        bar.Items.Insert(bar.Items.Count - 1, size);         // not in the original
+        return bar;
+
+        object Item(FormObject o)
+        {
+            if (o.Text("Caption") == "-") return new Separator();
+            var item = new MenuItem { Header = o.Text("Caption") };
+            menu[o.Name] = item;
+            if (!o.Name.StartsWith("mt_", StringComparison.Ordinal)) dropDown.Add(item);
+            if (o.Number("ShortCut") is > 0 and var code && (code & 0x2000) != 0)
+            {
+                char letter = (char)(code & 0xFF);
+                keys[(char.IsDigit(letter) ? Key.D0 + letter - '0' : Key.A + letter - 'A', KeyModifiers.Shift)] = o.Name;
+                item.InputGesture = new KeyGesture(char.IsDigit(letter) ? Key.D0 + letter - '0' : Key.A + letter - 'A', KeyModifiers.Shift);
+            }
+            foreach (FormObject part in o.Parts) item.Items.Add(Item(part));
+            if (o.Parts.Count == 0) item.Click += (_, _) => Look.Later(() => Do(o.Name));
+            return item;
+        }
+    }
+
+    private void SetScale(int scale)
+    {
+        settingsScale = Math.Clamp(scale, 1, 4);
+        zoom.LayoutTransform = new ScaleTransform(settingsScale, settingsScale);
+        // Menus that drop down are windows of their own, which the transformation does not reach.
+        foreach (MenuItem item in dropDown) item.FontSize = Look.LetterSize * settingsScale;
+        if (settingsScale != settings.Scale) (settings with { Folder = files.Folder, Scale = settingsScale }).Save(settingsFile);
+    }
+
+    protected override void OnKeyDown(KeyEventArgs e)
+    {
+        base.OnKeyDown(e);
+        if (!e.Handled && e.Key == Key.F1)
+        {
+            ShowHelp(HelpNumber());
+            e.Handled = true;
+        }
+        if (e.Handled || Modal is not null || !Playing || battle is not null) return;
+        string? command = keys.GetValueOrDefault((e.Key, e.KeyModifiers));
+        if (e.KeyModifiers == KeyModifiers.Control)         // original 0x45B950
+            command = e.Key switch { Key.A => "mn_Showarmies", Key.C => "mn_Showcities", Key.F => "mn_Showfleets", Key.L => "mn_Showall", Key.Q => "mn_Showcapital", _ => null };
+        if (e.Key == Key.N && e.KeyModifiers is KeyModifiers.Shift or KeyModifiers.Control)
+        {
+            int nation = e.KeyModifiers == KeyModifiers.Control ? Current : m.I16(Record + Nation.ShownNation);
+            if (nation < Addresses.NationCount) ShowNation(nation);
+        }
+        else if (command is not null) Look.Later(() => Do(command));
+        else return;
+        e.Handled = true;
+    }
+
+    private int Current => m.I16(Addresses.CurrentNation);
+    private int Record => Nation.At(Current);
+
+    /// <summary>Carries out what a menu entry or button of the original does, by its name there.</summary>
+    public void Do(string name) => Run(() =>
+    {
+        if (name.Length > 3 && Array.IndexOf(nations, name[3..]) is >= 0 and var nation)
+        {
+            SelectNation(nation);
+            return;
+        }
+        switch (name)
+        {
+            case "mn_Newgame": NewGame(); break;
+            case "mn_Open" or "sb_Open": Open(); break;
+            case "mn_Save" or "sb_Save": Save(savedAs); break;
+            case "mn_SaveAs": Save(null); break;
+            case "mn_Exit": QuitWanted?.Invoke(); break;
+            case "mn_Endturn" or "sb_Endturn": EndTurn(); break;
+            case "mn_News" or "sb_News": ShowNews(); break;
+            case "mn_Showcities" or "sb_areacits": Area.Add(marks.Show(0)); break;
+            case "mn_Showcapital" or "sb_areacap": Area.Add(marks.Show(1)); break;
+            case "mn_Showarmies" or "sb_areaarms": Area.Add(marks.Show(2)); break;
+            case "mn_Showfleets" or "sb_areaflts": Area.Add(marks.Show(3)); break;
+            case "mn_Showall" or "sb_areaalln": Area.Add(marks.ShowAll()); break;
+            case "mn_Lightinfantry" or "sb_areali": Area.Add(marks.Show(4)); break;
+            case "mn_Heavyinfantry" or "sb_areahi": Area.Add(marks.Show(5)); break;
+            case "mn_Archers" or "sb_areaarch": Area.Add(marks.Show(6)); break;
+            case "mn_Lightcavalry" or "sb_arealc": Area.Add(marks.Show(7)); break;
+            case "mn_Heavycavalry" or "sb_areahc": Area.Add(marks.Show(8)); break;
+            case "mn_Allmercs" or "sb_areaallm": Area.Add(marks.Show(9)); break;
+            case "sb_areatog":
+                game.ToggleAreaMap();
+                marks.Clear();
+                Area.Paint();
+                break;
+            case "mn_Helptopics": ShowHelp(); break;
+            case "mn_Cancelselection" or "sb_cancel": ClearSelection(); break;
+            case "mn_Showhints":
+                hints = !hints;
+                m.SetU8(Record + Nation.Hints, (byte)(hints ? 1 : 0));
+                ShowHints();
+                break;
+            default:
+                if (!DoOrder(name)) Tell("This part of the game is not in OpenIC2 yet.");
+                break;
+        }
+    });
+
+    private int running;
+
+    /// <summary>One order at a time: while the rules are at work, or a window waits for an answer, other clicks do nothing.</summary>
+    private void Run(Action order)
+    {
+        if (running > 0) return;
+        running++;
+        byte[] before = m.Image.ToArray();
+        try
+        {
+            order();
+            while (battleOver) ConcludeBattle();
+        }
+        catch (Exception e) when (e is DivideByZeroException or ArgumentOutOfRangeException or IndexOutOfRangeException or InvalidDataException)
+        {
+            Recover(before, e);
+        }
+        finally
+        {
+            running--;
+        }
+    }
+
+    /// <summary>What stopped the last order that could not be finished.</summary>
+    public Exception? Fault { get; private set; }
+
+    /// <summary>
+    /// The original has faults that stop it, such as an army without any strength, see docs/m5.md. Here the game goes back to the time before
+    /// the order. The random numbers start anew, or the same would happen again.
+    /// </summary>
+    private void Recover(byte[] before, Exception fault)
+    {
+        Fault = fault;
+        before.CopyTo(m.Image);
+        m.SetU32(Addresses.RandomSeed, NewSeed() + 1);
+        CloseBattle();
+        UpdateMenus();
+        if (m.U8(Addresses.InBattle) != 0) ResumeBattle();
+        else if (Playing && m.U8(Record + Nation.Human) != 0) TurnStarts();
+        Tell("The game has run into a fault that also stops the original. Everything is as it was before your last order. If you try again, chance will decide differently.");
+    }
+
+    private void UpdateMenus()
+    {
+        foreach (var (name, item) in menu) item.IsEnabled = (Playing && battle is null) || (battle is not null && name is "mn_Save" or "mn_SaveAs") || AlwaysOn.Contains(name) || name.StartsWith("mt_", StringComparison.Ordinal) || name is "mn_Helptopics" or "mn_About" or "mn_Showhints";
+        foreach (FormObject button in tools.Form.Parts) tools.Part<Button>(button.Name).IsVisible = (Playing && battle is null) || button.Name == "sb_Open" || (battle is not null && button.Name == "sb_Save");
+        for (int n = 0; n < Addresses.NationCount && Playing; n++) SetNation(n, m.I16(Nation.At(n) + Nation.Unity) != 0);
+    }
+
+    private void SetNation(int nation, bool alive) =>
+        menu["mn_" + nations[nation]].IsEnabled = tools.Part<Button>("sb_" + nations[nation]).IsEnabled = alive;
+
+    private void ShowHints()
+    {
+        menu["mn_Showhints"].Icon = hints ? new TextBlock { Text = "✓" } : null;
+        foreach (FormView view in (FormView[])[tools, UnitMap.Tools, Area.Tools])
+            foreach (FormObject part in view.Form.Parts) ToolTip.SetServiceEnabled(view.Part<Control>(part.Name), hints);
+    }
+
+    // ---- The three windows
+
+    /// <summary>Puts the windows where the nation's player had them, original 0x45BA8C.</summary>
+    private void OpenWindows()
+    {
+        if (battle is not null) return;
+        Place(areaWindow, Nation.AreaMapPlace, AreaMapView.Fit);
+        Place(mapWindow, Nation.UnitMapPlace, UnitMapView.Fit);
+        Place(infoWindow, Nation.InformationPlace, (w, h) => ((int)w, (int)h / InformationView.LineHeight * InformationView.LineHeight));
+        hints = m.U8(Record + Nation.Hints) != 0;
+        ShowHints();
+        marks.Clear();
+        UnitMap.Restore();
+        Area.Paint();
+        void Place(InnerWindow w, int field, Func<double, double, (int, int)> fit)
+        {
+            double Word(int i) => m.I16(Record + field + i * 2);
+            w.Place = new Point(Math.Clamp(Word(0), 0, Math.Max(0, desk.Bounds.Width - 60)), Math.Clamp(Word(1) - DeskTop, 0, Math.Max(0, desk.Bounds.Height - 60)));
+            double room = desk.Bounds.Height - w.Place.Y - InnerWindow.TitleHeight - 2 * InnerWindow.Frame;
+            (double height, double width) = (Math.Clamp(Word(2), 60, Math.Max(60, room)), Math.Clamp(Word(3), 60, 4000));
+            (w.Inside.Width, w.Inside.Height) = fit(width, height);
+            w.IsVisible = true;
+        }
+    }
+
+    /// <summary>Original 0x45BB1C.</summary>
+    private void StorePlaces()
+    {
+        if (battle is not null) return;
+        Store(areaWindow, Nation.AreaMapPlace);
+        Store(mapWindow, Nation.UnitMapPlace);
+        Store(infoWindow, Nation.InformationPlace);
+        void Store(InnerWindow w, int field)
+        {
+            if (!w.IsVisible) return;
+            double[] words = [w.Place.X, w.Place.Y + DeskTop, w.Inside.Height, w.Inside.Width];
+            for (int i = 0; i < 4; i++) m.SetI16(Record + field + i * 2, (int)words[i]);
+        }
+    }
+
+    private void CloseWindows()
+    {
+        StorePlaces();
+        areaWindow.IsVisible = mapWindow.IsVisible = infoWindow.IsVisible = false;
+        UnitMap.ShowTools(false, false, false);
+        marks.Clear();
+        (selection.X, selection.Y, selection.City, selection.Army, selection.Fleet) = (-1, -1, -1, -1, -1);
+    }
+
+    private void ShowNews() => Information.Show(game.NewsLines, news: true);
+
+    private void ShowLines() => Information.Show(game.InformationLines, news: false);
+
+    private void ShowNation(int nation)
+    {
+        game.ShowNation(nation);
+        ShowLines();
+    }
+
+    /// <summary>Original 0x45B660. The last button stands for all nations.</summary>
+    private void SelectNation(int nation)
+    {
+        game.SelectNation(nation);
+        for (int n = 0; n < nations.Length; n++) menu["mn_" + nations[n]].Icon = n == nation ? new TextBlock { Text = "•" } : null;
+        if (nation < Addresses.NationCount) ShowNation(nation);
+    }
+
+    /// <summary>A click on the unit map, original 0x446420 with what the information window shows.</summary>
+    private void ClickOnMap(int x, int y, bool right)
+    {
+        if (x >= Addresses.MapWidth || y >= Addresses.MapHeight) return;
+        short code = m.I16(Addresses.Map + x * Addresses.MapColumnBytes + y * 2);
+        if (code is >= MapCode.FirstCity and <= MapCode.LastFleet)
+        {
+            if (MapCode.IsCity(code))
+            {
+                if (right) game.ShowMercenaries(x, y);
+                else game.ShowCity(x, y);
+            }
+            else if (code <= MapCode.LastArmy)
+            {
+                if (right) game.ShowArmyUnits(x, y);
+                else game.ShowArmy(x, y);
+            }
+            else if (right) game.ShowFleetUnits(x, y);
+            else game.ShowFleet(x, y);
+            ShowLines();
+        }
+        short news = m.I16(Addresses.LastNews);
+        string last = game.NewsLines is [.., var line] ? line : "";
+        game.ClickOnMap(selection, x, y, right);
+        AfterOrder();
+        if (battle is not null) return;
+        if (m.I16(Addresses.LastNews) != news || (game.NewsLines is [.., var now] ? now : "") != last) ShowNews();
+    }
+
+    /// <summary>Shows what an order has changed: the selected unit's details, its buttons and the map.</summary>
+    private void AfterOrder()
+    {
+        if (!Playing || battle is not null) return;
+        ShowTools();
+        UnitMap.Paint();
+    }
+
+    private void ShowTools()
+    {
+        bool Own(int address) => m.I16(address) == Current;
+        bool army = selection.Army >= 0 && Own(Army.At(selection.Army) + Army.Owner), fleet = selection.Fleet >= 0 && Own(Fleet.At(selection.Fleet) + Fleet.Owner);
+        bool city = selection.City >= 0 && Own(City.At(selection.City) + City.Owner);
+        UnitMap.ShowTools(army && !fleet, fleet, city, fleet && m.I16(Fleet.At(selection.Fleet) + Fleet.Army) >= 0);
+    }
+
+    private void ClearSelection()
+    {
+        m.SetI16(Addresses.SelectedArmy, -1);
+        m.SetI16(Addresses.SelectedFleet, -1);
+        (selection.X, selection.Y, selection.City, selection.Army, selection.Fleet) = (-1, -1, -1, -1, -1);
+        AfterOrder();
+    }
+
+    // ---- Games and turns
+
+    /// <summary>Original 0x45A9E0.</summary>
+    private void NewGame()
+    {
+        if (Playing && !Confirm("Are you sure you want to start a new game ?")) return;
+        if (Playing) CloseWindows();
+        CloseBattle();
+        GameFiles.LoadData(m, new MemoryStream(files.Data));
+        m.SetU32(Addresses.RandomSeed, NewSeed());
+        game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
+        savedAs = null;
+        PickLeaders();
+        UpdateMenus();
+        if (!Playing) return;
+        if (m.U8(Record + Nation.Human) == 0) game.Play();
+        else game.StartHumanTurn();
+    }
+
+    /// <summary>Original 0x4571A8. The computer leads every nation without a tick.</summary>
+    private void PickLeaders()
+    {
+        var view = new FormView(files.Resources.Form("TPickLeaders"));
+        (CheckBox Human, TextBox Name)[] rows = [.. nations.Take(Addresses.NationCount).Select(n => n.ToLowerInvariant()).Select(n => (view.Part<CheckBox>("cbx_" + n), view.Part<TextBox>("ed_" + n)))];
+        for (int i = 0; i < rows.Length; i++)
+        {
+            var (human, name) = rows[i];
+            int n = Nation.At(i);
+            bool alive = m.I16(n + Nation.Unity) != 0;
+            string leader = alive ? game.LeaderOf(i) : "";
+            (human.IsEnabled, human.IsChecked, name.Text) = (alive, m.U8(n + Nation.Human) != 0, leader);
+            name.IsEnabled = human.IsChecked == true;
+            human.IsCheckedChanged += (_, _) =>
+            {
+                name.IsEnabled = human.IsChecked == true;
+                if (!name.IsEnabled) name.Text = leader;
+                else
+                {
+                    name.Focus();
+                    name.SelectAll();
+                }
+            };
+        }
+        ShowModal(view, close =>
+        {
+            view.On("btn_ok", () =>
+            {
+                game.SetLeaders([.. rows.Select(r => r.Human.IsChecked == true ? r.Name.Text ?? "" : null)]);
+                close();
+            });
+            view.On("btn_cancel", close);
+        });
+    }
+
+    private static readonly FilePickerFileType[] SaveTypes = [new("Saved games") { Patterns = ["*.sav", "*.SAV"] }, new("All files") { Patterns = ["*"] }];
+
+    private void Open()
+    {
+        if (TopLevel.GetTopLevel(this) is not { } top) return;
+        var chosen = WaitFor(top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = "Open", FileTypeFilter = SaveTypes }));
+        if (chosen is [var file] && file.TryGetLocalPath() is { } path) OpenSave(path);
+    }
+
+    /// <summary>Opens a saved game, original 0x45AAD4. A damaged file changes nothing.</summary>
+    public void LoadGame(string path) => Run(() => OpenSave(path));
+
+    private void OpenSave(string path)
+    {
+        byte[] content;
+        try
+        {
+            content = File.ReadAllBytes(path);
+            GameFiles.LoadGame(new GameMemory(), new MemoryStream(content));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentOutOfRangeException)
+        {
+            Tell($"This saved game cannot be opened. {e.Message}");
+            return;
+        }
+        if (Playing) CloseWindows();
+        CloseBattle();
+        GameFiles.LoadGame(m, new MemoryStream(content));
+        savedAs = path;
+        m.SetU8(Addresses.GameSaved, 1);
+        UpdateMenus();
+        TitleChanged?.Invoke(game.TurnTitle);
+        if (m.U8(Addresses.InBattle) != 0) ResumeBattle();
+        else if (Playing) game.OpenHumanTurn();
+        else Tell("The computer leads all nations in this game. Choose New player from the Game menu to join it.");
+    }
+
+    private void Save(string? path)
+    {
+        if (!Playing) return;
+        if (path is null && TopLevel.GetTopLevel(this) is { } top)
+            path = WaitFor(top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions { Title = "Save As", DefaultExtension = "sav", FileTypeChoices = SaveTypes }))?.TryGetLocalPath();
+        if (path is not null) SaveGame(path);
+    }
+
+    /// <summary>Saves the game in the original's format. The file is complete before it replaces an older one.</summary>
+    public void SaveGame(string path)
+    {
+        StorePlaces();
+        try
+        {
+            string fresh = path + ".new";
+            using (FileStream file = File.Create(fresh)) GameFiles.SaveGame(m, file, new WindowPlacement(0, 0, (short)Math.Min(short.MaxValue, Bounds.Height), (short)Math.Min(short.MaxValue, Bounds.Width)));
+            File.Move(fresh, path, overwrite: true);
+            savedAs = path;
+            m.SetU8(Addresses.GameSaved, 1);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            Tell($"The game could not be saved. {e.Message}");
+        }
+    }
+
+    /// <summary>Original 0x45B0A8.</summary>
+    private void EndTurn()
+    {
+        if (game.EndTurnWarnings() is { Count: > 0 } warnings && !AskToEndTurn(warnings)) return;
+        CloseWindows();
+        game.EndTurn();
+    }
+
+    private bool AskToEndTurn(IReadOnlyList<string> warnings)
+    {
+        bool end = false;
+        var view = new FormView(files.Resources.Form("TToEndTurn"));
+        for (int i = 0; i < warnings.Count; i++) view.Children.Add(Look.At(new TextBlock { Text = warnings[i] }, 30, 30 + i * 35));
+        ShowModal(view, close =>
+        {
+            view.On("btn_ok", () =>
+            {
+                end = true;
+                close();
+            });
+            view.On("Button1", close);
+        });
+        return end;
+    }
+
+    public bool MayQuit() => !Playing || Confirm("Are you sure you want to quit ?");
+
+    // ---- Waiting
+
+    /// <summary>Shows a window that must be answered first, and returns when it has been closed.</summary>
+    private void ShowModal(Control inside, Action<Action> prepare, string? caption = null)
+    {
+        var frame = new DispatcherFrame();
+        var window = new InnerWindow(caption ?? (inside as FormView)?.Form.Text("Caption") ?? "OpenIC2", inside);
+        var cover = new Canvas { Background = Brushes.Transparent, Children = { window } };
+        double left = inside is FormView form ? form.Form.Number("Left") - 190 : Math.Max(0, (modals.Bounds.Width - inside.Width) / 2);
+        Look.At(window, Math.Max(10, left), inside is FormView ? 70 : Math.Max(60, modals.Bounds.Height / 3));
+        prepare(() => frame.Continue = false);
+        modals.Children.Add(cover);
+        cover.KeyDown += (_, e) => e.Handled |= e.Key == Key.Escape;
+        // Return presses OK, unless the player is typing.
+        Look.Later(() =>
+        {
+            if (window.IsAttachedToVisualTree() && TopLevel.GetTopLevel(this)?.FocusManager?.GetFocusedElement() is not TextBox)
+                window.GetVisualDescendants().OfType<Button>().FirstOrDefault(b => b.Content is "OK" or "Yes" or "Make more moves")?.Focus();
+        });
+        try
+        {
+            Dispatcher.UIThread.PushFrame(frame);
+        }
+        finally
+        {
+            modals.Children.Remove(cover);
+            Focus();
+        }
+    }
+
+    private static T WaitFor<T>(Task<T> task)
+    {
+        var frame = new DispatcherFrame();
+        task.ContinueWith(_ => Dispatcher.UIThread.Post(() => frame.Continue = false), TaskScheduler.Default);
+        Dispatcher.UIThread.PushFrame(frame);
+        return task.GetAwaiter().GetResult();
+    }
+
+    private bool Message(string text, bool question)
+    {
+        bool yes = false;
+        var view = new Canvas { Width = 400, Height = 120, Background = Look.Face };
+        view.Children.Add(Look.At(new TextBlock { Text = text, Width = 360, TextWrapping = TextWrapping.Wrap }, 20, 16));
+        ShowModal(view, close =>
+        {
+            void Add(string caption, double left, bool answer)
+            {
+                var button = new Button { Content = caption, Width = 80, Height = 25, IsDefault = answer || !question, IsCancel = !answer };
+                button.Click += (_, _) =>
+                {
+                    yes = answer;
+                    close();
+                };
+                view.Children.Add(Look.At(button, left, 82));
+            }
+            if (question)
+            {
+                Add("Yes", 100, true);
+                Add("No", 220, false);
+            }
+            else Add("OK", 160, false);
+        }, "Imperial Conquest 2");
+        return yes;
+    }
+
+    public void Notice(string text) => Run(() => Tell(text));
+
+    private void Tell(string text) => Message(text, question: false);
+
+    // ---- What the rules ask for
+
+    public bool Confirm(string question) => Message(question, question: true);
+    public void Refuse(string message) => Tell(message);
+    public void PlaySound(int number)
+    {
+        if (!Hurry) Sounds.Play(files.Sound(number));
+    }
+    public void NationEnabled(int nation) => SetNation(nation, true);
+    public void NationDisabled(int nation) => SetNation(nation, false);
+
+    public void RefreshWindows()
+    {
+        if (!mapWindow.IsVisible || !Playing) return;
+        UnitMap.Paint();
+        ShowNation(Current);
+    }
+
+    /// <summary>A turn begins. For a human player the windows open, original 0x45AC5C; for the computer only the title tells.</summary>
+    public void TurnStarts()
+    {
+        TitleChanged?.Invoke(game.TurnTitle);
+        if (m.U8(Record + Nation.Human) == 0) return;
+        UpdateMenus();
+        (selection.X, selection.Y, selection.City, selection.Army, selection.Fleet) = (-1, -1, -1, -1, -1);
+        OpenWindows();
+        SelectNation(Current);
+        ShowNews();
+    }
+
+    public void Pause(int tenths)
+    {
+        ShowBattle();
+        if (tenths <= 0 || Hurry) return;
+        var frame = new DispatcherFrame();
+        DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(tenths * 100));
+        Dispatcher.UIThread.PushFrame(frame);
+    }
+
+    public void HumanLeaderFalls(int nation)
+    {
+        TellOfFall(nation);
+        game.LeaveToComputer();
+        if (Playing) return;
+        CloseWindows();
+        UpdateMenus();
+    }
+}

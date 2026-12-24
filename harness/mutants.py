@@ -1,4 +1,4 @@
-"""Checks that harness/m1.py, m2.py, m3.py, m3_dialogs.py, m4.py and m5.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Checks that harness/m1.py, m2.py, m3.py, m3_dialogs.py, m4.py, m5.py and m6.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
 
   python3 harness/mutants.py --saves DIR ...
 
@@ -283,6 +283,37 @@ COMPUTER = [
     ("state: small fleets", "Computer/Statecraft.cs", "FleetPlace(g)) >= 34", "FleetPlace(g)) >= 24"),
 ]
 
+WINDOWS = [
+    ("lines: padded number", "Windows/Information.cs", ".PadRight(10)", ".PadRight(9)"),
+    ("lines: line forgotten", "Windows/Information.cs", "        SetLine(9, Text(\" \"));\n", ""),
+    ("lines: relations", "Windows/Information.cs", "relation > 0 ? StringAt", "relation >= 0 ? StringAt"),
+    ("lines: works in progress", "Windows/Information.cs", "Number(fort > 100 ? fort % 100 : fort)", "Number(fort)"),
+    ("lines: a city's recruits", "Windows/Information.cs", "recruits > 0 ? [", "recruits > 1000 ? ["),
+    ("lines: moderate tribute", "Windows/Information.cs", "< 31 => Text", "< 32 => Text"),
+    ("lines: morale", "Windows/Information.cs", "Army.Morale) - 51) / 4", "Army.Morale) - 50) / 4"),
+    ("lines: pay of mercenaries", "Windows/Information.cs", "pay * m.I16(unit + Unit.Quality) / 5", "pay / 5 * m.I16(unit + Unit.Quality)"),
+    ("lines: army aboard", "Windows/Information.cs", "line > 9; line--", "line > 10; line--"),
+    ("lines: rough sea", "Windows/Information.cs", 'Fleet.Cell) == 0 ? "calm"', 'Fleet.Cell) >= 0 ? "calm"'),
+    ("lines: mercenaries elsewhere", "Windows/Information.cs", " || m.I16(unit + 2) != y", ""),
+    ("lines: own units only", "Windows/Information.cs", "        if (m.I16(Army.At(a) + Army.Owner) != m.I16(CurrentNation)) return;\n", ""),
+    ("maps: size of a city", "Windows/Maps.cs", "(code - MapCode.FirstCity) / 16, ", "(code - MapCode.FirstCity) / 20, "),
+    ("maps: fleet's picture", "Windows/Maps.cs", "TileSet.Fleets, (code - MapCode.FirstFleet) / 16", "TileSet.Fleets, (code - MapCode.FirstFleet) % 16"),
+    ("maps: right edge", "Windows/Maps.cs", "MapWidth - 1 - Whole(width - 15))));", "MapWidth - Whole(width - 15))));"),
+    ("maps: centre", "Windows/Maps.cs", "(short)(height / 64) - 30", "(short)(height / 64)"),
+    ("maps: dead nations' capitals", "Windows/Maps.cs", "Nation.Unity) > 0 && IsShown(n)", "Nation.Unity) >= 0 && IsShown(n)"),
+    ("maps: fleets being built", "Windows/Maps.cs", "m.I16(Fleet.At(f) + Fleet.Countdown) == -1 && ", ""),
+    ("maps: order of all marks", "Windows/Maps.cs", ".. Show(3), .. Show(2)]", ".. Show(2), .. Show(3)]"),
+    ("maps: nation of old marks", "Windows/Maps.cs", "            if (kind < 5) game.ShownNation = subject;\n", ""),
+    ("maps: fifty marks", "Windows/Maps.cs", "Remembered = 50", "Remembered = 49"),
+    ("maps: a city found", "Windows/Maps.cs", "if (kind == 10) white = true;", ""),
+    ("leaders: unity", "Windows/Leaders.cs", "human ? 500 : 450", "human ? 450 : 500"),
+    ("leaders: long names", "Windows/Leaders.cs", "LongestLeaderName = 25", "LongestLeaderName = 24"),
+    ("reports: tribute", "Windows/Reports.cs", "Nation.TaxBase) >> 2", "Nation.TaxBase) >> 2 << 1"),
+    ("reports: limit of debts", "Windows/Reports.cs", "<= 10000 => limit % 500", "<= 10000 => limit % 1000"),
+    ("reports: reason", "Windows/Reports.cs", "Nation.Unity) < 400 ?", "Nation.Unity) <= 400 ?"),
+    ("reports: years", "Windows/Reports.cs", "year < 269 ?", "year < 270 ?"),
+]
+
 
 def run(mutant, saves):
     name, file, old, new = mutant
@@ -301,8 +332,8 @@ def run(mutant, saves):
         if build.returncode:
             return name, "DOES NOT BUILD"
         shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
-        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m4.py" if mutant in BATTLES else "m5.py" if mutant in COMPUTER else "m3_dialogs.py"
-        options = ["--fail-fast", "--games", "400"] if mutant in BATTLES else ["--fail-fast", "--games", "360"] if mutant in COMPUTER else ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
+        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m4.py" if mutant in BATTLES else "m5.py" if mutant in COMPUTER else "m6.py" if mutant in WINDOWS else "m3_dialogs.py"
+        options = ["--fail-fast", "--games", "400"] if mutant in BATTLES else ["--fail-fast", "--games", "360"] if mutant in COMPUTER else ["--games", "100"] if mutant in WINDOWS else ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
             "--fail-fast", "--limit", "20", "--turns", "2", "--stress", "400"]
         check = subprocess.run([sys.executable, str(ROOT / "harness" / script), "--jobs", "1",
                                 *options, "--probe", str(work / "probe/OpenIC2.Probe.dll"), "--saves", *saves],
@@ -316,12 +347,12 @@ def run(mutant, saves):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--saves", nargs="+", required=True)
-    parser.add_argument("--milestone", type=int, choices=(1, 2, 3, 4, 5), help="only the mistakes in one milestone's rules")
+    parser.add_argument("--milestone", type=int, choices=(1, 2, 3, 4, 5, 6), help="only the mistakes in one milestone's rules")
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
     parser.add_argument("--part", default="1/1", help="run a share of them, such as 2/3")
     a = parser.parse_args()
     part, parts = map(int, a.part.split("/"))
-    chosen = [m for m in ([M1, M2, M3 + DIALOGS, BATTLES, COMPUTER][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS + BATTLES + COMPUTER) if a.only in m[0]]
+    chosen = [m for m in ([M1, M2, M3 + DIALOGS, BATTLES, COMPUTER, WINDOWS][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS + BATTLES + COMPUTER + WINDOWS) if a.only in m[0]]
     with ThreadPoolExecutor(4) as pool:
         results = list(pool.map(lambda m: run(m, a.saves), chosen[part - 1::parts]))
     for name, outcome in results:

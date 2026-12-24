@@ -59,6 +59,12 @@ public sealed partial class Game
 
         private static int Distance((short X, short Y) a, (short X, short Y) b) => Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y));
 
+        /// <summary>What a square of the battle map holds: <see cref="Empty"/>, or a unit's sign.</summary>
+        public int SquareContent(int x, int y) => m.I16(SquareAt(x, y));
+
+        /// <summary>The squares of two units that are fighting at the moment, for the map to mark, original 0x4376E4.</summary>
+        public IReadOnlyList<(short X, short Y)> Fighting { get; private set; } = [];
+
         // The sides.
 
         private int NationOf(int side) => m.I16(Army.At(m.I16(BattleWords + side * 2)) + Army.Owner);
@@ -228,7 +234,7 @@ public sealed partial class Game
         }
 
         /// <summary>Original 0x438808, and original 0x437A60 with the same effect.</summary>
-        private void ClearSelection()
+        public void ClearSelection()
         {
             m.SetI16(BattleCursor, -1);
             m.SetI16(BattleSelected, -1);
@@ -490,7 +496,9 @@ public sealed partial class Game
             TestMorale(target);
             Info(10, Alive(target) ? $"TROOP LOSSES  {Money(losses)}" : "Unit destroyed !");
             m.SetI16(LastInfoLine, 10);
+            Fighting = [Place(u), Place(target)];
             if (ComputerMoves) Events.Pause(m.I16(Nation.At(m.I16(BattleNation)) + Nation.ShotPause));
+            Fighting = [];
             if (Alive(target)) Draw(target);
         }
 
@@ -532,7 +540,9 @@ public sealed partial class Game
                 TestMorale(target);
                 Info(12, "Defender  " + (Get(target, BattleUnit.Troops) == 0 ? "routed" : Money(targetLosses)));
                 m.SetI16(LastInfoLine, 12);
+                Fighting = [Place(u), Place(target)];
                 Events.Pause(m.I16(Nation.At(m.I16(BattleNation)) + Nation.AttackPause));
+                Fighting = [];
                 if (Alive(u)) Draw(u);
                 if (Alive(target)) Draw(target);
             }

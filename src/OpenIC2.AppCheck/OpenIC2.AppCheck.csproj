@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><PackageReference Include="Avalonia.Headless" Version="12.2.2" /></ItemGroup>
+  <ItemGroup><ProjectReference Include="../OpenIC2.App/OpenIC2.App.csproj" /></ItemGroup>
+</Project>

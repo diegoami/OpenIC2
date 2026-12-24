@@ -60,6 +60,8 @@ public static class Addresses
     public const int WindowLeft = 0x4A0338, WindowTop = 0x4A033A, WindowHeight = 0x4A033C, WindowWidth = 0x4A033E;
 
     public const int FleetsMove = 0x4A0340;          // the computer moves its fleets, not its armies
+    public const int TerrainNames = 0x4792E4;        // 14 bytes each
+    public const int RelationNames = 0x4794C8;       // 6 bytes each
     public const int Junctions = 0x4790A8;           // 59 places on the computer's roads and sea lanes
     public const int Roads = 0x479194;               // 4 regions of 7 roads of 8 junctions, -1 for none
     public const int Islands = 0x4794E8;             // 8 rectangles: left, right, top, bottom, all exclusive
