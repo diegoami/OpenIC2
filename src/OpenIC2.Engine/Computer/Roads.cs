@@ -314,7 +314,7 @@ public sealed partial class Game
                 Add32(treasury, -100);
             }
             short condition = m.I16(fleet + Fleet.Condition);
-            if (condition < 95)
+            if (condition < 95 && !(Fixed(Fixes.Spending) && (100 - condition) * m.I16(fleet + Fleet.Ships) / 5 > m.I32(treasury)))
             {
                 Add32(treasury, -((100 - condition) * m.I16(fleet + Fleet.Ships) / 5));
                 m.SetI16(fleet + Fleet.Condition, 100);

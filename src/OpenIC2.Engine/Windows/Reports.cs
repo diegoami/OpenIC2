@@ -55,7 +55,7 @@ public sealed partial class Game
             : "Your army have deposed you because they have not been paid.";
         return
         [
-            $"The game is over for {TextAt(n + Nation.Leader)} the leader of {name}.", why,
+            $"The game is over for {TextAt(n + Nation.Leader)} the leader of {name}.", Spelled(why),
             $"Your {(year < 269 ? $"{270 - year} years " : " short time ")}in power in {name} produced these changes.",
             $"{name} in 270 BC.", "Population" + Padded(m.I32(n + 0x434)), $"Cities   {m.I16(n + 0x448)}", $"Treasury {Padded(m.I32(n + 0x43C))} talents",
             $"{name} in {year} BC.", "Population" + Padded(m.I32(n + Nation.Wealth)).PadRight(13), $"Cities   {m.I16(n + Nation.Cities)}",

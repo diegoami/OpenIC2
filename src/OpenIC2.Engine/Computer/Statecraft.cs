@@ -35,7 +35,7 @@ public sealed partial class Game
         // The original only sets this below. If every other nation is ruled out it uses what its stack holds: the 49th letter of
         // the title it has just made. A title of 48 letters ends there, with a zero. For shorter ones that place holds rests of
         // earlier calls, most often not zero.
-        bool busy = TurnTitle.Length != 48;
+        bool busy = TurnTitle.Length != 48 && !Fixed(Fixes.Leftovers);
         for (int n = 0; n < NationCount; n++)
         {
             if (n == self || !Lives(n) || m.I16(Nation.At(n) + Nation.Relations + self * 2) is >= Relation.War or < 0) continue;

@@ -1,0 +1,178 @@
+using OpenIC2.Engine;
+using Xunit;
+
+namespace OpenIC2.Tests;
+
+/// <summary>Each fix, off as in the original and on, in an invented world.</summary>
+public class FixesTests
+{
+    private readonly GameMemory m = new();
+    private readonly Game game;
+
+    public FixesTests()
+    {
+        game = new Game(m, new NoGameEvents());
+        for (int t = 0; t < 5; t++)
+        {
+            m.SetI16(UnitType.At(t) + UnitType.StandardSize, 1000);
+            m.SetI16(UnitType.At(t) + UnitType.Moves, 3);
+            m.SetI16(UnitType.At(t) + UnitType.Range, 20);
+            m.SetI16(UnitType.At(t) + UnitType.Shots, 1);
+            m.SetI16(UnitType.At(t) + UnitType.Exposure, 100);
+            m.SetI16(UnitType.At(t) + UnitType.FieldStrength, 10);
+            for (int other = 0; other < 5; other++) m.SetI16(Addresses.Matchups + t * 10 + other * 2, 10);
+            for (int group = 0; group < 4; group++) m.SetI16(Addresses.Formations + t * 8 + group * 2, ((int[])[0, 1, 3, 4])[(group + t) % 4]);        // archers go with type 1
+        }
+        for (int n = 0; n < Addresses.NationCount; n++)
+        {
+            m.SetU8(Nation.At(n), (byte)('A' + n));
+            m.SetI16(Nation.At(n) + Nation.Unity, 700);
+            m.SetI32(Nation.At(n) + Nation.Wealth, 1_000_000);
+            m.SetI16(Nation.At(n) + Nation.Capital, n);
+            m.SetI16(Nation.At(n) + Nation.TaxBase, 400);
+        }
+        for (int c = 0; c < City.Count; c++)
+        {
+            m.SetI16(City.At(c) + City.Owner, c % 16);
+            m.SetI16(City.At(c) + City.MaxPopulation, 50);
+            m.SetI16(City.At(c) + City.Population, 50);
+            m.SetI16(City.At(c) + City.Loyalty, 90);
+            m.SetI16(City.At(c) + City.Allegiance, c % 16);
+        }
+        m.SetI16(Addresses.LastNews, -1);
+    }
+
+    private short Relation(int a, int b) => m.I16(Nation.At(a) + Nation.Relations + b * 2);
+
+    private void Relate(int a, int b, short relation)
+    {
+        m.SetI16(Nation.At(a) + Nation.Relations + b * 2, relation);
+        m.SetI16(Nation.At(b) + Nation.Relations + a * 2, relation);
+    }
+
+    private void Unit(int army, int u, int type = 0, short troops = 1000)
+    {
+        m.SetI16(Army.UnitAt(army, u) + Engine.Unit.Type, type);
+        m.SetI16(Army.UnitAt(army, u) + Engine.Unit.Troops, troops);
+        m.SetI16(Army.UnitAt(army, u) + Engine.Unit.Quality, 6);
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, 3)]
+    [InlineData(Fixes.Settlement, -18)]
+    public void PlayersWhoSettleEndTheirWar(Fixes fixes, short after)
+    {
+        game.Fixes = fixes;
+        m.SetI16(Addresses.ArmyCount, 2);
+        for (int side = 0; side < 2; side++)
+        {
+            m.SetU8(Nation.At(side) + Nation.Human, 1);
+            m.SetI16(Army.At(side) + Army.Owner, side);
+            m.SetI16(Army.At(side) + Army.Morale, 80);
+            Unit(side, 0);
+        }
+        m.SetI16(Addresses.BattleWords + 2, 1);
+        m.SetI16(BattleUnit.At(0) + BattleUnit.Troops, 900);        // A has won
+        Relate(0, 1, 3);
+        Relate(1, 2, 2);                                          // B's ally
+        Game.BattleOverDialog result = game.EndBattle();
+        result.Accept();
+        var terms = Assert.IsType<Game.SettlementDialog>(result.Next);
+        int sum = m.I16(Addresses.TermsSum);
+        Assert.True(sum > 0);
+        terms.Accept();
+        Assert.Equal(after, Relation(0, 1));
+        Assert.Equal(fixes == Fixes.None ? 2 : -10, Relation(1, 2));
+        Assert.Equal((sum, -sum), (m.I32(Nation.At(0) + Nation.Treasury), m.I32(Nation.At(1) + Nation.Treasury)));
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, -20, false)]
+    [InlineData(Fixes.Resentment, -20, true)]
+    public void ResentmentFadesEverywhere(Fixes fixes, short before, bool fades)
+    {
+        game.Fixes = fixes;
+        Relate(10, 12, before);
+        Relate(0, 1, before);
+        game.EndSeason();
+        Assert.Equal(fades, Relation(10, 12) > before);
+        Assert.Equal(Relation(10, 12), Relation(12, 10));
+        Assert.InRange(Relation(0, 1), before + (fades ? 1 : 2), before + (fades ? 3 : 6));
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, 2000)]
+    [InlineData(Fixes.Recruits, 300)]
+    public void ANewRecruitIsTheOneThatGoes(Fixes fixes, short left)
+    {
+        game.Fixes = fixes;
+        int first = Nation.RecruitAt(0, 0);
+        m.SetI16(first + Recruit.Troops, 300);
+        m.SetI16(first + Recruit.City, 0);
+        m.SetI16(City.At(0) + City.Fort, 90);
+        m.SetI32(Nation.At(0) + Nation.Treasury, 10000);
+        m.SetI16(UnitType.At(1) + UnitType.StandardSize, 10000);
+        Game.RecruitsDialog dialog = game.Recruiting();
+        dialog.ChooseType(1);
+        dialog.RecruitUnit();
+        dialog.Disband(new HashSet<int> { 1 });
+        Assert.Equal(left, m.I16(first + Recruit.Troops));
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, 0)]
+    [InlineData(Fixes.FleetWarning, 1)]
+    public void ADamagedFleetIsReasonEnough(Fixes fixes, int warnings)
+    {
+        game.Fixes = fixes;
+        m.SetU8(Nation.At(0) + Nation.Human, 1);
+        m.SetI16(Addresses.FleetCount, 1);
+        int fleet = Fleet.At(0);
+        foreach (var (field, value) in ((int, int)[])[(Fleet.X, 50), (Fleet.Y, 50), (Fleet.Countdown, -1), (Fleet.Ships, 50), (Fleet.Supplies, 100), (Fleet.Condition, 50), (Fleet.Army, -1), (Fleet.Moves, 25)])
+            m.SetI16(fleet + field, value);
+        m.SetI16(City.At(0) + City.X, 51);
+        m.SetI16(City.At(0) + City.Y, 50);
+        m.SetI16(Addresses.Map + 51 * Addresses.MapColumnBytes + 100, MapCode.FirstCity);
+        Assert.Equal(warnings, game.EndTurnWarnings().Count);
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, false)]
+    [InlineData(Fixes.Placement, true)]
+    public void EveryUnitGetsItsOwnSquare(Fixes fixes, bool apart)
+    {
+        game.Fixes = fixes;
+        m.SetI16(Addresses.ArmyCount, 2);
+        m.SetI16(Army.At(1) + Army.Owner, 1);
+        m.SetU8(Nation.At(0) + Nation.Human, 1);
+        m.SetI16(Addresses.BattleWords + 2, 1);
+        Unit(0, 0);
+        for (int formation = 0; formation < 20; formation++)
+        {
+            m.SetU8(Addresses.InBattle, 0);
+            m.SetU8(Addresses.BattleFlag, 0);
+            m.SetU32(Addresses.RandomSeed, (uint)formation * 77777);
+            for (int u = 0; u < 20; u++) Unit(1, u, u < 15 ? 0 : u % 5);
+            game.BattleMap().Start();
+            var places = Enumerable.Range(20, 20).Select(u => (X: m.I16(BattleUnit.At(u) + BattleUnit.X), Y: m.I16(BattleUnit.At(u) + BattleUnit.Y))).ToArray();
+            if (apart)
+            {
+                Assert.Equal(20, places.Distinct().Count());
+                Assert.All(places, p => Assert.True(p.Y is >= 9 and <= 11 && p.X is >= 0 and < 14));
+            }
+            else if (places.Distinct().Count() < 20) return;
+        }
+        Assert.True(apart);
+    }
+
+    [Fact]
+    public void SpellingIsCorrectedOnRequest()
+    {
+        m.SetI16(Nation.At(2) + Nation.Unity, 0);
+        game.ShowNation(0);
+        Assert.Contains("conquerred", game.InformationLines[13]);
+        game.Fixes = Fixes.Spelling;
+        game.ShowNation(0);
+        Assert.Contains("conquered by", game.InformationLines[13]);
+    }
+}

@@ -21,7 +21,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     private const int DeskTop = 70, ButtonsHeight = 29;
     private static readonly string[] AlwaysOn = ["mn_Newgame", "mn_Open", "mn_Exit", "mt_Help"];
     private readonly OriginalFiles files;
-    private readonly Settings settings;
+    private Settings settings;
     private readonly string settingsFile;
     private readonly GameMemory m = new();
     private readonly Game game;
@@ -85,6 +85,8 @@ public sealed partial class MainView : UserControl, IGameEvents
             (UnitMap.Width, UnitMap.Height) = UnitMapView.Fit(UnitMap.Width, UnitMap.Height);
             UnitMap.Paint();
         };
+        mapWindow.Resizing += UnitMap.Paint;
+        infoWindow.Resizing += () => Information.Show(Information.Lines, Information.ShowsNews);
         infoWindow.Resized += () => Information.Show(Information.Lines, Information.ShowsNews);
         desk.Children.AddRange([mapWindow, areaWindow, infoWindow]);
 
@@ -95,6 +97,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, desk } }, modals, helpLayer } };
         Content = zoom;
         SetScale(settings.Scale);
+        SetFixes(settings.Fixes);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
         m.SetU32(Addresses.RandomSeed, NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
@@ -137,7 +140,18 @@ public sealed partial class MainView : UserControl, IGameEvents
             item.Click += (_, _) => SetScale(s);
             size.Items.Add(item);
         }
-        bar.Items.Insert(bar.Items.Count - 1, size);         // not in the original
+        bar.Items.Insert(bar.Items.Count - 1, size);         // these two are not in the original
+        var fixes = new MenuItem { Header = "Fixes" };
+        foreach (var (fix, text) in FixTexts)
+        {
+            var item = new MenuItem { Header = text };
+            item.Click += (_, _) => SetFixes(fix is Fixes.All or Fixes.None ? fix : settings.Fixes ^ fix);
+            fixItems.Add((fix, item));
+            dropDown.Add(item);
+            if (fix == Fixes.All) fixes.Items.Add(new Separator());
+            fixes.Items.Add(item);
+        }
+        bar.Items.Insert(bar.Items.Count - 1, fixes);
         return bar;
 
         object Item(FormObject o)
@@ -158,13 +172,36 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
     }
 
+    private static readonly (Fixes Fix, string Text)[] FixTexts =
+    [
+        (Fixes.Settlement, "Players who settle after a battle end their war"), (Fixes.Resentment, "Resentment fades between all nations"),
+        (Fixes.Recruits, "New recruits can be mobilised at once without mix-ups"), (Fixes.FleetWarning, "End turn always warns of damaged fleets"),
+        (Fixes.Shots, "Computer: no shooting without shots"), (Fixes.Spending, "Computer: no mercenaries or repairs it cannot pay"),
+        (Fixes.Placement, "Computer: one unit on a square"), (Fixes.Hunger, "Armies short of supplies are recognised"),
+        (Fixes.Leftovers, "Computer: no decisions by leftover memory"), (Fixes.Spelling, "Spelling"), (Fixes.All, "All fixes"), (Fixes.None, "None, as in 1996"),
+    ];
+    private readonly List<(Fixes Fix, MenuItem Item)> fixItems = [];
+
+    /// <summary>Corrects faults of the original from now on, see docs/m7.md.</summary>
+    public void SetFixes(Fixes fixes)
+    {
+        game.Fixes = fixes;
+        foreach (var (fix, item) in fixItems)
+            item.Icon = (fix == Fixes.None ? fixes == fix : (fixes & fix) == fix) ? new TextBlock { Text = "✓" } : null;
+        if (fixes == settings.Fixes) return;
+        settings = settings with { Folder = files.Folder, Fixes = fixes };
+        settings.Save(settingsFile);
+    }
+
     private void SetScale(int scale)
     {
         settingsScale = Math.Clamp(scale, 1, 4);
         zoom.LayoutTransform = new ScaleTransform(settingsScale, settingsScale);
         // Menus that drop down are windows of their own, which the transformation does not reach.
         foreach (MenuItem item in dropDown) item.FontSize = Look.LetterSize * settingsScale;
-        if (settingsScale != settings.Scale) (settings with { Folder = files.Folder, Scale = settingsScale }).Save(settingsFile);
+        if (settingsScale == settings.Scale) return;
+        settings = settings with { Folder = files.Folder, Scale = settingsScale };
+        settings.Save(settingsFile);
     }
 
     protected override void OnKeyDown(KeyEventArgs e)

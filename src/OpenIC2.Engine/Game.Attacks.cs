@@ -291,17 +291,27 @@ public sealed partial class Game
             if (owner == winner) winnerArmies += FieldStrength(a);
             if (owner == loser) loserArmies += FieldStrength(a);
         }
+        EndWar(winner, loser, harsh: winnerPower >= loserPower && winnerArmies >= loserArmies, reparations);
+    }
+
+    /// <summary>
+    /// The end of a war and what follows from it. Under harsh terms the loser gives up its agreements and pays. Otherwise the original never has a
+    /// sum; two players can agree on one with <see cref="Fixes.Settlement"/>.
+    /// </summary>
+    private void EndWar(int winner, int loser, bool harsh, short reparations)
+    {
+        int w = Nation.At(winner), l = Nation.At(loser);
         short RelationOf(int nation, int other) => m.I16(Nation.At(nation) + Nation.Relations + other * 2);
         void AnnouncePeace(int one, int other) => AddNews(NationName(one), Text(" and "), NationName(other), Text(" have agreed to end their war."));
 
         SetRelation(winner, loser, Relation.Peace);
-        if (winnerPower < loserPower || winnerArmies < loserArmies) AnnouncePeace(winner, loser);
+        if (!harsh) AnnouncePeace(winner, loser);
         else
         {
             AddNews(NationName(loser), Text(" sues "), NationName(winner), Text(" for peace and;"));
             AddNews(Text("    "), NationName(loser), Text(" ends all current trading agreements."));
             AddNews(Text("    "), NationName(loser), Text("  ends all current alliances."));
-            AddNews(Text("    "), NationName(loser), Text(" pays reparations of "), Amount(reparations), Text(" talents."));
+            if (reparations > 0 || !Fixed(Fixes.Settlement)) AddNews(Text("    "), NationName(loser), Text(" pays reparations of "), Amount(reparations), Text(" talents."));
             for (int n = 0; n < NationCount; n++)
                 if (RelationOf(loser, n) is Relation.Trade or Relation.Alliance) SetRelation(loser, n, -10);
             Add32(l + Nation.Treasury, -reparations);

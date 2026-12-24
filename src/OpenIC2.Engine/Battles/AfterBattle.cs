@@ -37,7 +37,7 @@ public sealed partial class Game
             Count(20, u => Army.UnitAt(m.I16(ResultLoser), u) + Unit.Type);
             int money = m.I16(Loser + Army.Money), supplies = m.I16(Loser + Army.Supplies);
             figures.Add($"The army of {Name(ResultWinnerNation)} captured {(money < 1 ? "no money." : $"{money} talents.")}");
-            figures.Add($"The army of {Name(ResultWinnerNation)} captured {(supplies < 1 ? "no suuplies." : $"{supplies} tons of supplies.")}");
+            figures.Add($"The army of {Name(ResultWinnerNation)} captured {(supplies < 1 ? game.Spelled("no suuplies.") : $"{supplies} tons of supplies.")}");
             Figures = figures;
 
             // Troops of each type and in all; in both kinds of record the troops come right after the type.
@@ -221,6 +221,12 @@ public sealed partial class Game
         public void Accept()
         {
             short sum = m.I16(TermsSum);
+            if (game.Fixed(Fixes.Settlement))
+            {
+                bool harsh = terms.Length > 2;
+                game.EndWar(m.I16(TermsWinner), m.I16(TermsLoser), harsh, sum);
+                if (harsh) sum = 0;                     // paid already
+            }
             game.Add32(Nation.At(m.I16(TermsWinner)) + Nation.Treasury, sum);
             game.Add32(Nation.At(m.I16(TermsLoser)) + Nation.Treasury, -sum);
             Closed = true;

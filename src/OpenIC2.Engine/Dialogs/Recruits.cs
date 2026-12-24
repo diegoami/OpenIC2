@@ -150,6 +150,7 @@ public sealed partial class Game
                 // An original bug: the line is added without its place in the queue. Until the list is filled again, whatever an
                 // earlier list left there decides which unit the line stands for when it is mobilised or disbanded.
                 unitLines.Add(Line(type, troops, "not ready", at));
+                if (game.Fixed(Fixes.Recruits)) slots[unitLines.Count - 1] = (short)slot;
 
                 game.Add32(nation + Nation.Treasury, -(troops / 200 * m.I16(UnitType.At(type) + UnitType.RecruitPrice)));
                 short mobilization = (short)(troops * 1000 / m.I32(nation + Nation.Wealth) + m.I16(nation + Nation.Mobilization) + 1);

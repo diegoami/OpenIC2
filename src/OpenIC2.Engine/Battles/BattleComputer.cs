@@ -30,8 +30,12 @@ public sealed partial class Game
                     {
                         if (!Alive(u) || Get(u, BattleUnit.Type) != type) continue;
                         Events.PlaySound(1);
-                        Set(u, BattleUnit.X, x);
-                        Set(u, BattleUnit.Y, y);
+                        (int X, int Y) at = (x, y);
+                        if (game.Fixed(Fixes.Placement) && this[((short)x, (short)y)] != Empty)
+                            at = (from row in Enumerable.Range(0, 3) from column in Enumerable.Range(0, Width) select (X: column, Y: front + back * row))
+                                .Where(s => this[((short)s.X, (short)s.Y)] == Empty).MinBy(s => Math.Abs(s.X - x));
+                        Set(u, BattleUnit.X, at.X);
+                        Set(u, BattleUnit.Y, at.Y);
                         Draw(u);
                         if (++x != group * 3 + 4) continue;
                         x = group * 3 + 1;
@@ -188,7 +192,7 @@ public sealed partial class Game
                     if (target > -1)
                     {
                         do Shoot(u, target);
-                        while (Get(u, BattleUnit.Moves) != 0 && Get(target, BattleUnit.Troops) != 0);
+                        while (Get(u, BattleUnit.Moves) != 0 && Get(target, BattleUnit.Troops) != 0 && (Get(u, BattleUnit.Shots) > 0 || !game.Fixed(Fixes.Shots)));
                     }
                 }
                 int found = -1, least = 100000000;
