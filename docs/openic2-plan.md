@@ -4,8 +4,8 @@
 RollerCoaster Tycoon 2: the logic is ported from the original program function by function, and the player supplies
 their own copy of the game's data, help, sounds and saves. No original file is shipped.
 
-**Status (2026-12-24):** the owner approved the change of scope and the M1 trial. [M1](m1.md) is complete and worked. Whether to
-go on to M2 is the owner's decision.
+**Status (2026-12-24):** the owner approved the change of scope. [M1](m1.md) and [M2](m2.md) are complete. M3 is next, on the
+owner's word.
 
 ## How it differs from the remake
 
@@ -90,7 +90,7 @@ that is already well understood. Continue only if it works. Its measured pace th
 
 ## Owner decisions
 
-1. **Public or private?** Still open. The repository is public. Recommended: private until M1 is reviewed.
+1. **Public or private?** The repository is public. The owner may change that at any time.
 2. **Scope of this repository.** Decided: porting is allowed. Recommended for the evidence plan: keep R0–R3 (inventory, repeatability,
    comparator) as OpenIC2's evidence layer, and fold R4–R6 into M2–M5.
 3. **Licence.** The remake has no licence file at its root. OpenIC2 needs one before outside contributions; OpenRCT2 uses GPLv3.

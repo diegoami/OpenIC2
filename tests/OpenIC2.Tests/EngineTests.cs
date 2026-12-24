@@ -88,6 +88,6 @@ public class EngineTests
         var m = new GameMemory();
         for (int i = 0; i < Addresses.StormCentreCount * 2; i++) m.SetI16(Addresses.StormCentres + i * 2, 50);
         m.SetI16(Addresses.Season, 4);
-        Assert.Throws<InvalidDataException>(() => NewGame.MoveStorms(m));
+        Assert.Throws<InvalidDataException>(() => new Game(m, new NoGameEvents()).MoveStorms());
     }
 }
