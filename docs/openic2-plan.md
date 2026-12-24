@@ -1,11 +1,11 @@
-# OpenIC2: plan (draft for the owner)
+# OpenIC2: plan
 
 **Goal.** An open engine that plays *Imperial Conquest 2* (1996) as the original does, in the way OpenRCT2 does for
 RollerCoaster Tycoon 2: the logic is ported from the original program function by function, and the player supplies
 their own copy of the game's data, help, sounds and saves. No original file is shipped.
 
-**Status:** proposal. Nothing here has started. It conflicts with this repository's present rule ("no game
-implementation, reconstruction, asset extraction or executable changes"), which the owner would have to change first.
+**Status (2026-12-24):** the owner approved the change of scope and the M1 trial. [M1](m1.md) is complete and worked. Whether to
+go on to M2 is the owner's decision.
 
 ## How it differs from the remake
 
@@ -56,8 +56,8 @@ small enough for the emulator to do that job without modifying an executable.
 **C# on .NET 10**, with the engine as a library that has no window or graphics code.
 
 - It is what the remake uses, so its SAV and DAT parsers, Godot knowledge and test tools can be reused with little change.
-- C# can match the original's fixed-width integers exactly. Floating-point code needs care: the original may use
-  80-bit x87 arithmetic, which .NET lacks. M1 lists every function that does.
+- C# can match the original's fixed-width integers exactly. Floating-point code would need care,
+  as the original's 80-bit arithmetic is not available in .NET, but M1 found it only around the windows.
 - C++, OpenRCT2's present language, would mean rewriting those parts for no clear gain in a turn-based game.
 
 ## Milestones
@@ -88,10 +88,10 @@ that is already well understood. Continue only if it works. Its measured pace th
 - **Names.** The remake's product name is "Open Imperial Conquest", and "OpenIC2" abbreviates almost the same words. The
   README of each should say plainly which is which.
 
-## Owner decisions for M0
+## Owner decisions
 
-1. **Public or private?** Recommended: private until M1 is reviewed, then decide.
-2. **Scope of this repository.** Replace the "no implementation" rule. Recommended: keep R0–R3 (inventory, repeatability,
+1. **Public or private?** Still open. The repository is public. Recommended: private until M1 is reviewed.
+2. **Scope of this repository.** Decided: porting is allowed. Recommended for the evidence plan: keep R0–R3 (inventory, repeatability,
    comparator) as OpenIC2's evidence layer, and fold R4–R6 into M2–M5.
 3. **Licence.** The remake has no licence file at its root. OpenIC2 needs one before outside contributions; OpenRCT2 uses GPLv3.
-4. **Language.** C# as recommended, or another.
+4. **Language.** C#, as recommended, used for M1. Changing it later means redoing M1.

@@ -1,10 +1,32 @@
 # Working agreement
 
-Read README.md, docs/plan.md and the assigned issue. Work on one issue per branch. If issue access is unavailable, the plan contains the acceptance criteria. Start with R0.
+This repository holds **OpenIC2**: an open port of *Imperial Conquest 2* (1996) that behaves as the original does and reads
+the player's own copy of the game. The owner changed its scope from evidence checks only on 2026-12-24. Read
+[README.md](README.md), [the plan](docs/openic2-plan.md) and the report of the current milestone ([M1](docs/m1.md)).
 
-- Treat the three linked projects as read-only sources. Cite the revision and location. Keep this checkout independent.
-- Work on evidence provenance, validation and comparison only. No game implementation, reconstruction, asset extraction or executable changes.
-- Keep proprietary material, saves, raw logs, screenshots, dumps, credentials and machine paths out of commits, model inputs and PRs. Use invented fixtures. Inspect staged files explicitly.
-- Remote sessions need only Python 3.10+ and this checkout. Cite unavailable evidence as pending. Never claim a local run from a remote session.
-- Run both README commands before and after changes. Report the exact commands, results, uncertainties and any local follow-up. If an issue requires unavailable observations, use a partial PR and leave the issue open.
-- Open a PR against main. Do not merge, tag or publish releases.
+## Porting
+
+- Port function by function, literally first: integer widths, signedness, rounding, order of work and random draws. Tidy up
+  only once the function matches. Cite the original address in the port.
+- Work from the instructions, not only the decompiler's text, wherever sign, width or rounding matters.
+- A function is `matched` in [the ledger](docs/ledger.csv) only when a check in `harness/` compares it with the original's own
+  code. Add a deliberate mistake to `harness/mutants.py` for each new rule, and see it caught.
+- Keep the original's bugs. A deviation needs a stated reason in the code and in the milestone report.
+- "Matched" means on the inputs tried. Say which. Never claim equality in general.
+
+## Private material
+
+- Never commit original files, saves, memory images, decompiler or disassembler output, credentials or machine paths, and never
+  print private file names or per-save hashes. Inspect staged files before each commit.
+- Google Drive and the owner's other repositories are read-only sources from here, unless the owner says otherwise.
+- CI and unit tests use invented data only. Checks against the original run where the private inputs are available.
+
+## Evidence work
+
+R0 to R3 of [the evidence plan](docs/plan.md) stay as the evidence layer. Distinguish original runs, instrumented runs,
+emulated functions and historical claims. Never change an expected result to settle a disagreement.
+
+## Process
+
+- Run the README's checks before and after a change, and report commands and results.
+- Work on a branch and open a PR against `main`. Do not merge, tag or publish releases without the owner's word.
