@@ -126,6 +126,7 @@ while ((line = Console.ReadLine()) != null)
                             case "mark all": Marks(area.ShowAll()); break;
                             case "mark city": Marks(area.ShowCity(A(1))); break;
                             case "repaint": Marks(area.Repaint()); break;
+                            case "leaders": game.SetLeaders([.. o[1].EnumerateArray().Select(n => n.GetString())]); break;
                             case "toggle": game.ToggleAreaMap(); area.Clear(); break;
                             case "centre": game.CentreMap(A(1), A(2), A(3), A(4), A(5), A(6)); break;
                             case "square": See(A(1), A(2), 0, 0); break;

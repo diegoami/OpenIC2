@@ -29,8 +29,9 @@ TEXTS = {"nation": 0x43BA7C, "city": 0x43BE5C, "army": 0x43C33C, "fleet": 0x43C8
          "fleet units": 0x43CF0C}
 MARKS = (0x43E210, 0x43E288, 0x43E31C, 0x43E3AC, 0x43E4D8, 0x43E4E0, 0x43E4EC, 0x43E4F8, 0x43E504, 0x43E510)
 LISTS = (0x1B0, 0x1C4, 0x1C8, 0x1CC, 0x1D0, 0x1D4, 0x1B4, 0x1B8)      # of pictures, in the port's order
+LEADERS = 0x457404
 SQUARE, MAP, AREA_PAINT, TOGGLE, ALL, FOUND, CLICK, CENTRE = (0x445B38, 0x445D38, 0x43DE0C, 0x43DFD4, 0x43E440, 0x43E534, 0x43E63C, 0x4462AC)
-FUNCTIONS = (*TEXTS.values(), *MARKS, 0x43E470, SQUARE, MAP, AREA_PAINT, TOGGLE, ALL, FOUND, CLICK, CENTRE, 0x43E594, 0x448F9C)
+FUNCTIONS = (*TEXTS.values(), *MARKS, 0x43E470, SQUARE, MAP, AREA_PAINT, TOGGLE, ALL, FOUND, CLICK, CENTRE, 0x43E594, 0x448F9C, LEADERS)
 
 
 class Windows:
@@ -45,6 +46,10 @@ class Windows:
         o._answer(0x417200, self._picture, 0)
         o._answer(0x44A6C8, self._colours, 0)
         o._answer(0x419D14, self._draw, 4)
+        # The leaders' window: a panel for each nation, with a check box and a name.
+        o._answer(0x41439C, lambda: self._window() * 16 + self.o._registers()[0] if self._window() < 999 else self.o._registers()[0] + 1, 0)
+        o._answer(0x42956C, lambda: int(self.leaders[self._window() // 16 - 1] is not None), 0)
+        o._answer(0x412C6C, self._name, 0)
         for address in (0x419F1C, 0x43E760, 0x42AA10, 0x4211BC, 0x402A54, 0x4465A8, 0x446EF4):
             o._answer(address, None, 0)
         o.size = lambda which: self.sizes[self._window()][3 - which]
@@ -52,6 +57,10 @@ class Windows:
     def _window(self):
         from unicorn.x86_const import UC_X86_REG_EAX
         return self.o.u.reg_read(UC_X86_REG_EAX)
+
+    def _name(self):
+        where, size = self.o._registers()
+        self.o.u.mem_write(where, self.leaders[self._window() // 16 - 1].encode("latin1")[:size - 1] + b"\0")
 
     def _mark(self):
         where, picture = self.o._registers()
@@ -105,6 +114,9 @@ class Windows:
         elif kind == "repaint":
             o.call(AREA_PAINT, AREA)
             self.seen = [k for k in self.seen]
+        elif kind == "leaders":
+            self.leaders = a[0]
+            o.call(LEADERS, INFORMATION)
         elif kind == "toggle":
             o.call(TOGGLE, AREA)
         elif kind == "square":
@@ -141,7 +153,7 @@ def steps(rng, s, count):
     result = []
     for _ in range(count):
         kind = rng.choice(("nation", "city", "city", "army", "army", "fleet", "fleet", "mercenaries", "army units", "fleet units", "view",
-                           "mark", "mark", "mark", "mark all", "mark city", "repaint", "toggle", "square", "map", "centre"))
+                           "mark", "mark", "mark", "mark all", "mark city", "repaint", "toggle", "square", "map", "centre", "leaders"))
         side = [rng.randrange(256, 1200), rng.randrange(286, 900)]
         if kind in ("nation", "view"):
             result.append([kind, rng.randrange(16 if kind == "nation" else 17)])
@@ -158,6 +170,9 @@ def steps(rng, s, count):
             result.append([kind, rng.choice([s.get(NATION, n, 0x444) for n in range(16) if s.get(NATION, n, 0x444) >= 0] + [rng.randrange(334)] * 9)])
         elif kind in ("mark all", "repaint", "toggle"):
             result.append([kind])
+        elif kind == "leaders":
+            result.append([kind, [rng.choice(("Hannibal", "A", "x" * 24, "y" * 25, "z" * 26, "\u00c9lan"))
+                                  if s.get(NATION, n, 0x440) and s.get(NATION, n, 0x444) >= 0 and rng.random() < 0.4 else None for n in range(16)]])
         elif kind == "square":
             result.append([kind, *rng.choice([(rng.randrange(320), rng.randrange(140))] + [place(s, t, rng.choice(i)) for t, i in (
                 (ARMY, armies), (FLEET, fleets), (CITY, range(334))) if i])])

@@ -79,7 +79,7 @@ public sealed partial class Game
         private IEnumerable<int> Slots() => Enumerable.Range(0, Nation.RecruitCount)
             .Select(i => Nation.RecruitAt(m.I16(CurrentNation), i)).Where(r => m.I16(r + Recruit.Troops) > 0);
 
-        private static string Capitals(string name) => string.Concat(name.Select(c => c is >= 'a' and <= 'z' ? (char)(c - 32) : c));
+        internal static string Capitals(string name) => string.Concat(name.Select(c => c is >= 'a' and <= 'z' ? (char)(c - 32) : c));
 
         private void AddAllCities()
         {
