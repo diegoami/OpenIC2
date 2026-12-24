@@ -16,10 +16,13 @@ public interface IGameEvents
     void RefreshWindows();
 
     /// <summary>
-    /// A human player's leader is overthrown, original 0x45C238. The original asks the player here how to go on,
-    /// and can end the turn from within; that part is not ported.
+    /// A human player's leader is overthrown, original 0x45C238. The original tells the player and then goes on from within, as
+    /// <see cref="Game.LeaveToComputer"/> does.
     /// </summary>
     void HumanLeaderFalls(int nation);
+
+    /// <summary>A nation's turn starts, or the computer's turn for it. <see cref="Game.TurnTitle"/> says whose. Original 0x45C084.</summary>
+    void TurnStarts();
 
     /// <summary>
     /// A battle with a human player on one side begins, original 0x45C178. The two armies are in
@@ -60,6 +63,7 @@ public sealed class NoGameEvents : IGameEvents
     public void NationDisabled(int nation) { }
     public void RefreshWindows() { }
     public void HumanLeaderFalls(int nation) { }
+    public void TurnStarts() { }
     public void StartBattle() { }
     public void Pause(int tenths) { }
     public void BattleTurnEnds() { }

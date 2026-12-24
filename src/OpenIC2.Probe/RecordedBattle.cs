@@ -63,7 +63,7 @@ static class RecordedBattle
     }
 
     /// <summary>Saves a copy of the game, and compares it with a save as the loader sees them.</summary>
-    private static int[] Differences(GameMemory m, string file)
+    public static int[] Differences(GameMemory m, string file)
     {
         GameMemory expected = Load(file), copy = new(), actual = new();
         m.Image.CopyTo(copy.At(GameMemory.Start, m.Image.Length));

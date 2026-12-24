@@ -123,7 +123,7 @@ while ((line = Console.ReadLine()) != null)
                 }
                 catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException or DivideByZeroException or IndexOutOfRangeException)
                 {
-                    reply["stopped"] = e.GetType().Name + " " + e.StackTrace?.Split('\n')[0];
+                    reply["stopped"] = e.GetType().Name + string.Concat((e.StackTrace ?? "").Split('\n').Take(9).Select(l => " < " + l.Split("Game.")[^1].Split('(')[0] + ":" + l.Split("line ")[^1].Trim()));
                 }
                 break;
             case "battle":
@@ -148,7 +148,7 @@ while ((line = Console.ReadLine()) != null)
                 catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException or DivideByZeroException or IndexOutOfRangeException
                     or InvalidCastException or NullReferenceException)       // an order that makes no sense here
                 {
-                    reply["stopped"] = e.GetType().Name + " " + e.StackTrace?.Split('\n')[0];
+                    reply["stopped"] = e.GetType().Name + string.Concat((e.StackTrace ?? "").Split('\n').Take(9).Select(l => " < " + l.Split("Game.")[^1].Split('(')[0] + ":" + l.Split("line ")[^1].Trim()));
                 }
                 break;
             case "recorded battle":
@@ -159,6 +159,58 @@ while ((line = Console.ReadLine()) != null)
                     [.. q.GetProperty("turns").EnumerateArray().Select(t => t.GetString()!)], q.GetProperty("after").GetString());
                 reply["differences"] = differences;
                 reply["seeds"] = seeds;
+                break;
+            case "turns":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                Poke();
+                log.Player = game;
+                log.Memory = m;
+                if (q.TryGetProperty("capture", out JsonElement capture)) log.CaptureAt = (capture[0].GetInt32(), capture[1].GetString()!);
+                List<object> turns = [];
+                reply["steps"] = turns;
+                reply["events"] = log.Entries;
+                try
+                {
+                    var runner = new TurnRunner(game, m, log);
+                    foreach (JsonElement o in q.GetProperty("orders").EnumerateArray())
+                        turns.Add(new object?[] { runner.Do(o), Hash(TurnRunner.Comparable(m)), log.Entries.Count });
+                }
+                catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException or DivideByZeroException or IndexOutOfRangeException
+                    or InvalidCastException or NullReferenceException or TurnRunner.TooLong)
+                {
+                    reply["stopped"] = e.GetType().Name + string.Concat((e.StackTrace ?? "").Split('\n').Take(9).Select(l => " < " + l.Split("Game.")[^1].Split('(')[0] + ":" + l.Split("line ")[^1].Trim()));
+                }
+                break;
+            case "recorded turns":
+                // The generator starts where the original's does: a new game is drawn when the program starts, and then dropped.
+                GameFiles.LoadData(m, Input("data"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                game.InitialiseNewGame(600, 0);
+                uint started = m.U32(Addresses.RandomSeed);
+                m.Image.Clear();
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, started);
+                Poke();
+                List<int[]> compared = [];
+                List<int[]> noRoute = [];
+                reply["no route"] = noRoute;
+                reply["differences"] = compared;
+                (log.Player, log.Memory) = (game, m);
+                bool watch = q.GetProperty("watch").GetBoolean();
+                foreach (JsonElement t in q.GetProperty("saves").EnumerateArray())
+                {
+                    if (watch) game.PlayRound();
+                    else game.EndTurn();
+                    // Whoever made the recordings let the computer lead the player's battles, and refused every offer of peace.
+                    while (m.U8(Addresses.InBattle) != 0) new TurnRunner(game, m, log).FinishBattle(peace: false);
+                    compared.Add(RecordedBattle.Differences(m, t.GetString()!));
+                    noRoute.Add([.. Enumerable.Range(0, m.I16(Addresses.FleetCount)).Where(f => m.I16(Fleet.At(f) + Fleet.RouteX) == -1)]);
+                    if (compared[^1].Length > 200) break;
+                }
+                reply["events"] = log.Entries.GroupBy(e => e.Split(' ')[0]).ToDictionary(g => g.Key, g => g.Count());
                 break;
             case "weeks":
                 GameFiles.LoadData(m, Input("data"));
@@ -222,9 +274,31 @@ sealed class EventLog : IGameEvents
     public void NationEnabled(int nation) => Entries.Add($"enabled {nation}");
     public void NationDisabled(int nation) => Entries.Add($"disabled {nation}");
     public void RefreshWindows() => Entries.Add("refresh");
-    public void HumanLeaderFalls(int nation) => Entries.Add($"falls {nation}");
+    public void HumanLeaderFalls(int nation)
+    {
+        Entries.Add($"falls {nation}");
+        Player?.LeaveToComputer();
+    }
     public bool Answer { get; set; } = true;
-    public void StartBattle() => Entries.Add("battle");
+    /// <summary>With a game the log also does what the original's windows would do.</summary>
+    public Game? Player { get; set; }
+    public GameMemory? Memory { get; set; }
+
+    /// <summary>An event at which to write the state to a file, to find out what differs.</summary>
+    public (int Event, string File) CaptureAt { get; set; } = (-1, "");
+    public int MostEvents { get; set; } = 200_000;
+    public void TurnStarts()
+    {
+        if (Player is null) return;
+        if (Entries.Count == CaptureAt.Event) File.WriteAllBytes(CaptureAt.File, TurnRunner.Comparable(Memory!));
+        Entries.Add($"title {Player.TurnTitle} {Convert.ToHexStringLower(SHA256.HashData(TurnRunner.Comparable(Memory!)))[..12]}");
+        if (Entries.Count > MostEvents) throw new TurnRunner.TooLong();
+    }
+    public void StartBattle()
+    {
+        Entries.Add("battle");
+        Player?.OpenBattle();
+    }
     public void Refuse(string message) => Entries.Add("refuse " + message);
     public bool Confirm(string question)
     {

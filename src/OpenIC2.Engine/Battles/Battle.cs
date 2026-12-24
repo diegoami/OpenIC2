@@ -8,6 +8,15 @@ public sealed partial class Game
     /// <summary>The battle map, once <see cref="IGameEvents.StartBattle"/> has asked for it.</summary>
     public Battle BattleMap() => new(this);
 
+    /// <summary>What the original does at <see cref="IGameEvents.StartBattle"/>, original 0x45C178.</summary>
+    public Battle OpenBattle()
+    {
+        Battle battle = BattleMap();
+        battle.Start();
+        m.SetI16(LastInfoLine, -1);
+        return battle;
+    }
+
     /// <summary>
     /// A battle on the battle map, 14 by 12 squares. All of it lies in the game's memory, so that it can be saved, and this
     /// class only holds the rules. Its public methods are the map's clicks and buttons.
