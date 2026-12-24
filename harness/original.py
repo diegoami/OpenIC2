@@ -18,6 +18,7 @@ START, END = 0x45E000, 0x4A0BD0   # must equal GameMemory.Start and GameMemory.E
 SEED = 0x45E030
 RETURN, STACK = 0x600000, 0x80F000
 FILE, FILE_METHODS, FORM, FORM_METHODS, STUBS = 0x700000, 0x700110, 0x700200, 0x700300, 0x700800
+MAP_WINDOW = 0x700400    # stands in for the unit map window; only its selection fields are used
 CALLEE_SAVED = (UC_X86_REG_EBX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP)
 
 
@@ -59,7 +60,7 @@ class Original:
                 u.mem_write(0x400000 + va, exe[offset:offset + size])
         self.input, self.position, self.output = b"", 0, bytearray()
         self.window, self.screen, self.top, self.asked = (0, 0, 0, 0), 600, 0, {}
-        self.fault, self.events = None, []
+        self.fault, self.events, self.answer = None, [], True
         # Library and Windows calls: address -> (Python answer, bytes of stack arguments).
         for address, answer, args in (
             (0x403458, None, 0),            # string from buffer
@@ -77,7 +78,12 @@ class Original:
             (0x45BE94, lambda: self._event("enabled"), 0),
             (0x45BED4, lambda: self._event("disabled"), 0),
             (0x45BA6C, lambda: self.events.append("refresh"), 0),
-            (0x45C238, lambda: self.events.append(f"falls {self._word(0x4A032C)}"), 0),
+            (0x45C178, lambda: self.events.append("battle"), 0),
+            (0x42D750, self._message, 4),
+            # Drawing, buttons and the information window.
+            *((address, None, 0) for address in (0x445B38, 0x445D38, 0x4465A8, 0x4460A8, 0x446128, 0x446188, 0x446268,
+                                                 0x43B940, 0x43B9F4, 0x43BE5C, 0x43C33C, 0x43C890, 0x43CC40, 0x43CDD8, 0x43CF0C)),
+            (0x45C238, lambda: self.events.append(f"falls {self.word(0x4A032C)}"), 0),
         ):
             self._answer(address, answer, args)
         for i, (slot, answer) in enumerate((
@@ -111,11 +117,18 @@ class Original:
     def _registers(self):
         return self.u.reg_read(UC_X86_REG_EDX), self.u.reg_read(UC_X86_REG_ECX)
 
-    def _word(self, address):
+    def word(self, address):
         return struct.unpack("<h", self.u.mem_read(address, 2))[0]
 
     def _event(self, name):
         self.events.append(f"{name} {self._registers()[0] & 0xFFFF}")
+
+    def _message(self):
+        start = self.u.reg_read(UC_X86_REG_EAX)
+        text = bytes(self.u.mem_read(start, 200)).split(b"\0")[0].decode("ascii")
+        question = not self._registers()[1] & 4            # a notice has only an OK button
+        self.events.append(("confirm " if question else "refuse ") + text)
+        return 6 if question and self.answer else 7        # Yes, No
 
     def _ask(self, name):
         value = self._registers()[0]
@@ -140,6 +153,7 @@ class Original:
         self.u.mem_write(START, bytes(state))
         self.u.mem_write(SEED, struct.pack("<I", seed))
         self.events = []
+        self.u.mem_write(MAP_WINDOW + 0x21A, struct.pack("<6h", -1, -1, 0, -1, -1, -1))
         self.u.mem_write(0x4A0BD0, struct.pack("<I", FORM))
 
     def poke(self, address, data):
@@ -152,9 +166,10 @@ class Original:
     def state(self):
         return bytes(self.u.mem_read(START, END - START))
 
-    def call(self, address, eax=0, edx=0, ecx=0):
+    def call(self, address, eax=0, edx=0, ecx=0, stack=()):
+        """Calls a function with arguments in registers and, last pushed first, on the stack."""
         u = self.u
-        u.mem_write(STACK, struct.pack("<I", RETURN))
+        u.mem_write(STACK, struct.pack(f"<I{len(stack)}i", RETURN, *stack))
         for register, value in ((UC_X86_REG_EAX, eax), (UC_X86_REG_EDX, edx), (UC_X86_REG_ECX, ecx),
                                 (UC_X86_REG_ESP, STACK)):
             u.reg_write(register, value & 0xFFFFFFFF)
@@ -164,12 +179,17 @@ class Original:
         u.emu_start(address, RETURN, timeout=20_000_000)
         if self.fault:
             raise self.fault
-        if u.reg_read(UC_X86_REG_EIP) != RETURN or u.reg_read(UC_X86_REG_ESP) != STACK + 4:
+        if u.reg_read(UC_X86_REG_EIP) != RETURN or u.reg_read(UC_X86_REG_ESP) != STACK + 4 + 4 * len(stack):
             raise RuntimeError(f"{address:#x} did not return cleanly")
         if any(u.reg_read(r) != 0x11110000 + i for i, r in enumerate(CALLEE_SAVED)):
             raise RuntimeError(f"{address:#x} did not restore its registers")
         value = u.reg_read(UC_X86_REG_EAX)
         return value - (1 << 32) if value >> 31 else value
+
+    def selection(self):
+        """The unit map's selection: x, y, map code, city, army, fleet."""
+        x, y, code, army, city, fleet = struct.unpack("<6h", self.u.mem_read(MAP_WINDOW + 0x21A, 12))
+        return [x, y, code, city, army, fleet]
 
     def load_data(self, data):
         self.input, self.position = data, 0

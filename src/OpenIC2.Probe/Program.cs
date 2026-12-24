@@ -56,6 +56,47 @@ while ((line = Console.ReadLine()) != null)
                 }
                 else game.InitialiseNewGame((short)Int("screen"), (short)Int("top"));
                 break;
+            case "orders":
+                GameFiles.LoadData(m, Input("data"));
+                GameFiles.LoadGame(m, Input("file"));
+                m.SetU32(Addresses.RandomSeed, seed);
+                Poke();
+                var map = new MapSelection();
+                List<object> steps = [];
+                reply["steps"] = steps;
+                reply["events"] = log.Entries;
+                foreach (JsonElement o in q.GetProperty("orders").EnumerateArray())
+                {
+                    int A(int i) => o[i].GetInt32();
+                    log.Answer = o[1].GetBoolean();
+                    try
+                    {
+                        switch (o[0].GetString())
+                        {
+                            case "walk": game.MoveArmy(A(2), A(3), A(4)); break;
+                            case "sail": game.MoveFleet(A(2), A(3), A(4)); break;
+                            case "storm": game.AttackCity(A(2), A(3)); break;
+                            case "fight": game.AttackArmy(A(2), A(3)); break;
+                            case "sink": game.AttackFleet(A(2), A(3)); break;
+                            case "embark": game.Embark(A(2), A(3)); break;
+                            case "land": game.Disembark(A(2), A(3), A(4)); break;
+                            case "peace": game.MakePeace(A(2), A(3)); break;
+                            case "click": game.ClickOnMap(map, A(2), A(3), A(4) == 1); break;
+                            case "join armies": game.JoinArmies(map); break;
+                            case "join fleets": game.JoinFleets(map); break;
+                            case "disband": game.DisbandArmy(map); break;
+                            case "scuttle": game.ScuttleFleet(map); break;
+                            default: throw new ArgumentException("unknown order");
+                        }
+                    }
+                    catch (Exception e) when (e is InvalidDataException or ArgumentOutOfRangeException or DivideByZeroException)
+                    {
+                        reply["stopped"] = e.GetType().Name;
+                        break;
+                    }
+                    steps.Add(new object[] { Hash(m.Image), map.X, map.Y, map.Code, map.City, map.Army, map.Fleet });
+                }
+                break;
             case "weeks":
                 GameFiles.LoadData(m, Input("data"));
                 GameFiles.LoadGame(m, Input("file"));
@@ -106,4 +147,12 @@ sealed class EventLog : IGameEvents
     public void NationDisabled(int nation) => Entries.Add($"disabled {nation}");
     public void RefreshWindows() => Entries.Add("refresh");
     public void HumanLeaderFalls(int nation) => Entries.Add($"falls {nation}");
+    public bool Answer { get; set; } = true;
+    public void StartBattle() => Entries.Add("battle");
+    public void Refuse(string message) => Entries.Add("refuse " + message);
+    public bool Confirm(string question)
+    {
+        Entries.Add("confirm " + question);
+        return Answer;
+    }
 }

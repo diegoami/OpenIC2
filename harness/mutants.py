@@ -1,4 +1,4 @@
-"""Checks that harness/m1.py and harness/m2.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Checks that harness/m1.py, m2.py and m3.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
 
   python3 harness/mutants.py --saves DIR ...
 
@@ -73,6 +73,41 @@ M2 = [
     ("leader: same name again", "Game.Nations.cs", "while (CompareStrings(name, n + Nation.Leader) == 0);", "while (false);"),
     ("news: full page", "Game.cs", "m.I16(LastNews) == NewsCapacity - 1", "m.I16(LastNews) == NewsCapacity"),
 ]
+M3 = [
+    ("walk: detours", "Game.Moves.cs", "second >= first ? one : two", "second > first ? one : two"),
+    ("walk: steep lines", "Game.Moves.cs", "if (line.Steep) (one, two) = (two, one);", ""),
+    ("walk: first row", "Game.Moves.cs", "y is <= 0 or", "y is < 0 or"),
+    ("walk: computer's last moves", "Game.Moves.cs", "> m.I16(army + Army.Moves)) m.SetI16(army + Army.Moves, 0);", "> m.I16(army + Army.Moves)) { }"),
+    ("sail: army aboard", "Game.Moves.cs", "            m.SetI16(army + Army.Y, y);\n        }", "        }"),
+    ("supply: price", "Game.Moves.cs", "int price = amount / 5;", "int price = (amount + 1) / 5;"),
+    ("supply: purse", "Game.Moves.cs", "> 1000)", "> 1001)"),
+    ("embark: room", "Game.Moves.cs", "Fleet.Ships) * 500;", "Fleet.Ships) * 501;"),
+    ("embark: a third stays", "Game.Moves.cs", "Add16(army + goods, -(m.I16(army + goods) / 3));", ""),
+    ("land: free place", "Game.Moves.cs", "(x, y) = FindNear(x, y, land: true);", "(x, y) = FindNear(x, y, land: false);"),
+    ("siege: archers", "Game.Attacks.cs", "UnitType.Archers ? 3 : 1", "UnitType.Archers ? 2 : 1"),
+    ("siege: own people", "Game.Attacks.cs", "defence = defence * 9 / 10;", "defence = defence * 8 / 10;"),
+    ("siege: least damage", "Game.Attacks.cs", "value * 19 / 20 + 1", "value * 19 / 20"),
+    ("siege: losses", "Game.Attacks.cs", "Math.Min((short)15,", "Math.Min((short)16,"),
+    ("capture: neighbours", "Game.Attacks.cs", ">= 10) continue;", ">= 9) continue;"),
+    ("capture: neighbours' unity", "Game.Attacks.cs", "< 650 &&", "< 600 &&"),
+    ("capture: capital moves", "Game.Attacks.cs", "Nation.Cities) > 6 &&", "Nation.Cities) > 5 &&"),
+    ("capture: last cities", "Game.Attacks.cs", "Nation.Cities) < 6)", "Nation.Cities) < 5)"),
+    ("capital: distance", "Game.Attacks.cs", "distance <= 10", "distance < 10"),
+    ("conquest: treasury", "Game.Attacks.cs", "if (m.I32(loser + Nation.Treasury) > 0) Add32", "Add32"),
+    ("conquest: neighbours", "Game.Attacks.cs", "            SetNeighbour(n, conqueror);\n", ""),
+    ("conquest: old capital's sign", "Game.Attacks.cs", "        DrawCity(capital);\n", ""),
+    ("battle: loser's supplies", "Game.Attacks.cs", "Math.Min(m.I16(attacker + Army.Supplies), (short)(troops / 100))", "m.I16(attacker + Army.Supplies)"),
+    ("battle: experience", "Game.Attacks.cs", "Math.Max((short)6,", "Math.Max((short)5,"),
+    ("battle: peace afterwards", "Game.Attacks.cs", "Nation.Cities) > 7)", "Nation.Cities) > 8)"),
+    ("peace: random restart", "Game.Attacks.cs", "m.SetI32(RandomSeed, winner + loser);", ""),
+    ("peace: allies", "Game.Attacks.cs", "if (AreNeighbours(ally, enemy) ||", "if (AreNeighbours(enemy, ally) ||"),
+    ("sea fight: tie", "Game.Attacks.cs", "= defence < attack ? (a, d, attack", "= defence <= attack ? (a, d, attack"),
+    ("click: right button", "Game.Orders.cs", "        if (rightButton)\n", "        if (!rightButton)\n"),
+    ("click: boarding limit", "Game.Orders.cs", "/ 500 > m.I16", "/ 500 >= m.I16"),
+    ("click: docked fleet", "Game.Orders.cs", "CityOfNationNextTo(owner, x, y) >= 0", "CityOfNationNextTo(owner, x, y) > 400"),
+    ("join: troops", "Game.Orders.cs", "> 100000)", "> 90000)"),
+    ("disband: goods", "Game.Orders.cs", "Add16(City.At(city) + City.Supplies, m.I16(army + Army.Supplies));", ""),
+]
 
 
 def run(mutant, saves):
@@ -92,9 +127,10 @@ def run(mutant, saves):
         if build.returncode:
             return name, "DOES NOT BUILD"
         shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
-        options = ["--quick", "--limit", "20"] if mutant in M1 else [
+        script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py"
+        options = ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
             "--fail-fast", "--limit", "20", "--turns", "2", "--stress", "400"]
-        check = subprocess.run([sys.executable, str(ROOT / "harness" / ("m1.py" if mutant in M1 else "m2.py")), "--jobs", "1",
+        check = subprocess.run([sys.executable, str(ROOT / "harness" / script), "--jobs", "1",
                                 *options, "--probe", str(work / "probe/OpenIC2.Probe.dll"), "--saves", *saves],
                                capture_output=True, text=True)
         failed = [line[5:].split(":")[0] for line in check.stdout.splitlines() if line.startswith("FAIL")]
@@ -104,10 +140,11 @@ def run(mutant, saves):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--saves", nargs="+", required=True)
+    parser.add_argument("--milestone", type=int, choices=(1, 2, 3), help="only the mistakes in one milestone's rules")
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
     a = parser.parse_args()
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(lambda m: run(m, a.saves), [m for m in M1 + M2 if a.only in m[0]]))
+        results = list(pool.map(lambda m: run(m, a.saves), [m for m in ([M1, M2, M3][a.milestone - 1] if a.milestone else M1 + M2 + M3) if a.only in m[0]]))
     for name, outcome in results:
         print(f"{name}: {outcome}")
     caught = sum(outcome.startswith("caught") for _, outcome in results)

@@ -113,11 +113,7 @@ public sealed partial class Game
         Add32(loser + Nation.Wealth, m.I16(city + City.Population) * -3000);
         Add16(loser + Nation.Cities, -1);
         Add16(loser + Nation.TaxBase, CityTribute(c) * -4);
-        for (int i = Nation.RecruitCount - 1; i >= 0; i--)
-        {
-            int recruit = Nation.RecruitAt(from, i);
-            if (m.I16(recruit + Recruit.Troops) > 0 && m.I16(recruit + Recruit.City) == c) RemoveRecruit(from, i);
-        }
+        RemoveRecruitsOf(from, c);
 
         short loyalty = m.I16(city + City.Loyalty);
         m.SetI16(city + City.Loyalty, m.I16(city + City.Allegiance) == to
@@ -139,6 +135,12 @@ public sealed partial class Game
         m.SetI16(n + Nation.Conqueror, conqueror);
         if (m.U8(n + Nation.Human) != 0) DeposeLeader(nation);
         for (int other = 0; other < NationCount; other++) SetRelation(nation, other, Relation.Peace);
+        RemoveUnitsOf(nation, conqueror);
+    }
+
+    /// <summary>The part shared by 0x44BED8 and 0x44C528: armies and fleets vanish, fleets being built change owner.</summary>
+    private void RemoveUnitsOf(int nation, int heir)
+    {
         for (int a = 0, count = m.I16(ArmyCount); a < count; a++)
             if (m.I16(Army.At(a) + Army.Owner) == nation) RemoveArmy(a);
         for (int f = 0, count = m.I16(FleetCount); f < count; f++)
@@ -146,7 +148,7 @@ public sealed partial class Game
             int fleet = Fleet.At(f);
             if (m.I16(fleet + Fleet.Owner) != nation) continue;
             if (m.I16(fleet + Fleet.Countdown) == -1) RemoveFleet(f);
-            else m.SetI16(fleet + Fleet.Owner, conqueror);
+            else m.SetI16(fleet + Fleet.Owner, heir);
         }
     }
 
@@ -184,15 +186,21 @@ public sealed partial class Game
             if (m.I16(City.At(c) + City.Owner) == nation && CityStrength(c) is var strength && strength > best) (capital, best) = (c, strength);
         // The original would go on with a number left over from earlier work.
         if (capital < 0) throw new InvalidDataException("A revived nation has no city fit to be its capital.");
-        m.SetI16(n + Nation.Capital, capital);
-        int city = City.At(capital);
+        MakeCapital(nation, capital);
+        events.NationEnabled(nation);
+    }
+
+    /// <summary>The part shared by 0x44C360 and 0x44BD2C: a new capital grows and gets the capital's sign.</summary>
+    private void MakeCapital(int nation, int c)
+    {
+        m.SetI16(Nation.At(nation) + Nation.Capital, c);
+        int city = City.At(c);
         m.SetI16(city + City.Loyalty, Math.Min((short)99, (short)(m.I16(city + City.Loyalty) + 8)));
         m.SetI16(city + City.Fort, Math.Min((short)99, (short)(m.I16(city + City.Fort) + 10)));
         Add16(city + City.Population, 10);
         Add16(city + City.MaxPopulation, 20);
         Add16(city + City.Tribute, 25);
         m.SetI16(Cell(m.I16(city + City.X), m.I16(city + City.Y)), nation + 84);
-        events.NationEnabled(nation);
     }
 
     /// <summary>A city's defensive strength, original 0x44A98C.</summary>

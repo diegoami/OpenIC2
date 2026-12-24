@@ -138,11 +138,12 @@ public sealed partial class Game
         DrawFleet(f);
     }
 
+    private (int X, int Y) FindSeaNear(int x, int y) => FindNear(x, y, land: false);
+
     /// <summary>
-    /// Open water in the smallest square around a cell that has any, the last such cell, original 0x44939C with its
-    /// second argument 0. The other form, which looks for land, is not ported yet.
+    /// Free land or open water in the smallest square around a cell that has any, the last such cell, original 0x44939C.
     /// </summary>
-    private (int X, int Y) FindSeaNear(int x, int y)
+    private (int X, int Y) FindNear(int x, int y, bool land)
     {
         for (int distance = 0; distance < MapWidth; distance++)
         {
@@ -151,12 +152,13 @@ public sealed partial class Game
                 for (int dy = -distance; dy <= distance; dy++)
                 {
                     (int cx, int cy) = Clamp(x + dx, y + dy);
-                    if (m.I16(Cell(cx, cy)) is 0 or 1 && !IsClosedSea(cx, cy)) found = (cx, cy);
+                    short code = m.I16(Cell(cx, cy));
+                    if (land ? MapCode.IsLand(code) : code is 0 or 1 && !IsClosedSea(cx, cy)) found = (cx, cy);
                 }
             if (found.X > -1) return found;
         }
         // The original would search for ever.
-        throw new InvalidDataException("The map has no open sea.");
+        throw new InvalidDataException("The map has no such place.");
     }
 
     /// <summary>Waters in the east and south-east where no fleet is launched, original 0x4496BC.</summary>

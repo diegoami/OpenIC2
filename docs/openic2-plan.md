@@ -4,8 +4,8 @@
 RollerCoaster Tycoon 2: the logic is ported from the original program function by function, and the player supplies
 their own copy of the game's data, help, sounds and saves. No original file is shipped.
 
-**Status (2026-12-24):** the owner approved the change of scope. [M1](m1.md) and [M2](m2.md) are complete. M3 is next, on the
-owner's word.
+**Status (2026-12-24):** the owner approved the change of scope. [M1](m1.md) and [M2](m2.md) are complete.
+[M3](m3.md) is under way: moves and attacks are done, orders given in dialogs are next.
 
 ## How it differs from the remake
 

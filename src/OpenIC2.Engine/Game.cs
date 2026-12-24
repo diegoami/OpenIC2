@@ -38,6 +38,14 @@ public sealed partial class Game(GameMemory memory, IGameEvents events)
 
     private static byte[] Text(string text) => Encoding.ASCII.GetBytes(text);
 
+    /// <summary>A number with thousands separators, as the original writes sums of money: original 0x448F3C with
+    /// its helpers, original 0x448E74 and original 0x448F18.</summary>
+    private static byte[] Amount(int value)
+    {
+        string digits = Math.Abs((long)value).ToString("#,0", System.Globalization.CultureInfo.InvariantCulture);
+        return Text(value < 0 ? "- " + digits : digits);
+    }
+
     /// <summary>The bytes of a zero-terminated string in the state.</summary>
     private byte[] StringAt(int address)
     {

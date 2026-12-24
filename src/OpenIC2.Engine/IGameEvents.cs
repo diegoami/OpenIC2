@@ -20,9 +20,21 @@ public interface IGameEvents
     /// and can end the turn from within; that part is not ported.
     /// </summary>
     void HumanLeaderFalls(int nation);
+
+    /// <summary>
+    /// A battle with a human player on one side begins, original 0x45C178. The two armies are in
+    /// <see cref="Addresses.BattleWords"/>.
+    /// </summary>
+    void StartBattle();
+
+    /// <summary>Tells the player why an order cannot be carried out, original 0x42D750.</summary>
+    void Refuse(string message);
+
+    /// <summary>Asks the player to confirm an order, original 0x42D750.</summary>
+    bool Confirm(string question);
 }
 
-/// <summary>Ignores every request.</summary>
+/// <summary>Ignores every request and confirms every order.</summary>
 public sealed class NoGameEvents : IGameEvents
 {
     public void PlaySound(int number) { }
@@ -30,4 +42,7 @@ public sealed class NoGameEvents : IGameEvents
     public void NationDisabled(int nation) { }
     public void RefreshWindows() { }
     public void HumanLeaderFalls(int nation) { }
+    public void StartBattle() { }
+    public void Refuse(string message) { }
+    public bool Confirm(string question) => true;
 }
