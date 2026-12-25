@@ -98,6 +98,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         Content = zoom;
         SetScale(settings.Scale);
         SetFixes(settings.Fixes);
+        SetBattleSpeed(settings.BattleSpeed);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
         m.SetU32(Addresses.RandomSeed, NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
@@ -140,7 +141,18 @@ public sealed partial class MainView : UserControl, IGameEvents
             item.Click += (_, _) => SetScale(s);
             size.Items.Add(item);
         }
-        bar.Items.Insert(bar.Items.Count - 1, size);         // these two are not in the original
+        bar.Items.Insert(bar.Items.Count - 1, size);         // these three are not in the original
+        var speed = new MenuItem { Header = "Speed" };
+        foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(1, "Battles as in 1996"), (2, "Battles twice as fast"), (4, "Battles four times as fast"), (InstantBattles, "Battles without pauses")])
+        {
+            int f = factor;
+            var item = new MenuItem { Header = text };
+            item.Click += (_, _) => SetBattleSpeed(f);
+            speedItems.Add((f, item));
+            dropDown.Add(item);
+            speed.Items.Add(item);
+        }
+        bar.Items.Insert(bar.Items.Count - 1, speed);
         var fixes = new MenuItem { Header = "Fixes" };
         foreach (var (fix, text) in FixTexts)
         {
@@ -181,6 +193,19 @@ public sealed partial class MainView : UserControl, IGameEvents
         (Fixes.Leftovers, "Computer: no decisions by leftover memory"), (Fixes.Spelling, "Spelling"), (Fixes.All, "All fixes"), (Fixes.None, "None, as in 1996"),
     ];
     private readonly List<(Fixes Fix, MenuItem Item)> fixItems = [];
+
+    private const int InstantBattles = 0;
+    private readonly List<(int Factor, MenuItem Item)> speedItems = [];
+
+    /// <summary>Divides the pauses in battles, which each nation sets with the original's own dialog. 0 leaves them out.</summary>
+    public void SetBattleSpeed(int factor)
+    {
+        if (!speedItems.Any(s => s.Factor == factor)) factor = 1;
+        foreach (var (f, item) in speedItems) item.Icon = f == factor ? new TextBlock { Text = "•" } : null;
+        if (factor == settings.BattleSpeed) return;
+        settings = settings with { Folder = files.Folder, BattleSpeed = factor };
+        settings.Save(settingsFile);
+    }
 
     /// <summary>Corrects faults of the original from now on, see docs/m7.md.</summary>
     public void SetFixes(Fixes fixes)
@@ -705,9 +730,9 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void Pause(int tenths)
     {
         ShowBattle();
-        if (tenths <= 0 || Hurry) return;
+        if (tenths <= 0 || Hurry || settings.BattleSpeed <= 0) return;
         var frame = new DispatcherFrame();
-        DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(tenths * 100));
+        DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(tenths * 100.0 / settings.BattleSpeed));
         Dispatcher.UIThread.PushFrame(frame);
     }
 

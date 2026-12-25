@@ -47,7 +47,7 @@ public sealed partial class MainView
                 UpdateMenus();
                 return true;
             case "mn_About":
-                Tell("OpenIC2, an open port of Imperial Conquest 2 (1996). It uses your own copy of the original game.");
+                Tell($"OpenIC2 {typeof(MainView).Assembly.GetName().Version?.ToString(3)}, an open port of Imperial Conquest 2 (1996). It uses your own copy of the original game. Free software under the GNU GPL, version 3 or later, without any warranty.");
                 return true;
             default: return false;
         }

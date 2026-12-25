@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="src/OpenIC2.App/OpenIC2.App.csproj" />
   <Project Path="src/OpenIC2.AppCheck/OpenIC2.AppCheck.csproj" />
+  <Project Path="src/OpenIC2.Balance/OpenIC2.Balance.csproj" />
   <Project Path="src/OpenIC2.Engine/OpenIC2.Engine.csproj" />
   <Project Path="src/OpenIC2.Original/OpenIC2.Original.csproj" />
   <Project Path="src/OpenIC2.Probe/OpenIC2.Probe.csproj" />

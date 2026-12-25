@@ -1,0 +1,36 @@
+name: Release
+# Builds the packages for players from a tag and publishes them as a test version. Tags are only pushed on the owner's word.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      AVALONIA_TELEMETRY_OPTOUT: 1
+      DOTNET_CLI_TELEMETRY_OPTOUT: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: The tag must be the version in the source
+        run: grep -q "<Version>${GITHUB_REF_NAME#v}</Version>" Directory.Build.props
+      - run: dotnet test OpenIC2.slnx -c Release --nologo
+      - run: ./package.sh packages
+      - name: Pack
+        working-directory: packages
+        run: |
+          chmod +x OpenIC2-linux-x64/OpenIC2
+          zip -qr "OpenIC2-${GITHUB_REF_NAME}-windows.zip" OpenIC2-win-x64
+          tar -czf "OpenIC2-${GITHUB_REF_NAME}-linux.tar.gz" OpenIC2-linux-x64
+          sha256sum OpenIC2-*.zip OpenIC2-*.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" packages/OpenIC2-*.zip packages/OpenIC2-*.tar.gz packages/SHA256SUMS.txt \
+            --prerelease --title "OpenIC2 ${GITHUB_REF_NAME#v}" --notes-file "docs/releases/${GITHUB_REF_NAME}.md"
