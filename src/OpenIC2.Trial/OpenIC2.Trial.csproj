@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The strategist is not copied here: -p:Strategist=FOLDER names tools/Experiments/Strategist of a checkout of diegoami/imperial_conquest_2. -->
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OpenIC2.Engine/OpenIC2.Engine.csproj" />
+    <Compile Include="$(Strategist)/*.cs" LinkBase="Strategist" />
+  </ItemGroup>
+  <Target Name="NeedStrategist" BeforeTargets="CoreCompile" Condition="'$(Strategist)' == ''"><Error Text="Say where the strategist is: -p:Strategist=FOLDER" /></Target>
+</Project>
