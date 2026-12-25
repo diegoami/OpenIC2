@@ -39,6 +39,38 @@ public static partial class Sounds
         }
     }
 
+    private static readonly Dictionary<string, TimeSpan> lengths = [];
+
+    /// <summary>How long a WAV file plays. Nothing for one that is missing or cannot be read.</summary>
+    public static TimeSpan Length(string? file)
+    {
+        if (file is null) return TimeSpan.Zero;
+        if (lengths.TryGetValue(file, out TimeSpan known)) return known;
+        try
+        {
+            using var reader = new BinaryReader(File.OpenRead(file));
+            reader.BaseStream.Position = 12;        // "RIFF", size, "WAVE"
+            uint bytesPerSecond = 0;
+            while (true)
+            {
+                uint name = reader.ReadUInt32(), size = reader.ReadUInt32();
+                long next = reader.BaseStream.Position + size + (size & 1);
+                if (name == 0x20746D66)             // "fmt "
+                {
+                    reader.BaseStream.Position += 8;
+                    bytesPerSecond = reader.ReadUInt32();
+                }
+                else if (name == 0x61746164)        // "data"
+                    return lengths[file] = bytesPerSecond == 0 ? TimeSpan.Zero : TimeSpan.FromSeconds(Math.Min((double)size / bytesPerSecond, 5));
+                reader.BaseStream.Position = next;
+            }
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return lengths[file] = TimeSpan.Zero;
+        }
+    }
+
     private static string? Find(string name) => (Environment.GetEnvironmentVariable("PATH") ?? "").Split(Path.PathSeparator)
         .Select(folder => Path.Combine(folder, name)).FirstOrDefault(File.Exists);
 }
