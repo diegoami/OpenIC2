@@ -30,6 +30,27 @@ In 5,172 battles between armies from computer games both had the same winner in 
 formula and 33% on the map, and 42% against 24% when they were at most half as many again as the defender. Armies that are ground down take fewer cities. The strategist
 also builds many archers, which count three times against cities. Whether the computer general wastes them was not studied, nor how well a person would do.
 
+## Why the strategist wins on the battle map in its own game
+
+There, with a computer general on both sides, it won 30 of 160 games on the battle map, 25 of 60 with these six nations. Two things were compared.
+
+**The battles themselves are the same.** The same armies with the same random numbers fought 2,082 battles in both programs. The winner was always the same, and the winner lost 31% to
+32% of its men in both. In 41 of the 694 battles between two computer armies something small differed. The original's own code agreed with OpenIC2 in all 41. Most of them come from how the
+other program sorts a computer army before a battle: units of equal strength end up in another order. With that sort corrected, 19 of 1,036 battles still differed, for reasons not found.
+Neither order is better: winners and losses stayed the same.
+
+**The conditions are not.** Each was switched on in a copy of OpenIC2:
+
+| Conditions | Won | Cities at the end, mean |
+|---|---|---|
+| As the original treats a person | 0 of 60 | 193 (30 of the games) |
+| The player's army gets what the original gives only to computer nations: 3 more morale in every battle, which it keeps, and its strongest units first | 3 of 30 | 226 |
+| Computer nations also fight each other on the battle map | 1 of 30 | 212 |
+| Both, and a computer nation does not play its turn once more after a battle with the player | 12 of 60 | 257 |
+| The same, and computer nations never make peace after a battle | 17 of 60 | 268 |
+
+The last row has all differences that were found. Its 17 of 60 and the other game's 25 of 60 can differ by chance. A person has none of these conditions in the original.
+
 ## Limits
 
 - The seeds are only ten for each nation. Ten nations were not tried.
