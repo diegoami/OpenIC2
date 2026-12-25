@@ -185,10 +185,11 @@ public class WindowTests
             Assert.Equal(new Settings(), Settings.Load(file));
             new Settings("a folder", 2).Save(file);
             Assert.Equal(new Settings("a folder", 2), Settings.Load(file));
-            new Settings(Speed: 0, Fixes: OpenIC2.Engine.Fixes.Shots).Save(file);
+            new Settings(Speed: 0, Fixes: OpenIC2.Engine.Fixes.Shots, FastBattles: true).Save(file);
+            Assert.True(Settings.Load(file).FastBattles);
             Assert.Equal((0, OpenIC2.Engine.Fixes.Shots), (Settings.Load(file).Speed, Settings.Load(file).Fixes));
             File.WriteAllText(file, """{"Folder":"old","Scale":2}""");          // from before there were speeds
-            Assert.Equal((1, 2), (Settings.Load(file).Speed, Settings.Load(file).Scale));
+            Assert.Equal((1, 2, false), (Settings.Load(file).Speed, Settings.Load(file).Scale, Settings.Load(file).FastBattles));
             File.WriteAllText(file, "{");
             Assert.Equal(new Settings(), Settings.Load(file));
         }

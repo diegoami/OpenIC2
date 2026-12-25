@@ -60,6 +60,7 @@ public sealed partial class MainView
     private Game.Battle? battle;
     private InnerWindow? battleWindow;
     private bool battleOver, takeOver;
+    private bool fighting;          // a fast battle, without a battle map
 
     /// <summary>The battle map while there is a battle.</summary>
     public BattleView? Battlefield => battleWindow?.Inside as BattleView;
@@ -70,13 +71,36 @@ public sealed partial class MainView
     /// </summary>
     public void StartBattle()
     {
+        if (settings.FastBattles)
+        {
+            if (areaWindow.IsVisible) CloseWindows();
+            CloseBattle();
+            fighting = true;
+            battle = game.BattleMap();
+            battle.Start();
+            return;
+        }
+        OpenAndStart();
+    }
+
+    /// <summary>The computer general leads whichever side has to act, until one has won.</summary>
+    private void FightFast()
+    {
+        for (int turn = 0; turn < 100 && !battleOver; turn++) battle!.LetComputerLead();
+        if (battleOver) return;
+        OpenAndStart();             // never seen: then the player goes on by hand
+    }
+
+    private void OpenAndStart()
+    {
         OpenBattlefield();
         battle!.Start();
         m.SetI16(Addresses.LastInfoLine, -1);
         ShowBattle();
     }
 
-    private void ResumeBattle() => StartBattle();
+    /// <summary>A battle from a saved game is always shown, because it is already under way.</summary>
+    private void ResumeBattle() => OpenAndStart();
 
     private void OpenBattlefield()
     {
@@ -128,6 +152,7 @@ public sealed partial class MainView
     public void BattleTurnEnds() => ShowBattle();
     public bool TakeOver()
     {
+        if (fighting) return false;
         Avalonia.Threading.Dispatcher.UIThread.RunJobs(Avalonia.Threading.DispatcherPriority.Input);
         bool now = takeOver;
         takeOver = false;
@@ -139,7 +164,7 @@ public sealed partial class MainView
     private void CloseBattle()
     {
         if (battleWindow is not null) desk.Children.Remove(battleWindow);
-        (battle, battleWindow, battleOver) = (null, null, false);
+        (battle, battleWindow, battleOver, fighting) = (null, null, false, false);
         infoWindow.IsVisible = false;
     }
 
