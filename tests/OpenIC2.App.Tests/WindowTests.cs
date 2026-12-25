@@ -94,6 +94,17 @@ public class WindowTests
         view.Part<Arrows>("more").Press(down: true);
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(["down", "ok"], pressed);              // an order waits until its click is over
+
+        // The window is brought up to date after the whole order, and a press that waited while a question came up is forgotten.
+        pressed.Clear();
+        view.Done += () => pressed.Add("done");
+        Button ok = view.Part<Button>("ok");
+        ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Dispatcher.UIThread.RunJobs();
+        ok.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        view.Covered = () => true;
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(["ok", "done"], pressed);
         Assert.Equal((200, 100, "Ships"), (view.Width, view.Height, view.Label("ships")));
         view.SetLabel("ships", "12");
         Assert.Equal("12", view.Label("ships"));

@@ -1,6 +1,10 @@
 // Plays OpenIC2 without a screen, with the player's own copy of the original, by pressing its buttons at random.
 //
 //   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--saves FOLDER] [--pictures FOLDER]
+//   OpenIC2.AppCheck ORIGINAL --endings [--games N] [--first N] [--keep FOLDER] [--pictures FOLDER]
+//
+// With --endings the games run to each of their ends: all cities taken, twenty years over, conquered, overthrown, and deposed by an unpaid army. The
+// player gets help that the rules do not give, but every order goes through the window.
 //
 // It looks for errors, windows that do not close, texts that do not fit, and saved games that change when they are loaded. What the rules do is checked
 // elsewhere, by the harness. The pictures show the original's artwork: they are private and do not belong in the repository.
@@ -27,6 +31,11 @@ for (int game = first; game < first + games; game++)
     var player = new RandomPlayer(files, game, pictures is not null && game == first ? pictures : null, seen);
     try
     {
+        if (args.Contains("--endings"))
+        {
+            player.End(game, Array.IndexOf(args, "--keep") is >= 0 and var k ? args[k + 1] : null);
+            continue;
+        }
         if (saves.Length > 0) player.Open(saves[game % saves.Length]);
         player.Play(Option("--turns", 10));
     }
@@ -105,6 +114,172 @@ sealed class RandomPlayer
         Directory.Delete(folder, true);
     }
 
+    private static readonly string[] Endings = ["You have conquerred the Mediterranean", "You have reached the end of your allotted 20 years", "Your nation has been conquerred by",
+        "Your unpopularity has forced", "Your army have deposed you"];
+    private bool decided;           // presses the button that goes on, not one at random
+    private readonly List<string> endings = [];
+
+    /// <summary>With the fix for spelling a text can differ.</summary>
+    private string Fixed(string text) => (view.Game.Fixes & Fixes.Spelling) != 0 ? text.Replace("conquerred", "conquered") : text;
+
+    /// <summary>Plays a game to one of its ends. The computer has played the years before.</summary>
+    public void End(int number, string? keep)
+    {
+        int ending = number % Endings.Length;
+        int player = Later(number, ending == 0 ? 10 + number % 50 : 1 + number % 7);
+        decided = true;
+        if (M.I16(Addresses.CurrentNation) != player || !view.Game.AnyHuman) throw new InvalidOperationException("the player has no turn");
+        if (ending == 1) M.SetI16(Addresses.Year, 251);
+        int turn = 0;
+        for (; turn < 400 && endings.Count == 0; turn++)
+        {
+            Help(player, ending);
+            if (ending == 0) Conquer(player);
+            if (turn % 10 == 0) CheckSave();
+            if (keep is not null && turn % 5 == 0 && view.Game.AnyHuman)
+            {
+                Directory.CreateDirectory(keep);
+                view.SaveGame(Path.Combine(keep, $"{number}-{turn}.sav"));
+            }
+            if (endings.Count == 0) Do("sb_Endturn");
+        }
+        // Who is to be conquered may lose another city first, and be overthrown for that.
+        if (ending == 2 && endings is [var end] && end.StartsWith(Endings[3], StringComparison.Ordinal)) ending = 3;
+        if (endings.Count != 1 || !endings[0].StartsWith(Fixed(Endings[ending]), StringComparison.Ordinal))
+            throw new InvalidOperationException($"after {turn} turns the game should end with \"{Endings[ending]}\", but: {string.Join(" / ", endings)}");
+        if (view.Game.AnyHuman) throw new InvalidOperationException("the player still plays");
+        if (view.Battlefield is not null) throw new InvalidOperationException("a battle is left over");
+        int cities = M.I16(Nation.At(player) + Nation.Cities);
+        if (ending == 0 && cities != City.Count) throw new InvalidOperationException($"only {cities} cities");
+        Console.WriteLine($"game {number}: \"{endings[0]}\" after {turn} turns, {cities} cities");
+        Picture("after the end");
+
+        // The program goes on: a new game can be played.
+        decided = false;
+        Play(2);
+    }
+
+    /// <summary>A game the computer has played for some years, in which its largest nation now has a player.</summary>
+    private int Later(int seed, int years)
+    {
+        var memory = new GameMemory();
+        M.Image.CopyTo(memory.Image);
+        var game = new Game(memory, new NoGameEvents());
+        memory.SetU32(Addresses.RandomSeed, (uint)seed * 7919 + 1);
+        game.InitialiseNewGame(600, 0);
+        for (int round = 0; round < years * 24; round++)
+        {
+            byte[] before = memory.Image.ToArray();
+            for (uint attempt = 1; ; attempt++)
+                try
+                {
+                    game.PlayRound();
+                    break;
+                }
+                catch (DivideByZeroException) when (attempt < 20)
+                {
+                    before.CopyTo(memory.Image);
+                    memory.SetU32(Addresses.RandomSeed, memory.U32(Addresses.RandomSeed) + attempt * 104729);
+                }
+        }
+        int player = Enumerable.Range(0, Addresses.NationCount)
+            .Where(n => memory.I16(Nation.At(n) + Nation.Unity) > 0).MaxBy(n => memory.I16(Nation.At(n) + Nation.Cities));
+        memory.SetI16(Addresses.Year, 268);         // the player starts late, but has time
+        memory.SetI16(Addresses.CurrentNation, player);
+        memory.SetU8(Nation.At(player) + Nation.Human, 1);
+        string file = Path.Combine(folder, "later.sav");
+        using (FileStream stream = File.Create(file)) GameFiles.SaveGame(memory, stream, new WindowPlacement(0, 0, 600, 800));
+        view.LoadGame(file);
+        After();
+        return player;
+    }
+
+    /// <summary>What the rules would not give: money and content people for the conqueror, and trouble for those who are to fall.</summary>
+    private void Help(int player, int ending)
+    {
+        int n = Nation.At(player);
+        if (ending is 0 or 1)
+        {
+            M.SetI32(n + Nation.Treasury, 500_000);
+            M.SetI16(n + Nation.Unity, 900);
+        }
+        else if (ending == 2)
+        {
+            // At war with everybody, unloved, and with strong armies at the walls of the capital.
+            M.SetI16(n + Nation.Unity, 410);
+            M.SetI32(n + Nation.Treasury, 5000);
+            for (int other = 0; other < Addresses.NationCount; other++)
+                if (other != player)
+                {
+                    M.SetI16(n + Nation.Relations + other * 2, Relation.War);
+                    M.SetI16(Nation.At(other) + Nation.Relations + player * 2, Relation.War);
+                }
+            int capital = M.I16(n + Nation.Capital);
+            M.SetI16(City.At(capital) + City.Fort, 0);
+            M.SetI16(City.At(capital) + City.Loyalty, 10);
+            int[] foreign = [.. Enumerable.Range(0, M.I16(Addresses.ArmyCount)).Where(a => M.I16(Army.At(a) + Army.Owner) != player && M.I16(Army.At(a) + Army.Owner) >= 0 && M.I16(Army.At(a) + Army.Cell) >= 0)];
+            foreach ((int a, (int City, int X, int Y) place) in foreign.Zip(PlacesNextTo(capital))) Bring(a, place.X, place.Y);
+        }
+        else if (ending == 3) M.SetI16(n + Nation.Unity, 300);
+        else M.SetI32(n + Nation.Treasury, -2_000_000);
+    }
+
+    /// <summary>Brings strong armies next to foreign cities and attacks them on the map.</summary>
+    private void Conquer(int player)
+    {
+        for (int attack = 0; attack < 12 && endings.Count == 0; attack++)
+        {
+            int[] own = [.. Enumerable.Range(0, M.I16(Addresses.ArmyCount)).Where(a => M.I16(Army.At(a) + Army.Owner) == player && M.I16(Army.At(a) + Army.Cell) >= 0)];
+            if (own.Length == 0)
+            {
+                // All armies are lost: one of the others changes sides.
+                int deserter = Enumerable.Range(0, M.I16(Addresses.ArmyCount)).FirstOrDefault(a => M.I16(Army.At(a) + Army.Owner) >= 0 && M.I16(Army.At(a) + Army.Cell) >= 0, -1);
+                if (deserter < 0) return;
+                M.SetI16(Army.At(deserter) + Army.Owner, player);
+                M.SetI16(Square(M.I16(Army.At(deserter) + Army.X), M.I16(Army.At(deserter) + Army.Y)), MapCode.FirstArmy + player);
+                own = [deserter];
+            }
+            var all = Enumerable.Range(0, City.Count).Where(c => M.I16(City.At(c) + City.Owner) != player).SelectMany(PlacesNextTo).ToArray();
+            if (all.Length == 0) return;
+            var to = all[random.Next(all.Length)];
+            Bring(own[random.Next(own.Length)], to.X, to.Y);
+            Click(to.X, to.Y, false);
+            Click(M.I16(City.At(to.City) + City.X), M.I16(City.At(to.City) + City.Y), false);
+        }
+    }
+
+    private static int Square(int x, int y) => Addresses.Map + x * Addresses.MapColumnBytes + y * 2;
+
+    /// <summary>Free land around a city.</summary>
+    private IEnumerable<(int City, int X, int Y)> PlacesNextTo(int c) =>
+        from dx in (int[])[-1, 0, 1]
+        from dy in (int[])[-1, 0, 1]
+        let x = M.I16(City.At(c) + City.X) + dx
+        let y = M.I16(City.At(c) + City.Y) + dy
+        where x is > 0 and < Addresses.MapWidth && y is > 0 and < Addresses.MapHeight && MapCode.IsLand(M.I16(Square(x, y)))
+        select (c, x, y);
+
+    /// <summary>Puts an army on free land and makes it strong.</summary>
+    private void Bring(int a, int x, int y)
+    {
+        int army = Army.At(a), from = Square(M.I16(army + Army.X), M.I16(army + Army.Y));
+        short sign = M.I16(from);
+        M.SetI16(from, M.I16(army + Army.Cell));
+        M.SetI16(army + Army.Cell, M.I16(Square(x, y)));
+        M.SetI16(army + Army.X, x);
+        M.SetI16(army + Army.Y, y);
+        M.SetI16(Square(x, y), sign);
+        M.SetI16(army + Army.Moves, 20);
+        M.SetI16(army + Army.Supplies, 900);
+        M.SetI16(army + Army.Money, 900);
+        for (int u = 0; u < 9; u++)
+        {
+            M.SetI16(Army.UnitAt(a, u) + Unit.Type, 1);
+            M.SetI16(Army.UnitAt(a, u) + Unit.Troops, 9000);
+            M.SetI16(Army.UnitAt(a, u) + Unit.Quality, 90);
+        }
+    }
+
     /// <summary>Every page of the help must open.</summary>
     private void ReadHelp()
     {
@@ -134,6 +309,8 @@ sealed class RandomPlayer
         if (error is not null) throw new InvalidOperationException("in a window", error);
         if (view.Fault is { } fault and not DivideByZeroException) throw new InvalidOperationException("an order failed", fault);
         if (view.Modal is not null) throw new InvalidOperationException("a window stayed open");
+        int maps = view.GetVisualDescendants().OfType<BattleView>().Count(b => b.IsEffectivelyVisible);
+        if (maps != (view.Battlefield is null ? 0 : 1)) throw new InvalidOperationException($"{maps} battle maps are open");
         Fight();
     }
 
@@ -213,6 +390,8 @@ sealed class RandomPlayer
                 Count("window " + modal.Title.Trim());
                 Picture("window " + modal.Title.Trim());
                 Check(modal);
+                if (modal.Inside is FormView form && form.All().OfType<TextBlock>().Any(t => t.Text?.StartsWith("The game is over for", StringComparison.Ordinal) == true))
+                    endings.Add(form.All().OfType<TextBlock>().First(t => t.Text is { } text && Endings.Any(e => text.StartsWith(Fixed(e), StringComparison.Ordinal))).Text!);
             }
             foreach (CheckBox box in modal.GetVisualDescendants().OfType<CheckBox>().Where(b => b.IsEnabled))
                 if (presses == 0 && random.Next(8) == 0) box.IsChecked = !(box.IsChecked ?? false);
@@ -221,7 +400,7 @@ sealed class RandomPlayer
             Button[] buttons = [.. modal.GetVisualDescendants().OfType<Button>().Where(b => b.IsEffectivelyVisible && b.IsEffectivelyEnabled)
                 .Where(b => b.TemplatedParent is null)];
             string[] ends = ["OK", "Yes", "End turn", "No", "Cancel"];
-            if (presses++ > 12)
+            if (decided || presses++ > 12)
             {
                 Press(buttons.OrderBy(b => Array.IndexOf(ends, b.Content as string) is >= 0 and var i ? i : 99).First());
                 return;

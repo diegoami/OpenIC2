@@ -3,7 +3,7 @@
 OpenIC2 plays *Imperial Conquest 2* (1996) on Windows and Linux. It needs **your own copy of the original**: the folder with `Imperial Conquest 2.exe` and
 `Imperial Conquest 2.dat`, and for help and sounds also `Imperial Conquest 2.hlp` and the folder `WAVS`. The original program is only read, never started or changed.
 
-**This is a test version.** Nobody has played a full game with it yet. Please report what looks or behaves differently from the original at
+**This is a test version.** Every ending was reached by a test program, but no person has played all 20 years yet. Please report what looks or behaves differently from the original at
 <https://github.com/diegoami/OpenIC2/issues>, best with a saved game from just before.
 
 ## Starting
@@ -12,6 +12,8 @@ OpenIC2 plays *Imperial Conquest 2* (1996) on Windows and Linux. It needs **your
 2. Start `OpenIC2.exe` on Windows or `./OpenIC2` on Linux. Windows may warn that the program is not signed: *More info*, then *Run anyway*.
 3. Choose the folder of the original. OpenIC2 remembers it.
 4. *File, New*, tick the nations that people lead, and press OK. *File, Open* also opens saved games of the original, and the original opens those of OpenIC2.
+
+A game ends after 20 years, in 250 BC, or before that if you take all 334 cities, are conquered, or are overthrown.
 
 F1 opens the original's help for the window in front.
 

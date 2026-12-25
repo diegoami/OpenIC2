@@ -81,6 +81,8 @@ public sealed partial class MainView
     private void OpenBattlefield()
     {
         if (areaWindow.IsVisible) CloseWindows();
+        // Several armies of a nation can attack in one turn. The original has one battle map, which then shows the last battle; the others are not fought.
+        CloseBattle();
         battle = game.BattleMap();
         var view = new BattleView(files.Resources.Form("TBattleMap"));
         view.Clicked += (x, y, right) => InBattle(b => b.Click(x, y, right));

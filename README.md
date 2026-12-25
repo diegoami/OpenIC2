@@ -3,7 +3,8 @@
 An open port of *Imperial Conquest 2* (1996). It aims to play exactly as the original does, on modern systems, using the data,
 sounds and saves from **your own copy** of the game. No original file is included here.
 
-**It can be played, but no person has finished a game with it yet.** You need the original's files; how to start it is in
+**It can be played on Windows and Linux.** Games of the computer and of a helped test player were run to every end the original has, but no person has played all
+20 years yet. You need the original's files; how to start it is in
 [Playing OpenIC2](docs/playing.md), and packages for Windows and Linux are among the
 [releases](https://github.com/diegoami/OpenIC2/releases). The rules were compared with the original's own code step by step:
 loading, saving and new games ([M1](docs/m1.md)), the end of a turn ([M2](docs/m2.md)), orders ([M3](docs/m3.md)), battles ([M4](docs/m4.md)) and
