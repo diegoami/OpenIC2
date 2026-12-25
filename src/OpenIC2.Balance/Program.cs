@@ -134,7 +134,8 @@ sealed class Table : IGameEvents
         game.InitialiseNewGame(600, 0);
     }
 
-    public int Cities(int nation) => Memory.I16(Nation.At(nation) + Nation.Cities);
+    /// <summary>A conquered nation has no unity, but the original leaves its last number of cities where it was.</summary>
+    public int Cities(int nation) => Memory.I16(Nation.At(nation) + Nation.Unity) > 0 ? Memory.I16(Nation.At(nation) + Nation.Cities) : 0;
 
     public void Watch(int years)
     {

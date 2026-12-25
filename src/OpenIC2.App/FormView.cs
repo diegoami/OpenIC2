@@ -57,7 +57,21 @@ public sealed class FormView : Canvas
     public void SetLabel(string name, string text) => Part<TextBlock>(name).Text = text;
 
     /// <summary>What to do when a button is pressed.</summary>
-    public void On(string name, Action action) => Part<Button>(name).Click += (_, _) => Look.Later(action);
+    public void On(string name, Action action) => Part<Button>(name).Click += (_, _) => Do(action);
+
+    /// <summary>Whether another window must be answered first. A press that was already waiting is then forgotten, as in the original.</summary>
+    public Func<bool> Covered { get; set; } = () => false;
+
+    /// <summary>An action has ended, together with all questions it asked.</summary>
+    public event Action? Done;
+
+    /// <summary>Does something after the click that caused it.</summary>
+    public void Do(Action action) => Look.Later(() =>
+    {
+        if (Covered()) return;
+        action();
+        Done?.Invoke();
+    });
 
     private void Add(Canvas on, FormObject o)
     {
