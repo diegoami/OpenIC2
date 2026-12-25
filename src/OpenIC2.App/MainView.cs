@@ -99,6 +99,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         SetScale(settings.Scale);
         SetFixes(settings.Fixes);
         SetSpeed(settings.Speed);
+        SetFastBattles(settings.FastBattles);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
         m.SetU32(Addresses.RandomSeed, NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
@@ -152,6 +153,11 @@ public sealed partial class MainView : UserControl, IGameEvents
             dropDown.Add(item);
             speed.Items.Add(item);
         }
+        fastItem = new MenuItem { Header = "Fast battles: the computer leads both sides" };
+        fastItem.Click += (_, _) => SetFastBattles(!settings.FastBattles);
+        dropDown.Add(fastItem);
+        speed.Items.Add(new Separator());
+        speed.Items.Add(fastItem);
         bar.Items.Insert(bar.Items.Count - 1, speed);
         var fixes = new MenuItem { Header = "Fixes" };
         foreach (var (fix, text) in FixTexts)
@@ -204,6 +210,17 @@ public sealed partial class MainView : UserControl, IGameEvents
         foreach (var (f, item) in speedItems) item.Icon = f == factor ? new TextBlock { Text = "•" } : null;
         if (factor == settings.Speed) return;
         settings = settings with { Folder = files.Folder, Speed = factor };
+        settings.Save(settingsFile);
+    }
+
+    private MenuItem? fastItem;
+
+    /// <summary>From the next battle on, the computer leads both sides without any pause, and the player sees the result.</summary>
+    public void SetFastBattles(bool fast)
+    {
+        fastItem!.Icon = fast ? new TextBlock { Text = "✓" } : null;
+        if (fast == settings.FastBattles) return;
+        settings = settings with { Folder = files.Folder, FastBattles = fast };
         settings.Save(settingsFile);
     }
 
@@ -311,7 +328,11 @@ public sealed partial class MainView : UserControl, IGameEvents
         try
         {
             order();
-            while (battleOver) ConcludeBattle();
+            while (fighting || battleOver)
+            {
+                if (fighting) FightFast();
+                if (battleOver) ConcludeBattle();
+            }
         }
         catch (Exception e) when (e is DivideByZeroException or ArgumentOutOfRangeException or IndexOutOfRangeException or InvalidDataException)
         {
@@ -703,7 +724,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void Refuse(string message) => Tell(message);
     public void PlaySound(int number)
     {
-        if (Hurry) return;
+        if (Hurry || fighting) return;
         string? file = files.Sound(number);
         bool walks = battle is null && mapWindow.IsVisible && Playing && m.U8(Record + Nation.Human) != 0;
         // The original draws the square a unit leaves and the one it enters, and the mark around it is gone until it arrives.
@@ -737,6 +758,7 @@ public sealed partial class MainView : UserControl, IGameEvents
 
     public void Pause(int tenths)
     {
+        if (fighting) return;
         ShowBattle();
         Wait(TimeSpan.FromMilliseconds(tenths * 100));
     }
