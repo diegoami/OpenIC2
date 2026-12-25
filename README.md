@@ -5,7 +5,7 @@ sounds and saves from **your own copy** of the game. No original file is include
 
 **It can be played, but no person has finished a game with it yet.** You need the original's files; how to start it is in
 [Playing OpenIC2](docs/playing.md), and packages for Windows and Linux are among the
-[releases](https://github.com/diegoami/RE-imperial-conquest-2/releases). The rules were compared with the original's own code step by step:
+[releases](https://github.com/diegoami/OpenIC2/releases). The rules were compared with the original's own code step by step:
 loading, saving and new games ([M1](docs/m1.md)), the end of a turn ([M2](docs/m2.md)), orders ([M3](docs/m3.md)), battles ([M4](docs/m4.md)) and
 the computer nations ([M5](docs/m5.md)); then came the windows ([M6](docs/m6.md)) and options beyond the original ([M7](docs/m7.md)).
 [The plan](docs/openic2-plan.md) lists what follows, and [the ledger](docs/ledger.csv) shows the state of each of the original's 444 game functions.

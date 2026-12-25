@@ -22,7 +22,7 @@ running original. [M5](m5.md) is done: the computer nations, checked against rec
 
 The remake's audit of original AI behaviour shows why a direct port has value: of 229 rows, 120 match, 14 differ, 2 are
 missing, 49 are ambiguous and 15 unaudited; the other 29 are approved differences or additions
-([inventory](https://github.com/diegoami/imperial-conquest-2-research/blob/2ff2c645716f0545ee00681f19c85194af842ec7/docs/reports/2026-11-04-ai-audit195-inventory.md),
+([inventory](https://github.com/diegoami/openOIC2-re/blob/2ff2c645716f0545ee00681f19c85194af842ec7/docs/reports/2026-11-04-ai-audit195-inventory.md),
 summary at its stated revision). OpenIC2 would also be a reference to test the remake against.
 
 ## Size

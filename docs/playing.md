@@ -4,7 +4,7 @@ OpenIC2 plays *Imperial Conquest 2* (1996) on Windows and Linux. It needs **your
 `Imperial Conquest 2.dat`, and for help and sounds also `Imperial Conquest 2.hlp` and the folder `WAVS`. The original program is only read, never started or changed.
 
 **This is a test version.** Nobody has played a full game with it yet. Please report what looks or behaves differently from the original at
-<https://github.com/diegoami/RE-imperial-conquest-2/issues>, best with a saved game from just before.
+<https://github.com/diegoami/OpenIC2/issues>, best with a saved game from just before.
 
 ## Starting
 
@@ -24,4 +24,4 @@ F1 opens the original's help for the window in front.
 
 On Linux sounds need `paplay`, `pw-play` or `aplay`.
 
-OpenIC2 is free software under the GNU General Public License, version 3 or later. Its code: <https://github.com/diegoami/RE-imperial-conquest-2>.
+OpenIC2 is free software under the GNU General Public License, version 3 or later. Its code: <https://github.com/diegoami/OpenIC2>.

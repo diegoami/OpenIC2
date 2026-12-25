@@ -9,7 +9,7 @@ The first useful result is a reliable answer to "Which observations can we repro
 
 Start with R0 alone. Once its identifiers are stable, run R1 locally and R2 and R3 in separate remote branches. Agree on the record fields before parallel work. R4 joins these three results. Run R5 and R6 in sequence.
 
-### [R0 — Inventory sources, builds and evidence gaps](https://github.com/diegoami/RE-imperial-conquest-2/issues/1)
+### [R0 — Inventory sources, builds and evidence gaps](https://github.com/diegoami/OpenIC2/issues/1)
 
 Remote first. Start from the five pinned documents in sources.json.
 
@@ -18,7 +18,7 @@ Remote first. Start from the five pinned documents in sources.json.
 - Validate required fields and cross-references offline. Add negative tests for a missing ID, a dangling reference and an unsupported claim of original verification.
 - Document what a remote worker can verify and list the minimum local observations still needed. Record commands and counts in the PR.
 
-### [R1 — Establish repeatability of original observations](https://github.com/diegoami/RE-imperial-conquest-2/issues/2)
+### [R1 — Establish repeatability of original observations](https://github.com/diegoami/OpenIC2/issues/2)
 
 After R0. Remote workers can design the form. Original runs require the owner’s local setup.
 
@@ -27,7 +27,7 @@ After R0. Remote workers can design the form. Original runs require the owner’
 - Collect two independent local repeats of one unmodified scenario under recorded conditions. Report the first differing observation or the matched interval. Classify uncontrolled inputs.
 - Publish a reviewed summary only. Keep the issue open if the original repeats are unavailable.
 
-### [R2 — Consolidate the behavioural evidence inventory](https://github.com/diegoami/RE-imperial-conquest-2/issues/3)
+### [R2 — Consolidate the behavioural evidence inventory](https://github.com/diegoami/OpenIC2/issues/3)
 
 After R0. Can run alongside R1 and R3.
 
@@ -36,7 +36,7 @@ After R0. Can run alongside R1 and R3.
 - Separate inspected, observed, implemented and independently verified claims. Require run IDs for verification. Flag disagreements without picking a winner.
 - Generate an offline coverage summary with denominators, unresolved counts and at least one test against double counting.
 
-### [R3 — Build the offline observation comparator](https://github.com/diegoami/RE-imperial-conquest-2/issues/4)
+### [R3 — Build the offline observation comparator](https://github.com/diegoami/OpenIC2/issues/4)
 
 After R0. Can run alongside R1 and R2 using synthetic records.
 
@@ -45,7 +45,7 @@ After R0. Can run alongside R1 and R2 using synthetic records.
 - Test identical records, one changed value, missing or duplicated events, reordered actions, incompatible environments and two equally truncated records.
 - Document explicit normalization rules and a reproducible offline invocation. No simulator or game dependencies.
 
-### [R4 — Verify a complete turn against independent observations](https://github.com/diegoami/RE-imperial-conquest-2/issues/5)
+### [R4 — Verify a complete turn against independent observations](https://github.com/diegoami/OpenIC2/issues/5)
 
 Requires R1, R2 and R3.
 
@@ -54,7 +54,7 @@ Requires R1, R2 and R3.
 - Compare independently collected candidate records with matched starting conditions. Link discrepancies to claim IDs and identify the earliest difference.
 - Report matched, divergent, incomparable and unobserved cases separately. Require real observations for closure.
 
-### [R5 — Measure campaign and save-resume consistency](https://github.com/diegoami/RE-imperial-conquest-2/issues/6)
+### [R5 — Measure campaign and save-resume consistency](https://github.com/diegoami/OpenIC2/issues/6)
 
 Requires R4.
 
@@ -63,7 +63,7 @@ Requires R4.
 - Evaluate corresponding candidate records only where conditions permit. Preserve the first divergence and distinguish downstream effects.
 - Publish a coverage table with actual turn counts, missing cases and reproducible summary checks. No global fidelity percentage.
 
-### [R6 — Freeze a reproducible reference evidence release](https://github.com/diegoami/RE-imperial-conquest-2/issues/7)
+### [R6 — Freeze a reproducible reference evidence release](https://github.com/diegoami/OpenIC2/issues/7)
 
 Requires R5.
 
@@ -74,13 +74,13 @@ Requires R5.
 
 ## Starting evidence
 
-- [audit](https://github.com/diegoami/imperial-conquest-2-research/blob/a20e248da3e571b75a10d2e1d542afd6ed0f2202/docs/reports/2026-11-04-ai-audit195-inventory.md) — historical
-- [cloud](https://github.com/diegoami/imperial-conquest-2-research/blob/a20e248da3e571b75a10d2e1d542afd6ed0f2202/docs/cloud-continuation.md) — research
+- [audit](https://github.com/diegoami/openOIC2-re/blob/a20e248da3e571b75a10d2e1d542afd6ed0f2202/docs/reports/2026-11-04-ai-audit195-inventory.md) — historical
+- [cloud](https://github.com/diegoami/openOIC2-re/blob/a20e248da3e571b75a10d2e1d542afd6ed0f2202/docs/cloud-continuation.md) — research
 - [rome](https://github.com/diegoami/ic2-conquest/blob/47230206b0281eb19e8deb425a519294cbf08cb3/saves/README.md) — instrumented
-- [rules](https://github.com/diegoami/imperial-conquest-2-research/blob/a20e248da3e571b75a10d2e1d542afd6ed0f2202/docs/rules-specification.md) — research
+- [rules](https://github.com/diegoami/openOIC2-re/blob/a20e248da3e571b75a10d2e1d542afd6ed0f2202/docs/rules-specification.md) — research
 - [support](https://github.com/diegoami/imperial_conquest_2/blob/510b758e3c053702c66dffc6a7d91d21b8374c81/docs/investigations/original-ai-control-and-support.md) — candidate
 
-The historical audit used v0.9.4 with later partial rechecks. Its counts cannot establish current coverage. The Rome series records instrumented observations. The candidate investigation interprets earlier research, so agreement with that research alone cannot establish independent replication. See the [owner’s evidence distinction](https://github.com/diegoami/imperial-conquest-2-research/issues/195#issuecomment-6639799381).
+The historical audit used v0.9.4 with later partial rechecks. Its counts cannot establish current coverage. The Rome series records instrumented observations. The candidate investigation interprets earlier research, so agreement with that research alone cannot establish independent replication. See the [owner’s evidence distinction](https://github.com/diegoami/openOIC2-re/issues/195#issuecomment-6639799381).
 
 ## Decision rule
 
