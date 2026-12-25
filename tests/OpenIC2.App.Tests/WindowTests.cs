@@ -139,6 +139,10 @@ public class WindowTests
             Assert.Equal(new Settings(), Settings.Load(file));
             new Settings("a folder", 2).Save(file);
             Assert.Equal(new Settings("a folder", 2), Settings.Load(file));
+            new Settings(BattleSpeed: 0, Fixes: OpenIC2.Engine.Fixes.Shots).Save(file);
+            Assert.Equal((0, OpenIC2.Engine.Fixes.Shots), (Settings.Load(file).BattleSpeed, Settings.Load(file).Fixes));
+            File.WriteAllText(file, """{"Folder":"old","Scale":2}""");          // from before there were speeds
+            Assert.Equal((1, 2), (Settings.Load(file).BattleSpeed, Settings.Load(file).Scale));
             File.WriteAllText(file, "{");
             Assert.Equal(new Settings(), Settings.Load(file));
         }

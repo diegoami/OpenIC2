@@ -96,5 +96,5 @@ that is already well understood. Continue only if it works. Its measured pace th
 1. **Public or private?** The repository is public. The owner may change that at any time.
 2. **Scope of this repository.** Decided: porting is allowed. Recommended for the evidence plan: keep R0–R3 (inventory, repeatability,
    comparator) as OpenIC2's evidence layer, and fold R4–R6 into M2–M5.
-3. **Licence.** The remake has no licence file at its root. OpenIC2 needs one before outside contributions; OpenRCT2 uses GPLv3.
+3. **Licence.** Decided on 2026-12-25: GPL, version 3 or later, for OpenIC2's own code.
 4. **Language.** C#, as recommended, used for M1. Changing it later means redoing M1.

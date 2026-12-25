@@ -3,11 +3,12 @@
 An open port of *Imperial Conquest 2* (1996). It aims to play exactly as the original does, on modern systems, using the data,
 sounds and saves from **your own copy** of the game. No original file is included here.
 
-**It can be played, but no person has finished a game with it yet.** You need the original's files; how to build and start it is in
-[the report on M6](docs/m6.md). The rules were compared with the original's own code step by step: loading, saving and new games
-([M1](docs/m1.md)), the end of a turn ([M2](docs/m2.md)), orders ([M3](docs/m3.md)), battles ([M4](docs/m4.md)) and
-the computer nations ([M5](docs/m5.md)). [The plan](docs/openic2-plan.md) lists what follows, and
-[the ledger](docs/ledger.csv) shows the state of each of the original's 444 game functions.
+**It can be played, but no person has finished a game with it yet.** You need the original's files; how to start it is in
+[Playing OpenIC2](docs/playing.md), and packages for Windows and Linux are among the
+[releases](https://github.com/diegoami/RE-imperial-conquest-2/releases). The rules were compared with the original's own code step by step:
+loading, saving and new games ([M1](docs/m1.md)), the end of a turn ([M2](docs/m2.md)), orders ([M3](docs/m3.md)), battles ([M4](docs/m4.md)) and
+the computer nations ([M5](docs/m5.md)); then came the windows ([M6](docs/m6.md)) and options beyond the original ([M7](docs/m7.md)).
+[The plan](docs/openic2-plan.md) lists what follows, and [the ledger](docs/ledger.csv) shows the state of each of the original's 444 game functions.
 
 Not to be confused with [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2), a modern remake with its own
 data, campaigns and interface. OpenIC2 follows the original program instead of a written description of its rules.
@@ -21,6 +22,7 @@ data, campaigns and interface. OpenIC2 follows the original program instead of a
 | `src/OpenIC2.Original` | Reads windows, pictures and help from the player's copy of the original |
 | `src/OpenIC2.AppCheck` | Plays the program at random without a screen, to find errors |
 | `src/OpenIC2.Probe` | A command-line program that runs engine functions for the harness |
+| `src/OpenIC2.Balance` | Measures what the optional fixes do to the balance of the game |
 | `harness` | Runs the original's own functions in a CPU emulator and compares results |
 | `tests` | Tests on invented data |
 | `docs/plan.md`, `sources.json`, `check_sources.py` | The evidence plan and index this project started from |
@@ -37,3 +39,10 @@ dotnet test OpenIC2.slnx -c Release
 ```
 
 Comparing with the original needs private inputs; see the milestone reports, starting with [docs/m1.md](docs/m1.md).
+
+`./package.sh` builds the packages for players. A tag such as `v0.1.0` makes GitHub build and publish them as a test version.
+
+## Licence
+
+OpenIC2's own code is free software under the [GNU General Public License](LICENSE), version 3 or later. This does not cover *Imperial Conquest 2*, whose files are not in
+this repository, nor the libraries and the font listed in [licences](licences/README.txt).

@@ -8,6 +8,7 @@ public static partial class Sounds
 {
     private const uint Async = 1, FromFile = 0x20000, NoDefault = 2;
     private static string? player;
+    private static Process? playing;
 
     [LibraryImport("winmm.dll", EntryPoint = "PlaySoundW", StringMarshalling = StringMarshalling.Utf16)]
     [return: MarshalAs(UnmanagedType.Bool)]
@@ -27,7 +28,10 @@ public static partial class Sounds
         {
             var start = new ProcessStartInfo(player) { RedirectStandardError = true, RedirectStandardOutput = true };
             start.ArgumentList.Add(file);
-            Process.Start(start)?.Dispose();
+            // One at a time, or fast battles would start dozens of players.
+            if (playing is { HasExited: false }) return;
+            playing?.Dispose();
+            playing = Process.Start(start);
         }
         catch (Exception e) when (e is System.ComponentModel.Win32Exception or IOException)
         {
