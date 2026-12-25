@@ -2,14 +2,14 @@
   {
     "id": "audit",
     "kind": "historical",
-    "repo": "diegoami/imperial-conquest-2-research",
+    "repo": "diegoami/openOIC2-re",
     "ref": "a20e248da3e571b75a10d2e1d542afd6ed0f2202",
     "path": "docs/reports/2026-11-04-ai-audit195-inventory.md"
   },
   {
     "id": "cloud",
     "kind": "research",
-    "repo": "diegoami/imperial-conquest-2-research",
+    "repo": "diegoami/openOIC2-re",
     "ref": "a20e248da3e571b75a10d2e1d542afd6ed0f2202",
     "path": "docs/cloud-continuation.md"
   },
@@ -23,7 +23,7 @@
   {
     "id": "rules",
     "kind": "research",
-    "repo": "diegoami/imperial-conquest-2-research",
+    "repo": "diegoami/openOIC2-re",
     "ref": "a20e248da3e571b75a10d2e1d542afd6ed0f2202",
     "path": "docs/rules-specification.md"
   },
