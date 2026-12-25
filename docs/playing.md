@@ -18,7 +18,7 @@ F1 opens the original's help for the window in front.
 ## What the original does not have
 
 - **Size** enlarges everything, up to four times.
-- **Speed** makes battles faster. The pauses of the original's own window, *Change pauses*, still count and are divided.
+- **Speed** makes walks on the map and battles faster. The pauses of the original's own window, *Change pauses*, still count and are divided.
 - **Fixes** corrects faults of the original. All are off at first, so that the game plays as in 1996.
 - Where the original would crash, the game goes back to before your last order and says so.
 

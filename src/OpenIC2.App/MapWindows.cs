@@ -78,7 +78,10 @@ public sealed class UnitMapView : DockPanel
         Paint();
     }
 
-    public void Paint()
+    public void Paint() => Paint(marked: true);
+
+    /// <param name="marked">Whether the selected square carries its mark.</param>
+    public void Paint(bool marked)
     {
         if (Game is null || m is null || painting) return;
         painting = true;
@@ -91,7 +94,7 @@ public sealed class UnitMapView : DockPanel
             for (int y = 0; y < rows; y++)
                 if (left + x < Addresses.MapWidth && top + y < Addresses.MapHeight && Game.TileAt(left + x, top + y) is { } tile)
                     surface.Draw(pictures[(int)tile.Set][tile.Picture], x * Square, y * Square, Blend.Copy, tile.Nation < 0 ? null : Colours(tile.Nation));
-        if (Selection is { X: >= 0 } s) surface.Draw(pictures[0][12], (s.X - left) * Square, (s.Y - top) * Square, Blend.Erase);
+        if (marked && Selection is { X: >= 0 } s) surface.Draw(pictures[0][12], (s.X - left) * Square, (s.Y - top) * Square, Blend.Erase);
         Show(surface);
         painting = false;
         Painted?.Invoke();

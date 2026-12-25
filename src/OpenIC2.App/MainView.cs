@@ -98,7 +98,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         Content = zoom;
         SetScale(settings.Scale);
         SetFixes(settings.Fixes);
-        SetBattleSpeed(settings.BattleSpeed);
+        SetSpeed(settings.Speed);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
         m.SetU32(Addresses.RandomSeed, NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
@@ -143,11 +143,11 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
         bar.Items.Insert(bar.Items.Count - 1, size);         // these three are not in the original
         var speed = new MenuItem { Header = "Speed" };
-        foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(1, "Battles as in 1996"), (2, "Battles twice as fast"), (4, "Battles four times as fast"), (InstantBattles, "Battles without pauses")])
+        foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(1, "As in 1996"), (2, "Twice as fast"), (4, "Four times as fast"), (NoPauses, "Without pauses")])
         {
             int f = factor;
             var item = new MenuItem { Header = text };
-            item.Click += (_, _) => SetBattleSpeed(f);
+            item.Click += (_, _) => SetSpeed(f);
             speedItems.Add((f, item));
             dropDown.Add(item);
             speed.Items.Add(item);
@@ -194,16 +194,16 @@ public sealed partial class MainView : UserControl, IGameEvents
     ];
     private readonly List<(Fixes Fix, MenuItem Item)> fixItems = [];
 
-    private const int InstantBattles = 0;
+    private const int NoPauses = 0;
     private readonly List<(int Factor, MenuItem Item)> speedItems = [];
 
-    /// <summary>Divides the pauses in battles, which each nation sets with the original's own dialog. 0 leaves them out.</summary>
-    public void SetBattleSpeed(int factor)
+    /// <summary>Divides the time that steps, sounds and the pauses in battles take. 0 leaves it out, and units arrive at once.</summary>
+    public void SetSpeed(int factor)
     {
         if (!speedItems.Any(s => s.Factor == factor)) factor = 1;
         foreach (var (f, item) in speedItems) item.Icon = f == factor ? new TextBlock { Text = "•" } : null;
-        if (factor == settings.BattleSpeed) return;
-        settings = settings with { Folder = files.Folder, BattleSpeed = factor };
+        if (factor == settings.Speed) return;
+        settings = settings with { Folder = files.Folder, Speed = factor };
         settings.Save(settingsFile);
     }
 
@@ -703,7 +703,15 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void Refuse(string message) => Tell(message);
     public void PlaySound(int number)
     {
-        if (!Hurry) Sounds.Play(files.Sound(number));
+        if (Hurry) return;
+        string? file = files.Sound(number);
+        bool walks = battle is null && mapWindow.IsVisible && Playing && m.U8(Record + Nation.Human) != 0;
+        // The original draws the square a unit leaves and the one it enters, and the mark around it is gone until it arrives.
+        if (walks && settings.Speed > 0) UnitMap.Paint(marked: false);
+        Sounds.Play(file);
+        // The original does nothing until a sound has ended. That alone gives a walk its pace.
+        TimeSpan length = Sounds.Length(file);
+        Wait(walks && length < ShortestStep ? ShortestStep : length);
     }
     public void NationEnabled(int nation) => SetNation(nation, true);
     public void NationDisabled(int nation) => SetNation(nation, false);
@@ -730,9 +738,21 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void Pause(int tenths)
     {
         ShowBattle();
-        if (tenths <= 0 || Hurry || settings.BattleSpeed <= 0) return;
+        Wait(TimeSpan.FromMilliseconds(tenths * 100));
+    }
+
+    /// <summary>
+    /// A step lasts at least this long. Its sounds take 0.02 and 0.05 seconds, but the original also had to open the sound device each time, which
+    /// is not known for a computer of 1996. This is a choice, not a measurement.
+    /// </summary>
+    private static readonly TimeSpan ShortestStep = TimeSpan.FromMilliseconds(60);
+
+    /// <summary>Lets the windows show what has happened before the rules go on.</summary>
+    private void Wait(TimeSpan time)
+    {
+        if (time <= TimeSpan.Zero || Hurry || settings.Speed <= 0) return;
         var frame = new DispatcherFrame();
-        DispatcherTimer.RunOnce(() => frame.Continue = false, TimeSpan.FromMilliseconds(tenths * 100.0 / settings.BattleSpeed));
+        DispatcherTimer.RunOnce(() => frame.Continue = false, time / settings.Speed);
         Dispatcher.UIThread.PushFrame(frame);
     }
 

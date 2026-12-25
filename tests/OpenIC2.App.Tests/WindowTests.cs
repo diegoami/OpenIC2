@@ -131,6 +131,41 @@ public class WindowTests
     }
 
     [Fact]
+    public void ASoundSaysHowLongItIs()
+    {
+        string file = Path.GetTempFileName(), damaged = Path.GetTempFileName();
+        try
+        {
+            using (var w = new BinaryWriter(File.Create(file)))
+            {
+                w.Write("RIFF----WAVEfmt "u8);
+                w.Write(16);
+                w.Write((short)1);
+                w.Write((short)1);
+                w.Write(8000);
+                w.Write(16000);
+                w.Write((short)2);
+                w.Write((short)16);
+                w.Write("odd "u8);
+                w.Write(3);
+                w.Write(0);                 // three bytes and one to make them even
+                w.Write("data"u8);
+                w.Write(4000);
+                w.Write(new byte[4000]);
+            }
+            File.WriteAllText(damaged, "RIFF");
+            Assert.Equal(TimeSpan.FromSeconds(0.25), Sounds.Length(file));
+            Assert.Equal(TimeSpan.Zero, Sounds.Length(damaged));
+            Assert.Equal(TimeSpan.Zero, Sounds.Length(null));
+        }
+        finally
+        {
+            File.Delete(file);
+            File.Delete(damaged);
+        }
+    }
+
+    [Fact]
     public void SettingsSurviveAndDamagedOnesAreForgotten()
     {
         string folder = Directory.CreateTempSubdirectory("openic2").FullName, file = Path.Combine(folder, "deeper", "settings.json");
@@ -139,10 +174,10 @@ public class WindowTests
             Assert.Equal(new Settings(), Settings.Load(file));
             new Settings("a folder", 2).Save(file);
             Assert.Equal(new Settings("a folder", 2), Settings.Load(file));
-            new Settings(BattleSpeed: 0, Fixes: OpenIC2.Engine.Fixes.Shots).Save(file);
-            Assert.Equal((0, OpenIC2.Engine.Fixes.Shots), (Settings.Load(file).BattleSpeed, Settings.Load(file).Fixes));
+            new Settings(Speed: 0, Fixes: OpenIC2.Engine.Fixes.Shots).Save(file);
+            Assert.Equal((0, OpenIC2.Engine.Fixes.Shots), (Settings.Load(file).Speed, Settings.Load(file).Fixes));
             File.WriteAllText(file, """{"Folder":"old","Scale":2}""");          // from before there were speeds
-            Assert.Equal((1, 2), (Settings.Load(file).BattleSpeed, Settings.Load(file).Scale));
+            Assert.Equal((1, 2), (Settings.Load(file).Speed, Settings.Load(file).Scale));
             File.WriteAllText(file, "{");
             Assert.Equal(new Settings(), Settings.Load(file));
         }
