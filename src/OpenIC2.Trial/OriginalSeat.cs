@@ -185,6 +185,9 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
 
     public bool Exact { get; init; }
 
+    /// <summary>See <see cref="Game.ComputerBattlesOnMap"/>.</summary>
+    public bool OthersOnMap { init => game.ComputerBattlesOnMap = value; }
+
     private int Band(int value, int from, int width) => Exact || value <= 0 ? value : (value - from) / width * width + from + width / 2;
     private int UnityOf(int n) => Band(m.I16(Nation.At(n) + Nation.Unity), 0, 100);
     public int Unity => UnityOf(Me);

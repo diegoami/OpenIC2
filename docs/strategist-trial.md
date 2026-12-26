@@ -55,6 +55,20 @@ With the exact numbers, 60 games each with the six nations:
 
 **The first trial below used the exact numbers.** An earlier version of this report said that the strategist saw only what a player can see or work out. That was wrong.
 
+## Computer nations on the battle map
+
+OpenIC2 can let computer nations fight each other on the battle map too (menu *Rules*, `--others map` here). The other project does so in its watched games, where version 3 won more
+often. The same 60 games with the six larger nations, Focus 3, standard planning and a player's sight:
+
+| Computer nations | Won | 300 cities or more at the end | Lost its nation | Cities at the end, mean |
+|---|---|---|---|---|
+| By strength, as in the original | 13 of 60 | 10 | 6 | 260 |
+| On the battle map | 11 | 11 | 5 | 255 |
+| On the battle map, no peace among them after a battle, and no second turn after a battle with the player | 21 | 15 | 5 | 280 |
+
+The map alone made no difference that these games could show. The last row was played with a changed copy of OpenIC2. It suggests that peace or the second turn matters, or both together.
+Which one was not tried, and 21 against 13 can still be chance (p = 0.16; 0.06 against 11).
+
 ## Checks
 
 - With exact numbers the new program plays three games of the first trial exactly as before.

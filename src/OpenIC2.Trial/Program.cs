@@ -1,6 +1,6 @@
 // A trial: can the strategist of diegoami/imperial_conquest_2 win under the original's rules?
 //
-//   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general computer|focus2|focus3] [--sight player|exact] [--planning standard|conservative] [--turns N] [--trace FILE]
+//   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general computer|focus2|focus3] [--sight player|exact] [--planning standard|conservative] [--others formula|map] [--turns N] [--trace FILE]
 using System.Diagnostics;
 using IC2.Engine.Model;
 using IC2.Engine.Serialization;
@@ -23,7 +23,7 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
     for (int seed = range[0]; seed <= range[^1]; seed++)
     {
         var clock = Stopwatch.StartNew();
-        var seat = new OriginalSeat(data, (uint)seed, Array.IndexOf(names, nation), map) { Exact = Option("--sight", "player") == "exact" };
+        var seat = new OriginalSeat(data, (uint)seed, Array.IndexOf(names, nation), map) { Exact = Option("--sight", "player") == "exact", OthersOnMap = Option("--others", "formula") == "map" };
         bool careful = Option("--planning", "standard") == "conservative";     // that project's own variant
         StrategistSettings settings = careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
         using TextWriter? trace = Option("--trace", "") is { Length: > 0 } file ? new StreamWriter(file) : null;
