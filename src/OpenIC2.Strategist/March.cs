@@ -78,7 +78,14 @@ public sealed partial class Strategist
 
         if (Staging(army))
         {
-            Tally(army, "staging");
+            // OpenIC2: an army that waits for recruits used to stand still, whoever came.
+            var danger = Threatened(army.Tile, army);
+            Tally(army, danger ? "staging, retreats" : "staging");
+            if (danger)
+            {
+                Idle(army, reach);
+            }
+
             return;
         }
 

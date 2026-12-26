@@ -222,6 +222,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         if (!speedItems.Any(s => s.Factor == factor)) factor = 1;
         foreach (var (f, item) in speedItems) item.Icon = f == factor ? new TextBlock { Text = "•" } : null;
+        watchBar.ShowSpeed(factor, settings.FastBattles);
         if (factor == settings.Speed) return;
         settings = settings with { Folder = files.Folder, Speed = factor };
         settings.Save(settingsFile);
@@ -233,6 +234,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void SetFastBattles(bool fast)
     {
         fastItem!.Icon = fast ? new TextBlock { Text = "✓" } : null;
+        watchBar.ShowSpeed(settings.Speed, fast);
         if (fast == settings.FastBattles) return;
         settings = settings with { Folder = files.Folder, FastBattles = fast };
         settings.Save(settingsFile);

@@ -26,7 +26,7 @@ int Option(string name, int otherwise) => Array.IndexOf(args, name) is >= 0 and 
 string? pictures = Array.IndexOf(args, "--pictures") is >= 0 and var p ? args[p + 1] : null;
 AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
 OriginalFiles files = OriginalFiles.Open(args[0]);
-if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", MainView.Victories.Length), pictures);
+if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", WatchedGame.All.Length), pictures);
 string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s
     ? [.. Directory.EnumerateFiles(args[s + 1], "*", SearchOption.AllDirectories).Where(f => f.EndsWith(".sav", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal)] : [];
 int first = Option("--first", 0), games = Option("--games", 4), failures = 0;

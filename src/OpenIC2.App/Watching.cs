@@ -57,6 +57,8 @@ public sealed partial class MainView : IStage
             Pause(false);
         };
         watchBar.TakeOver.Click += (_, _) => StopWatching();
+        foreach (var (factor, button) in watchBar.Speeds) button.Click += (_, _) => SetSpeed(factor);
+        watchBar.FastBattles.Click += (_, _) => SetFastBattles(!settings.FastBattles);
         return watch;
     }
 
@@ -82,9 +84,9 @@ public sealed partial class MainView : IStage
 
     // ---- What to watch
 
-    /// <summary>Starts with which the strategist conquers everything, by the rules of 1996: the nation, the random number, whether it is careful, and the turn.</summary>
-    public static readonly (int Nation, uint Seed, bool Careful, int Turn)[] Victories =
-        [(2, 105, false, 355), (3, 101, false, 363), (1, 108, false, 425), (11, 110, true, 441)];
+    /// <summary>A line of the list of games.</summary>
+    private static string Outcome(string nation, WatchedGame g) => $"{nation}, {g.Seed}{(g.Careful ? ", careful" : "")}: " + (g.Cities == City.Count ? $"wins after {g.Turn} turns"
+        : g.Turn >= 480 ? $"{g.Cities} cities after 20 years" : $"up to {g.Peak} cities, lost in turn {g.Turn}");
 
     /// <summary>Asks which game to watch.</summary>
     public void ChooseWatched() => Run(() =>
@@ -96,31 +98,31 @@ public sealed partial class MainView : IStage
         var keep = new CheckBox { Width = 16, Height = 18, IsChecked = true };
         var known = new ListBox
         {
-            Width = 380, Height = 16 * Victories.Length + 4, FontSize = Look.LetterSize,
-            ItemsSource = Victories.Select(v => $"{names[v.Nation]}, {v.Seed}{(v.Careful ? ", careful" : "")}: wins after {v.Turn} turns of 480").ToArray(),
+            Width = 380, Height = 16 * 8 + 4, FontSize = Look.LetterSize,
+            ItemsSource = WatchedGame.All.Select(g => Outcome(names[g.Nation], g)).ToArray(),
         };
         known.SelectionChanged += (_, _) =>
         {
             if (known.SelectedIndex < 0) return;
-            var v = Victories[known.SelectedIndex];
+            WatchedGame v = WatchedGame.All[known.SelectedIndex];
             (nation.SelectedIndex, number.Text, careful.IsChecked) = (v.Nation, v.Seed.ToString(CultureInfo.InvariantCulture), v.Careful);
         };
         known.SelectedIndex = 0;
         bool start = false;
-        var view = new Canvas { Width = 420, Height = 330, Background = Look.Face };
+        var view = new Canvas { Width = 420, Height = 394, Background = Look.Face };
         void Add(Control c, double x, double y) => view.Children.Add(Look.At(c, x, y));
         void Text(string text, double x, double y, double width = 380) => Add(new TextBlock { Text = text, Width = width, TextWrapping = TextWrapping.Wrap }, x, y);
-        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Games it is known to win:", 20, 10);
+        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Its two best games of 60 with each nation:", 20, 10);
         Add(known, 20, 48);
-        Text("Nation", 20, 134, 120);
-        Add(nation, 150, 130);
-        Text("Random number", 20, 164, 120);
-        Add(number, 150, 160);
-        Add(careful, 20, 194);
-        Text("Careful: fights less and borrows less", 40, 194, 360);
-        Add(keep, 20, 216);
-        Text("Keep every turn as a saved game (65 MB for a whole game)", 40, 216, 370);
-        Text(settings is { Fixes: Fixes.None, ComputerBattlesOnMap: false } ? "The same number gives the same game." : "You play with other rules than in 1996 (menus Rules and Fixes), so these games will take another course.", 20, 240);
+        Text("Nation", 20, 198, 120);
+        Add(nation, 150, 194);
+        Text("Random number", 20, 228, 120);
+        Add(number, 150, 224);
+        Add(careful, 20, 258);
+        Text("Careful: fights less and borrows less", 40, 258, 360);
+        Add(keep, 20, 280);
+        Text("Keep every turn as a saved game (65 MB for a whole game)", 40, 280, 370);
+        Text(settings is { Fixes: Fixes.None, ComputerBattlesOnMap: false } ? "The same number gives the same game." : "You play with other rules than in 1996 (menus Rules and Fixes), so these games will take another course.", 20, 304);
         ShowModal(view, close =>
         {
             foreach (bool yes in (bool[])[true, false])
@@ -131,7 +133,7 @@ public sealed partial class MainView : IStage
                     start = yes;
                     close();
                 };
-                Add(button, yes ? 110 : 230, 290);
+                Add(button, yes ? 110 : 230, 354);
             }
         }, "Watch the strategist");
         if (!start || nation.SelectedIndex < 0) return;
@@ -153,9 +155,16 @@ public sealed partial class MainView : IStage
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         savedAs = null;
         m.SetU8(Nation.At(nation) + Nation.Human, 1);
+        ShowBar();
+        EnlargeUnitMap(nation);
         Watching = true;            // the first offers of peace and trade come before the strategist's first turn
         UpdateMenus();
         game.Play();
+        if (battle is null && m.I16(Record + Nation.Capital) is >= 0 and var capital)
+        {
+            game.CentreOnCity(capital, (int)UnitMap.Width, (int)UnitMap.Height);
+            UnitMap.Restore();
+        }
         Lead(manner, folder, $"{nations[nation].ToLowerInvariant()}-{seed}");
     }
 
@@ -171,6 +180,25 @@ public sealed partial class MainView : IStage
         Lead(new Manner(), null, "");
     });
 
+    private void ShowBar()
+    {
+        watchBar.Clear();
+        watchBar.Say("Go on starts the strategist. The speed can be changed at any time.");
+        watchBar.IsVisible = true;
+        UpdateLayout();             // the windows above it have less room now
+    }
+
+    /// <summary>The unit map gets all the room beside the other two windows. The places are kept in the game, as if the player had moved them.</summary>
+    private void EnlargeUnitMap(int nation)
+    {
+        int place = Nation.At(nation) + Nation.UnitMapPlace, area = Nation.At(nation) + Nation.AreaMapPlace;
+        double left = m.I16(area) + AreaMapView.Fit(m.I16(area + 6), m.I16(area + 4)).Width + 2 * InnerWindow.Frame + 4;
+        m.SetI16(place, (int)left);
+        m.SetI16(place + 2, DeskTop);
+        m.SetI16(place + 4, (int)Math.Max(300, desk.Bounds.Height - InnerWindow.TitleHeight - 2 * InnerWindow.Frame - 2));
+        m.SetI16(place + 6, (int)Math.Max(300, desk.Bounds.Width - left - 2 * InnerWindow.Frame - 2));
+    }
+
     // ---- The game
 
     /// <summary>Whether a line is for the player as well. Accounts and refused orders are only for the record.</summary>
@@ -184,7 +212,8 @@ public sealed partial class MainView : IStage
     {
         byte[] turn = m.Image.ToArray();
         (Watching, stop, oneTurn) = (true, false, false);
-        Pause(false);
+        ShowBar();
+        Pause(true);                // the player looks around first, chooses the speed, and lets it begin
         try
         {
             pilot = new Autopilot(m, game, Current, selection, this, manner);
@@ -194,8 +223,6 @@ public sealed partial class MainView : IStage
                 record?.Write(line);
                 if (Tells(line)) watchBar.Say(line.Split(" | ")[0]);
             });
-            watchBar.Clear();
-            watchBar.IsVisible = true;
             UpdateMenus();
             Fight();
             while (!pilot.Seat.Over)
@@ -356,6 +383,13 @@ public sealed partial class MainView : IStage
     }
 }
 
+/// <summary>A start of a new game with the strategist, and how it is known to end by the rules of 1996.</summary>
+/// <param name="Seed">The random number. The same one gives the same game.</param>
+/// <param name="Turn">The turn of the victory or defeat, or 480 for the end of the 20 years.</param>
+/// <param name="Cities">At the end.</param>
+/// <param name="Peak">The most cities at the start of any turn.</param>
+public sealed partial record WatchedGame(int Nation, uint Seed, bool Careful, int Turn, int Cities, int Peak);
+
 /// <summary>The bar below the windows while the strategist plays: what it does and why, and the player's buttons.</summary>
 public sealed class WatchBar : DockPanel
 {
@@ -367,7 +401,10 @@ public sealed class WatchBar : DockPanel
     public WatchBar()
     {
         Background = Look.Face;
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(4), Children = { Wait, OneTurn, TakeOver, title } };
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(4), Children = { Wait, OneTurn, TakeOver } };
+        buttons.Children.Add(new TextBlock { Text = "Speed", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) });
+        buttons.Children.AddRange(Speeds.Select(s => s.Button));
+        buttons.Children.AddRange([FastBattles, title]);
         SetDock(buttons, Dock.Top);
         Children.AddRange([buttons, text]);
     }
@@ -375,6 +412,20 @@ public sealed class WatchBar : DockPanel
     public Button Wait { get; } = new() { Content = "Wait", Width = 80, Height = 24, Focusable = false };
     public Button OneTurn { get; } = new() { Content = "One turn", Width = 80, Height = 24, Focusable = false };
     public Button TakeOver { get; } = new() { Content = "I take over", Width = 100, Height = 24, Focusable = false };
+
+    /// <summary>The speeds of the menu, 0 for no pauses.</summary>
+    public IReadOnlyList<(int Factor, Button Button)> Speeds { get; } =
+        [.. new[] { (1, "1996"), (2, "2 x"), (4, "4 x"), (0, "No pauses") }.Select(s => (s.Item1, new Button { Content = s.Item2, Width = s.Item1 == 0 ? 76 : 44, Height = 24, Focusable = false }))];
+
+    public Button FastBattles { get; } = new() { Content = "Fast battles", Width = 90, Height = 24, Focusable = false };
+
+    /// <summary>Shows which speed is chosen.</summary>
+    public void ShowSpeed(int speed, bool fastBattles)
+    {
+        foreach (var (factor, button) in Speeds) button.Classes.Set("chosen", factor == speed);
+        FastBattles.Classes.Set("chosen", fastBattles);
+    }
+
     public string Title { get => title.Text ?? ""; set => title.Text = value; }
     public string Text => text.Text ?? "";
 
