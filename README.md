@@ -14,6 +14,15 @@ the computer nations ([M5](docs/m5.md)); then came the windows ([M6](docs/m6.md)
 Not to be confused with [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2), a modern remake with its own
 data, campaigns and interface. OpenIC2 follows the original program instead of a written description of its rules.
 
+## Play it
+
+1. Download the package for Windows or Linux from the [releases](https://github.com/diegoami/OpenIC2/releases) and unpack it.
+2. Have the original game in a folder of its own. Its version 1.01 calls itself freeware that may be copied; [where to look for it](docs/playing.md#getting-the-original), without
+   any guarantee.
+3. Start OpenIC2 and choose that folder. *File, New* begins a game, and *Watch* shows one played by a program.
+
+[Playing OpenIC2](docs/playing.md) has the details.
+
 ## Layout
 
 | Path | Contents |
