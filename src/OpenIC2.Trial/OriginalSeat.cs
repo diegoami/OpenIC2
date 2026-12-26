@@ -12,7 +12,7 @@ namespace OpenIC2.Trial;
 /// One human player's place in OpenIC2, as the strategist reads and orders it. It changes the game only through what a player has: clicks on the
 /// map and the original's dialogs. It reads what the original shows, and a city's strength, which a player has to work out.
 /// </summary>
-public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
+public sealed class OriginalSeat : IStrategistReads, IGameEvents
 {
     private static readonly string[] Types = ["light_infantry", "heavy_infantry", "archers", "light_cavalry", "heavy_cavalry"];
     private readonly GameMemory m;
@@ -56,6 +56,9 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
     public int BattlesWon { get; private set; }
     public SortedDictionary<string, int> Refused { get; } = [];
     public Func<int, bool>? WantsPeace { get; set; }
+
+    /// <summary>Who leads the player's army on the battle map. Without one it is the original's computer general.</summary>
+    public GuestGeneral? General { get; set; }
     public int Turn => (270 - m.I16(Addresses.Year)) * 24 + m.I16(Addresses.Season) * 6 + (m.I16(Addresses.Week) - 1) / 2;
     public int Holds(int nation) => Enumerable.Range(0, City.Count).Count(c => m.I16(City.At(c) + City.Owner) == nation);
 
@@ -148,7 +151,7 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
 
     public IReadOnlyList<NationRow> Nations(string token) => [.. Enumerable.Range(0, Addresses.NationCount).Select(Row)];
 
-    NationView? ICampaignSeatApi.Nation(string token, string nationId)
+    NationView? IStrategistReads.Nation(string token, string nationId)
     {
         int n = Nation.At(Me);
         int[] sheet = [.. game.BalanceSheet().Select(t => int.Parse(t.Replace(" ", ""), NumberStyles.AllowLeadingSign | NumberStyles.AllowThousands, CultureInfo.InvariantCulture))];
@@ -233,11 +236,11 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
     public ForceView? Force(string token, string unitId)
     {
         if (armyIds.IndexOf(unitId) is var a && (a < 0 || A(a, Army.Owner) < 0)) return null;
-        return new([.. Units(a).Select(u => Army.UnitAt(a, u)).Select(u => new UnitView(Types[m.I16(u + Unit.Type)], m.I16(u + Unit.Troops), m.I16(u + Unit.Quality), m.I16(u + Unit.Label) != 0))]);
+        return new(A(a, Army.Morale), A(a, Army.Moves), [.. Units(a).Select(u => Army.UnitAt(a, u)).Select(u => new UnitView(Types[m.I16(u + Unit.Type)], m.I16(u + Unit.Troops), m.I16(u + Unit.Quality), m.I16(u + Unit.Label) != 0))]);
     }
 
     /// <summary>Where a click could bring it now: the walk is made with the original's rules and taken back.</summary>
-    public PlanResult<MovesView> Moves(string token, string unitId)
+    public PlanResult<MovesView> Moves(string token, string unitId, bool compact = false)
     {
         bool army = armyIds.Contains(unitId);
         int number = army ? ArmyOf(unitId) : FleetOf(unitId), record = army ? Army.At(number) : Fleet.At(number);
@@ -568,7 +571,9 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
     {
         while (battle is not null)
         {
-            for (int i = 0; i < 200 && !battleOver; i++) battle.LetComputerLead();
+            for (int i = 0; i < 1000 && !battleOver; i++)
+                if (General is null) battle.LetComputerLead();
+                else General.PlayTurn(battle, m, () => battleOver);
             if (!battleOver) throw new InvalidOperationException("a battle without end");
             (battle, battleOver) = (null, false);
             Game.BattleOverDialog result = game.EndBattle();

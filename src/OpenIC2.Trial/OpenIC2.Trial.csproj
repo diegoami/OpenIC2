@@ -1,9 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The strategist is not copied here: -p:Strategist=FOLDER names tools/Experiments/Strategist of a checkout of diegoami/imperial_conquest_2. -->
+  <!-- The strategist and its general are not copied here: -p:Remake=FOLDER names a checkout of diegoami/imperial_conquest_2. -->
   <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../OpenIC2.Engine/OpenIC2.Engine.csproj" />
-    <Compile Include="$(Strategist)/*.cs" LinkBase="Strategist" />
+    <ProjectReference Include="$(Remake)/src/IC2.Engine/IC2.Engine.csproj" Condition="'$(Remake)' != ''" />
+    <Compile Include="$(Remake)/src/IC2.Strategist/*.cs" Exclude="$(Remake)/src/IC2.Strategist/ObserverStrategist.cs" LinkBase="Strategist" Condition="'$(Remake)' != ''" />
   </ItemGroup>
-  <Target Name="NeedStrategist" BeforeTargets="CoreCompile" Condition="'$(Strategist)' == ''"><Error Text="Say where the strategist is: -p:Strategist=FOLDER" /></Target>
+  <Target Name="NeedRemake" BeforeTargets="CoreCompile" Condition="'$(Remake)' == ''"><Error Text="Say where the strategist is: -p:Remake=FOLDER" /></Target>
 </Project>
