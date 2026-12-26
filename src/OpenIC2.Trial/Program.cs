@@ -1,9 +1,7 @@
 // A trial: can the strategist of diegoami/imperial_conquest_2 win under the original's rules?
 //
-//   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general computer|focus2|focus3] [--turns N] [--trace FILE]
+//   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general computer|focus2|focus3] [--sight player|exact] [--turns N] [--trace FILE]
 using System.Diagnostics;
-using IC2.Engine.Battle.Tactical;
-using IC2.Engine.Battle.Tactical.General;
 using IC2.Engine.Model;
 using IC2.Engine.Serialization;
 using IC2.Experiments;
@@ -25,13 +23,13 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
     for (int seed = range[0]; seed <= range[^1]; seed++)
     {
         var clock = Stopwatch.StartNew();
-        var seat = new OriginalSeat(data, (uint)seed, Array.IndexOf(names, nation), map);
+        var seat = new OriginalSeat(data, (uint)seed, Array.IndexOf(names, nation), map) { Exact = Option("--sight", "player") == "exact" };
         var settings = new StrategistSettings();
         using TextWriter? trace = Option("--trace", "") is { Length: > 0 } file ? new StreamWriter(file) : null;
         var player = new Strategist(settings, focusPlanning: rules is not null) { Trace = trace, UseFocusV3 = general == "focus3" };
-        if (rules is not null) seat.General = new GuestGeneral(general == "focus3" ? new FocusV3() : new ImprovedComputerGeneral(), rules);
+        if (rules is not null) seat.General = new GuestGeneral(general == "focus3", rules);
         // The original wants the answer to an offer of peace at once.
-        seat.WantsPeace = other => player.AcceptBattlePeace(seat.NameOf(other), seat.Memory.I16(Nation.At(seat.Me) + Nation.Unity));
+        seat.WantsPeace = other => player.AcceptBattlePeace(seat.NameOf(other), seat.Unity);
         var place = new IC2.Experiments.Seat(seat, "", seat.NationId, seat.Order);
         var held = new List<int>();
         int peak = 0;
@@ -46,6 +44,6 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
         int cities = seat.Holds(seat.Me);
         string result = seat.End.Contains("Mediterranean") ? "WON" : seat.End.Contains("20 years") ? "time" : seat.Over ? "lost" : "stopped";
         Console.WriteLine($"{nation} {seed} {(map ? general : "formula")} {result} turn {seat.Turn} cities {cities} peak {Math.Max(peak, cities)} every 60 turns [{string.Join(' ', held)}] battles {seat.BattlesWon}/{seat.Battles} "
-            + $"faults {seat.Faults} differences {seat.General?.Differences}/{seat.General?.Turns} {clock.Elapsed.TotalSeconds:0} s | {seat.End}");
+            + $"faults {seat.Faults} lost clicks {seat.General?.Lost}/{seat.General?.Orders} {clock.Elapsed.TotalSeconds:0} s | {seat.End}");
         if (args.Contains("--refused")) foreach (var (what, count) in seat.Refused.OrderByDescending(r => r.Value).Take(20)) Console.WriteLine($"    {count,6} {what}");
     }
