@@ -1,6 +1,6 @@
 // A trial: can the strategist of diegoami/imperial_conquest_2 win under the original's rules?
 //
-//   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general computer|focus2|focus3] [--sight player|exact] [--turns N] [--trace FILE]
+//   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general computer|focus2|focus3] [--sight player|exact] [--planning standard|conservative] [--turns N] [--trace FILE]
 using System.Diagnostics;
 using IC2.Engine.Model;
 using IC2.Engine.Serialization;
@@ -24,9 +24,10 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
     {
         var clock = Stopwatch.StartNew();
         var seat = new OriginalSeat(data, (uint)seed, Array.IndexOf(names, nation), map) { Exact = Option("--sight", "player") == "exact" };
-        var settings = new StrategistSettings();
+        bool careful = Option("--planning", "standard") == "conservative";     // that project's own variant
+        StrategistSettings settings = careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
         using TextWriter? trace = Option("--trace", "") is { Length: > 0 } file ? new StreamWriter(file) : null;
-        var player = new Strategist(settings, focusPlanning: rules is not null) { Trace = trace, UseFocusV3 = general == "focus3" };
+        var player = new Strategist(settings, focusPlanning: rules is not null) { Trace = trace, UseFocusV3 = general == "focus3", Preservation = careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard };
         if (rules is not null) seat.General = new GuestGeneral(general == "focus3", rules);
         // The original wants the answer to an offer of peace at once.
         seat.WantsPeace = other => player.AcceptBattlePeace(seat.NameOf(other), seat.Unity);
