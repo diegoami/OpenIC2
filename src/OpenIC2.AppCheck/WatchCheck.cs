@@ -164,6 +164,13 @@ static class WatchCheck
             Dispatcher.UIThread.Post(() =>
             {
                 Picture("watch choice");
+                var nation = choice.GetVisualDescendants().OfType<ComboBox>().First();
+                var careful = choice.GetVisualDescendants().OfType<CheckBox>().First();
+                expect(Enumerable.Range(0, Addresses.NationCount).Reverse().All(n =>
+                {
+                    nation.SelectedIndex = n;
+                    return careful.IsChecked == WatchedGame.CarefulIsBetter[n];
+                }), "a nation starts with the manner that did better");
                 Press(choice.GetVisualDescendants().OfType<Button>().First(b => b.Content is "Cancel"));
             });
             return true;

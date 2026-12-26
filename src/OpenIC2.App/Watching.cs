@@ -101,6 +101,7 @@ public sealed partial class MainView : IStage
             Width = 380, Height = 16 * 8 + 4, FontSize = Look.LetterSize,
             ItemsSource = WatchedGame.All.Select(g => Outcome(names[g.Nation], g)).ToArray(),
         };
+        nation.SelectionChanged += (_, _) => careful.IsChecked = nation.SelectedIndex >= 0 && WatchedGame.CarefulIsBetter[nation.SelectedIndex];
         known.SelectionChanged += (_, _) =>
         {
             if (known.SelectedIndex < 0) return;
@@ -172,12 +173,13 @@ public sealed partial class MainView : IStage
     public void LetStrategistLead() => Run(() =>
     {
         if (!Playing || battle is not null || m.U8(Record + Nation.Human) == 0) return;
-        if (Enumerable.Range(0, Addresses.NationCount).Count(n => m.U8(Nation.At(n) + Nation.Human) != 0) > 1)
+        int[] players = [.. Enumerable.Range(0, Addresses.NationCount).Where(n => m.U8(Nation.At(n) + Nation.Human) != 0)];
+        if (players.Length > 1)
         {
             Tell("The strategist can only join a game with one player.");
             return;
         }
-        Lead(new Manner(), null, "");
+        Lead(new Manner(WatchedGame.CarefulIsBetter[players[0]]), null, "");
     });
 
     private void ShowBar()

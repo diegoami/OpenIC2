@@ -9,7 +9,9 @@ The menu **Watch** has two entries:
 
 - **Watch the strategist play a new game** asks for a nation and a random number. The same number gives the same game, as long as you play by the rules of 1996 (menus *Rules* and
   *Fixes*). The two best games of 60 with each nation are listed, also with those nations that the strategist never leads to victory.
+  *Careful* is ticked for the nations with which the careful manner did better in those games. You can change it.
 - **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
+  The strategist plays in the manner that did better with that nation. It can still lose: only a listed game, played from its start, is known to end as the list says.
 
 The strategist waits until you press **Go on**, so that you can look around and choose a speed first. A new game opens with a large unit map.
 
