@@ -36,6 +36,12 @@ static class WatchCheck
             using var _ = DispatcherTimer.Run(() =>
             {
                 if (view.Waits) Press(view.WatchBar.Wait);
+                if (!view.Watching && view.Modal is { Inside: Canvas and not FormView } message)
+                {
+                    // A saved turn can begin with a message, such as that a nation wants to trade.
+                    Press(message.GetVisualDescendants().OfType<Button>().First());
+                    return true;
+                }
                 if (view.Modal is not { Inside: FormView form }) return true;
                 turn = Turn(view.Memory);
                 cities = Enumerable.Range(0, City.Count).Count(c => view.Memory.I16(City.At(c) + City.Owner) == v.Nation);
