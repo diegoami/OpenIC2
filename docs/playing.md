@@ -6,9 +6,23 @@ OpenIC2 plays *Imperial Conquest 2* (1996) on Windows and Linux. It needs **your
 **This is a test version.** Every ending was reached by a test program, but no person has played all 20 years yet. Please report what looks or behaves differently from the original at
 <https://github.com/diegoami/OpenIC2/issues>, best with a saved game from just before.
 
+## Getting the original
+
+If you still have the game, use its folder. Otherwise version 1.01 may be copied: its own window *About Imperial Conquest 2* says "This is the full/freeware version of Imperial Conquest 2,
+feel free to copy and distribute it", copyright Serious Games 1997.
+
+These sites list it. They have nothing to do with OpenIC2, and **there is no guarantee** for what they offer, now or later. Check what you download for viruses, and do not run any
+installer or download manager: the game is a plain archive to unpack.
+
+- <https://homeoftheunderdogs.net/game.php?id=1604>
+- <https://goodolddays.net/en/game/Imperial-Conquest-2>
+
+Unpack it into a folder of its own. There should be `Imperial Conquest 2.exe` and `Imperial Conquest 2.dat` in it, with these full names. OpenIC2 was compared with version 1.01, and
+says so if yours is another one.
+
 ## Starting
 
-1. Unpack the archive.
+1. Download OpenIC2 for Windows or Linux from <https://github.com/diegoami/OpenIC2/releases> and unpack it into another folder. Nothing has to be installed.
 2. Start `OpenIC2.exe` on Windows or `./OpenIC2` on Linux. Windows may warn that the program is not signed: *More info*, then *Run anyway*.
 3. Choose the folder of the original. OpenIC2 remembers it.
 4. *File, New*, tick the nations that people lead, and press OK. *File, Open* also opens saved games of the original, and the original opens those of OpenIC2.
