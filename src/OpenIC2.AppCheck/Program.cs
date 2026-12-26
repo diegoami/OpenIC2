@@ -2,6 +2,10 @@
 //
 //   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--saves FOLDER] [--pictures FOLDER]
 //   OpenIC2.AppCheck ORIGINAL --endings [--games N] [--first N] [--keep FOLDER] [--pictures FOLDER]
+//   OpenIC2.AppCheck ORIGINAL --watch [--games N] [--first N] [--pictures FOLDER]
+//
+// With --watch the strategist plays the games that the program says it wins, in the window without any pause, and each must end in the turn it says. The
+// first one is also watched for a while at the usual speed, with all buttons of the bar.
 //
 // With --endings the games run to each of their ends: all cities taken, twenty years over, conquered, overthrown, and deposed by an unpaid army. The
 // player gets help that the rules do not give, but every order goes through the window.
@@ -22,6 +26,7 @@ int Option(string name, int otherwise) => Array.IndexOf(args, name) is >= 0 and 
 string? pictures = Array.IndexOf(args, "--pictures") is >= 0 and var p ? args[p + 1] : null;
 AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
 OriginalFiles files = OriginalFiles.Open(args[0]);
+if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", MainView.Victories.Length), pictures);
 string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s
     ? [.. Directory.EnumerateFiles(args[s + 1], "*", SearchOption.AllDirectories).Where(f => f.EndsWith(".sav", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal)] : [];
 int first = Option("--first", 0), games = Option("--games", 4), failures = 0;

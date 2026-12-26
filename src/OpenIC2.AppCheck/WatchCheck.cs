@@ -1,0 +1,169 @@
+using System.Diagnostics;
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Interactivity;
+using Avalonia.Media.Imaging;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using OpenIC2.App;
+using OpenIC2.Engine;
+using OpenIC2.Strategy;
+
+/// <summary>Watches the strategist play in the program's window.</summary>
+static class WatchCheck
+{
+    public static int Run(OriginalFiles files, int first, int games, string? pictures)
+    {
+        int failures = 0;
+        void Expect(bool ok, string what)
+        {
+            if (!ok) failures++;
+            Console.WriteLine($"{(ok ? "ok  " : "FAIL")} {what}");
+        }
+        if (first == 0) LookOn(files, pictures, Expect);
+        foreach (var v in MainView.Victories.Skip(first).Take(games))
+        {
+            string folder = Directory.CreateTempSubdirectory("openic2").FullName;
+            var clock = Stopwatch.StartNew();
+            (MainView view, Window window) = Open(files, folder, new Settings(Speed: 0), hurry: true);
+            string end = "";
+            int turn = 0;
+            // The only window that waits for the player is the one at the end of the game.
+            using var _ = DispatcherTimer.Run(() =>
+            {
+                if (view.Modal is not { Inside: FormView form }) return true;
+                turn = Turn(view.Memory);
+                end = string.Join(' ', form.All().OfType<TextBlock>().Select(t => t.Text));
+                form.Part<Button>("btn_ok").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                return true;
+            }, TimeSpan.FromMilliseconds(20));
+            view.Watch(v.Nation, v.Seed, new Manner(v.Careful), folder);
+            Dispatcher.UIThread.RunJobs();
+            string[] kept = [.. Directory.EnumerateFiles(folder, "turn *.sav", SearchOption.AllDirectories).Order(StringComparer.Ordinal)];
+            // The game keeps its date from the last turn, in which the last city fell.
+            Expect(end.Contains("conquerred the Mediterranean") && turn == v.Turn && kept.Length == v.Turn + 1 && !view.Watching,
+                $"nation {v.Nation}, number {v.Seed}: turn {turn}, {kept.Length} saved games, {clock.Elapsed.TotalSeconds:0} s. {end}");
+            if (kept.Length > 50)
+            {
+                view.LoadGame(kept[50]);
+                Dispatcher.UIThread.RunJobs();
+                Expect(Turn(view.Memory) == 50 && view.Game.AnyHuman, "one of them opens");
+            }
+            window.Close();
+            Directory.Delete(folder, true);
+        }
+        return failures == 0 ? 0 : 1;
+    }
+
+    private static int Turn(GameMemory m) => (270 - m.I16(Addresses.Year)) * 24 + m.I16(Addresses.Season) * 6 + (m.I16(Addresses.Week) - 1) / 2;
+
+    private static (MainView, Window) Open(OriginalFiles files, string folder, Settings settings, bool hurry)
+    {
+        var view = new MainView(files, settings, Path.Combine(folder, "settings.json")) { Hurry = hurry };
+        var window = new Window { Width = 1100, Height = 760, Content = view };
+        window.Show();
+        Dispatcher.UIThread.RunJobs();
+        return (view, window);
+    }
+
+    /// <summary>A few turns at a speed one can follow: wait, look around, one more turn, take over in a battle, and hand the nation back.</summary>
+    private static void LookOn(OriginalFiles files, string? pictures, Action<bool, string> expect)
+    {
+        string folder = Directory.CreateTempSubdirectory("openic2").FullName;
+        (MainView view, Window window) = Open(files, folder, new Settings(Speed: 4, FastBattles: true), hurry: false);
+        GameMemory m = view.Memory;
+        int step = 0, held = 0, waited = 0;
+        byte[] before = [];
+        void Press(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var clock = Stopwatch.StartNew();
+        // Posted, because a press can open another window, and a timer does not tick again within its own tick.
+        using var _ = DispatcherTimer.Run(() =>
+        {
+            Dispatcher.UIThread.Post(Step);
+            return true;
+        }, TimeSpan.FromMilliseconds(250));
+        void Step()
+        {
+            if (clock.Elapsed > TimeSpan.FromSeconds(50)) view.StopWatching();
+            Picture($"watch {step} {clock.Elapsed.TotalSeconds:00}");
+            switch (step)
+            {
+                case 0 when view.Watching && Turn(m) >= 1 && view.Battlefield is null && view.Modal is null:
+                    Press(view.WatchBar.Wait);
+                    step++;
+                    break;
+                case 1:
+                    if (++waited < 3) break;
+                    before = m.Image.ToArray();
+                    step++;
+                    waited = 0;
+                    view.Do("mn_Showarmies");
+                    view.Do("sb_Endturn");
+                    view.Do("sb_Newunit");
+                    view.Do("sb_Balance");
+                    break;
+                case 2:
+                    if (++waited < 3) break;
+                    expect(view.Waits && Turn(m) >= 1 && m.U32(Addresses.RandomSeed) == BitConverter.ToUInt32(before, Addresses.RandomSeed - GameMemory.Start)
+                        && m.At(Addresses.Armies, Addresses.ArmyBytes * Addresses.ArmyCapacity).SequenceEqual(before.AsSpan(Addresses.Armies - GameMemory.Start, Addresses.ArmyBytes * Addresses.ArmyCapacity)),
+                        "while it waits, the player can look around but not give orders");
+                    expect(view.Modal?.Title == "Balance sheet", "such as at the balance sheet");
+                    Press(view.Modal!.GetVisualDescendants().OfType<Button>().First());
+                    held = Turn(m);
+                    Press(view.WatchBar.OneTurn);
+                    step++;
+                    break;
+                case 3 when view.Waits:
+                    expect(Turn(m) == held + 1, "one more turn");
+                    view.SetFastBattles(false);
+                    Press(view.WatchBar.Wait);
+                    step++;
+                    break;
+                case 4 when view.Battlefield is not null && m.U8(Addresses.BattleFlag) != 0 && view.Modal is null:
+                    Press(view.WatchBar.TakeOver);
+                    step++;
+                    break;
+            }
+        }
+        view.Watch(2, 105, new Manner(), null);
+        expect(step == 5 && !view.Watching && view.Battlefield is not null && m.U8(Addresses.InBattle) != 0, "the player takes over in the middle of a battle");
+        // The player finishes it, and answers what follows.
+        using var __ = DispatcherTimer.Run(() =>
+        {
+            if (!view.Watching && view.Modal is { Inside: FormView form }) Dispatcher.UIThread.Post(() => Press(form.Part<Button>(form.Has("btn_ok") ? "btn_ok" : "btn_no")));
+            if (view.Watching && Turn(m) >= held + 3) view.StopWatching();
+            return true;
+        }, TimeSpan.FromMilliseconds(50));
+        for (int i = 0; i < 20 && view.Battlefield is { } map; i++) map.Tools.Do(() => Press(map.Tools.Part<Button>("sb_compgen")));
+        for (int i = 0; i < 40 && view.Battlefield is not null; i++) Dispatcher.UIThread.RunJobs();
+        expect(view.Battlefield is null && view.Game.AnyHuman, "and wins or loses it by hand");
+        held = Turn(m);
+        view.SetFastBattles(true);
+        clock.Restart();
+        view.LetStrategistLead();
+        expect(!view.Watching && Turn(m) >= held + 3 && view.Game.AnyHuman, $"the strategist goes on from there, {Turn(m) - held} turns in {clock.Elapsed.TotalSeconds:0} s");
+        // The window in which the player chooses a game.
+        using var ___ = DispatcherTimer.Run(() =>
+        {
+            if (view.Modal is not { Title: "Watch the strategist" } choice) return true;
+            Dispatcher.UIThread.Post(() =>
+            {
+                Picture("watch choice");
+                Press(choice.GetVisualDescendants().OfType<Button>().First(b => b.Content is "Cancel"));
+            });
+            return true;
+        }, TimeSpan.FromMilliseconds(300));
+        view.ChooseWatched();
+        expect(!view.Watching && view.Modal is null, "the choice of games can be left");
+        window.Close();
+        Directory.Delete(folder, true);
+
+        void Picture(string name)
+        {
+            if (pictures is null) return;
+            Directory.CreateDirectory(pictures);
+            using WriteableBitmap? frame = window.CaptureRenderedFrame();
+            frame?.Save(Path.Combine(pictures, name + ".png"), new PngBitmapEncoderOptions());
+        }
+    }
+}

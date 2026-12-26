@@ -12,6 +12,7 @@
   <ItemGroup>
     <ProjectReference Include="../OpenIC2.Engine/OpenIC2.Engine.csproj" />
     <ProjectReference Include="../OpenIC2.Original/OpenIC2.Original.csproj" />
+    <ProjectReference Include="../OpenIC2.Strategist/OpenIC2.Strategist.csproj" />
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="Fonts/*.otf" />

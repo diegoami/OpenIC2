@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- A player that leads one nation. See README.md here for where it comes from. -->
+  <PropertyGroup><RootNamespace>OpenIC2.Strategy</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../OpenIC2.Engine/OpenIC2.Engine.csproj" />
+  </ItemGroup>
+</Project>

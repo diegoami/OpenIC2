@@ -1,0 +1,46 @@
+# Watching the strategist
+
+The strategist is a program that leads one nation in the player's place. It plays in OpenIC2's own window, by the rules of a player and through the same clicks and dialogs. It sees only
+what the original shows a player, see [the trial](strategist-trial.md#what-the-strategist-sees). Large nations it leads to victory now and then, small ones hardly ever.
+
+## In the program
+
+The menu **Watch** has two entries:
+
+- **Watch the strategist play a new game** asks for a nation and a random number. The same number gives the same game, as long as you play by the rules of 1996 (menus *Rules* and
+  *Fixes*). Four games are listed that it is known to win: Seleucid, Ptolemaic, Carthage and Bithynia, which starts with 13 cities.
+- **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
+
+While it plays, a bar at the bottom says what it does and why:
+
+- **Wait** stops it, and **Go on** lets it continue. While it waits, you can move the maps, click on units and cities, and look at the news and the balance sheet.
+- **One turn** plays up to the start of the next turn and waits there.
+- **I take over** gives you the nation, also in the middle of a battle.
+
+The menu **Speed** works as always. A whole game takes hours at the speed of 1996, because of its battles. With *Four times as fast* and *Fast battles* it goes by quickly enough to follow
+the campaign, and without pauses it is over in about a minute.
+
+## The record
+
+If you leave the box ticked, the game is kept in *OpenIC2/Watched games* in your documents:
+
+- `turn 000.sav` and so on: the game at the start of every turn, 134 KB each. They open in OpenIC2 and in the original. You can go on from any of them, or let the strategist do so.
+- `reasons.txt`: what the strategist did and why, with a line of accounts for every turn.
+
+You can delete the folder at any time.
+
+## Inside
+
+- `src/OpenIC2.Strategist` has the strategist and its general. [Its README](../src/OpenIC2.Strategist/README.md) says where they come from.
+- The whole watched game is one order of the player's (`src/OpenIC2.App/Watching.cs`). So nothing else can come between, and the window lives on in nested loops, as in all pauses.
+- If the original would crash, the last order is taken back, and at the end of a turn chance decides differently, as when a person plays. If anything else goes wrong, the game goes back
+  to the start of the turn and is the player's.
+
+## Checks
+
+```sh
+src/OpenIC2.AppCheck/bin/Release/net10.0/OpenIC2.AppCheck ORIGINAL --watch
+```
+
+plays the four listed games in the window without a screen. Each has to end with all cities in the turn the program says, with every turn saved. Another game is watched at four times the
+speed with all buttons of the bar.
