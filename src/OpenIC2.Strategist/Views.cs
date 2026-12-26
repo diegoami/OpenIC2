@@ -25,6 +25,9 @@ public sealed record MoveOption(int X, int Y, int Cost);
 public sealed record MovesView(IReadOnlyList<MoveOption> Tiles);
 public sealed record PlanResult<T>(T? Value);
 
+/// <summary>That project's name for how careful the strategist is with its armies.</summary>
+public enum ArmyPreservation { Standard, Conservative, Guarded }
+
 public interface IStrategistReads
 {
     CampaignStatusView Status(string token);

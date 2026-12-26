@@ -1,7 +1,7 @@
 // A trial: can the strategist win under the original's rules? See docs/strategist-trial.md.
 //
 //   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general focus3|focus2|computer] [--sight player|exact]
-//       [--caution own|0..1] [--settings NAME=VALUE,...] [--others formula|map] [--turns N] [--trace FILE] [--refused]
+//       [--planning standard|conservative] [--others formula|map] [--turns N] [--trace FILE] [--refused]
 using System.Diagnostics;
 using OpenIC2.Strategy;
 using OpenIC2.Trial;
@@ -13,8 +13,8 @@ int[] range = [.. Option("--seeds", "1").Split('-').Select(int.Parse)];
 int turns = int.Parse(Option("--turns", "480"));
 bool map = Option("--battles", "map") == "map";
 string general = Option("--general", "focus3");
-var manner = new Manner(Option("--caution", "own") is var caution && caution == "own" ? null : double.Parse(caution, System.Globalization.CultureInfo.InvariantCulture), general switch { "focus3" => 3, "focus2" => 2, "computer" => 0, _ => throw new ArgumentException(general) },
-    Option("--sight", "player") == "exact", Option("--settings", ""));
+var manner = new Manner(Option("--planning", "standard") == "conservative", general switch { "focus3" => 3, "focus2" => 2, "computer" => 0, _ => throw new ArgumentException(general) },
+    Option("--sight", "player") == "exact");
 
 foreach (string nation in Option("--nations", "ptolemaic").Split(','))
     for (int seed = range[0]; seed <= range[^1]; seed++)

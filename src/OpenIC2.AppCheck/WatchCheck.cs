@@ -43,7 +43,7 @@ static class WatchCheck
                 form.Part<Button>("btn_ok").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 return true;
             }, TimeSpan.FromMilliseconds(20));
-            view.Watch(v.Nation, v.Seed, new Manner(), folder);
+            view.Watch(v.Nation, v.Seed, WatchedGame.MannerFor(v.Nation, v.Seed), folder);
             Dispatcher.UIThread.RunJobs();
             string[] kept = [.. Directory.EnumerateFiles(folder, "turn *.sav", SearchOption.AllDirectories).Order(StringComparer.Ordinal)];
             // The game keeps its date from the last turn, in which the last city fell.

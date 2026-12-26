@@ -35,21 +35,6 @@ internal sealed class Stack(ArmyRow row, int tile)
 /// <summary>What was tuned. A run records these, so a result belongs to one set of numbers.</summary>
 public sealed record StrategistSettings
 {
-    /// <summary>OpenIC2: a fixed caution, or null for the strategist's own judgement, see Caution.cs.</summary>
-    public double? Caution { get; init; }
-
-    /// <summary>How much each circumstance counts for caution: few towns, enemies near them, towns lost in the last turns.</summary>
-    public double CautionSmall { get; init; } = 0.4;
-
-    public double CautionDanger { get; init; } = 0.7;
-
-    public double CautionLosing { get; init; } = 0.4;
-
-    /// <summary>What full caution takes off the share that is borrowed, and adds to the unity below which no new wars are looked for.</summary>
-    public double CarefulCredit { get; init; } = 0.25;
-
-    public int CarefulUnity { get; init; } = 50;
-
     public double SiegeMargin { get; init; } = 1.1;
 
     public double AttackRatio { get; init; } = 1.25;
@@ -176,12 +161,18 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
 
     private sealed record UnitFacts(int Size, int Price, int Pay, double Worth, int Weight);
 
+    internal ArmyPreservation Preservation { get; init; }
     internal bool UseFocusV3 { get; set; }
     internal bool FocusPlanning { get; set; } = focusPlanning;
 
     private bool Reinforcements => FocusPlanning && reinforcements;
 
-    private string Version => UseFocusV3 ? "3-focus-v3" : Reinforcements ? "4-focus-v2" : FocusPlanning ? "3-focus-v2" : tactical ? "2-focus" : "2";
+    private string Version => UseFocusV3 ? Preservation switch
+    {
+        ArmyPreservation.Conservative => "3-conservative-focus-v3",
+        ArmyPreservation.Guarded => "3-guarded-focus-v3",
+        _ => "3-focus-v3",
+    } : Reinforcements ? "4-focus-v2" : FocusPlanning ? "3-focus-v2" : tactical ? "2-focus" : "2";
 
     public PlayerInfo Info => new("strategist", Version, settings.ToString());
 
@@ -266,8 +257,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         ReadArmies();
         _money = _own.Nation.Treasury;
         _debtLimit = _own.DebtLimit;
-        Judge();
-        _floor = -(int)(_debtLimit * Credit);
+        _floor = -(int)(_debtLimit * settings.Credit);
         _claimed = [];
         _reserved = [];
         _hired = 0;
@@ -382,7 +372,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         !RefuseOffer(opponent, unity);
 
     private bool RefuseOffer(string parties, int unity) =>
-        _aims.Take(1).Any(aim => parties.Split(':').Contains(aim)) && unity >= HoldUnity;
+        _aims.Take(1).Any(aim => parties.Split(':').Contains(aim)) && unity >= settings.HoldUnity;
 
     private void Diplomacy()
     {
@@ -524,7 +514,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
     {
         var fit = Homes.Where(city => city.Walls >= 75 || city.Id == _own.CapitalCityId).ToList();
         var capital = fit.Where(city => city.Id == _own.CapitalCityId).ToList();
-        if (Reinforcements && _own.Nation.Cities >= 60 && capital.Count > 0 && Unity >= HoldUnity)
+        if (Reinforcements && _own.Nation.Cities >= 60 && capital.Count > 0 && Unity >= settings.HoldUnity)
             return [ReinforcementTown(fit, capital[0])];
 
         return capital.Count > 0 ? capital : fit;

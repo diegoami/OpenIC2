@@ -8,7 +8,7 @@ what the original shows a player, see [the trial](strategist-trial.md#what-the-s
 The menu **Watch** has two entries:
 
 - **Watch the strategist play a new game** asks for a nation and a random number. The same number gives the same game, as long as you play by the rules of 1996 (menus *Rules* and
-  *Fixes*). The two best games of 30 with each nation are listed, also with those nations that the strategist never leads to victory.
+  *Fixes*). The two best games of 60 with each nation are listed, also with those nations that the strategist never leads to victory.
 - **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
   It can lose: only a listed game, played from its start, is known to end as the list says.
 

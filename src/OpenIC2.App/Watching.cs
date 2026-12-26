@@ -111,7 +111,7 @@ public sealed partial class MainView : IStage
         var view = new Canvas { Width = 420, Height = 372, Background = Look.Face };
         void Add(Control c, double x, double y) => view.Children.Add(Look.At(c, x, y));
         void Text(string text, double x, double y, double width = 380) => Add(new TextBlock { Text = text, Width = width, TextWrapping = TextWrapping.Wrap }, x, y);
-        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Its two best games of 30 with each nation:", 20, 10);
+        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Its two best games of 60 with each nation:", 20, 10);
         Add(known, 20, 48);
         Text("Nation", 20, 198, 120);
         Add(nation, 150, 194);
@@ -136,7 +136,7 @@ public sealed partial class MainView : IStage
         if (!start || nation.SelectedIndex < 0) return;
         if (!uint.TryParse(number.Text, NumberStyles.None, CultureInfo.InvariantCulture, out uint seed)) seed = NewSeed() % 1_000_000;
         if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
-        WatchNewGame(nation.SelectedIndex, seed, new Manner(), keep.IsChecked == true ? WatchRecord.DefaultFolder : null);
+        WatchNewGame(nation.SelectedIndex, seed, WatchedGame.MannerFor(nation.SelectedIndex, seed), keep.IsChecked == true ? WatchRecord.DefaultFolder : null);
     });
 
     /// <summary>A new game with the strategist from its first turn on.</summary>
@@ -169,12 +169,13 @@ public sealed partial class MainView : IStage
     public void LetStrategistLead() => Run(() =>
     {
         if (!Playing || battle is not null || m.U8(Record + Nation.Human) == 0) return;
-        if (Enumerable.Range(0, Addresses.NationCount).Count(n => m.U8(Nation.At(n) + Nation.Human) != 0) > 1)
+        int[] players = [.. Enumerable.Range(0, Addresses.NationCount).Where(n => m.U8(Nation.At(n) + Nation.Human) != 0)];
+        if (players.Length > 1)
         {
             Tell("The strategist can only join a game with one player.");
             return;
         }
-        Lead(new Manner(), null, "");
+        Lead(new Manner(WatchedGame.CarefulIsBetter[players[0]]), null, "");
     });
 
     private void ShowBar()
@@ -434,7 +435,11 @@ public sealed partial class MainView : IStage
 /// <param name="Turn">The turn of the victory or defeat, or 480 for the end of the 20 years.</param>
 /// <param name="Cities">At the end.</param>
 /// <param name="Peak">The most cities at the start of any turn.</param>
-public sealed partial record WatchedGame(int Nation, uint Seed, int Turn, int Cities, int Peak);
+public sealed partial record WatchedGame(int Nation, uint Seed, bool Careful, int Turn, int Cities, int Peak)
+{
+    /// <summary>A listed game is played as it was found, any other in the manner that did better with the nation.</summary>
+    public static Manner MannerFor(int nation, uint seed) => new(All.FirstOrDefault(g => g.Nation == nation && g.Seed == seed)?.Careful ?? CarefulIsBetter[nation]);
+}
 
 /// <summary>The bar below the windows while the strategist plays: what it does and why, and the player's buttons.</summary>
 public sealed class WatchBar : DockPanel
