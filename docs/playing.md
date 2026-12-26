@@ -22,6 +22,8 @@ F1 opens the original's help for the window in front.
 - **Size** enlarges everything, up to four times.
 - **Speed** makes walks on the map and battles faster. The pauses of the original's own window, *Change pauses*, still count and are divided.
   **Fast battles**, in the same menu, lets the computer lead both sides at once, and you see only the result.
+- **Rules** decides how computer nations settle battles among themselves: by comparing strengths, as in 1996, or on the battle map, by the same rules as
+  yours. You do not see those battles. The map costs them more men.
 - **Fixes** corrects faults of the original. All are off at first, so that the game plays as in 1996.
 - Where the original would crash, the game goes back to before your last order and says so.
 

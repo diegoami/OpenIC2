@@ -54,7 +54,8 @@ public sealed class OriginalFiles
 }
 
 /// <summary>What OpenIC2 remembers between games.</summary>
-public sealed record Settings(string? Folder = null, int Scale = 1, OpenIC2.Engine.Fixes Fixes = OpenIC2.Engine.Fixes.None, int Speed = 1, bool FastBattles = false)
+public sealed record Settings(string? Folder = null, int Scale = 1, OpenIC2.Engine.Fixes Fixes = OpenIC2.Engine.Fixes.None, int Speed = 1, bool FastBattles = false,
+    bool ComputerBattlesOnMap = false)
 {
     public static string DefaultFile => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData, Environment.SpecialFolderOption.Create), "OpenIC2", "settings.json");

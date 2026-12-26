@@ -71,7 +71,7 @@ sealed class RandomPlayer
     public RandomPlayer(OriginalFiles files, int game, string? pictures, SortedDictionary<string, int> seen)
     {
         (random, this.seen, this.pictures) = (new Random(game), seen, pictures);
-        view = new MainView(files, new Settings(Speed: game % 3 * 2, FastBattles: game % 4 >= 2, Fixes: (Fixes)(game % 2 == 0 ? 0 : new Random(game).Next(1024))), Path.Combine(folder, "settings.json")) { Seed = (uint)game, Hurry = true };
+        view = new MainView(files, new Settings(Speed: game % 3 * 2, FastBattles: game % 4 >= 2, ComputerBattlesOnMap: game % 8 >= 4, Fixes: (Fixes)(game % 2 == 0 ? 0 : new Random(game).Next(1024))), Path.Combine(folder, "settings.json")) { Seed = (uint)game, Hurry = true };
         window = new Window { Width = 1100, Height = 760, Content = view };
         window.Show();
         Dispatcher.UIThread.RunJobs();

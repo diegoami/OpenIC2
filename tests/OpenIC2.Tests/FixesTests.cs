@@ -175,4 +175,58 @@ public class FixesTests
         game.ShowNation(0);
         Assert.Contains("conquered by", game.InformationLines[13]);
     }
+
+    /// <summary>Two computer nations: A with the stronger army attacks B.</summary>
+    private void TwoArmies()
+    {
+        m.SetI16(Addresses.ArmyCount, 2);
+        for (int side = 0; side < 2; side++)
+        {
+            m.SetI16(Army.At(side) + Army.Owner, side);
+            m.SetI16(Army.At(side) + Army.Morale, 70);
+            m.SetI16(Army.At(side) + Army.Cell, -1);
+            for (int u = 0; u < 4 - side; u++) Unit(side, u, troops: (short)(900 + u * 10));
+        }
+        m.SetU32(Addresses.RandomSeed, 5);
+    }
+
+    [Fact]
+    public void ComputerNationsCanFightOnTheMap()
+    {
+        TwoArmies();
+        byte[] before = m.Image.ToArray();
+        game.AttackArmy(0, 1);
+        int byStrength = Troops(0);
+        Assert.Equal(-1, m.I16(Army.At(1) + Army.Owner));
+
+        // The same battle on the map itself.
+        before.CopyTo(m.Image);
+        m.SetI16(Addresses.BattleWords + 2, 1);
+        game.BattleMap().Start();
+        int first = Enumerable.Range(0, 20).Any(u => m.I16(BattleUnit.At(u) + BattleUnit.Troops) > 0) ? 0 : 20;
+        int[] left = [.. Enumerable.Range(first, 20).Select(u => (int)m.I16(BattleUnit.At(u) + BattleUnit.Troops)).Where(t => t > 0)];
+
+        before.CopyTo(m.Image);
+        game.ComputerBattlesOnMap = true;
+        game.AttackArmy(0, 1);
+        int winner = first / 20;
+        Assert.Equal(-1, m.I16(Army.At(1 - winner) + Army.Owner));
+        Assert.Equal(left, Enumerable.Range(0, 20).Select(u => (int)m.I16(Army.UnitAt(winner, u) + Engine.Unit.Troops)).Where(t => t > 0));
+        Assert.Equal(73, m.I16(Army.At(winner) + Army.Morale));
+        Assert.NotEqual(byStrength, Troops(winner));
+        Assert.Equal(0, m.U8(Addresses.InBattle));
+        Assert.Equal(before[Addresses.BattleGrid - GameMemory.Start], m.U8(Addresses.BattleGrid));       // nothing of it shows
+
+        int Troops(int a) => Enumerable.Range(0, 20).Sum(u => Math.Max((short)0, m.I16(Army.UnitAt(a, u) + Engine.Unit.Troops)));
+    }
+
+    [Fact]
+    public void AHumanPlayersBattleStillOpensTheMap()
+    {
+        TwoArmies();
+        m.SetU8(Nation.At(1) + Nation.Human, 1);
+        game.ComputerBattlesOnMap = true;
+        game.AttackArmy(0, 1);
+        Assert.Equal((0, 1), (m.I16(Army.At(0) + Army.Owner), m.I16(Army.At(1) + Army.Owner)));       // the window takes over from here
+    }
 }

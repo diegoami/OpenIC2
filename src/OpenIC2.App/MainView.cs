@@ -100,6 +100,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         SetFixes(settings.Fixes);
         SetSpeed(settings.Speed);
         SetFastBattles(settings.FastBattles);
+        SetComputerBattles(settings.ComputerBattlesOnMap);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
         m.SetU32(Addresses.RandomSeed, NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
@@ -142,7 +143,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             item.Click += (_, _) => SetScale(s);
             size.Items.Add(item);
         }
-        bar.Items.Insert(bar.Items.Count - 1, size);         // these three are not in the original
+        bar.Items.Insert(bar.Items.Count - 1, size);         // these four are not in the original
         var speed = new MenuItem { Header = "Speed" };
         foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(1, "As in 1996"), (2, "Twice as fast"), (4, "Four times as fast"), (NoPauses, "Without pauses")])
         {
@@ -159,6 +160,17 @@ public sealed partial class MainView : UserControl, IGameEvents
         speed.Items.Add(new Separator());
         speed.Items.Add(fastItem);
         bar.Items.Insert(bar.Items.Count - 1, speed);
+        var rules = new MenuItem { Header = "Rules" };
+        foreach (var (onMap, text) in (ReadOnlySpan<(bool, string)>)[(false, "Computer nations settle battles by strength, as in 1996"), (true, "Computer nations fight on the battle map, unseen")])
+        {
+            bool map = onMap;
+            var item = new MenuItem { Header = text };
+            item.Click += (_, _) => SetComputerBattles(map);
+            computerItems.Add((map, item));
+            dropDown.Add(item);
+            rules.Items.Add(item);
+        }
+        bar.Items.Insert(bar.Items.Count - 1, rules);
         var fixes = new MenuItem { Header = "Fixes" };
         foreach (var (fix, text) in FixTexts)
         {
@@ -221,6 +233,18 @@ public sealed partial class MainView : UserControl, IGameEvents
         fastItem!.Icon = fast ? new TextBlock { Text = "✓" } : null;
         if (fast == settings.FastBattles) return;
         settings = settings with { Folder = files.Folder, FastBattles = fast };
+        settings.Save(settingsFile);
+    }
+
+    private readonly List<(bool OnMap, MenuItem Item)> computerItems = [];
+
+    /// <summary>How computer nations settle battles among themselves from now on, see <see cref="Game.ComputerBattlesOnMap"/>.</summary>
+    public void SetComputerBattles(bool onMap)
+    {
+        game.ComputerBattlesOnMap = onMap;
+        foreach (var (map, item) in computerItems) item.Icon = map == onMap ? new TextBlock { Text = "•" } : null;
+        if (onMap == settings.ComputerBattlesOnMap) return;
+        settings = settings with { Folder = files.Folder, ComputerBattlesOnMap = onMap };
         settings.Save(settingsFile);
     }
 

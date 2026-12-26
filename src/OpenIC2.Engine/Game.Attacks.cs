@@ -230,9 +230,10 @@ public sealed partial class Game
         events.PlaySound(9);
         int attack = FieldStrength(a), defence = FieldStrength(d);
         int winner = m.I16(attacker + Army.Owner), loser = m.I16(defender + Army.Owner);
-        if (defence < attack)
+        bool? fought = ComputerBattlesOnMap ? FightOnMap(a, d) : null;
+        if (fought ?? defence < attack)
         {
-            DamageArmy(a, (short)(defence * 40 / attack));
+            if (fought is null) DamageArmy(a, (short)(defence * 40 / attack));
             int troops = ArmyTroops(a);
             TakeGoods(attacker, defender);
             m.SetI16(attacker + Army.Supplies, Math.Min(m.I16(attacker + Army.Supplies), (short)(troops / 100)));
@@ -242,7 +243,7 @@ public sealed partial class Game
         else
         {
             (winner, loser) = (loser, winner);
-            DamageArmy(d, (short)(attack * 40 / defence));
+            if (fought is null) DamageArmy(d, (short)(attack * 40 / defence));
             TakeGoods(defender, attacker);      // here the original does not limit the supplies
             GainExperience(d);
             RemoveArmy(a);
