@@ -1,10 +1,75 @@
 # A trial: can a program win under the original's rules?
 
+**Yes, sometimes.** Version 3 of the *strategist* of [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2) conquered all 334 cities in 13 of 60 games
+with six of the larger nations, and in 1 of 200 with the ten others. It had the rules of a person, battles on the battle map, and only what a player sees. Measured on 2026-12-26.
+Version 2 never won that way; [that first trial](#the-first-trial-version-2) is below.
+
+## Version 3
+
+`src/OpenIC2.Trial` lets the strategist play OpenIC2 for one nation against fifteen nations led by the original's computer. It gives orders only through what a player has, clicks on the
+map and the original's dialogs, and changes nothing else in the game. In battles *Focus 3*, a general of the same project, leads the player's army, also by clicks. Both are unchanged,
+from commit `68587947`. They were tuned on that other game, not here.
+
+Every game was played once with random seeds 101 to 110 and counted, all fixes off. [The table of all 440 games](strategist-trial-v3.tsv).
+
+| Nation (cities at the start) | Won | Turns of the 480 it took | 300 cities or more at the end | Lost its nation | Most cities |
+|---|---|---|---|---|---|
+| Ptolemaic (46) | 6 of 10 | 363 to 471 | 2 | 1 | 334 |
+| Seleucid (62) | 5 | 355 to 479 | 1 | 0 | 334 |
+| Carthage (34) | 2 | 425, 447 | 2 | 0 | 334 |
+| Greece (21) | 0 | | 3 | 0 | 309 |
+| Rome (25) | 0 | | 1 | 2 | 320 |
+| Macedonia (16) | 0 | | 1 | 3 | 302 |
+| **These six** | **13 of 60** | | **10** | **6** | |
+
+The other ten nations played with the strategist's standard and with its *conservative* planning, which borrows less and fights more carefully:
+
+| Nation (cities at the start) | Won, standard / conservative | Lost its nation | Cities at the end, mean | Most cities |
+|---|---|---|---|---|
+| Bithynia (13) | 0 / **1** (turn 441) | 5 / 2 | 85 / 145 | 184 / 334 |
+| Media (14) | 0 / 0 | 1 / 2 | 189 / 200 | 246 / 292 |
+| Thracia (12) | 0 / 0 | 6 / 3 | 108 / 139 | 280 / 270 |
+| Armenia (10) | 0 / 0 | 7 / 3 | 73 / 124 | 198 / 240 |
+| Celtiberia (19) | 0 / 0 | 9 / 9 | 26 / 24 | 164 / 167 |
+| Numidia (8) | 0 / 0 | 10 / 9 | 8 / 9 | 19 / 70 |
+| Gaul (28) | 0 / 0 | 10 / 10 | 22 / 12 | 41 / 28 |
+| Dacia (8), Galatia (9), Illyria (9) | 0 / 0 | 30 / 30 | 4 / 2 | 12 / 11 |
+| **All ten** | **0 / 1 of 100** | **78 / 68** | **52 / 66** | |
+
+Four of the wins were played again and came out the same: one each with Ptolemaic, Seleucid, Carthage and Bithynia.
+
+## What the strategist sees
+
+A player learns the troops of a foreign army by type, but not its morale, the number of its units or their quality. Unity, loyalty and morale are told in words, each for a range of
+values. Foreign cities do not show their supplies. In battle the quality and morale of enemy units are not told.
+
+The strategist and its general were made for a game that gives them the numbers. Here they get the middle of what the word stands for. For what is not told they get one fixed guess,
+the usual value in games among computer nations. In battle a unit's morale is guessed from its losses and from the units that ran. Shots can be counted, so they are known.
+
+With the exact numbers, 60 games each with the six nations:
+
+| General | Won with a player's sight | Won with the exact numbers |
+|---|---|---|
+| Focus 3 | 13 | 14 |
+| Focus 2 | 4 | 10 |
+
+**The first trial below used the exact numbers.** An earlier version of this report said that the strategist saw only what a player can see or work out. That was wrong.
+
+## Checks
+
+- With exact numbers the new program plays three games of the first trial exactly as before.
+- The general was first run on its own project's board, and its orders were given here. Both boards were compared after 101,429 turns. They differed after 265. In all 63 of these
+  that were looked at, the original's map was already wrong: two units on one square, or one missing from the map. A click then finds nobody or another unit. This is a fault of the original, and
+  it costs the player's side its order. Now the general sees OpenIC2's board after every order. Two games with exact numbers came out the same both ways.
+- In the 60 games with Focus 3, 181 of 623,867 orders in battle had no effect.
+
+## The first trial, version 2
+
 **Yes, if battles are decided by the short formula; not on the battle map.** Measured on 2026-12-25.
 
 The *strategist* of [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2) (version 2, unchanged, from commit `61c8ea1`) played OpenIC2 for one nation against
 fifteen nations led by the original's computer. `src/OpenIC2.Trial` lets it read the game and give orders. It orders only through what a player has, clicks on the map and
-the original's dialogs, and changes nothing else in the game. It sees what a player can see or work out. It was tuned on that other game, not here.
+the original's dialogs, and changes nothing else in the game. It read exact numbers where a player sees words or nothing. It was tuned on that other game, not here.
 
 Six nations, ten games each with random seeds 101 to 110, every game played once and counted, all fixes off. [The table of all 120](strategist-trial.tsv).
 
@@ -21,7 +86,7 @@ Six nations, ten games each with random seeds 101 to 110, every game played once
 Winning means all 334 cities within 20 years, by the original's own message. In its own game the strategist also won 22 of 60 with these nations, though spread differently (9, 3, 5,
 2, 0 and 3). The original's computer never held more than 122 cities in 200 games without a player.
 
-## Why the battle map matters
+### Why the battle map matters
 
 - **Formula:** how computer nations fight each other. A player never gets it in the original, so these games are not the original's for a person.
 - **Battle map:** what the original gives a player. Here the computer general led the player's army.
@@ -30,7 +95,7 @@ In 5,172 battles between armies from computer games both had the same winner in 
 formula and 33% on the map, and 42% against 24% when they were at most half as many again as the defender. Armies that are ground down take fewer cities. The strategist
 also builds many archers, which count three times against cities. Whether the computer general wastes them was not studied, nor how well a person would do.
 
-## Why the strategist wins on the battle map in its own game
+### Why the strategist wins on the battle map in its own game
 
 There, with a computer general on both sides, it won 30 of 160 games on the battle map, 25 of 60 with these six nations. Two things were compared.
 
@@ -51,7 +116,7 @@ Neither order is better: winners and losses stayed the same.
 
 The last row has all differences that were found. Its 17 of 60 and the other game's 25 of 60 can differ by chance. A person has none of these conditions in the original.
 
-## Limits
+### Limits of the first trial
 
 - The seeds are only ten for each nation. Ten nations were not tried.
 - With the formula, the nation still counted as a person's in all other rules. As a computer nation some of them differ, such as recruiting and landing.
@@ -59,13 +124,24 @@ The last row has all differences that were found. Its 17 of 60 and the other gam
 - A game takes about 15 seconds. The same seed gives the same game: one win was played again.
 - No separate review has been done.
 
+## Limits
+
+- Ten seeds for each nation are few. A nation that never won here may win with others.
+- The conservative planning was not tried with the six larger nations.
+- The guesses are one fixed set. A person would learn more from watching an army over several turns.
+- It cannot be said how much of the gain over version 2 is due to the strategist and how much to the general. Both changed.
+- The trial answers offers of peace after a battle at once, by the strategist's own rule, because the original asks at once.
+- A game takes 10 to 30 seconds. The same seed gives the same game.
+- No separate review has been done.
+
 ## Running it
 
 With `DATA` the original's data file and `FOLDER` a checkout of diegoami/imperial_conquest_2:
 
 ```sh
-dotnet build src/OpenIC2.Trial -c Release -p:Strategist=FOLDER/tools/Experiments/Strategist
-src/OpenIC2.Trial/bin/Release/net10.0/OpenIC2.Trial DATA --nations ptolemaic,rome --seeds 101-110 --battles formula
+dotnet build src/OpenIC2.Trial -c Release -p:Remake=FOLDER
+src/OpenIC2.Trial/bin/Release/net10.0/OpenIC2.Trial DATA --data FOLDER/data --general focus3 --nations ptolemaic,seleucid --seeds 101-110
 ```
 
-`--battles map` fights on the battle map, `--trace FILE` keeps the strategist's reasons, and `--refused` counts the orders the original refused.
+`--planning conservative` changes the strategist's planning, and `--sight exact` gives it the game's own numbers. Without `--general` version 2 plays with the computer general;
+`--sight exact` with `--battles map` or `--battles formula` then repeats the first trial. `--trace FILE` keeps the strategist's reasons, and `--refused` counts the orders the original refused.

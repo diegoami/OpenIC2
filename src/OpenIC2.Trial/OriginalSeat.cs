@@ -10,9 +10,10 @@ namespace OpenIC2.Trial;
 
 /// <summary>
 /// One human player's place in OpenIC2, as the strategist reads and orders it. It changes the game only through what a player has: clicks on the
-/// map and the original's dialogs. It reads what the original shows, and a city's strength, which a player has to work out.
+/// map and the original's dialogs. It reads what the original shows, and a city's strength, which a player has to work out. Where the original shows
+/// a word for a number, it reads the middle of what the word stands for. What the original does not tell of others it guesses, see <see cref="Sight"/>.
 /// </summary>
-public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
+public sealed class OriginalSeat : IStrategistReads, IGameEvents
 {
     private static readonly string[] Types = ["light_infantry", "heavy_infantry", "archers", "light_cavalry", "heavy_cavalry"];
     private readonly GameMemory m;
@@ -56,6 +57,9 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
     public int BattlesWon { get; private set; }
     public SortedDictionary<string, int> Refused { get; } = [];
     public Func<int, bool>? WantsPeace { get; set; }
+
+    /// <summary>Who leads the player's army on the battle map. Without one it is the original's computer general.</summary>
+    public GuestGeneral? General { get; set; }
     public int Turn => (270 - m.I16(Addresses.Year)) * 24 + m.I16(Addresses.Season) * 6 + (m.I16(Addresses.Week) - 1) / 2;
     public int Holds(int nation) => Enumerable.Range(0, City.Count).Count(c => m.I16(City.At(c) + City.Owner) == nation);
 
@@ -126,7 +130,7 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
         int offering = m.I16(Addresses.PendingOffer), relation = m.I16(Addresses.PendingOffer + 2);
         List<DecisionView> open = offering > -1 && !answered && m.I16(Nation.At(Me) + Nation.Relations + offering * 2) != relation
             ? [new("diplomatic_offer", nations[offering], $"{nations[offering]} proposes {(relation == Relation.Trade ? "trade" : "alliance")}.")] : [];
-        return new(new(Turn), new(m.I32(Nation.At(Me) + Nation.Treasury), m.I16(Nation.At(Me) + Nation.Unity), Holds(Me)), open);
+        return new(new(Turn), new(m.I32(Nation.At(Me) + Nation.Treasury), Unity, Holds(Me)), open);
     }
 
     public MapView Map(string token, int x, int y, int width, int height)
@@ -143,12 +147,12 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
         return new(0, 0, Addresses.MapWidth, Addresses.MapHeight, Addresses.MapWidth, Addresses.MapHeight, rows, ["~ sea", ". plain", "\" forest", "^ mountains"]);
     }
 
-    private NationRow Row(int n) => new(nations[n], m.I16(Nation.At(n) + Nation.Unity) <= 0, Holds(n), m.I32(Nation.At(n) + Nation.Treasury), m.I16(Nation.At(n) + Nation.Unity),
+    private NationRow Row(int n) => new(nations[n], m.I16(Nation.At(n) + Nation.Unity) <= 0, Holds(n), n == Me || Exact ? m.I32(Nation.At(n) + Nation.Treasury) : 0, UnityOf(n),
         n == Me ? null : m.I16(Nation.At(Me) + Nation.Relations + n * 2) switch { Relation.Peace => "peace", Relation.Trade => "trade", Relation.Alliance => "alliance", Relation.War => "war", _ => "cooling" });
 
     public IReadOnlyList<NationRow> Nations(string token) => [.. Enumerable.Range(0, Addresses.NationCount).Select(Row)];
 
-    NationView? ICampaignSeatApi.Nation(string token, string nationId)
+    NationView? IStrategistReads.Nation(string token, string nationId)
     {
         int n = Nation.At(Me);
         int[] sheet = [.. game.BalanceSheet().Select(t => int.Parse(t.Replace(" ", ""), NumberStyles.AllowLeadingSign | NumberStyles.AllowThousands, CultureInfo.InvariantCulture))];
@@ -170,6 +174,35 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
             Math.Min(20000, m.I32(n + Nation.Wealth) / 500), training, offers);
     }
 
+    // ---- What a player sees. With exact sight, as in the first trial, the strategist reads the game's own numbers instead.
+
+    /// <summary>What a player has to guess about others' armies: the usual values in games among computer nations.</summary>
+    public static class Sight
+    {
+        public const int Morale = 68, Quality = 6, CitySupplies = 10;
+        public static readonly int[] UnitSize = [8800, 3700, 2100, 4000, 1450];
+    }
+
+    public bool Exact { get; init; }
+
+    private int Band(int value, int from, int width) => Exact || value <= 0 ? value : (value - from) / width * width + from + width / 2;
+    private int UnityOf(int n) => Band(m.I16(Nation.At(n) + Nation.Unity), 0, 100);
+    public int Unity => UnityOf(Me);
+    private bool Hidden(int a) => !Exact && A(a, Army.Owner) != Me;
+    private int MoraleOf(int a) => Hidden(a) ? Sight.Morale : Band(A(a, Army.Morale), 51, 4);
+
+    /// <summary>The units of an army. Of others the original shows only how many men of each type there are.</summary>
+    private List<UnitView> UnitsOf(int a)
+    {
+        List<UnitView> all = [.. Units(a).Select(u => Army.UnitAt(a, u)).Select(u => new UnitView(Types[m.I16(u + Unit.Type)], m.I16(u + Unit.Troops), m.I16(u + Unit.Quality), m.I16(u + Unit.Label) != 0))];
+        if (!Hidden(a)) return all;
+        return [.. Types.SelectMany((type, k) =>
+        {
+            int men = all.Where(u => u.UnitTypeId == type).Sum(u => u.Troops), count = Math.Min(men, Math.Max(1, (men + Sight.UnitSize[k] / 2) / Sight.UnitSize[k]));
+            return Enumerable.Range(0, count).Select(i => new UnitView(type, men / count, Sight.Quality, false));
+        }).Take(Army.UnitCount)];
+    }
+
     private IEnumerable<int> Units(int a) => Enumerable.Range(0, Army.UnitCount).Where(u => m.I16(Army.UnitAt(a, u) + Unit.Troops) > 0);
     private int Troops(int a) => Units(a).Sum(u => (int)m.I16(Army.UnitAt(a, u) + Unit.Troops));
 
@@ -186,8 +219,9 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
                 field += m.I16(UnitType.At(type) + UnitType.FieldStrength) * troops / 100;
                 siege += troops * (type == UnitType.Archers ? 3 : 1);
             }
-            int morale = A(a, Army.Morale);
-            rows.Add(new(armyIds[a], nations[A(a, Army.Owner)], A(a, Army.X), A(a, Army.Y), A(a, Army.Moves), morale, Troops(a), Units(a).Count(), A(a, Army.Supplies), A(a, Army.Money),
+            int morale = MoraleOf(a);
+            bool hidden = Hidden(a);
+            rows.Add(new(armyIds[a], nations[A(a, Army.Owner)], A(a, Army.X), A(a, Army.Y), hidden ? 0 : A(a, Army.Moves), morale, Troops(a), UnitsOf(a).Count, hidden ? 0 : A(a, Army.Supplies), hidden ? 0 : A(a, Army.Money),
                 A(a, Army.Cell) < 0, field / 80 * morale, siege / 80 * morale));
         }
         return [.. rows.OrderBy(r => r.Nation, StringComparer.Ordinal).ThenBy(r => r.Id, StringComparer.Ordinal)];
@@ -219,25 +253,25 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
             }
         return new(++version, [.. Enumerable.Range(0, City.Count).Select(c =>
         {
-            int at = City.At(c), owner = m.I16(at + City.Owner), fort = m.I16(at + City.Fort), loyalty = m.I16(at + City.Loyalty), people = m.I16(at + City.Population);
+            int at = City.At(c), owner = m.I16(at + City.Owner), fort = m.I16(at + City.Fort), loyalty = Band(m.I16(at + City.Loyalty), 0, 10), people = m.I16(at + City.Population);
             bool capital = capitals.Contains(c);
             int strength = loyalty * 150 + (fort > 100 ? fort % 100 : fort) * 250 + people * 200;
             if (capital && loyalty > 59) strength = strength * 5 / 3;
             if (owner != m.I16(at + City.Allegiance)) strength = strength * 4 / 5;
             strength += recruits[c];
             if (m.I16(at + City.Allegiance) == Me && owner != Me) strength = strength * 9 / 10;
-            return string.Create(CultureInfo.InvariantCulture, $"{cities[c]},{nations[owner]},{m.I16(at + City.X)},{m.I16(at + City.Y)},{people},{fort},{loyalty},{m.I16(at + City.Supplies)},0,{strength},{(capital ? 1 : 0)}");
+            return string.Create(CultureInfo.InvariantCulture, $"{cities[c]},{nations[owner]},{m.I16(at + City.X)},{m.I16(at + City.Y)},{people},{fort},{loyalty},{(owner == Me || Exact ? m.I16(at + City.Supplies) : Sight.CitySupplies)},0,{strength},{(capital ? 1 : 0)}");
         })]);
     }
 
     public ForceView? Force(string token, string unitId)
     {
         if (armyIds.IndexOf(unitId) is var a && (a < 0 || A(a, Army.Owner) < 0)) return null;
-        return new([.. Units(a).Select(u => Army.UnitAt(a, u)).Select(u => new UnitView(Types[m.I16(u + Unit.Type)], m.I16(u + Unit.Troops), m.I16(u + Unit.Quality), m.I16(u + Unit.Label) != 0))]);
+        return new(MoraleOf(a), Hidden(a) ? null : A(a, Army.Moves), UnitsOf(a));
     }
 
     /// <summary>Where a click could bring it now: the walk is made with the original's rules and taken back.</summary>
-    public PlanResult<MovesView> Moves(string token, string unitId)
+    public PlanResult<MovesView> Moves(string token, string unitId, bool compact = false)
     {
         bool army = armyIds.Contains(unitId);
         int number = army ? ArmyOf(unitId) : FleetOf(unitId), record = army ? Army.At(number) : Fleet.At(number);
@@ -568,7 +602,9 @@ public sealed class OriginalSeat : ICampaignSeatApi, IGameEvents
     {
         while (battle is not null)
         {
-            for (int i = 0; i < 200 && !battleOver; i++) battle.LetComputerLead();
+            for (int i = 0; i < 1000 && !battleOver; i++)
+                if (General is null) battle.LetComputerLead();
+                else General.PlayTurn(battle, m, () => battleOver, Exact);
             if (!battleOver) throw new InvalidOperationException("a battle without end");
             (battle, battleOver) = (null, false);
             Game.BattleOverDialog result = game.EndBattle();

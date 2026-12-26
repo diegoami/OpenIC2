@@ -1,8 +1,5 @@
 // The shapes in which the strategist of diegoami/imperial_conquest_2 reads its game, as far as it uses them. The names are that project's.
-using System.Text.Json.Nodes;
-using IC2.Host.Abstractions;
 using IC2.Host.Observation;
-using IC2.Host.Orders;
 
 namespace IC2.Host.Orders
 {
@@ -26,7 +23,7 @@ namespace IC2.Host.Observation
     public sealed record MercenaryView(int SlotIndex, int X, int Y, string UnitTypeId, int Troops, int Quality);
     public sealed record NationView(NationRow Nation, int TaxRatePercent, string? CapitalCityId, int TaxIncome, int TaxBaseQuarterShare, int TradeIncome, int CityAndWealthUpkeep,
         int ShipUpkeep, int RecruitmentSlotUpkeep, int RegularsUpkeep, int MercenariesPay, int DebtLimit, IReadOnlyList<TrainingView> Training, IReadOnlyList<MercenaryView> Mercenaries);
-    public sealed record ForceView(IReadOnlyList<UnitView> Units);
+    public sealed record ForceView(int? Morale, int? Moves, IReadOnlyList<UnitView> Units);
     public sealed record MoveOption(int X, int Y, int Cost);
     public sealed record MovesView(IReadOnlyList<MoveOption> Tiles);
     public sealed record PlanResult<T>(T? Value);
@@ -34,7 +31,7 @@ namespace IC2.Host.Observation
 
 namespace IC2.Host.Abstractions
 {
-    public interface ICampaignSeatApi
+    public interface IStrategistReads
     {
         CampaignStatusView Status(string token);
         MapView Map(string token, int x, int y, int width, int height);
@@ -44,25 +41,12 @@ namespace IC2.Host.Abstractions
         IReadOnlyList<FleetRow> Fleets(string token, string? nationId);
         CityTable CityTable(string token, CityQuery query);
         ForceView? Force(string token, string unitId);
-        PlanResult<MovesView> Moves(string token, string unitId);
+        PlanResult<MovesView> Moves(string token, string unitId, bool compact = false);
     }
 }
 
 namespace IC2.Experiments
 {
-    public sealed record PlayerInfo(string Name, string Version, string Settings);
-
-    public sealed class Seat(ICampaignSeatApi api, string token, string nationId, Func<string, JsonObject?, OrderOutcome> order)
-    {
-        public string NationId { get; } = nationId;
-        public string Token { get; } = token;
-        public ICampaignSeatApi Reads { get; } = api;
-        public OrderOutcome Order(string verb, JsonObject? arguments = null) => order(verb, arguments);
-    }
-
-    public interface IPlayer
-    {
-        PlayerInfo Info { get; }
-        void Turn(Seat seat);
-    }
+    // That project keeps it beside its own window's code, which is left out here.
+    public enum ArmyPreservation { Standard, Conservative, Guarded }
 }
