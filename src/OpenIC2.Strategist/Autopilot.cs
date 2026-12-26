@@ -3,10 +3,11 @@ using OpenIC2.Engine;
 namespace OpenIC2.Strategy;
 
 /// <summary>How the strategist plays.</summary>
-/// <param name="Careful">Borrows less and fights only where the odds are clear.</param>
+/// <param name="Caution">From 0, bold, to 1, careful, or null: it judges by the circumstances.</param>
 /// <param name="General">3 or 2 for a version of Focus, or 0 for the original's computer general and the strategist's own second version.</param>
 /// <param name="Exact">Reads the game's own numbers instead of what a player sees.</param>
-public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false);
+/// <param name="Settings">Other settings of the strategist to try, "Name=value,Name=value".</param>
+public sealed record Manner(double? Caution = null, int General = 3, bool Exact = false, string Settings = "");
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
@@ -20,10 +21,10 @@ public sealed class Autopilot
         this.m = m;
         Seat = new PlayerSeat(m, game, nation, selection, stage) { Exact = manner.Exact };
         General = manner.General == 0 ? null : new Focus(m, manner.General == 3, manner.Exact);
-        StrategistSettings settings = manner.Careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
+        StrategistSettings settings = new StrategistSettings { Caution = manner.Caution }.With(manner.Settings);
         player = new Strategist(settings, focusPlanning: General is not null)
         {
-            UseFocusV3 = manner.General == 3, Preservation = manner.Careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard,
+            UseFocusV3 = manner.General == 3,
         };
         place = new Seat(Seat, "", Seat.NationId, Seat.Order);
     }

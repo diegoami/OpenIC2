@@ -20,7 +20,11 @@ static class WatchCheck
             if (!ok) failures++;
             Console.WriteLine($"{(ok ? "ok  " : "FAIL")} {what}");
         }
-        if (first == 0) LookOn(files, pictures, Expect);
+        if (first == 0)
+        {
+            LookOn(files, pictures, Expect);
+            Conquests(files, pictures, Expect);
+        }
         foreach (WatchedGame v in WatchedGame.All.Skip(first).Take(games))
         {
             string folder = Directory.CreateTempSubdirectory("openic2").FullName;
@@ -39,7 +43,7 @@ static class WatchCheck
                 form.Part<Button>("btn_ok").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 return true;
             }, TimeSpan.FromMilliseconds(20));
-            view.Watch(v.Nation, v.Seed, new Manner(v.Careful), folder);
+            view.Watch(v.Nation, v.Seed, new Manner(), folder);
             Dispatcher.UIThread.RunJobs();
             string[] kept = [.. Directory.EnumerateFiles(folder, "turn *.sav", SearchOption.AllDirectories).Order(StringComparer.Ordinal)];
             // The game keeps its date from the last turn, in which the last city fell.
@@ -164,13 +168,6 @@ static class WatchCheck
             Dispatcher.UIThread.Post(() =>
             {
                 Picture("watch choice");
-                var nation = choice.GetVisualDescendants().OfType<ComboBox>().First();
-                var careful = choice.GetVisualDescendants().OfType<CheckBox>().First();
-                expect(Enumerable.Range(0, Addresses.NationCount).Reverse().All(n =>
-                {
-                    nation.SelectedIndex = n;
-                    return careful.IsChecked == WatchedGame.CarefulIsBetter[n];
-                }), "a nation starts with the manner that did better");
                 Press(choice.GetVisualDescendants().OfType<Button>().First(b => b.Content is "Cancel"));
             });
             return true;
@@ -187,5 +184,46 @@ static class WatchCheck
             using WriteableBitmap? frame = window.CaptureRenderedFrame();
             frame?.Save(Path.Combine(pictures, name + ".png"), new PngBitmapEncoderOptions());
         }
+    }
+
+    /// <summary>Also without pauses, a town that the strategist wins stays in view for a while, in its new colours.</summary>
+    private static void Conquests(OriginalFiles files, string? pictures, Action<bool, string> expect)
+    {
+        string folder = Directory.CreateTempSubdirectory("openic2").FullName;
+        (MainView view, Window window) = Open(files, folder, new Settings(Speed: 0, FastBattles: true), hurry: false);
+        GameMemory m = view.Memory;
+        var clock = Stopwatch.StartNew();
+        var seen = new List<double>();
+        bool right = true;
+        double since = 0;
+        using var _ = DispatcherTimer.Run(() =>
+        {
+            if (view.Waits) Press(view.WatchBar.Wait);
+            if (view.UnitMap.Framed is not [var town, ..])
+            {
+                if (since > 0) seen.Add(clock.Elapsed.TotalSeconds - since);
+                since = 0;
+                if (seen.Count >= 3 || clock.Elapsed > TimeSpan.FromSeconds(60)) view.StopWatching();
+                return true;
+            }
+            if (since > 0) return true;
+            since = clock.Elapsed.TotalSeconds;
+            int nation = Nation.At(m.I16(Addresses.CurrentNation)), x = town.X - m.I16(nation + Nation.MapX), y = town.Y - m.I16(nation + Nation.MapY);
+            right &= x >= 0 && y >= 0 && x < view.UnitMap.Width / 32 - 1 && y < view.UnitMap.Height / 32 - 2 && view.WatchBar.Text.Contains("Conquered: ")
+                && Enumerable.Range(0, City.Count).Any(c => m.I16(City.At(c) + City.X) == town.X && m.I16(City.At(c) + City.Y) == town.Y && m.I16(City.At(c) + City.Owner) == 2);
+            if (pictures is not null)
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Directory.CreateDirectory(pictures);
+                    window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, $"conquest {seen.Count}.png"), new PngBitmapEncoderOptions());
+                });
+            }
+            return true;
+        }, TimeSpan.FromMilliseconds(20));
+        view.Watch(2, 105, new Manner(), null);
+        expect(right && seen.Count >= 3 && seen.All(t => t > 1.3), $"conquered towns stay in view, for {string.Join(", ", seen.Select(t => $"{t:0.0}"))} s");
+        window.Close();
+        Directory.Delete(folder, true);
     }
 }
