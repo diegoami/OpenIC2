@@ -75,9 +75,12 @@ public sealed partial class Game
     }
 
     /// <summary>Shows a city on the unit map, original 0x43D93C: more or less in the middle.</summary>
-    public void CentreOnCity(int city, int width, int height)
+    public void CentreOnCity(int city, int width, int height) => CentreOn(m.I16(City.At(city) + City.X), m.I16(City.At(city) + City.Y), width, height);
+
+    /// <summary>The same for any square.</summary>
+    public void CentreOn(int atX, int atY, int width, int height)
     {
-        int x = Math.Max(0, m.I16(City.At(city) + City.X) - width / 64), y = Math.Max(0, m.I16(City.At(city) + City.Y) - height / 64);
+        int x = Math.Max(0, atX - width / 64), y = Math.Max(0, atY - height / 64);
         ScrollMap(Math.Min(x, MapWidth - Whole(width - 15)), Math.Min(y, MapHeight - Whole(height - 45)), width, height);
     }
 }

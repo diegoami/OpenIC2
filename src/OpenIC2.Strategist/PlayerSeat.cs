@@ -1,40 +1,53 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json.Nodes;
-using IC2.Host.Abstractions;
-using IC2.Host.Observation;
-using IC2.Host.Orders;
 using OpenIC2.Engine;
 
-namespace OpenIC2.Trial;
+namespace OpenIC2.Strategy;
+
+/// <summary>Where the strategist plays: the program's window, or nothing to look at.</summary>
+public interface IStage
+{
+    /// <summary>Before every order. An exception from here stops the strategist.</summary>
+    void BeforeOrder();
+
+    /// <summary>An army, fleet or city of the player has been chosen for an order.</summary>
+    void Chosen(int x, int y);
+
+    /// <summary>Ends the player's turn. Returns when it is the player's turn again, or the game is over.</summary>
+    void EndTurn();
+
+    /// <summary>Fights the battles that the last order has opened, to their end.</summary>
+    void Fight();
+
+    /// <summary>The game has gone back to before the last order, because the original would have crashed. A battle that was open is gone.</summary>
+    void WentBack();
+}
 
 /// <summary>
 /// One human player's place in OpenIC2, as the strategist reads and orders it. It changes the game only through what a player has: clicks on the
 /// map and the original's dialogs. It reads what the original shows, and a city's strength, which a player has to work out. Where the original shows
-/// a word for a number, it reads the middle of what the word stands for. What the original does not tell of others it guesses, see <see cref="Sight"/>.
+/// a word for a number, it reads the middle of what the word stands for. What the original does not tell of others it guesses, see <see cref="Guess"/>.
 /// </summary>
-public sealed class OriginalSeat : IStrategistReads, IGameEvents
+public sealed class PlayerSeat : IStrategistReads
 {
     private static readonly string[] Types = ["light_infantry", "heavy_infantry", "archers", "light_cavalry", "heavy_cavalry"];
     private readonly GameMemory m;
     private readonly Game game, scout;
-    private readonly bool map;
+    private readonly IStage stage;
     private readonly string[] nations, cities;
     private readonly Dictionary<string, int> cityNumbers = [];
-    private readonly MapSelection s = new();
+    private readonly MapSelection s;
     private List<string> armyIds = [], fleetIds = [];
     private int named, version;
     private string? refusal;
     private bool answered;
 
-    /// <param name="map">Battles on the battle map, led by the computer general, as the original has them for a player. Otherwise by the formula for computer nations.</param>
-    public OriginalSeat(byte[] data, uint seed, int nation, bool map)
+    /// <param name="selection">What is chosen on the player's map.</param>
+    public PlayerSeat(GameMemory m, Game game, int nation, MapSelection selection, IStage stage)
     {
-        (m, Me, this.map) = (new GameMemory(), nation, map);
-        (game, scout) = (new Game(m, this), new Game(m, new NoGameEvents()));
-        GameFiles.LoadData(m, new MemoryStream(data));
-        m.SetU32(Addresses.RandomSeed, seed);
-        game.InitialiseNewGame(600, 0);
+        (this.m, this.game, Me, s, this.stage) = (m, game, nation, selection, stage);
+        scout = new Game(m, new NoGameEvents());
         nations = [.. Enumerable.Range(0, Addresses.NationCount).Select(n => Text(Nation.At(n), 11).ToLowerInvariant())];
         cities = new string[City.Count];
         for (int c = 0; c < City.Count; c++)
@@ -43,23 +56,18 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
             if (!cityNumbers.TryAdd(name, c)) cityNumbers.Add(name += "-" + c, c);
             cities[c] = name;
         }
-        m.SetU8(Nation.At(nation) + Nation.Human, 1);
-        Renumber(() => game.Play());
+        Renumber(() => { });
     }
 
     public int Me { get; }
     public string NationId => nations[Me];
     public GameMemory Memory => m;
-    public bool Over { get; private set; }
-    public string End { get; private set; } = "";
+    /// <summary>The player no longer leads the nation.</summary>
+    public bool Over => m.U8(Nation.At(Me) + Nation.Human) == 0;
     public int Faults { get; private set; }
     public int Battles { get; private set; }
     public int BattlesWon { get; private set; }
     public SortedDictionary<string, int> Refused { get; } = [];
-    public Func<int, bool>? WantsPeace { get; set; }
-
-    /// <summary>Who leads the player's army on the battle map. Without one it is the original's computer general.</summary>
-    public GuestGeneral? General { get; set; }
     public int Turn => (270 - m.I16(Addresses.Year)) * 24 + m.I16(Addresses.Season) * 6 + (m.I16(Addresses.Week) - 1) / 2;
     public int Holds(int nation) => Enumerable.Range(0, City.Count).Count(c => m.I16(City.At(c) + City.Owner) == nation);
 
@@ -177,7 +185,7 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
     // ---- What a player sees. With exact sight, as in the first trial, the strategist reads the game's own numbers instead.
 
     /// <summary>What a player has to guess about others' armies: the usual values in games among computer nations.</summary>
-    public static class Sight
+    public static class Guess
     {
         public const int Morale = 68, Quality = 6, CitySupplies = 10;
         public static readonly int[] UnitSize = [8800, 3700, 2100, 4000, 1450];
@@ -185,14 +193,11 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
 
     public bool Exact { get; init; }
 
-    /// <summary>See <see cref="Game.ComputerBattlesOnMap"/>.</summary>
-    public bool OthersOnMap { init => game.ComputerBattlesOnMap = value; }
-
     private int Band(int value, int from, int width) => Exact || value <= 0 ? value : (value - from) / width * width + from + width / 2;
     private int UnityOf(int n) => Band(m.I16(Nation.At(n) + Nation.Unity), 0, 100);
     public int Unity => UnityOf(Me);
     private bool Hidden(int a) => !Exact && A(a, Army.Owner) != Me;
-    private int MoraleOf(int a) => Hidden(a) ? Sight.Morale : Band(A(a, Army.Morale), 51, 4);
+    private int MoraleOf(int a) => Hidden(a) ? Guess.Morale : Band(A(a, Army.Morale), 51, 4);
 
     /// <summary>The units of an army. Of others the original shows only how many men of each type there are.</summary>
     private List<UnitView> UnitsOf(int a)
@@ -201,8 +206,8 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
         if (!Hidden(a)) return all;
         return [.. Types.SelectMany((type, k) =>
         {
-            int men = all.Where(u => u.UnitTypeId == type).Sum(u => u.Troops), count = Math.Min(men, Math.Max(1, (men + Sight.UnitSize[k] / 2) / Sight.UnitSize[k]));
-            return Enumerable.Range(0, count).Select(i => new UnitView(type, men / count, Sight.Quality, false));
+            int men = all.Where(u => u.UnitTypeId == type).Sum(u => u.Troops), count = Math.Min(men, Math.Max(1, (men + Guess.UnitSize[k] / 2) / Guess.UnitSize[k]));
+            return Enumerable.Range(0, count).Select(i => new UnitView(type, men / count, Guess.Quality, false));
         }).Take(Army.UnitCount)];
     }
 
@@ -263,7 +268,7 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
             if (owner != m.I16(at + City.Allegiance)) strength = strength * 4 / 5;
             strength += recruits[c];
             if (m.I16(at + City.Allegiance) == Me && owner != Me) strength = strength * 9 / 10;
-            return string.Create(CultureInfo.InvariantCulture, $"{cities[c]},{nations[owner]},{m.I16(at + City.X)},{m.I16(at + City.Y)},{people},{fort},{loyalty},{(owner == Me || Exact ? m.I16(at + City.Supplies) : Sight.CitySupplies)},0,{strength},{(capital ? 1 : 0)}");
+            return string.Create(CultureInfo.InvariantCulture, $"{cities[c]},{nations[owner]},{m.I16(at + City.X)},{m.I16(at + City.Y)},{people},{fort},{loyalty},{(owner == Me || Exact ? m.I16(at + City.Supplies) : Guess.CitySupplies)},0,{strength},{(capital ? 1 : 0)}");
         })]);
     }
 
@@ -305,14 +310,15 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
 
     public OrderOutcome Order(string verb, JsonObject? arguments)
     {
-        if (Over) return new(false, "over", End);
+        stage.BeforeOrder();
+        if (Over) return new(false, "over", "The game is over.");
         refusal = null;
         byte[] before = m.Image.ToArray();
         bool done;
         try
         {
             done = Give(verb, arguments ?? []);
-            FightBattles();
+            stage.Fight();
         }
         catch (KeyNotFoundException e)
         {
@@ -321,6 +327,7 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
         catch (DivideByZeroException)
         {
             before.CopyTo(m.Image);
+            stage.WentBack();
             (done, refusal) = (false, "the original would crash");
             Faults++;
         }
@@ -336,6 +343,7 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
         m.SetI16(Addresses.SelectedFleet, -1);
         int at = army >= 0 ? Army.At(army) : fleet >= 0 ? Fleet.At(fleet) : City.At(city) + City.X;
         game.ClickOnMap(s, m.I16(at), m.I16(at + 2), false);
+        stage.Chosen(m.I16(at), m.I16(at + 2));
     }
 
     private static void Spin(Action<bool, bool> button, int amount)
@@ -371,7 +379,7 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
                 Select(army: a);
                 int fought = Battles;
                 game.ClickOnMap(s, A(d, Army.X), A(d, Army.Y), false);
-                FightBattles();
+                stage.Fight();
                 return Battles > fought;
             }
             case "besiege-city":
@@ -582,84 +590,30 @@ public sealed class OriginalSeat : IStrategistReads, IGameEvents
             for (uint attempt = 1; ; attempt++)
                 try
                 {
-                    game.EndTurn();
-                    FightBattles();
+                    stage.EndTurn();
                     return;
                 }
                 catch (DivideByZeroException) when (attempt < 50)       // like the program: back to before the order, with other random numbers
                 {
                     Faults++;
-                    (battle, battleOver) = (null, false);
                     before.CopyTo(m.Image);
+                    stage.WentBack();
                     m.SetU32(Addresses.RandomSeed, m.U32(Addresses.RandomSeed) + attempt * 104729);
                 }
         });
     }
 
-    // ---- Battles and what else the rules ask for
-
-    private Game.Battle? battle;
-    private bool battleOver;
-
-    private void FightBattles()
-    {
-        while (battle is not null)
-        {
-            for (int i = 0; i < 1000 && !battleOver; i++)
-                if (General is null) battle.LetComputerLead();
-                else General.PlayTurn(battle, m, () => battleOver, Exact);
-            if (!battleOver) throw new InvalidOperationException("a battle without end");
-            (battle, battleOver) = (null, false);
-            Game.BattleOverDialog result = game.EndBattle();
-            Battles++;
-            if (m.I16(Addresses.ResultWinnerNation) == Me) BattlesWon++;
-            result.Accept();
-            if (result.Next is Game.PeaceOfferDialog offer)
-            {
-                int other = offer.Numbers[0] == Me ? offer.Numbers[1] : offer.Numbers[0];
-                if (WantsPeace?.Invoke(other) ?? true) offer.Accept();
-                else offer.Cancel();
-            }
-            if (!Over && m.U8(Nation.At(m.I16(Addresses.CurrentNation)) + Nation.Human) == 0) game.Play();
-        }
-    }
+    // ---- What the stage tells
 
     public string NameOf(int n) => nations[n];
 
-    public void StartBattle()
-    {
-        if (map)
-        {
-            battle = game.BattleMap();
-            battleOver = false;
-            battle.Start();
-            return;
-        }
-        (int a, int d) = (m.I16(Addresses.BattleWords), m.I16(Addresses.BattleWords + 2));
-        m.SetU8(Engine.Nation.At(Me) + Engine.Nation.Human, 0);
-        int count = Troops(A(a, Army.Owner) == Me ? a : d);
-        game.AttackArmy(a, d);
-        m.SetU8(Engine.Nation.At(Me) + Engine.Nation.Human, 1);
-        Battles++;
-        if (A(a, Army.Owner) == Me || A(d, Army.Owner) == Me) BattlesWon++;
-    }
-
-    public void BattleEnds() => battleOver = true;
-    public void HumanLeaderFalls(int nation)
-    {
-        End = game.FallenLeaderReport()[1];
-        Over = true;
-        game.LeaveToComputer();
-    }
-
+    /// <summary>The original refuses the last order, and says why.</summary>
     public void Refuse(string message) => refusal ??= message;
-    public bool Confirm(string question) => true;
-    public void PlaySound(int number) { }
-    public void NationEnabled(int nation) { }
-    public void NationDisabled(int nation) { }
-    public void RefreshWindows() { }
-    public void TurnStarts() { }
-    public void Pause(int tenths) { }
-    public void BattleTurnEnds() { }
-    public bool TakeOver() => false;
+
+    /// <summary>A battle of the player is over.</summary>
+    public void Fought(bool won)
+    {
+        Battles++;
+        if (won) BattlesWon++;
+    }
 }

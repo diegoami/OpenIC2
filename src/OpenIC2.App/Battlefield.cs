@@ -71,7 +71,7 @@ public sealed partial class MainView
     /// </summary>
     public void StartBattle()
     {
-        if (settings.FastBattles)
+        if (settings.FastBattles || (Watching && Hidden))
         {
             if (areaWindow.IsVisible) CloseWindows();
             CloseBattle();
@@ -173,21 +173,8 @@ public sealed partial class MainView
     {
         CloseBattle();
         Game.BattleOverDialog result = game.EndBattle();
-        Open(result, "TBattleOver", (view, d) =>
-        {
-            string[] labels = ["lbl_victory", "lbl_winner", .. Enumerable.Range(1, 12).Select(i => $"lbl_no{i}"), "lbl_loser", .. Enumerable.Range(13, 6).Select(i => $"lbl_no{i}"), "lbl_money", "lbl_supply"];
-            SetLabels(view, d.Figures, labels);
-            view.On("btn_ok", d.Accept);
-            return () => { };
-        });
-        if (result.Next is Game.PeaceOfferDialog offer)
-            Open(offer, "TBattlePols", (view, d) =>
-            {
-                SetLabels(view, d.Figures, "lbl_result1", "lbl_terms1", "lbl_terms2", "lbl_terms3");
-                view.On("btn_yes", d.Accept);
-                view.On("btn_no", d.Cancel);
-                return () => { };
-            });
+        ShowResult(result);
+        if (result.Next is Game.PeaceOfferDialog offer) ShowOffer(offer);
         if (result.Next is Game.SettlementDialog terms)
             Open(terms, "THvHBatPols", (view, d) =>
             {
@@ -209,6 +196,24 @@ public sealed partial class MainView
             ShowNews();
         }
     }
+
+    private void ShowResult(Game.BattleOverDialog result) => Open(result, "TBattleOver", (view, d) =>
+    {
+        string[] labels = ["lbl_victory", "lbl_winner", .. Enumerable.Range(1, 12).Select(i => $"lbl_no{i}"), "lbl_loser", .. Enumerable.Range(13, 6).Select(i => $"lbl_no{i}"), "lbl_money", "lbl_supply"];
+        SetLabels(view, d.Figures, labels);
+        view.On("btn_ok", d.Accept);
+        if (Watching) PressLater(view, "btn_ok");
+        return () => { };
+    });
+
+    private void ShowOffer(Game.PeaceOfferDialog offer) => Open(offer, "TBattlePols", (view, d) =>
+    {
+        SetLabels(view, d.Figures, "lbl_result1", "lbl_terms1", "lbl_terms2", "lbl_terms3");
+        view.On("btn_yes", d.Accept);
+        view.On("btn_no", d.Cancel);
+        if (Watching) PressLater(view, pilot?.Accepts(d) != false ? "btn_yes" : "btn_no");
+        return () => { };
+    });
 
     private Action ShowPauses(FormView view, Game.PausesDialog d)
     {

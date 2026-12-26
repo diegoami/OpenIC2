@@ -60,12 +60,12 @@ public sealed partial class MainView : UserControl, IGameEvents
         Information = new InformationView();
         UnitMap = new UnitMapView(files.Resources.Form("TUnitMap")) { Game = game, Memory = m, Selection = selection };
         Area = new AreaMapView(files.Resources.Form("TAreaMap")) { Memory = m, Marks = marks, UnitMap = UnitMap };
-        UnitMap.Clicked += (x, y, right) => Run(() => ClickOnMap(x, y, right));
+        UnitMap.Clicked += (x, y, right) => Run(() => ClickOnMap(x, y, right), harmless: true);
         Area.Clicked += (x, y) => Run(() =>
         {
             game.CentreMap(x, y, (int)Area.Width, (int)Area.Height, (int)UnitMap.Width, (int)UnitMap.Height);
             UnitMap.Restore();
-        });
+        }, harmless: true);
         UnitMap.Painted += Area.PaintFrame;
         foreach (FormObject button in files.Resources.Form("TAreaMap").Part("Panel1").Parts) Area.Tools.On(button.Name, () => Do(button.Name));
         foreach (FormObject button in files.Resources.Form("TUnitMap").Part("Panel1").Parts) UnitMap.Tools.On(button.Name, () => Do(button.Name));
@@ -94,7 +94,8 @@ public sealed partial class MainView : UserControl, IGameEvents
         var toolbar = new Border { Background = Look.Face, Child = tools, Height = ButtonsHeight };
         DockPanel.SetDock(bar, Dock.Top);
         DockPanel.SetDock(toolbar, Dock.Top);
-        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, desk } }, modals, helpLayer } };
+        DockPanel.SetDock(watchBar, Dock.Bottom);
+        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, watchBar, desk } }, modals, helpLayer } };
         Content = zoom;
         SetScale(settings.Scale);
         SetFixes(settings.Fixes);
@@ -143,7 +144,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             item.Click += (_, _) => SetScale(s);
             size.Items.Add(item);
         }
-        bar.Items.Insert(bar.Items.Count - 1, size);         // these four are not in the original
+        bar.Items.Insert(bar.Items.Count - 1, size);         // these five are not in the original
         var speed = new MenuItem { Header = "Speed" };
         foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(1, "As in 1996"), (2, "Twice as fast"), (4, "Four times as fast"), (NoPauses, "Without pauses")])
         {
@@ -182,6 +183,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             fixes.Items.Add(item);
         }
         bar.Items.Insert(bar.Items.Count - 1, fixes);
+        bar.Items.Insert(bar.Items.Count - 1, MakeWatchMenu());
         return bar;
 
         object Item(FormObject o)
@@ -296,7 +298,14 @@ public sealed partial class MainView : UserControl, IGameEvents
     private int Record => Nation.At(Current);
 
     /// <summary>Carries out what a menu entry or button of the original does, by its name there.</summary>
-    public void Do(string name) => Run(() =>
+    public void Do(string name)
+    {
+        if (Watching && name == "mn_Exit") QuitWanted?.Invoke();
+        else if (Watching && name == "mn_Helptopics") ShowHelp();
+        else Run(() => Carry(name), harmless: IsHarmless(name));
+    }
+
+    private void Carry(string name)
     {
         if (name.Length > 3 && Array.IndexOf(nations, name[3..]) is >= 0 and var nation)
         {
@@ -339,14 +348,15 @@ public sealed partial class MainView : UserControl, IGameEvents
                 if (!DoOrder(name)) Tell("This part of the game is not in OpenIC2 yet.");
                 break;
         }
-    });
+    }
 
     private int running;
 
     /// <summary>One order at a time: while the rules are at work, or a window waits for an answer, other clicks do nothing.</summary>
-    private void Run(Action order)
+    /// <param name="harmless">It changes nothing in the game, so the player can do it while the strategist has been told to wait.</param>
+    private void Run(Action order, bool harmless = false)
     {
-        if (running > 0) return;
+        if (running > 0 && !(harmless && Inspecting)) return;
         running++;
         byte[] before = m.Image.ToArray();
         try
@@ -389,8 +399,9 @@ public sealed partial class MainView : UserControl, IGameEvents
 
     private void UpdateMenus()
     {
-        foreach (var (name, item) in menu) item.IsEnabled = (Playing && battle is null) || (battle is not null && name is "mn_Save" or "mn_SaveAs") || AlwaysOn.Contains(name) || name.StartsWith("mt_", StringComparison.Ordinal) || name is "mn_Helptopics" or "mn_About" or "mn_Showhints";
-        foreach (FormObject button in tools.Form.Parts) tools.Part<Button>(button.Name).IsVisible = (Playing && battle is null) || button.Name == "sb_Open" || (battle is not null && button.Name == "sb_Save");
+        UpdateWatchMenu();
+        foreach (var (name, item) in menu) item.IsEnabled = Watching ? IsHarmless(name) || name is "mn_Exit" or "mn_Helptopics" || name.StartsWith("mt_", StringComparison.Ordinal) : (Playing && battle is null) || (battle is not null && name is "mn_Save" or "mn_SaveAs") || AlwaysOn.Contains(name) || name.StartsWith("mt_", StringComparison.Ordinal) || name is "mn_Helptopics" or "mn_About" or "mn_Showhints";
+        foreach (FormObject button in tools.Form.Parts) tools.Part<Button>(button.Name).IsVisible = Watching ? battle is null && IsHarmless(button.Name) : (Playing && battle is null) || button.Name == "sb_Open" || (battle is not null && button.Name == "sb_Save");
         for (int n = 0; n < Addresses.NationCount && Playing; n++) SetNation(n, m.I16(Nation.At(n) + Nation.Unity) != 0);
     }
 
@@ -496,6 +507,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             else game.ShowFleet(x, y);
             ShowLines();
         }
+        if (Watching) return;
         short news = m.I16(Addresses.LastNews);
         string last = game.NewsLines is [.., var line] ? line : "";
         game.ClickOnMap(selection, x, y, right);
@@ -533,7 +545,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     /// <summary>Original 0x45A9E0.</summary>
     private void NewGame()
     {
-        if (Playing && !Confirm("Are you sure you want to start a new game ?")) return;
+        if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
         if (Playing) CloseWindows();
         CloseBattle();
         GameFiles.LoadData(m, new MemoryStream(files.Data));
@@ -633,9 +645,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         StorePlaces();
         try
         {
-            string fresh = path + ".new";
-            using (FileStream file = File.Create(fresh)) GameFiles.SaveGame(m, file, new WindowPlacement(0, 0, (short)Math.Min(short.MaxValue, Bounds.Height), (short)Math.Min(short.MaxValue, Bounds.Width)));
-            File.Move(fresh, path, overwrite: true);
+            WriteSave(path);
             savedAs = path;
             m.SetU8(Addresses.GameSaved, 1);
         }
@@ -643,6 +653,13 @@ public sealed partial class MainView : UserControl, IGameEvents
         {
             Tell($"The game could not be saved. {e.Message}");
         }
+    }
+
+    private void WriteSave(string path)
+    {
+        string fresh = path + ".new";
+        using (FileStream file = File.Create(fresh)) GameFiles.SaveGame(m, file, new WindowPlacement(0, 0, (short)Math.Min(short.MaxValue, Bounds.Height), (short)Math.Min(short.MaxValue, Bounds.Width)));
+        File.Move(fresh, path, overwrite: true);
     }
 
     /// <summary>Original 0x45B0A8.</summary>
@@ -671,7 +688,12 @@ public sealed partial class MainView : UserControl, IGameEvents
         return end;
     }
 
-    public bool MayQuit() => !Playing || Confirm("Are you sure you want to quit ?");
+    public bool MayQuit()
+    {
+        if (Playing && !Ask("Are you sure you want to quit ?")) return false;
+        StopWatching();
+        return true;
+    }
 
     // ---- Waiting
 
@@ -744,8 +766,13 @@ public sealed partial class MainView : UserControl, IGameEvents
 
     // ---- What the rules ask for
 
-    public bool Confirm(string question) => Message(question, question: true);
-    public void Refuse(string message) => Tell(message);
+    public bool Confirm(string question) => Watching || Ask(question);
+    private bool Ask(string question) => Message(question, question: true);
+    public void Refuse(string message)
+    {
+        if (Watching) pilot?.Seat.Refuse(message);
+        else Tell(message);
+    }
     public void PlaySound(int number)
     {
         if (Hurry || fighting) return;
@@ -800,6 +827,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         var frame = new DispatcherFrame();
         DispatcherTimer.RunOnce(() => frame.Continue = false, time / settings.Speed);
         Dispatcher.UIThread.PushFrame(frame);
+        HoldStill();
     }
 
     public void HumanLeaderFalls(int nation)

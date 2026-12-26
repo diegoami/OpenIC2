@@ -12,7 +12,10 @@ public sealed partial class Game(GameMemory memory, IGameEvents gameEvents)
     private readonly GameMemory m = memory;
     private readonly IGameEvents events = gameEvents;
 
-    private int Random(int limit) => DelphiRandom.Next(m, limit);
+    /// <summary>For trying something out: decides instead of the game's random numbers, which then stay as they are.</summary>
+    public Func<int, int>? Chance { get; init; }
+
+    private int Random(int limit) => Chance is null ? DelphiRandom.Next(m, limit) : Chance(limit);
 
     private static int Cell(int x, int y) => Map + x * MapColumnBytes + y * 2;
 

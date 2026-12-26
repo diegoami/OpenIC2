@@ -24,7 +24,8 @@ data, campaigns and interface. OpenIC2 follows the original program instead of a
 | `src/OpenIC2.AppCheck` | Plays the program at random without a screen, to find errors |
 | `src/OpenIC2.Probe` | A command-line program that runs engine functions for the harness |
 | `src/OpenIC2.Balance` | Measures what the optional fixes do to the balance of the game |
-| `src/OpenIC2.Trial` | Lets the strategist of Open Imperial Conquest play, see [the trial](docs/strategist-trial.md): it can win under the original's rules; not part of the program |
+| `src/OpenIC2.Strategist` | A program that plays a nation, to [watch](docs/watching.md) |
+| `src/OpenIC2.Trial` | Lets it play many games, see [the trial](docs/strategist-trial.md): it can win under the original's rules; not part of the program |
 | `harness` | Runs the original's own functions in a CPU emulator and compares results |
 | `tests` | Tests on invented data |
 | `docs/plan.md`, `sources.json`, `check_sources.py` | The evidence plan and index this project started from |

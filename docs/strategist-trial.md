@@ -145,17 +145,23 @@ The last row has all differences that were found. Its 17 of 60 and the other gam
 - The guesses are one fixed set. A person would learn more from watching an army over several turns.
 - It cannot be said how much of the gain over version 2 is due to the strategist and how much to the general. Both changed.
 - The trial answers offers of peace after a battle at once, by the strategist's own rule, because the original asks at once.
-- A game takes 10 to 30 seconds. The same seed gives the same game.
+- The same seed gives the same game.
 - No separate review has been done.
 
 ## Running it
 
-With `DATA` the original's data file and `FOLDER` a checkout of diegoami/imperial_conquest_2:
+Since the results above the strategist has become part of OpenIC2 (`src/OpenIC2.Strategist`), and its general tries its plans with OpenIC2's own rules. Of 68 games played again 47 are
+the same to the last city. The others take another course after a battle in which the original's map had lost a unit or had two on one square: the old program planned with the right
+places of the units there, and the new one with the clicks a player has. In four of these games all 2,947 plans on a right map were the same, and 8 of 94 on a wrong one were not. In all, the
+new version also won 13 of the 60 games, not all with the same numbers. The table has the old version's.
+
+With `DATA` the original's data file:
 
 ```sh
-dotnet build src/OpenIC2.Trial -c Release -p:Remake=FOLDER
-src/OpenIC2.Trial/bin/Release/net10.0/OpenIC2.Trial DATA --data FOLDER/data --general focus3 --nations ptolemaic,seleucid --seeds 101-110
+dotnet build src/OpenIC2.Trial -c Release
+src/OpenIC2.Trial/bin/Release/net10.0/OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 101-110
 ```
 
-`--planning conservative` changes the strategist's planning, and `--sight exact` gives it the game's own numbers. Without `--general` version 2 plays with the computer general;
-`--sight exact` with `--battles map` or `--battles formula` then repeats the first trial. `--trace FILE` keeps the strategist's reasons, and `--refused` counts the orders the original refused.
+`--planning conservative` changes the strategist's planning, `--general focus2` or `computer` who leads its battles, and `--sight exact` gives it the game's own numbers.
+`--general computer --sight exact` with `--battles map` or `--battles formula` repeats the first trial. `--trace FILE` keeps the strategist's reasons, and `--refused` counts the orders
+the original refused. A game takes 10 to 15 seconds.

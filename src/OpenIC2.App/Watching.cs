@@ -1,0 +1,439 @@
+using System.Globalization;
+using System.Text;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Layout;
+using Avalonia.Media;
+using Avalonia.Threading;
+using OpenIC2.Engine;
+using OpenIC2.Strategy;
+
+namespace OpenIC2.App;
+
+/// <summary>
+/// The strategist leads the player's nation, and the player watches: it plays in this window, through the same rules, clicks and dialogs. All of it
+/// happens within one order of the player, so that nothing else can come between; see docs/watching.md.
+/// </summary>
+public sealed partial class MainView : IStage
+{
+    private Autopilot? pilot;
+    private WatchRecord? record;
+    private bool waits, oneTurn, stop;
+    private readonly WatchBar watchBar = new() { IsVisible = false };
+    private MenuItem? leadItem, watchItem;
+
+    /// <summary>The strategist is leading the player's nation.</summary>
+    public bool Watching { get; private set; }
+
+    /// <summary>The strategist waits. The player can look around, but not give orders.</summary>
+    public bool Waits => Watching && waits;
+
+    /// <summary>The bar with the buttons for watching.</summary>
+    public WatchBar WatchBar => watchBar;
+
+    private bool Inspecting => Waits && battle is null && Modal is null;
+
+    private bool IsHarmless(string name) => (name.Length > 3 && Array.IndexOf(nations, name[3..]) >= 0) || name.StartsWith("mn_Show", StringComparison.Ordinal) && name != "mn_Showhints" || name.StartsWith("sb_area", StringComparison.Ordinal)
+        || name is "mn_News" or "sb_News" or "mn_Balancesheet" or "sb_Balance" or "mn_Findcity" or "sb_findcity"
+            or "mn_Lightinfantry" or "mn_Heavyinfantry" or "mn_Archers" or "mn_Lightcavalry" or "mn_Heavycavalry" or "mn_Allmercs";
+
+    private MenuItem MakeWatchMenu()
+    {
+        var watch = new MenuItem { Header = "Watch" };
+        watchItem = new MenuItem { Header = "Watch the strategist play a new game..." };
+        watchItem.Click += (_, _) => Look.Later(ChooseWatched);
+        leadItem = new MenuItem { Header = "Let the strategist lead my nation from here" };
+        leadItem.Click += (_, _) => Look.Later(LetStrategistLead);
+        foreach (MenuItem item in (MenuItem[])[watchItem, leadItem])
+        {
+            dropDown.Add(item);
+            watch.Items.Add(item);
+        }
+        watchBar.Wait.Click += (_, _) => Pause(!waits);
+        watchBar.OneTurn.Click += (_, _) =>
+        {
+            oneTurn = true;
+            Pause(false);
+        };
+        watchBar.TakeOver.Click += (_, _) => StopWatching();
+        return watch;
+    }
+
+    private void UpdateWatchMenu()
+    {
+        watchItem!.IsEnabled = !Watching;
+        leadItem!.IsEnabled = !Watching && Playing && battle is null && m.U8(Record + Nation.Human) != 0;
+    }
+
+    /// <summary>Lets the strategist wait, or go on.</summary>
+    public void Pause(bool wait)
+    {
+        waits = wait;
+        watchBar.Wait.Content = wait ? "Go on" : "Wait";
+    }
+
+    /// <summary>The player leads the nation again, also in the middle of a battle.</summary>
+    public void StopWatching()
+    {
+        stop = true;
+        waits = false;
+    }
+
+    // ---- What to watch
+
+    /// <summary>Starts with which the strategist conquers everything, by the rules of 1996: the nation, the random number, whether it is careful, and the turn.</summary>
+    public static readonly (int Nation, uint Seed, bool Careful, int Turn)[] Victories =
+        [(2, 105, false, 355), (3, 101, false, 363), (1, 108, false, 425), (11, 110, true, 441)];
+
+    /// <summary>Asks which game to watch.</summary>
+    public void ChooseWatched() => Run(() =>
+    {
+        string[] names = [.. nations.Take(Addresses.NationCount).Select(n => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(n.ToLowerInvariant()))];
+        var nation = new ComboBox { ItemsSource = names, Width = 150, Height = 24 };
+        var number = new TextBox { Width = 150, Height = 24, MaxLength = 9, Padding = new Thickness(3, 2), MinHeight = 0 };
+        var careful = new CheckBox { Width = 16, Height = 18 };
+        var keep = new CheckBox { Width = 16, Height = 18, IsChecked = true };
+        var known = new ListBox
+        {
+            Width = 380, Height = 16 * Victories.Length + 4, FontSize = Look.LetterSize,
+            ItemsSource = Victories.Select(v => $"{names[v.Nation]}, {v.Seed}{(v.Careful ? ", careful" : "")}: wins after {v.Turn} turns of 480").ToArray(),
+        };
+        known.SelectionChanged += (_, _) =>
+        {
+            if (known.SelectedIndex < 0) return;
+            var v = Victories[known.SelectedIndex];
+            (nation.SelectedIndex, number.Text, careful.IsChecked) = (v.Nation, v.Seed.ToString(CultureInfo.InvariantCulture), v.Careful);
+        };
+        known.SelectedIndex = 0;
+        bool start = false;
+        var view = new Canvas { Width = 420, Height = 330, Background = Look.Face };
+        void Add(Control c, double x, double y) => view.Children.Add(Look.At(c, x, y));
+        void Text(string text, double x, double y, double width = 380) => Add(new TextBlock { Text = text, Width = width, TextWrapping = TextWrapping.Wrap }, x, y);
+        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Games it is known to win:", 20, 10);
+        Add(known, 20, 48);
+        Text("Nation", 20, 134, 120);
+        Add(nation, 150, 130);
+        Text("Random number", 20, 164, 120);
+        Add(number, 150, 160);
+        Add(careful, 20, 194);
+        Text("Careful: fights less and borrows less", 40, 194, 360);
+        Add(keep, 20, 216);
+        Text("Keep every turn as a saved game (65 MB for a whole game)", 40, 216, 370);
+        Text(settings is { Fixes: Fixes.None, ComputerBattlesOnMap: false } ? "The same number gives the same game." : "You play with other rules than in 1996 (menus Rules and Fixes), so these games will take another course.", 20, 240);
+        ShowModal(view, close =>
+        {
+            foreach (bool yes in (bool[])[true, false])
+            {
+                var button = new Button { Content = yes ? "OK" : "Cancel", Width = 80, Height = 25, IsDefault = yes, IsCancel = !yes };
+                button.Click += (_, _) =>
+                {
+                    start = yes;
+                    close();
+                };
+                Add(button, yes ? 110 : 230, 290);
+            }
+        }, "Watch the strategist");
+        if (!start || nation.SelectedIndex < 0) return;
+        if (!uint.TryParse(number.Text, NumberStyles.None, CultureInfo.InvariantCulture, out uint seed)) seed = NewSeed() % 1_000_000;
+        if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
+        WatchNewGame(nation.SelectedIndex, seed, new Manner(careful.IsChecked == true), keep.IsChecked == true ? WatchRecord.DefaultFolder : null);
+    });
+
+    /// <summary>A new game with the strategist from its first turn on.</summary>
+    /// <param name="folder">Where to keep a record, or null for none.</param>
+    public void Watch(int nation, uint seed, Manner manner, string? folder) => Run(() => WatchNewGame(nation, seed, manner, folder));
+
+    private void WatchNewGame(int nation, uint seed, Manner manner, string? folder)
+    {
+        if (Playing) CloseWindows();
+        CloseBattle();
+        GameFiles.LoadData(m, new MemoryStream(files.Data));
+        m.SetU32(Addresses.RandomSeed, seed);
+        game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
+        savedAs = null;
+        m.SetU8(Nation.At(nation) + Nation.Human, 1);
+        Watching = true;            // the first offers of peace and trade come before the strategist's first turn
+        UpdateMenus();
+        game.Play();
+        Lead(manner, folder, $"{nations[nation].ToLowerInvariant()}-{seed}");
+    }
+
+    /// <summary>The strategist goes on with the present game.</summary>
+    public void LetStrategistLead() => Run(() =>
+    {
+        if (!Playing || battle is not null || m.U8(Record + Nation.Human) == 0) return;
+        if (Enumerable.Range(0, Addresses.NationCount).Count(n => m.U8(Nation.At(n) + Nation.Human) != 0) > 1)
+        {
+            Tell("The strategist can only join a game with one player.");
+            return;
+        }
+        Lead(new Manner(), null, "");
+    });
+
+    // ---- The game
+
+    /// <summary>Whether a line is for the player as well. Accounts and refused orders are only for the record.</summary>
+    private static bool Tells(string line) => line.StartsWith("  ", StringComparison.Ordinal)
+        && !((string[])["  offers", "  acts", "  first refusal"]).Any(s => line.StartsWith(s, StringComparison.Ordinal));
+
+    private sealed class PlayerTakesOver : Exception;
+
+    /// <summary>Plays turn after turn, until the game is over or the player takes the nation back.</summary>
+    private void Lead(Manner manner, string? folder, string name)
+    {
+        byte[] turn = m.Image.ToArray();
+        (Watching, stop, oneTurn) = (true, false, false);
+        Pause(false);
+        try
+        {
+            pilot = new Autopilot(m, game, Current, selection, this, manner);
+            record = folder is null ? null : new WatchRecord(folder, name, text => Tell(text));
+            pilot.Reasons = new Lines(line =>
+            {
+                record?.Write(line);
+                if (Tells(line)) watchBar.Say(line.Split(" | ")[0]);
+            });
+            watchBar.Clear();
+            watchBar.IsVisible = true;
+            UpdateMenus();
+            Fight();
+            while (!pilot.Seat.Over)
+            {
+                turn = m.Image.ToArray();
+                watchBar.Title = $"The strategist leads {game.NationNameOf(pilot.Seat.Me)}.   Turn {pilot.Seat.Turn} of 480, {pilot.Seat.Holds(pilot.Seat.Me)} of {City.Count} cities";
+                record?.Turn(pilot.Seat.Turn, WriteSave);
+                if (oneTurn) Pause(true);
+                oneTurn = false;
+                BeforeOrder();
+                pilot.PlayTurn();
+                if (!pilot.Seat.Over) pilot.Seat.EndTurn();
+            }
+            record?.Write(pilot.Seat.Holds(pilot.Seat.Me) == City.Count ? "All cities are conquered." : "The game is over.");
+        }
+        catch (PlayerTakesOver)
+        {
+            record?.Write("The player takes over.");
+        }
+        catch (Exception e) when (e is DivideByZeroException or ArgumentOutOfRangeException or IndexOutOfRangeException or InvalidDataException or InvalidOperationException or KeyNotFoundException)
+        {
+            End();
+            Recover(turn, e);
+        }
+        finally
+        {
+            End();
+        }
+        if (!Playing) return;
+        ShowTools();
+        if (battle is null) UnitMap.Paint();
+        else ShowBattle();
+
+        void End()
+        {
+            (Watching, pilot, waits) = (false, null, false);
+            record?.Dispose();
+            record = null;
+            watchBar.IsVisible = false;
+            UpdateMenus();
+        }
+    }
+
+    /// <summary>Lets the window live between two orders, and is where the strategist waits or stops.</summary>
+    public void BeforeOrder()
+    {
+        if (fighting) return;
+        if (waits) HoldStill();
+        else if (Environment.TickCount64 - lastBreath > 30)
+        {
+            Live(TimeSpan.Zero);
+            lastBreath = Environment.TickCount64;
+        }
+        if (stop) throw new PlayerTakesOver();
+    }
+
+    private long lastBreath;
+
+    /// <summary>While the strategist has been told to wait, everything does, also in the middle of the enemy's turn in a battle.</summary>
+    private void HoldStill()
+    {
+        while (Waits && !stop) Live(TimeSpan.FromMilliseconds(30));
+        lastBreath = Environment.TickCount64;
+    }
+
+    private static void Live(TimeSpan time)
+    {
+        var frame = new DispatcherFrame();
+        if (time > TimeSpan.Zero) DispatcherTimer.RunOnce(() => frame.Continue = false, time);
+        else Dispatcher.UIThread.Post(() => frame.Continue = false, DispatcherPriority.Background);
+        Dispatcher.UIThread.PushFrame(frame);
+    }
+
+    private bool Hidden => Hurry || settings.Speed <= 0;
+
+    /// <summary>The map follows the unit that gets an order.</summary>
+    public void Chosen(int x, int y)
+    {
+        if (Hidden || !mapWindow.IsVisible) return;
+        int left = m.I16(Record + Nation.MapX), top = m.I16(Record + Nation.MapY), columns = (int)UnitMap.Width / 32, rows = (int)UnitMap.Height / 32 - 1;
+        if (x < left + 2 || y < top + 2 || x >= left + columns - 2 || y >= top + rows - 2) game.CentreOn(x, y, (int)UnitMap.Width, (int)UnitMap.Height);
+        UnitMap.Restore();
+        ShowSelected();
+    }
+
+    void IStage.EndTurn()
+    {
+        BeforeOrder();
+        CloseWindows();
+        game.EndTurn();
+        Fight();
+    }
+
+    public void WentBack()
+    {
+        CloseBattle();
+        if (Playing && m.U8(Record + Nation.Human) != 0) TurnStarts();
+    }
+
+    public void Fight()
+    {
+        while (battle is not null)
+        {
+            pilot!.Lead(battle, () => battleOver, () =>
+            {
+                if (fighting) return;
+                if (!Hidden)
+                {
+                    ShowBattle();
+                    Wait(TimeSpan.FromMilliseconds(80));
+                }
+                BeforeOrder();
+            });
+            CloseBattle();
+            Game.BattleOverDialog result = game.EndBattle();
+            pilot.Fought();
+            if (Hidden) result.Accept();
+            else ShowResult(result);
+            if (result.Next is Game.PeaceOfferDialog offer)
+            {
+                if (!Hidden) ShowOffer(offer);
+                else if (pilot.Accepts(offer)) offer.Accept();
+                else offer.Cancel();
+            }
+            UpdateMenus();
+            if (!Playing) return;
+            if (m.U8(Record + Nation.Human) == 0) game.Play();
+            else
+            {
+                OpenWindows();
+                ShowNews();
+            }
+        }
+    }
+
+    /// <summary>Presses a button of a dialog for the strategist, after some time to read it. The other buttons do nothing.</summary>
+    private void PressLater(FormView view, string name)
+    {
+        foreach (Button b in view.All().OfType<Button>()) b.IsEnabled = false;
+        TimeSpan time = TimeSpan.FromSeconds(2) / Math.Max(1, settings.Speed);
+        DispatcherTimer.RunOnce(Press, time);
+        void Press()
+        {
+            if (waits && !stop)
+            {
+                DispatcherTimer.RunOnce(Press, TimeSpan.FromMilliseconds(100));
+                return;
+            }
+            var button = view.Part<Button>(name);
+            button.IsEnabled = true;
+            button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        }
+    }
+
+    private sealed class Lines(Action<string> to) : StringWriter(CultureInfo.InvariantCulture)
+    {
+        public override void WriteLine(string? value) => to(value ?? "");
+    }
+}
+
+/// <summary>The bar below the windows while the strategist plays: what it does and why, and the player's buttons.</summary>
+public sealed class WatchBar : DockPanel
+{
+    private const int Lines = 6;
+    private readonly TextBlock title = new() { FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0) };
+    private readonly TextBlock text = new() { Height = Lines * 16, FontSize = Look.SmallLetterSize, LineHeight = 16, Background = Brushes.White, Padding = new Thickness(4, 0), TextWrapping = TextWrapping.NoWrap };
+    private readonly Queue<string> last = new();
+
+    public WatchBar()
+    {
+        Background = Look.Face;
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(4), Children = { Wait, OneTurn, TakeOver, title } };
+        SetDock(buttons, Dock.Top);
+        Children.AddRange([buttons, text]);
+    }
+
+    public Button Wait { get; } = new() { Content = "Wait", Width = 80, Height = 24, Focusable = false };
+    public Button OneTurn { get; } = new() { Content = "One turn", Width = 80, Height = 24, Focusable = false };
+    public Button TakeOver { get; } = new() { Content = "I take over", Width = 100, Height = 24, Focusable = false };
+    public string Title { get => title.Text ?? ""; set => title.Text = value; }
+    public string Text => text.Text ?? "";
+
+    public void Clear()
+    {
+        last.Clear();
+        text.Text = "";
+    }
+
+    public void Say(string line)
+    {
+        last.Enqueue(line.Trim());
+        while (last.Count > Lines) last.Dequeue();
+        text.Text = string.Join('\n', last);
+    }
+}
+
+/// <summary>A watched game on disk: every turn as a saved game, and the strategist's reasons. A full disk ends the record, not the game.</summary>
+public sealed class WatchRecord : IDisposable
+{
+    private readonly string folder;
+    private readonly Action<string> tell;
+    private StreamWriter? reasons;
+
+    public static string DefaultFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments, Environment.SpecialFolderOption.Create), "OpenIC2", "Watched games");
+
+    public WatchRecord(string where, string name, Action<string> tell)
+    {
+        this.tell = tell;
+        folder = Path.Combine(where, $"{name} {DateTime.Now.ToString("yyyy-MM-dd HH.mm.ss", CultureInfo.InvariantCulture)}");
+        Try(() =>
+        {
+            Directory.CreateDirectory(folder);
+            reasons = new StreamWriter(Path.Combine(folder, "reasons.txt"), false, new UTF8Encoding(false)) { AutoFlush = true };
+        });
+    }
+
+    public void Turn(int turn, Action<string> save)
+    {
+        if (reasons is not null) Try(() => save(Path.Combine(folder, $"turn {turn:000}.sav")));
+    }
+
+    public void Write(string line)
+    {
+        if (reasons is not null) Try(() => reasons.WriteLine(line));
+    }
+
+    private void Try(Action write)
+    {
+        try
+        {
+            write();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            reasons = null;
+            tell($"The game goes on without a record. {e.Message}");
+        }
+    }
+
+    public void Dispose() => reasons?.Dispose();
+}
