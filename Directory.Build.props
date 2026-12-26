@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
-    <Version>0.1.1</Version>
+    <Version>0.1.2</Version>
     <Copyright>OpenIC2 contributors, GPL-3.0-or-later</Copyright>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <InvariantGlobalization>true</InvariantGlobalization>
