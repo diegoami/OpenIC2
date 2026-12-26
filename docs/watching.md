@@ -8,8 +8,11 @@ what the original shows a player, see [the trial](strategist-trial.md#what-the-s
 The menu **Watch** has two entries:
 
 - **Watch the strategist play a new game** asks for a nation and a random number. The same number gives the same game, as long as you play by the rules of 1996 (menus *Rules* and
-  *Fixes*). Four games are listed that it is known to win: Seleucid, Ptolemaic, Carthage and Bithynia, which starts with 13 cities.
+  *Fixes*). The two best games of 60 with each nation are listed, also with those nations that the strategist never leads to victory.
 - **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
+  It can lose: only a listed game, played from its start, is known to end as the list says.
+
+The strategist waits until you press **Go on**, so that you can look around and choose a speed first. A new game opens with a large unit map.
 
 While it plays, a bar at the bottom says what it does and why:
 
@@ -17,7 +20,9 @@ While it plays, a bar at the bottom says what it does and why:
 - **One turn** plays up to the start of the next turn and waits there.
 - **I take over** gives you the nation, also in the middle of a battle.
 
-The menu **Speed** works as always. A whole game takes hours at the speed of 1996, because of its battles. With *Four times as fast* and *Fast battles* it goes by quickly enough to follow
+When the strategist takes a town, the map stays there for one and a half seconds, at any speed. The town has a red frame, and so have those it brings with it. The bar names them.
+
+The bar also has the choices of the menu **Speed**, which you can change at any time. A whole game takes hours at the speed of 1996, because of its battles. With *4 x* and *Fast battles* it goes by quickly enough to follow
 the campaign, and without pauses it is over in about a minute.
 
 ## The record
@@ -25,6 +30,7 @@ the campaign, and without pauses it is over in about a minute.
 If you leave the box ticked, the game is kept in *OpenIC2/Watched games* in your documents:
 
 - `turn 000.sav` and so on: the game at the start of every turn, 134 KB each. They open in OpenIC2 and in the original. You can go on from any of them, or let the strategist do so.
+  The game then takes another course, because the original's saved games do not contain the random numbers.
 - `reasons.txt`: what the strategist did and why, with a line of accounts for every turn.
 
 You can delete the folder at any time.
@@ -42,5 +48,5 @@ You can delete the folder at any time.
 src/OpenIC2.AppCheck/bin/Release/net10.0/OpenIC2.AppCheck ORIGINAL --watch
 ```
 
-plays the four listed games in the window without a screen. Each has to end with all cities in the turn the program says, with every turn saved. Another game is watched at four times the
+plays the listed games in the window without a screen. Each has to end in the turn and with the cities the program says, with every turn saved. Another game is watched at four times the
 speed with all buttons of the bar.

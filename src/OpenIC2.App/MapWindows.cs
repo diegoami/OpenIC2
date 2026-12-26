@@ -55,6 +55,8 @@ public sealed class UnitMapView : DockPanel
     private GameMemory? m;
     public GameMemory? Memory { get => m; set => m = value; }
     public MapSelection? Selection { get; set; }
+    /// <summary>Squares with a frame around them, to be noticed. Not in the original.</summary>
+    public IReadOnlyList<(int X, int Y)> Framed { get; set; } = [];
     /// <summary>The picture last painted.</summary>
     public Picture? Shown { get; private set; }
     private int Nation0 => Nation.At(m!.I16(Addresses.CurrentNation));
@@ -95,9 +97,24 @@ public sealed class UnitMapView : DockPanel
                 if (left + x < Addresses.MapWidth && top + y < Addresses.MapHeight && Game.TileAt(left + x, top + y) is { } tile)
                     surface.Draw(pictures[(int)tile.Set][tile.Picture], x * Square, y * Square, Blend.Copy, tile.Nation < 0 ? null : Colours(tile.Nation));
         if (marked && Selection is { X: >= 0 } s) surface.Draw(pictures[0][12], (s.X - left) * Square, (s.Y - top) * Square, Blend.Erase);
+        foreach ((int x, int y) in Framed) Frame(surface, (x - left) * Square, (y - top) * Square);
         Show(surface);
         painting = false;
         Painted?.Invoke();
+    }
+
+    /// <summary>A red frame with a white edge around a square, so that it stands out from any ground.</summary>
+    private static void Frame(Surface surface, int x, int y)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            uint colour = i is 0 or 4 ? 0xFFFFFFFF : 0xFFFF0000;
+            int from = i - 5, size = Square + 2 * (5 - i);
+            surface.Fill(x + from, y + from, size, 1, colour);
+            surface.Fill(x + from, y + from + size - 1, size, 1, colour);
+            surface.Fill(x + from, y + from, 1, size, colour);
+            surface.Fill(x + from + size - 1, y + from, 1, size, colour);
+        }
     }
 
     private void Show(Surface surface)

@@ -39,6 +39,13 @@ public sealed class Surface(int width, int height)
     public void Draw(Picture p, int left, int top, Blend blend = Blend.Copy, Func<uint, uint>? recolour = null) =>
         Draw(p, left, top, p.Width, p.Height, blend, recolour);
 
+    /// <summary>Fills a rectangle, as far as it is on the surface.</summary>
+    public void Fill(int left, int top, int w, int h, uint colour)
+    {
+        for (int y = Math.Max(0, top); y < Math.Min(height, top + h); y++)
+            for (int x = Math.Max(0, left); x < Math.Min(width, left + w); x++) Picture.Points[y * width + x] = colour;
+    }
+
     public static Bitmap ToBitmap(Picture p)
     {
         GCHandle points = GCHandle.Alloc(p.Points, GCHandleType.Pinned);

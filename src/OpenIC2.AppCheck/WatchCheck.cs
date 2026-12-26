@@ -20,29 +20,41 @@ static class WatchCheck
             if (!ok) failures++;
             Console.WriteLine($"{(ok ? "ok  " : "FAIL")} {what}");
         }
-        if (first == 0) LookOn(files, pictures, Expect);
-        foreach (var v in MainView.Victories.Skip(first).Take(games))
+        if (first == 0)
+        {
+            LookOn(files, pictures, Expect);
+            Conquests(files, pictures, Expect);
+        }
+        foreach (WatchedGame v in WatchedGame.All.Skip(first).Take(games))
         {
             string folder = Directory.CreateTempSubdirectory("openic2").FullName;
             var clock = Stopwatch.StartNew();
             (MainView view, Window window) = Open(files, folder, new Settings(Speed: 0), hurry: true);
             string end = "";
-            int turn = 0;
+            int turn = 0, cities = 0;
             // The only window that waits for the player is the one at the end of the game.
             using var _ = DispatcherTimer.Run(() =>
             {
+                if (view.Waits) Press(view.WatchBar.Wait);
+                if (!view.Watching && view.Modal is { Inside: Canvas and not FormView } message)
+                {
+                    // A saved turn can begin with a message, such as that a nation wants to trade.
+                    Press(message.GetVisualDescendants().OfType<Button>().First());
+                    return true;
+                }
                 if (view.Modal is not { Inside: FormView form }) return true;
                 turn = Turn(view.Memory);
+                cities = Enumerable.Range(0, City.Count).Count(c => view.Memory.I16(City.At(c) + City.Owner) == v.Nation);
                 end = string.Join(' ', form.All().OfType<TextBlock>().Select(t => t.Text));
                 form.Part<Button>("btn_ok").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 return true;
             }, TimeSpan.FromMilliseconds(20));
-            view.Watch(v.Nation, v.Seed, new Manner(v.Careful), folder);
+            view.Watch(v.Nation, v.Seed, WatchedGame.MannerFor(v.Nation, v.Seed), folder);
             Dispatcher.UIThread.RunJobs();
             string[] kept = [.. Directory.EnumerateFiles(folder, "turn *.sav", SearchOption.AllDirectories).Order(StringComparer.Ordinal)];
             // The game keeps its date from the last turn, in which the last city fell.
-            Expect(end.Contains("conquerred the Mediterranean") && turn == v.Turn && kept.Length == v.Turn + 1 && !view.Watching,
-                $"nation {v.Nation}, number {v.Seed}: turn {turn}, {kept.Length} saved games, {clock.Elapsed.TotalSeconds:0} s. {end}");
+            Expect(end.Contains("conquerred the Mediterranean") == (v.Cities == City.Count) && (turn, cities) == (v.Turn, v.Cities) && kept.Length - v.Turn is 0 or 1 && !view.Watching,
+                $"nation {v.Nation}, number {v.Seed}: turn {turn}, {cities} cities, {kept.Length} saved games, {clock.Elapsed.TotalSeconds:0} s. {end}");
             if (kept.Length > 50)
             {
                 view.LoadGame(kept[50]);
@@ -54,6 +66,8 @@ static class WatchCheck
         }
         return failures == 0 ? 0 : 1;
     }
+
+    private static void Press(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
     private static int Turn(GameMemory m) => (270 - m.I16(Addresses.Year)) * 24 + m.I16(Addresses.Season) * 6 + (m.I16(Addresses.Week) - 1) / 2;
 
@@ -72,9 +86,8 @@ static class WatchCheck
         string folder = Directory.CreateTempSubdirectory("openic2").FullName;
         (MainView view, Window window) = Open(files, folder, new Settings(Speed: 4, FastBattles: true), hurry: false);
         GameMemory m = view.Memory;
-        int step = 0, held = 0, waited = 0;
+        int step = -1, held = 0, waited = 0;
         byte[] before = [];
-        void Press(Button b) => b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var clock = Stopwatch.StartNew();
         // Posted, because a press can open another window, and a timer does not tick again within its own tick.
         using var _ = DispatcherTimer.Run(() =>
@@ -88,6 +101,13 @@ static class WatchCheck
             Picture($"watch {step} {clock.Elapsed.TotalSeconds:00}");
             switch (step)
             {
+                case -1 when view.Waits:
+                    if (++waited < 4) break;
+                    expect(Turn(m) == 0 && view.UnitMap.Width > 700 && view.UnitMap.Height > 500, $"it begins by waiting, with a large unit map of {view.UnitMap.Width} by {view.UnitMap.Height}");
+                    waited = 0;
+                    step++;
+                    Press(view.WatchBar.Wait);
+                    break;
                 case 0 when view.Watching && Turn(m) >= 1 && view.Battlefield is null && view.Modal is null:
                     Press(view.WatchBar.Wait);
                     step++;
@@ -115,7 +135,11 @@ static class WatchCheck
                     break;
                 case 3 when view.Waits:
                     expect(Turn(m) == held + 1, "one more turn");
-                    view.SetFastBattles(false);
+                    Press(view.WatchBar.FastBattles);
+                    Press(view.WatchBar.Speeds[1].Button);
+                    expect(!view.WatchBar.FastBattles.Classes.Contains("chosen") && view.WatchBar.Speeds.Count(s => s.Button.Classes.Contains("chosen")) == 1
+                        && view.WatchBar.Speeds[1].Button.Classes.Contains("chosen"), "the speed can be changed on the bar");
+                    Press(view.WatchBar.Speeds[2].Button);
                     Press(view.WatchBar.Wait);
                     step++;
                     break;
@@ -131,6 +155,7 @@ static class WatchCheck
         using var __ = DispatcherTimer.Run(() =>
         {
             if (!view.Watching && view.Modal is { Inside: FormView form }) Dispatcher.UIThread.Post(() => Press(form.Part<Button>(form.Has("btn_ok") ? "btn_ok" : "btn_no")));
+            if (view.Waits) Press(view.WatchBar.Wait);
             if (view.Watching && Turn(m) >= held + 3) view.StopWatching();
             return true;
         }, TimeSpan.FromMilliseconds(50));
@@ -138,7 +163,7 @@ static class WatchCheck
         for (int i = 0; i < 40 && view.Battlefield is not null; i++) Dispatcher.UIThread.RunJobs();
         expect(view.Battlefield is null && view.Game.AnyHuman, "and wins or loses it by hand");
         held = Turn(m);
-        view.SetFastBattles(true);
+        Press(view.WatchBar.FastBattles);
         clock.Restart();
         view.LetStrategistLead();
         expect(!view.Watching && Turn(m) >= held + 3 && view.Game.AnyHuman, $"the strategist goes on from there, {Turn(m) - held} turns in {clock.Elapsed.TotalSeconds:0} s");
@@ -165,5 +190,46 @@ static class WatchCheck
             using WriteableBitmap? frame = window.CaptureRenderedFrame();
             frame?.Save(Path.Combine(pictures, name + ".png"), new PngBitmapEncoderOptions());
         }
+    }
+
+    /// <summary>Also without pauses, a town that the strategist wins stays in view for a while, in its new colours.</summary>
+    private static void Conquests(OriginalFiles files, string? pictures, Action<bool, string> expect)
+    {
+        string folder = Directory.CreateTempSubdirectory("openic2").FullName;
+        (MainView view, Window window) = Open(files, folder, new Settings(Speed: 0, FastBattles: true), hurry: false);
+        GameMemory m = view.Memory;
+        var clock = Stopwatch.StartNew();
+        var seen = new List<double>();
+        bool right = true;
+        double since = 0;
+        using var _ = DispatcherTimer.Run(() =>
+        {
+            if (view.Waits) Press(view.WatchBar.Wait);
+            if (view.UnitMap.Framed is not [var town, ..])
+            {
+                if (since > 0) seen.Add(clock.Elapsed.TotalSeconds - since);
+                since = 0;
+                if (seen.Count >= 3 || clock.Elapsed > TimeSpan.FromSeconds(60)) view.StopWatching();
+                return true;
+            }
+            if (since > 0) return true;
+            since = clock.Elapsed.TotalSeconds;
+            int nation = Nation.At(m.I16(Addresses.CurrentNation)), x = town.X - m.I16(nation + Nation.MapX), y = town.Y - m.I16(nation + Nation.MapY);
+            right &= x >= 0 && y >= 0 && x < view.UnitMap.Width / 32 - 1 && y < view.UnitMap.Height / 32 - 2 && view.WatchBar.Text.Contains("Conquered: ")
+                && Enumerable.Range(0, City.Count).Any(c => m.I16(City.At(c) + City.X) == town.X && m.I16(City.At(c) + City.Y) == town.Y && m.I16(City.At(c) + City.Owner) == 2);
+            if (pictures is not null)
+            {
+                Dispatcher.UIThread.Post(() =>
+                {
+                    Directory.CreateDirectory(pictures);
+                    window.CaptureRenderedFrame()?.Save(Path.Combine(pictures, $"conquest {seen.Count}.png"), new PngBitmapEncoderOptions());
+                });
+            }
+            return true;
+        }, TimeSpan.FromMilliseconds(20));
+        view.Watch(2, 105, new Manner(), null);
+        expect(right && seen.Count >= 3 && seen.All(t => t > 1.3), $"conquered towns stay in view, for {string.Join(", ", seen.Select(t => $"{t:0.0}"))} s");
+        window.Close();
+        Directory.Delete(folder, true);
     }
 }

@@ -2,7 +2,7 @@
 
 **Yes, sometimes.** Version 3 of the *strategist* of [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2) conquered all 334 cities in 13 of 60 games
 with six of the larger nations, and in 1 of 200 with the ten others. It had the rules of a person, battles on the battle map, and only what a player sees. Measured on 2026-12-26.
-Version 2 never won that way; [that first trial](#the-first-trial-version-2) is below.
+In a larger search it won 50 of 960 games, with six of the 16 nations. Version 2 never won that way; [that first trial](#the-first-trial-version-2) is below.
 
 ## Version 3
 
@@ -37,6 +37,38 @@ The other ten nations played with the strategist's standard and with its *conser
 | **All ten** | **0 / 1 of 100** | **78 / 68** | **52 / 66** | |
 
 Four of the wins were played again and came out the same: one each with Ptolemaic, Seleucid, Carthage and Bithynia.
+
+## More games, with waiting armies that retreat
+
+A game of the owner's showed a fault: an army that waits for recruits stood still even when a much stronger enemy came. Played on 20 times from that game's turn 31, it lost the army that way in
+18. Now such an army retreats, and none was lost that way. The rest did not change measurably: 13 of 60 new games with the six larger nations were won before and after.
+
+For the list of [games to watch](watching.md) all 16 nations then played random numbers 101 to 130 with both manners, 960 games with a player's sight.
+[The table of all](strategist-search.tsv). Standard / conservative, 30 games each:
+
+| Nation | Won | 300 cities or more at the end | Lost its nation | Cities at the end, mean | Most cities |
+|---|---|---|---|---|---|
+| Ptolemaic | 13 / 12 | 5 / 9 | 0 / 0 | 310 / 307 | 334 / 334 |
+| Seleucid | 8 / 5 | 11 / 9 | 1 / 3 | 304 / 279 | 334 / 334 |
+| Carthage | 3 / 6 | 9 / 6 | 0 / 2 | 273 / 257 | 334 / 334 |
+| Greece | 0 / 0 | 4 / 8 | 2 / 4 | 241 / 257 | 312 / 323 |
+| Rome | 1 / 0 | 1 / 1 | 6 / 6 | 223 / 218 | 334 / 307 |
+| Macedonia | 0 / 0 | 0 / 0 | 12 / 15 | 159 / 112 | 304 / 296 |
+| Media | 0 / 1 | 0 / 1 | 10 / 4 | 137 / 199 | 246 / 334 |
+| Thracia | 0 / 0 | 0 / 0 | 14 / 12 | 117 / 113 | 280 / 270 |
+| Bithynia | 0 / 1 | 0 / 0 | 15 / 15 | 88 / 75 | 201 / 334 |
+| Armenia | 0 / 0 | 1 / 0 | 18 / 16 | 77 / 64 | 302 / 215 |
+| Celtiberia | 0 / 0 | 0 / 0 | 23 / 24 | 47 / 28 | 241 / 171 |
+| Gaul | 0 / 0 | 0 / 0 | 29 / 30 | 30 / 13 | 236 / 32 |
+| Numidia | 0 / 0 | 0 / 0 | 28 / 24 | 10 / 10 | 69 / 70 |
+| Dacia | 0 / 0 | 0 / 0 | 30 / 30 | 5 / 3 | 12 / 11 |
+| Illyria | 0 / 0 | 0 / 0 | 30 / 30 | 4 / 0 | 18 / 17 |
+| Galatia | 0 / 0 | 0 / 0 | 30 / 30 | 3 / 1 | 20 / 14 |
+| **All** | **25 / 25** | **31 / 34** | **248 / 245** | **127 / 121** | |
+
+- Neither manner is better as a whole. Media did better with the conservative one, by more than chance easily explains (62 ± 20 cities more, one standard error), Gaul with the standard one (16 ± 7). For most
+  nations the difference may be chance.
+- The two best games of 60 are not what to expect of a nation. They were picked because they went well.
 
 ## What the strategist sees
 
@@ -141,7 +173,7 @@ The last row has all differences that were found. Its 17 of 60 and the other gam
 ## Limits
 
 - Ten seeds for each nation are few. A nation that never won here may win with others.
-- The conservative planning was not tried with the six larger nations.
+- In the first 440 games the conservative planning was not tried with the six larger nations. The 960 later ones have it for all.
 - The guesses are one fixed set. A person would learn more from watching an army over several turns.
 - It cannot be said how much of the gain over version 2 is due to the strategist and how much to the general. Both changed.
 - The trial answers offers of peace after a battle at once, by the strategist's own rule, because the original asks at once.

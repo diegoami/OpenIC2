@@ -46,6 +46,8 @@ public static class Look
             },
         },
         new Style(x => x.OfType<Button>().Class("down").Template().OfType<Bevel>()) { Setters = { new Setter(Bevel.SunkenProperty, true), new Setter(Visual.OpacityProperty, 0.6) } },
+        new Style(x => x.OfType<Button>().Class("chosen")) { Setters = { new Setter(TemplatedControl.FontWeightProperty, FontWeight.Bold) } },
+        new Style(x => x.OfType<Button>().Class("chosen").Template().OfType<Bevel>()) { Setters = { new Setter(Bevel.SunkenProperty, true) } },
         new Style(x => x.OfType<ListBoxItem>().Class(":selected").Template().OfType<ContentPresenter>())
         {
             Setters = { new Setter(ContentPresenter.BackgroundProperty, Title), new Setter(ContentPresenter.ForegroundProperty, Brushes.White) },
