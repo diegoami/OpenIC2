@@ -93,6 +93,36 @@ public class StrategistTests
     }
 
     [Fact]
+    public void ABattleThatNoClickCanEndGoesToTheComputerGeneral()
+    {
+        // The last enemy stands on the square of an own unit, as can happen on the original's map: a click there finds the own one.
+        m.SetI16(Addresses.BattleWords, 1);
+        var pilot = new Autopilot(m, game, 0, new MapSelection(), events, new Manner());
+        Game.Battle battle = game.BattleMap();
+        battle.Start();
+        pilot.General!.PlayTurn(battle, () => events.Over, () => { });
+        int Square(int u) => Addresses.BattleGrid + m.I16(BattleUnit.At(u) + BattleUnit.X) * 24 + m.I16(BattleUnit.At(u) + BattleUnit.Y) * 2;
+        for (int u = 0; u < 4; u++)
+        {
+            m.SetI16(Square(u), Game.Battle.Empty);
+            if (u > 0) m.SetI16(BattleUnit.At(u) + BattleUnit.Troops, 0);
+        }
+        foreach (int field in (int[])[BattleUnit.X, BattleUnit.Y]) m.SetI16(BattleUnit.At(0) + field, m.I16(BattleUnit.At(20) + field));
+        m.SetI16(BattleUnit.At(0) + BattleUnit.Type, 0);
+        m.SetI16(UnitType.At(0) + UnitType.Moves, 0);           // and it stays there
+        byte[] start = m.Image.ToArray();
+        for (int turn = 0; turn < 200; turn++) pilot.General.PlayTurn(battle, () => events.Over, () => { });
+        Assert.False(events.Over);
+
+        start.CopyTo(m.Image);
+        int relieved = 0;
+        pilot.Relieved = () => relieved++;
+        pilot.Lead(battle, () => events.Over, () => { });
+        Assert.True(events.Over);
+        Assert.Equal(1, relieved);
+    }
+
+    [Fact]
     public void TryingPlansChangesNothing()
     {
         // The same battle twice: planning draws no random numbers of the game's.

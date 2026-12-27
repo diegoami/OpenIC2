@@ -12,6 +12,8 @@ public sealed record Manner(bool Careful = false, int General = 3, bool Exact = 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
 {
+    private const int Patience = 20;
+
     private readonly GameMemory m;
     private readonly Strategist player;
     private readonly Seat place;
@@ -41,13 +43,29 @@ public sealed class Autopilot
     /// <summary>All orders of a turn, without its end.</summary>
     public void PlayTurn() => player.Turn(place);
 
-    /// <summary>Plays the player's turns in a battle until it is over.</summary>
+    /// <summary>Told when the original's computer general takes over a battle from <see cref="General"/>.</summary>
+    public Action? Relieved { get; set; }
+
+    /// <summary>
+    /// Plays the player's turns in a battle until it is over. The original's map can have two units on one square, and then no click reaches the enemy's.
+    /// If nothing has changed for many turns, the strategist does what a player can: it presses the button of the computer general.
+    /// </summary>
     /// <param name="ordered">After every order, for a window to show it.</param>
     public void Lead(Game.Battle battle, Func<bool> over, Action ordered)
     {
-        for (int turn = 0; turn < 1000 && !over(); turn++)
-            if (General is null) battle.LetComputerLead();
-            else General.PlayTurn(battle, over, ordered);
+        byte[] last = [];
+        for (int turn = 0, still = 0; turn < 1000 && !over(); turn++)
+        {
+            byte[] units = m.At(BattleUnit.At(0), BattleUnit.At(BattleUnit.Count) - BattleUnit.At(0)).ToArray();
+            still = units.SequenceEqual(last) ? still + 1 : 0;
+            last = units;
+            if (General is not null && still < Patience) General.PlayTurn(battle, over, ordered);
+            else
+            {
+                Relieved?.Invoke();
+                battle.LetComputerLead();
+            }
+        }
         if (!over()) throw new InvalidOperationException("A battle without an end.");
     }
 

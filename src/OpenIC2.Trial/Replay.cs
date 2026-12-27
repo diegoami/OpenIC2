@@ -22,6 +22,7 @@ public sealed class Replay
         if (table.Pilot.General is not { } general) throw new NotSupportedException("Only games with Focus can be recorded.");
         general.Clicked = (x, y, right) => lines.Add($"c {x} {y} {(right ? 1 : 0)}");
         general.TurnEnds = () => lines.Add("t");
+        table.Pilot.Relieved = () => lines.Add("g");
     }
 
     public void TurnOver(GameMemory m) => lines.Add("h " + Sum(m));
@@ -60,9 +61,10 @@ public sealed class Replay
         while (!over() && next < lines.Count)
         {
             string[] line = lines[next].Split(' ');
-            if (line[0] is not ("c" or "t")) throw new InvalidDataException($"A battle without clicks at line {next + 1}.");
+            if (line[0] is not ("c" or "t" or "g")) throw new InvalidDataException($"A battle without clicks at line {next + 1}.");
             next++;
             if (line[0] == "t") battle.EndTurn();
+            else if (line[0] == "g") battle.LetComputerLead();
             else battle.Click(int.Parse(line[1], CultureInfo.InvariantCulture), int.Parse(line[2], CultureInfo.InvariantCulture), line[3] == "1");
         }
     }
