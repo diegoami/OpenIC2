@@ -198,4 +198,18 @@ public class WindowTests
             Directory.Delete(folder, true);
         }
     }
+
+    [Fact]
+    public void ASoundFileIsReadPastPartsItDoesNotKnow()
+    {
+        byte[] format = [1, 0, 1, 0, 0x44, 0xAC, 0, 0, 0x88, 0x58, 1, 0, 2, 0, 16, 0], samples = [1, 2, 3, 4];
+        byte[] Part(string name, byte[] inside, int size) => [.. System.Text.Encoding.ASCII.GetBytes(name), .. BitConverter.GetBytes(size), .. inside];
+        byte[] start = [.. "RIFF"u8, 0, 0, 0, 0, .. "WAVE"u8, .. Part("junk", [9, 9, 9, 0], 3), .. Part("fmt ", format, 16)];
+        var read = WindowsVoices.Find([.. start, .. Part("data", samples, 4)]);
+        Assert.Equal(format, read!.Value.Format);
+        Assert.Equal(samples, read.Value.Data);
+        Assert.Equal(samples, WindowsVoices.Find([.. start, .. Part("data", samples, 400)])!.Value.Data);       // cut short
+        Assert.Null(WindowsVoices.Find(start));
+        Assert.Null(WindowsVoices.Find([]));
+    }
 }
