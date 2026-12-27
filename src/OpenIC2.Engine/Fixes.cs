@@ -41,7 +41,7 @@ public enum Fixes
     /// <summary>A nation that still has cities cannot rise again as if it had fallen, however low its unity.</summary>
     Revival = 1024,
 
-    /// <summary>An army or fleet too weak to have any strength does not end the game with a division by zero.</summary>
+    /// <summary>An army or fleet too weak to have any strength does not end the game with a division by zero, and one that has lost every man leaves the map.</summary>
     Weakness = 2048,
 
     All = 4095,

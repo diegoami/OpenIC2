@@ -249,6 +249,10 @@ public sealed partial class Game
             RemoveArmy(a);
         }
 
+        // On the battle map the last units of both sides can fall together, see BattleOverDialog.Accept.
+        int left = fought ?? defence < attack ? a : d;
+        if (fought is not null && ArmyUnits(left) == 0 && Fixed(Fixes.Weakness)) RemoveArmy(left);
+
         Add16(Nation.At(loser) + Nation.Unity, -25);
         int unity = Nation.At(winner) + Nation.Unity;
         m.SetI16(unity, Math.Min((short)990, (short)(m.I16(unity) + 25)));

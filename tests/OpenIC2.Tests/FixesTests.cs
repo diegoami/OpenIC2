@@ -157,6 +157,23 @@ public class FixesTests
     }
 
     [Theory]
+    [InlineData(Fixes.None, 1)]
+    [InlineData(Fixes.Weakness, -1)]
+    public void AWinnerWithoutMenLeavesTheMap(Fixes fixes, short owner)
+    {
+        game.Fixes = fixes;
+        m.SetI16(Addresses.ArmyCount, 2);
+        for (int side = 0; side < 2; side++)
+        {
+            m.SetI16(Army.At(side) + Army.Owner, side);
+            Unit(side, 0);
+        }
+        m.SetI16(Addresses.BattleWords + 2, 1);         // and nobody is left on the battle map
+        game.EndBattle().Accept();
+        Assert.Equal((-1, owner), (m.I16(Army.At(0) + Army.Owner), m.I16(Army.At(1) + Army.Owner)));
+    }
+
+    [Theory]
     [InlineData(Fixes.None, 2000)]
     [InlineData(Fixes.Recruits, 300)]
     public void ANewRecruitIsTheOneThatGoes(Fixes fixes, short left)
