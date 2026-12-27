@@ -444,7 +444,10 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
     /// <summary>Taxes are low, unless there are debts, while more than so many towns in a hundred would go over to an enemy once unity is under 650. An experiment.</summary>
     public int CalmTowns { get; set; } = 100;
 
-    private bool Wavering(List<CityFact> homes) => _money > 0 && homes.Count(city => city.Loyalty < 70 && !city.Capital) * 100 > homes.Count * CalmTowns;
+    /// <summary>The rule for wavering towns holds below this unity. An experiment.</summary>
+    public int WaverUnity { get; set; } = 1000;
+
+    private bool Wavering(List<CityFact> homes) => _money > 0 && Unity < WaverUnity && homes.Count(city => city.Loyalty < 70 && !city.Capital) * 100 > homes.Count * CalmTowns;
 
     /// <summary>
     /// A seat below its debt limit falls. In the last turn before a bill that would lead there, the battalions that cost most for what they
