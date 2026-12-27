@@ -12,6 +12,8 @@ exchange units. Here its parts are tried under the original's rules, with a play
   what a unit type is worth in the field was measured on OpenIC2's battle map before.
 - **Development:** random numbers 301 to 304. Only for faults of the port. No numbers of the rules are tuned.
 - **Confirmation:** random numbers 401 to 430, not looked at before. 30 x 11 = 330 games for each variant.
+- **A crash of the original:** very rarely a game reaches a state in which the original divides by zero whatever chance decides (one of the 264 development games did). Such a game ends
+  there: not won, not lost, with the cities held at that point. This was added after the development games and before the confirmation.
 - **Decision:** a variant is taken into the program if, against the baseline,
   1. its mean number of cities at the end is higher, with the whole 99% interval above nothing (five comparisons; for each random number the mean over the eleven nations is one value, and
      a t interval is taken over the 30 values),

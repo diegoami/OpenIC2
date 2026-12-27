@@ -44,17 +44,26 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
         PlayerSeat seat = table.Pilot.Seat;
         var held = new List<int>();
         int peak = 0;
-        while (!seat.Over && seat.Turn < turns)
+        bool stuck = false;
+        while (!seat.Over && seat.Turn < turns && !stuck)
         {
             table.Pilot.PlayTurn();
             if (seat.Over) break;
             peak = Math.Max(peak, seat.Holds(seat.Me));
             if (seat.Turn % 60 == 0) held.Add(seat.Holds(seat.Me));
-            seat.EndTurn();
+            try
+            {
+                seat.EndTurn();
+            }
+            catch (DivideByZeroException)
+            {
+                stuck = true;           // the original's crash, whatever chance decides
+                break;
+            }
             record?.TurnOver(seat.Memory);
         }
         int cities = seat.Holds(seat.Me);
-        string result = table.End.Contains("Mediterranean") ? "WON" : table.End.Contains("20 years") ? "time" : seat.Over ? "lost" : "stopped";
+        string result = table.End.Contains("Mediterranean") ? "WON" : table.End.Contains("20 years") ? "time" : seat.Over ? "lost" : stuck ? "stuck" : "stopped";
         Console.WriteLine($"{nation} {seed} {(map ? general : "formula")} {result} turn {seat.Turn} cities {cities} peak {Math.Max(peak, cities)} every 60 turns [{string.Join(' ', held)}] battles {seat.BattlesWon}/{seat.Battles} "
             + $"faults {seat.Faults} lost clicks {table.Pilot.General?.Lost}/{table.Pilot.General?.Orders} {clock.Elapsed.TotalSeconds:0} s | {table.End}");
         if (record is not null) Console.WriteLine($"    given {record.Orders}, " + (result == "WON" || args.Contains("--verify-all") ? $"played again from the record: {record.Play(NewTable()) ?? $"the same in all {record.Turns} turns"}" : "not played again"));
