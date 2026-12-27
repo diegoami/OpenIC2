@@ -19,7 +19,8 @@ public static partial class Sounds
         if (file is null) return;
         if (OperatingSystem.IsWindows())
         {
-            PlaySound(file, 0, Async | FromFile | NoDefault);
+            // Windows' simple call ends the sound before it, and a step of 0.02 seconds is then over before it is heard. So sounds may overlap.
+            if (!WindowsVoices.Play(file)) PlaySound(file, 0, Async | FromFile | NoDefault);
             return;
         }
         player ??= (OperatingSystem.IsMacOS() ? (string[])["afplay"] : ["paplay", "pw-play", "aplay"]).Select(Find).FirstOrDefault(p => p is not null) ?? "";

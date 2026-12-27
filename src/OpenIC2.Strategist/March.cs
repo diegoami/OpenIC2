@@ -70,6 +70,8 @@ public sealed partial class Strategist
             return;
         }
 
+        if (JoinInDanger(army, reach)) return;
+
         if (FocusPlanning && Regroup(army, reach))
         {
             Tally(army, "regroup");
@@ -591,6 +593,8 @@ public sealed partial class Strategist
                 Go(army, safe[0].Key);
                 return;
             }
+
+            if (FightCornered(army, reach)) return;
 
             if (settings.Flee)
             {

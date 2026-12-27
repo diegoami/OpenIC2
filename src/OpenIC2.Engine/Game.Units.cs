@@ -89,7 +89,7 @@ public sealed partial class Game
     private void DamageFleet(int f, int against, int strength)
     {
         int fleet = Fleet.At(f);
-        short ratio = (short)Math.Max((short)1, (short)(against * 100 / strength));
+        short ratio = (short)Math.Max((short)1, (short)(against * 100 / Divisor(strength)));
         short damage = (short)(ratio * ratio / 100);
         Add16(fleet + Fleet.Ships, -(m.I16(fleet + Fleet.Ships) * damage / 300));
         Add16(fleet + Fleet.Condition, -(m.I16(fleet + Fleet.Condition) * damage / 300));

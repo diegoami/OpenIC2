@@ -87,6 +87,8 @@ public sealed partial class Game
             m.SetI16(Winner + Army.Supplies, Math.Min(m.I16(Winner + Army.Supplies), (short)(troops / 100)));
             game.DrawArmy(m.I16(ResultWinner));
             game.RemoveArmy(m.I16(ResultLoser));
+            // The last units of both sides can fall together. The original keeps the winner on the map without a man, and a battle against it never ends.
+            if (count == 0 && game.Fixed(Fixes.Weakness)) game.RemoveArmy(m.I16(ResultWinner));
 
             int unity = Nation.At(winner) + Nation.Unity;
             m.SetI16(unity, Math.Min((short)990, (short)(m.I16(unity) + 25)));
