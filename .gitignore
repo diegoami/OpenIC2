@@ -13,6 +13,7 @@ local/
 *.dmp
 *.zip
 *.png
+!src/OpenIC2.App/Icon/OpenIC2.png
 *.jpg
 bin/
 obj/
