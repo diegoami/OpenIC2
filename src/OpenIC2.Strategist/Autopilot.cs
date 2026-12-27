@@ -7,8 +7,9 @@ namespace OpenIC2.Strategy;
 /// <param name="General">3 or 2 for a version of Focus, or 0 for the original's computer general and the strategist's own second version.</param>
 /// <param name="Exact">Reads the game's own numbers instead of what a player sees.</param>
 /// <param name="FillPurses">Gives an army its mercenaries' pay for one quarter at every visit to a town.</param>
+/// <param name="Rescues">What an army in danger may do, see <see cref="Strategist.Rescues"/>.</param>
 /// <param name="Arm">An experiment: "caution", "roles", "both", "specialists" or "combined", or "zero" and "one" to check it.</param>
-public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false);
+public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false, string Rescues = "");
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
@@ -28,7 +29,7 @@ public sealed class Autopilot
         player = new Strategist(settings, focusPlanning: General is not null)
         {
             UseFocusV3 = manner.General == 3, Preservation = manner.Careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard,
-            Trial = manner.Arm, Paying = manner.FillPurses, Mobilized = () => Seat.Mobilized,
+            Trial = manner.Arm, Paying = manner.FillPurses, Rescues = manner.Rescues, Mobilized = () => Seat.Mobilized,
         };
         place = new Seat(Seat, "", Seat.NationId, Seat.Order);
     }

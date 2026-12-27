@@ -33,7 +33,7 @@ public sealed partial class Strategist
 
     /// <summary>A hostile army that can reach the tile soon and is not clearly weaker.</summary>
     private bool Threatened(int tile, Stack army) => _armies.Values.Any(other => Hostile(other.Nation)
-        && _map.Distance(tile, other.Tile) <= settings.AvoidTiles && Dangerous(army, other));
+        && _map.Distance(tile, other.Tile) <= settings.AvoidTiles && Dangerous(army, other)) || TogetherDangerous(tile, army);
 
     private void Go(Stack army, int tile)
     {
@@ -69,6 +69,8 @@ public sealed partial class Strategist
             Tally(army, "strike");
             return;
         }
+
+        if (JoinInDanger(army, reach)) return;
 
         if (FocusPlanning && Regroup(army, reach))
         {
@@ -154,7 +156,7 @@ public sealed partial class Strategist
         }
 
         var safe = ready.Where(step => !Threatened(step.Key, army)).ToList();
-        if (ready.Count > 0 && (safe.Count > 0 || (Value(town, army.Siege) >= 9 && (!Roles || Hunter(army) >= 0.5))))
+        if (ready.Count > 0 && (safe.Count > 0 || ((!Rescuing('s') || Finishing || choice.Name == _gather) && Value(town, army.Siege) >= 9 && (!Roles || Hunter(army) >= 0.5))))
         {
             _claimed[choice.Name] = 1;
             Go(army, (safe.Count > 0 ? safe : ready)[0].Key);
@@ -591,6 +593,8 @@ public sealed partial class Strategist
                 Go(army, safe[0].Key);
                 return;
             }
+
+            if (FightCornered(army, reach)) return;
 
             if (settings.Flee)
             {

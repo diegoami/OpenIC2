@@ -111,6 +111,8 @@ public sealed partial class Strategist
             return;
         }
 
+        if (Rescuing('r') && Threatened(army.Tile, army) && JoinInDanger(army, Reach(army))) return;
+
         var dist = _map.MarchFrom(army.Tile, 160);
         var (goal, best) = (-1, 0.0);
         _rounds.TryGetValue(army.Id, out var last);
