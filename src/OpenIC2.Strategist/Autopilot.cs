@@ -7,11 +7,8 @@ namespace OpenIC2.Strategy;
 /// <param name="General">3 or 2 for a version of Focus, or 0 for the original's computer general and the strategist's own second version.</param>
 /// <param name="Exact">Reads the game's own numbers instead of what a player sees.</param>
 /// <param name="FillPurses">Gives an army its mercenaries' pay for one quarter at every visit to a town.</param>
-/// <param name="ReserveTowns">Keeps enough credit to lose so many of the largest towns at once.</param>
-/// <param name="DismissEarly">Dismisses battalions to win that reserve back.</param>
-/// <param name="SteadyTax">Judges the need for a high tax by the income without it.</param>
 /// <param name="Arm">An experiment: "caution", "roles", "both", "specialists" or "combined", or "zero" and "one" to check it.</param>
-public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false, int ReserveTowns = 0, bool DismissEarly = false, bool SteadyTax = false);
+public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false);
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
@@ -31,8 +28,7 @@ public sealed class Autopilot
         player = new Strategist(settings, focusPlanning: General is not null)
         {
             UseFocusV3 = manner.General == 3, Preservation = manner.Careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard,
-            Trial = manner.Arm, Paying = manner.FillPurses, ReserveTowns = manner.ReserveTowns, DismissEarly = manner.DismissEarly, SteadyTax = manner.SteadyTax,
-            Mobilized = () => Seat.Mobilized,
+            Trial = manner.Arm, Paying = manner.FillPurses, Mobilized = () => Seat.Mobilized,
         };
         place = new Seat(Seat, "", Seat.NationId, Seat.Order);
     }
