@@ -157,6 +157,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
     private int _turn;
     private int _money;
     private int _debtLimit;
+    private int _safeLimit;
     private int _floor;
 
     private sealed record UnitFacts(int Size, int Price, int Pay, double Worth, int Weight);
@@ -270,7 +271,8 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         }
 
         Judge();
-        _floor = -(int)(_debtLimit * Credit);
+        _safeLimit = SafeLimit();
+        _floor = -(int)(_safeLimit * Credit);
         CountLosses();
     }
 
@@ -426,7 +428,9 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
             .Any(group => group.Key != Me && (!_nations.TryGetValue(group.Key, out var nation) || nation.Eliminated)
                 && group.Count(city => city.Loyalty < 42) > 6 && group.Any(city => city.Loyalty < 37));
         var fragile = homes.Count(city => city.Loyalty < 33 && !city.Capital) > Math.Max(1, homes.Count / 40);
-        var pressed = _money + (2 * Math.Min(0, Net)) < -0.8 * _debtLimit;
+        // By the income at the low rate: judged by the present one, a high rate looks like enough and the rate goes up and down every turn.
+        var net = SteadyTax && _own.TaxRatePercent > 10 ? Net - (_own.TaxIncome * (_own.TaxRatePercent - 10) / _own.TaxRatePercent) : Net;
+        var pressed = _money + (2 * Math.Min(0, net)) < -0.8 * _safeLimit;
         var high = pressed ? Unity >= 520 && !rebirth : Unity >= 720 && !rebirth && !fragile && _money < 25_000;
         var rate = high ? 40 : 10;
         if (_own.TaxRatePercent != rate)
@@ -442,6 +446,8 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
     private void Solvency()
     {
         var short_ = (int)(-0.96 * _debtLimit) - (_money + Net);
+        // Eight quarters to win the reserve back.
+        if (DismissEarly && _money + Net < -_safeLimit) short_ = Math.Max(short_, ((-_safeLimit - _money) / 8) - Net);
         if (_turn % 6 != 5 || short_ <= 0)
         {
             return;
