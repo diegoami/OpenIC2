@@ -2,7 +2,8 @@
 
 **Yes, sometimes.** Version 3 of the *strategist* of [Open Imperial Conquest](https://github.com/diegoami/imperial_conquest_2) conquered all 334 cities in 13 of 60 games
 with six of the larger nations, and in 1 of 200 with the ten others. It had the rules of a person, battles on the battle map, and only what a player sees. Measured on 2026-12-26.
-In a larger search it won 50 of 960 games, with six of the 16 nations. Version 2 never won that way; [that first trial](#the-first-trial-version-2) is below.
+In a larger search it won 50 of 960 games, with six of the 16 nations. All this is without the fixes and before version 0.1.4; what the program does now is in
+[the trial of version 5](strategist-v5.md#in-the-program-ptolemaic-seleucid-and-carthage-pay-at-every-visit). Version 2 never won that way; [that first trial](#the-first-trial-version-2) is below.
 
 ## Version 3
 
@@ -43,7 +44,7 @@ Four of the wins were played again and came out the same: one each with Ptolemai
 A game of the owner's showed a fault: an army that waits for recruits stood still even when a much stronger enemy came. Played on 20 times from that game's turn 31, it lost the army that way in
 18. Now such an army retreats, and none was lost that way. The rest did not change measurably: 13 of 60 new games with the six larger nations were won before and after.
 
-For the list of [games to watch](watching.md) all 16 nations then played random numbers 101 to 130 with both manners, 960 games with a player's sight.
+For the list of [games to watch](watching.md) of version 0.1.3 all 16 nations then played random numbers 101 to 130 with both manners, 960 games with a player's sight.
 [The table of all](strategist-search.tsv). Standard / conservative, 30 games each:
 
 | Nation | Won | 300 cities or more at the end | Lost its nation | Cities at the end, mean | Most cities |

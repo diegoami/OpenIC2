@@ -168,3 +168,34 @@ third step was only read.
 
 It is rare. All 1,200 games were played again to look for it: 1,199 ended as before, and a living nation rose again only in this one. The new fix *Only fallen nations rise again* (menu
 *Fixes*, off at first, see [M7](m7.md)) lets the unhappy town join the nation instead. With it the game goes on to the end of the 20 years, with 235 towns.
+
+## In the program: Ptolemaic, Seleucid and Carthage pay at every visit
+
+Since 2026-12-27 the program plays with all [fixes](m7.md). So all 16 nations played random numbers 101 to 130 once more, with all fixes and in three ways, 1,440 games
+([table](strategist-search-fixed.tsv)). All 100 victories replayed. Won / nation lost / mean cities, 30 games each:
+
+| Nation | Standard | Careful | Purse |
+|---|---|---|---|
+| Ptolemaic | 16/0/316 | 14/0/309 | 22/0/331 |
+| Seleucid | 6/1/299 | 11/0/309 | 16/1/316 |
+| Carthage | 1/3/252 | 2/1/259 | 10/0/305 |
+| Greece | 1/2/254 | 0/3/238 | 0/5/254 |
+| Rome | 0/6/222 | 0/3/215 | 0/6/230 |
+| Macedonia | 0/9/168 | 0/9/134 | 1/9/188 |
+| Media | 0/4/174 | 0/4/165 | 0/7/166 |
+| Thracia | 0/10/131 | 0/12/124 | 0/15/120 |
+| Bithynia | 0/16/70 | 0/17/65 | 0/21/61 |
+| Armenia | 0/19/66 | 0/17/69 | 0/18/71 |
+| Celtiberia | 0/21/52 | 0/20/48 | 0/25/31 |
+| Gaul | 0/29/32 | 0/29/16 | 0/27/43 |
+| Numidia | 0/23/14 | 0/21/14 | 0/25/10 |
+| Dacia | 0/30/4 | 0/30/3 | 0/30/4 |
+| Illyria | 0/30/2 | 0/30/1 | 0/30/2 |
+| Galatia | 0/30/2 | 0/30/2 | 0/30/3 |
+| **All** | **24/233/129** | **27/226/123** | **49/249/134** |
+
+With Ptolemaic, Seleucid and Carthage `purse` won 48 games to 23 and lost one nation to four. It is the third set of games to show this, and the first with the fixes, so version 0.1.4 plays these
+three nations that way. The strategist decides it by the nation; there is nothing to set. The other nations keep the standard or careful way: `purse` gains them little and costs them
+more nations (Rome, Greece and Macedonia 84 to 57 in the second test, all thirteen 248 to 229 here).
+
+This is not what the first rule above asked for. It judged all eleven nations together, and there `purse` failed. Nothing else of version 5 is in the program.

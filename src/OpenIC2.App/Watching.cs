@@ -111,7 +111,7 @@ public sealed partial class MainView : IStage
         var view = new Canvas { Width = 420, Height = 372, Background = Look.Face };
         void Add(Control c, double x, double y) => view.Children.Add(Look.At(c, x, y));
         void Text(string text, double x, double y, double width = 380) => Add(new TextBlock { Text = text, Width = width, TextWrapping = TextWrapping.Wrap }, x, y);
-        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Its two best games of 60 with each nation:", 20, 10);
+        Text("The strategist leads one nation by the rules of a player and sees only what a player sees. Its two best games of 90 with each nation:", 20, 10);
         Add(known, 20, 48);
         Text("Nation", 20, 198, 120);
         Add(nation, 150, 194);
@@ -175,7 +175,7 @@ public sealed partial class MainView : IStage
             Tell("The strategist can only join a game with one player.");
             return;
         }
-        Lead(new Manner(WatchedGame.CarefulIsBetter[players[0]]), null, "");
+        Lead(WatchedGame.MannerFor(players[0], null), null, "");
     });
 
     private void ShowBar()
@@ -435,10 +435,17 @@ public sealed partial class MainView : IStage
 /// <param name="Turn">The turn of the victory or defeat, or 480 for the end of the 20 years.</param>
 /// <param name="Cities">At the end.</param>
 /// <param name="Peak">The most cities at the start of any turn.</param>
-public sealed partial record WatchedGame(int Nation, uint Seed, bool Careful, int Turn, int Cities, int Peak)
+public sealed partial record WatchedGame(int Nation, uint Seed, WatchedGame.Style Way, int Turn, int Cities, int Peak)
 {
-    /// <summary>A listed game is played as it was found, any other in the manner that did better with the nation.</summary>
-    public static Manner MannerFor(int nation, uint seed) => new(All.FirstOrDefault(g => g.Nation == nation && g.Seed == seed)?.Careful ?? CarefulIsBetter[nation]);
+    /// <summary>Ways of playing: the standard one, a careful one, and the standard one that fills an army's purse at every visit to a town.</summary>
+    public enum Style { Standard, Careful, Paying }
+
+    /// <summary>A listed game is played as it was found, any other in the usual way for the nation. The player is not asked.</summary>
+    public static Manner MannerFor(int nation, uint? seed)
+    {
+        Style way = All.FirstOrDefault(g => g.Nation == nation && g.Seed == seed)?.Way ?? Usual[nation];
+        return new(Careful: way == Style.Careful, FillPurses: way == Style.Paying);
+    }
 }
 
 /// <summary>The bar below the windows while the strategist plays: what it does and why, and the player's buttons.</summary>

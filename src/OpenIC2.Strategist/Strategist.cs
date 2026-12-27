@@ -213,7 +213,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         }
 
         ReadArmies();
-        if (Trial == "purse") FillPurses();
+        if (Paying) FillPurses();
         if (Specialists) Specialize();
         _held = [.. Homes.Select(home => home.Id)];
         _before = Mine.ToDictionary(army => army.Id, StringComparer.Ordinal);
@@ -737,6 +737,9 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
             }
         }
     }
+
+    /// <summary>OpenIC2: fills purses at every visit, see <see cref="FillPurses"/>.</summary>
+    public bool Paying { get; set; }
 
     /// <summary>
     /// OpenIC2: only beside a town can an army be given money, and it is seldom there when the quarter ends. So every visit fills its purse for one quarter.
