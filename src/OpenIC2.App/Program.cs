@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Media;
+using Avalonia.Platform;
 using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using Avalonia.Themes.Simple;
@@ -45,6 +46,7 @@ public sealed class MainWindow : Window
     {
         this.settingsFile = settingsFile;
         Title = "OpenIC2";
+        Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://OpenIC2/Icon/OpenIC2.ico")));
         (Width, Height) = (1100, 760);
         Background = Look.Face;
         FontFamily = Look.Letters;

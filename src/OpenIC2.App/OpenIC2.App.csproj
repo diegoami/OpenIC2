@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <AssemblyName>OpenIC2</AssemblyName>
     <RootNamespace>OpenIC2.App</RootNamespace>
+    <ApplicationIcon>Icon/OpenIC2.ico</ApplicationIcon>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
@@ -16,6 +17,7 @@
   </ItemGroup>
   <ItemGroup>
     <AvaloniaResource Include="Fonts/*.otf" />
+    <AvaloniaResource Include="Icon/OpenIC2.ico" />
     <Content Include="Fonts/*.txt" CopyToOutputDirectory="PreserveNewest" LinkBase="Fonts" />
   </ItemGroup>
 </Project>

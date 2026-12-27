@@ -13,6 +13,7 @@ for system in win-x64 linux-x64; do
   rm -f "$to/OpenIC2-$system/"*.pdb
   cp docs/playing.md "$to/OpenIC2-$system/README.md"
   cp LICENSE "$to/OpenIC2-$system/"
+  if [ $system = linux-x64 ]; then cp src/OpenIC2.App/Icon/OpenIC2.png "$to/OpenIC2-$system/"; fi
   # The licences of everything else inside, as their authors deliver them.
   l="$to/OpenIC2-$system/licences"
   mkdir -p "$l"
