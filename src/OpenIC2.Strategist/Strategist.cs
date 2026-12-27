@@ -565,6 +565,19 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
             : number % 2 == 0 ? "heavy_infantry" : _money > 0 ? "light_infantry" : "archers";
     }
 
+    /// <summary>The battalions to recruit, in turn: H and L for heavy and light infantry, A for archers, C and K for light and heavy cavalry. Nothing for the usual order. An experiment.</summary>
+    public string Mix { get; set; } = "";
+
+    /// <summary>The next of the mix. A nation with a small army that cannot pay for it takes archers; one with a larger army saves.</summary>
+    private string? Mixed(int left)
+    {
+        var kind = Mix[_recruited % Mix.Length] switch
+        {
+            'H' => "heavy_infantry", 'L' => "light_infantry", 'A' => "archers", 'C' => "light_cavalry", 'K' => "heavy_cavalry", var other => throw new ArgumentException($"no troops '{other}'"),
+        };
+        return left >= Kinds[kind].Size / 200 * Kinds[kind].Price ? kind : Mine.Sum(army => army.Troops) < 25_000 ? "archers" : null;
+    }
+
     private void Recruit()
     {
         var towns = RecruitingTowns();
@@ -581,21 +594,21 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         for (var i = 0; i < free; i++)
         {
             var town = towns[_recruited / 20 % towns.Count];
-            var kind = Roles ? Needed(town, Left(), ahead) : NextKind();
+            var kind = Mix != "" ? Mixed(Left()) : Roles ? Needed(town, Left(), ahead) : NextKind();
             if (kind == null) break;
             var cost = Kinds[kind].Size / 200 * Kinds[kind].Price;
-            if (!Roles && settings.Quality && kind == "light_infantry")
+            if (Mix == "" && !Roles && settings.Quality && kind == "light_infantry")
             {
                 kind = "heavy_infantry";
                 cost = Kinds[kind].Size / 200 * Kinds[kind].Price;
             }
 
-            if (!Roles && settings.Quality && kind == "heavy_infantry" && Left() < cost && Mine.Sum(army => army.Troops) >= 25_000)
+            if (Mix == "" && !Roles && settings.Quality && kind == "heavy_infantry" && Left() < cost && Mine.Sum(army => army.Troops) >= 25_000)
             {
                 break; // it saves
             }
 
-            if (!Roles && kind == "heavy_infantry" && Left() < cost * (settings.Quality ? 1 : 2))
+            if (Mix == "" && !Roles && kind == "heavy_infantry" && Left() < cost * (settings.Quality ? 1 : 2))
             {
                 kind = "light_infantry";
                 cost = Kinds[kind].Size / 200 * Kinds[kind].Price;
