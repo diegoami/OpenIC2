@@ -71,6 +71,11 @@ public sealed partial class Strategist
         }
 
         if (JoinInDanger(army, reach)) return;
+        if (Remix(army, reach))
+        {
+            Tally(army, "remix");
+            return;
+        }
 
         if (FocusPlanning && Regroup(army, reach))
         {
