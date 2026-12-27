@@ -6,7 +6,7 @@ namespace OpenIC2.Strategy;
 /// <param name="Careful">Borrows less and fights only where the odds are clear.</param>
 /// <param name="General">3 or 2 for a version of Focus, or 0 for the original's computer general and the strategist's own second version.</param>
 /// <param name="Exact">Reads the game's own numbers instead of what a player sees.</param>
-/// <param name="Arm">An experiment: "caution", "roles", "both", "specialists" or "combined", or "zero" and "one" to check it.</param>
+/// <param name="Arm">An experiment: "caution", "roles", "both", "specialists", "combined" or "purse", or "zero" and "one" to check it.</param>
 public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline");
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>

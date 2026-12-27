@@ -2,7 +2,7 @@
 //
 //   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general focus3|focus2|computer] [--sight player|exact]
 //       [--planning standard|conservative] [--others formula|map] [--turns N] [--trace FILE] [--refused]
-//       [--arm baseline|caution|roles|both|specialists|combined|zero|one] [--verify] [--verify-all]
+//       [--arm baseline|caution|roles|both|specialists|combined|purse|zero|one] [--verify] [--verify-all]
 //
 //   OpenIC2.Trial DATA --arena FILE [--times N]    what a unit of each type adds to a small army on the battle map
 //   OpenIC2.Trial DATA --exchanges FILE --traces FOLDER    the same soldiers before and after the exchanges in these traces

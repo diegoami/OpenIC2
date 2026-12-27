@@ -22,3 +22,19 @@ exchange units. Here its parts are tried under the original's rules, with a play
 
   If several qualify, the one with the most cities is taken. If none does, the baseline stays and version 5 is not in the program.
 - Every victory is played again from the record of its orders and clicks, without the strategist, and the game's memory has to be the same after every turn.
+
+## A sixth variant, added on 2026-12-27 before any result of the confirmation was looked at
+
+The development games showed that most men the strategist loses are not lost to enemies. An army can be given money only beside a town or a fleet. The strategist pays its mercenaries on
+the last turn of a quarter, before it marches, and those in the field then get nothing and desert: 548,000 men in a game on average, of 920,000 lost in all.
+
+Three corrections were tried on the 44 development games:
+
+| Variant | Won | 300 cities or more at the end | Lost its nation | Cities at the end, mean | Men who left at the end of a quarter, no enemy near, in a game |
+|---|---|---|---|---|---|
+| Baseline | 6 | 2 | 13 | 180 | 548,000 |
+| Every visit to a town fills the purse for one quarter | 7 | 4 | 10 | 187 | 266,000 |
+| The same for two quarters | 6 | 2 | 19 | 155 | 101,000 |
+| An army that collects mercenaries flees when no square is safe | 1 | 4 | 16 | 163 | 528,000 |
+
+Only the first, `purse`, goes on. It plays the same 330 games of the confirmation, and the same three conditions decide, for this comparison by itself.
