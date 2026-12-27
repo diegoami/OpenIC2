@@ -130,3 +130,35 @@ More victories and more lost nations are not what the rule above can weigh, so `
 - Ptolemaic, Seleucid, Carthage, Rome, Greece and Macedonia, random numbers 501 to 600, `purse` and baseline: 1,200 games. Both with the correction for battles without an end.
 - `purse` counts as better at winning if it wins more games, with p below 0.01 in a two-sided sign test over the games that only one of the two won.
 - Lost nations and mean cities are reported beside it. If it wins more and also loses more, whether to use it is the owner's choice, not the test's.
+
+### Result
+
+**`purse` is better at winning, and loses more nations.** 1,199 of the 1,200 games ended, and all 225 victories replayed. One baseline game stopped (see below); its pair is left out.
+
+Won / nation lost / mean cities:
+
+| Nation | Baseline | Purse |
+|---|---|---|
+| Ptolemaic | 39/2/314 | 57/3/322 |
+| Seleucid | 27/2/306 | 52/0/320 |
+| Carthage | 15/3/256 | 31/6/276 |
+| Rome | 0/19/215 | 1/25/221 |
+| Greece | 1/8/255 | 2/17/253 |
+| Macedonia (99 games) | 0/30/172 | 0/42/177 |
+| All | 82/64/253 | 143/93/262 |
+
+- Victories: 98 games were won only by `purse`, 37 only by the baseline (sign test, p = 0.00000015). The rule is met.
+- Lost nations: 68 only by `purse`, 39 only by the baseline (p = 0.007).
+- Mean cities: +8.5, 99% interval −0.7 to +17.6.
+- The gain and the loss fall on different nations. With Ptolemaic, Seleucid and Carthage `purse` won 140 games to 81 and lost 9 nations to 7. With Rome, Greece and Macedonia it won 3 to 1
+  and lost 84 to 57. The first test, 90 games on each side, points the same way: 32 to 24 won and 5 to 0 lost; 4 to 0 won and 28 to 16 lost. This split was made after seeing the results.
+
+### A living nation that rises again
+
+Baseline, Macedonia, 575 stopped in turn 396: a town was missing from its owner's list. The cause is a fault of the original, read in its instructions and not yet run there:
+
+1. A captured town costs its owner 15 unity, with no lower limit (0x44BB18). Here the Seleucids stood at −90 with 59 towns.
+2. When an unhappy town that once belonged to them looks for a master, unity of 0 or less is taken to mean that the nation has fallen (0x44C204), so it is brought back (0x44C360). That
+   sets its number of towns to 0 while it still owns 59, and only the towns that join it now are counted and listed.
+3. When one of the other 59 changes hands, it is not in the list. The original goes on with a number left over from its caller; the port stops (see [M2](m2.md)). So M2 was wrong to say
+   that this needs a damaged game.
