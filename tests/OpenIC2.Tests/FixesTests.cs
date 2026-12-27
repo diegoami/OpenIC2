@@ -101,6 +101,29 @@ public class FixesTests
     }
 
     [Theory]
+    [InlineData(Fixes.None, 8)]
+    [InlineData(Fixes.Revival, 29)]
+    public void ANationWithCitiesDoesNotRiseAgain(Fixes fixes, short counted)
+    {
+        game.Fixes = fixes;
+        for (int i = 1; i <= 8; i++)            // eight unhappy cities of nation 0 that belong to nation 1
+        {
+            m.SetI16(City.At(i * 16) + City.Allegiance, 1);
+            m.SetI16(City.At(i * 16) + City.Loyalty, 10);
+        }
+        for (int n = 0; n < Addresses.NationCount; n++)
+        {
+            int[] cities = [.. Enumerable.Range(0, City.Count).Where(c => c % 16 == n)];
+            m.SetI16(Nation.At(n) + Nation.Cities, cities.Length);
+            for (int i = 0; i < cities.Length; i++) m.SetI16(Nation.At(n) + Nation.CityList + i * 2, cities[i]);
+        }
+        m.SetI16(Nation.At(1) + Nation.Unity, -90);
+        game.EndSeason();
+        Assert.Equal(29, Enumerable.Range(0, City.Count).Count(c => m.I16(City.At(c) + City.Owner) == 1));
+        Assert.Equal(counted, m.I16(Nation.At(1) + Nation.Cities));
+    }
+
+    [Theory]
     [InlineData(Fixes.None, 2000)]
     [InlineData(Fixes.Recruits, 300)]
     public void ANewRecruitIsTheOneThatGoes(Fixes fixes, short left)

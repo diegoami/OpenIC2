@@ -155,10 +155,16 @@ Won / nation lost / mean cities:
 
 ### A living nation that rises again
 
-Baseline, Macedonia, 575 stopped in turn 396: a town was missing from its owner's list. The cause is a fault of the original, read in its instructions and not yet run there:
+Baseline, Macedonia, 575 stopped in turn 396: a town was missing from its owner's list. The cause is a fault of the original:
 
 1. A captured town costs its owner 15 unity, with no lower limit (0x44BB18). Here the Seleucids stood at −90 with 59 towns.
 2. When an unhappy town that once belonged to them looks for a master, unity of 0 or less is taken to mean that the nation has fallen (0x44C204), so it is brought back (0x44C360). That
    sets its number of towns to 0 while it still owns 59, and only the towns that join it now are counted and listed.
 3. When one of the other 59 changes hands, it is not in the list. The original goes on with a number left over from its caller; the port stops (see [M2](m2.md)). So M2 was wrong to say
    that this needs a damaged game.
+
+The second step was checked in the original's own code, emulated: a nation with 65 towns and a unity of −90 rose again, owned 74 afterwards and counted 9. What the original does in the
+third step was only read.
+
+It is rare. All 1,200 games were played again to look for it: 1,199 ended as before, and a living nation rose again only in this one. The new fix *Only fallen nations rise again* (menu
+*Fixes*, off at first, see [M7](m7.md)) lets the unhappy town join the nation instead. With it the game goes on to the end of the 20 years, with 235 towns.
