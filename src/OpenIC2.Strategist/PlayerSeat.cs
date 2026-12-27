@@ -196,6 +196,8 @@ public sealed class PlayerSeat : IStrategistReads
     private int Band(int value, int from, int width) => Exact || value <= 0 ? value : (value - from) / width * width + from + width / 2;
     private int UnityOf(int n) => Band(m.I16(Nation.At(n) + Nation.Unity), 0, 100);
     public int Unity => UnityOf(Me);
+    /// <summary>In percent, as the original shows it for the player's own nation.</summary>
+    public int Mobilized => m.I16(Nation.At(Me) + Nation.Mobilization);
     private bool Hidden(int a) => !Exact && A(a, Army.Owner) != Me;
     private int MoraleOf(int a) => Hidden(a) ? Guess.Morale : Band(A(a, Army.Morale), 51, 4);
 
@@ -308,9 +310,13 @@ public sealed class PlayerSeat : IStrategistReads
 
     // ---- Orders
 
+    /// <summary>Told of every order and of the end of every turn, for a record that can be played again.</summary>
+    public Action<string, JsonObject?>? Ordered { get; set; }
+
     public OrderOutcome Order(string verb, JsonObject? arguments)
     {
         stage.BeforeOrder();
+        Ordered?.Invoke(verb, arguments);
         if (Over) return new(false, "over", "The game is over.");
         refusal = null;
         byte[] before = m.Image.ToArray();
@@ -417,6 +423,44 @@ public sealed class PlayerSeat : IStrategistReads
                     game.JoinArmies(s);
                     if (A(goes, Army.Owner) >= 0) return false;
                     if (stays != a) (armyIds[a], armyIds[b]) = (armyIds[b], armyIds[a]);
+                    return true;
+                }
+                refusal = "another army is in the way";
+                return false;
+            }
+            case "army-transfer":
+            {
+                // "a3:b" is the fourth unit of the first army going to the second. The numbers are those before the first step.
+                (int a, int b) = (ArmyOf(Word("army_id")), ArmyOf(Word("partner_army_id")));
+                (bool FromA, int Unit)[] steps = o["unit_steps"] is JsonArray all
+                    ? [.. all.Select(t => t!.GetValue<string>()).Select(t => (t[0] == 'a', int.Parse(t[1..t.IndexOf(':')], CultureInfo.InvariantCulture)))]
+                    : [.. o["units"]!.AsArray().Select(u => (true, u!.GetValue<int>()))];
+                foreach ((int chosen, int partner) in ((int, int)[])[(a, b), (b, a)])
+                {
+                    Select(army: chosen);
+                    if (game.TransferBetweenArmies(s) is not { } d) return false;
+                    if (d.Numbers[1] != partner)            // the original takes the last of the armies beside this one
+                    {
+                        d.Cancel();
+                        continue;
+                    }
+                    List<(bool OfA, int Unit)> ofA = [.. Units(a).Select(u => (true, u))], ofB = [.. Units(b).Select(u => (false, u))];
+                    foreach ((bool fromA, int unit) in steps)
+                    {
+                        (var from, var to) = fromA ? (ofA, ofB) : (ofB, ofA);
+                        int line = from.IndexOf((fromA, unit));
+                        bool first = fromA == (chosen == a);
+                        if (line >= 0) d.Transfer(first, new HashSet<int> { line });
+                        if (line < 0 || d.Lists[first ? 0 : 1].Count == from.Count)     // no such unit, or no room for it
+                        {
+                            refusal ??= "the unit does not go over";
+                            d.Cancel();
+                            return false;
+                        }
+                        to.Add(from[line]);
+                        from.RemoveAt(line);
+                    }
+                    d.Accept();
                     return true;
                 }
                 refusal = "another army is in the way";
@@ -584,6 +628,7 @@ public sealed class PlayerSeat : IStrategistReads
     public void EndTurn()
     {
         answered = false;
+        Ordered?.Invoke("end", null);
         byte[] before = m.Image.ToArray();
         Renumber(() =>
         {

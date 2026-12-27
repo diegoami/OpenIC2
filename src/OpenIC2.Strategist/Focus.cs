@@ -8,7 +8,8 @@ namespace OpenIC2.Strategy;
 /// Enemy units' quality and morale are guessed, as the original does not tell them. Their shots can be counted, as every one is shown.
 /// </summary>
 /// <param name="exact">Reads the game's own numbers instead, as the first trials did.</param>
-public sealed class Focus(GameMemory m, bool third, bool exact = false)
+/// <param name="fixes">The game's, so that its plans are tried by the same rules.</param>
+public sealed class Focus(GameMemory m, bool third, bool exact = false, Func<Fixes>? fixes = null)
 {
     private const int Width = Game.Battle.Width, Height = Game.Battle.Height, HomeRows = 3, Side = Army.UnitCount;
 
@@ -22,6 +23,12 @@ public sealed class Focus(GameMemory m, bool third, bool exact = false)
     private readonly GameMemory copy = new();
 
     public int Orders { get; private set; }
+
+    /// <summary>Told of every click on the real battle map, for a record that can be played again. The last argument is for the right button.</summary>
+    public Action<int, int, bool>? Clicked { get; set; }
+
+    /// <summary>Told when it ends its turn in a battle.</summary>
+    public Action? TurnEnds { get; set; }
 
     /// <summary>Clicks without effect. The original's map can lose a unit, or have two on one square, and then a click finds nobody or another.</summary>
     public int Lost { get; private set; }
@@ -40,7 +47,9 @@ public sealed class Focus(GameMemory m, bool third, bool exact = false)
             Orders++;
             ordered();
         }, () => Lost++);
-        if (!over()) battle.EndTurn();
+        if (over()) return;
+        TurnEnds?.Invoke();
+        battle.EndTurn();
     }
 
     private void Lead(Game.Battle battle, GameMemory on, Plan? plan, bool placing, bool attacking, Func<bool> over, bool guess, Action ordered, Action lost)
@@ -51,7 +60,7 @@ public sealed class Focus(GameMemory m, bool third, bool exact = false)
             if (over()) return;
             byte[] before = Units();
             Click(unit, false);
-            if (verb is Verb.Place or Verb.Move) battle.Click(x, y, false);
+            if (verb is Verb.Place or Verb.Move) ClickAt(x, y, false);
             else Click(x, verb == Verb.Shoot);
             ordered();
             if (over() || !Units().SequenceEqual(before)) return;
@@ -60,7 +69,12 @@ public sealed class Focus(GameMemory m, bool third, bool exact = false)
         });
 
         byte[] Units() => on.At(BattleUnit.At(0), BattleUnit.At(BattleUnit.Count) - BattleUnit.At(0)).ToArray();
-        void Click(int unit, bool rightButton) => battle.Click(on.I16(BattleUnit.At(unit) + BattleUnit.X), on.I16(BattleUnit.At(unit) + BattleUnit.Y), rightButton);
+        void Click(int unit, bool rightButton) => ClickAt(on.I16(BattleUnit.At(unit) + BattleUnit.X), on.I16(BattleUnit.At(unit) + BattleUnit.Y), rightButton);
+        void ClickAt(int x, int y, bool rightButton)
+        {
+            if (guess) Clicked?.Invoke(x, y, rightButton);
+            battle.Click(x, y, rightButton);
+        }
     }
 
     // ---- What it sees
@@ -114,7 +128,7 @@ public sealed class Focus(GameMemory m, bool third, bool exact = false)
             copy.SetI16(u + BattleUnit.Morale, spirit);
         }
         var end = new Unseen();
-        Game.Battle battle = new Game(copy, end) { Chance = limit => limit / 2 }.BattleMap();
+        Game.Battle battle = new Game(copy, end) { Fixes = fixes?.Invoke() ?? Fixes.None, Chance = limit => limit / 2 }.BattleMap();
         Lead(battle, copy, plan, false, attacking, () => end.Over, guess: false, () => { }, () => { });
         if (!end.Over) battle.EndTurn();
 

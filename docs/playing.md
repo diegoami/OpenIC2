@@ -39,7 +39,8 @@ F1 opens the original's help for the window in front.
 - **Rules** decides how computer nations settle battles among themselves: by comparing strengths, as in 1996, or on the battle map, by the same rules as
   yours. You do not see those battles. The map costs them more men.
 - **Watch** lets a program, the *strategist*, lead a nation while you look on, see <https://github.com/diegoami/OpenIC2/blob/main/docs/watching.md>.
-- **Fixes** corrects faults of the original. All are off at first, so that the game plays as in 1996.
+- Some faults of the original are corrected, listed at <https://github.com/diegoami/OpenIC2/blob/main/docs/m7.md>. To play with them, start OpenIC2 with `--debug`
+  and choose *None, as in 1996* in the menu **Fixes**, which then appears.
 - Where the original would crash, the game goes back to before your last order and says so.
 
 On Linux sounds need `paplay`, `pw-play` or `aplay`.

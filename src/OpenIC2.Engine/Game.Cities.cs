@@ -66,7 +66,8 @@ public sealed partial class Game
         short owner = m.I16(city + City.Owner), allegiance = m.I16(city + City.Allegiance);
         if (owner != allegiance)
         {
-            if (m.I16(Nation.At(allegiance) + Nation.Unity) > 0) ChangeAllegiance(c, allegiance);
+            // The original takes a nation without unity for a fallen one, even if it has cities, and then forgets those.
+            if (m.I16(Nation.At(allegiance) + Nation.Unity) > 0 || (Fixed(Fixes.Revival) && HasCities(allegiance))) ChangeAllegiance(c, allegiance);
             else ReviveNation(allegiance);
             return;
         }
@@ -93,6 +94,13 @@ public sealed partial class Game
             }
         }
         if (master > -1) ChangeAllegiance(c, master);
+    }
+
+    /// <summary>For the fix only. The count in a nation's record is not enough: a conquered nation's is never cleared.</summary>
+    private bool HasCities(int nation)
+    {
+        for (int c = 0; c < City.Count; c++) if (m.I16(City.At(c) + City.Owner) == nation) return true;
+        return false;
     }
 
     /// <summary>A city goes over to another nation, original 0x44BED8.</summary>

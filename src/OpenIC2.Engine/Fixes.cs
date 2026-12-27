@@ -38,7 +38,10 @@ public enum Fixes
     /// <summary>Spelling mistakes.</summary>
     Spelling = 512,
 
-    All = 1023,
+    /// <summary>A nation that still has cities cannot rise again as if it had fallen, however low its unity.</summary>
+    Revival = 1024,
+
+    All = 2047,
 }
 
 public sealed partial class Game

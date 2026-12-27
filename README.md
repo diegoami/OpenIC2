@@ -1,6 +1,6 @@
 # OpenIC2
 
-An open port of *Imperial Conquest 2* (1996). It aims to play exactly as the original does, on modern systems, using the data,
+An open port of *Imperial Conquest 2* (1996). It plays as the original does, but for [some corrected faults](docs/m7.md), on modern systems, using the data,
 sounds and saves from **your own copy** of the game. No original file is included here.
 
 **It can be played on Windows and Linux.** Games of the computer and of a helped test player were run to every end the original has, but no person has played all

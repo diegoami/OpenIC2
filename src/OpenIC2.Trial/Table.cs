@@ -13,10 +13,10 @@ public sealed class Table : IGameEvents, IStage
     private bool battleOver;
 
     /// <param name="map">Battles on the battle map, as the original has them for a player. Otherwise by the formula for computer nations.</param>
-    public Table(byte[] data, uint seed, int nation, bool map, bool othersOnMap, Manner manner)
+    public Table(byte[] data, uint seed, int nation, bool map, bool othersOnMap, Manner manner, Fixes fixes = Fixes.None)
     {
         this.map = map;
-        game = new Game(m, this) { ComputerBattlesOnMap = othersOnMap };
+        game = new Game(m, this) { ComputerBattlesOnMap = othersOnMap, Fixes = fixes };
         GameFiles.LoadData(m, new MemoryStream(data));
         m.SetU32(Addresses.RandomSeed, seed);
         game.InitialiseNewGame(600, 0);
@@ -27,6 +27,12 @@ public sealed class Table : IGameEvents, IStage
 
     public Autopilot Pilot { get; } = null!;        // the computer nations before the player's first turn come earlier
 
+    /// <summary>A record to play again, instead of the strategist and its general.</summary>
+    public Replay? Script { get; set; }
+
+    /// <summary>Told of the answer to every offer of peace after a battle.</summary>
+    public Action<bool>? Answered { get; set; }
+
     /// <summary>What the original says at the end of the game.</summary>
     public string End { get; private set; } = "";
 
@@ -34,14 +40,17 @@ public sealed class Table : IGameEvents, IStage
     {
         while (battle is not null)
         {
-            Pilot.Lead(battle, () => battleOver, () => { });
+            if (Script is null) Pilot.Lead(battle, () => battleOver, () => { });
+            else Script.Lead(battle, () => battleOver);
             (battle, battleOver) = (null, false);
             Game.BattleOverDialog result = game.EndBattle();
             Pilot.Fought();
             result.Accept();
             if (result.Next is Game.PeaceOfferDialog offer)
             {
-                if (Pilot.Accepts(offer)) offer.Accept();
+                bool yes = Script?.Accepts() ?? Pilot.Accepts(offer);
+                Answered?.Invoke(yes);
+                if (yes) offer.Accept();
                 else offer.Cancel();
             }
             if (!Pilot.Seat.Over && m.U8(Nation.At(m.I16(Addresses.CurrentNation)) + Nation.Human) == 0) game.Play();
