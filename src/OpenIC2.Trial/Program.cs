@@ -5,6 +5,7 @@
 //       [--arm baseline|caution|roles|both|specialists|combined|zero|one] [--verify] [--verify-all]
 //
 //   OpenIC2.Trial DATA --arena FILE [--times N]    what a unit of each type adds to a small army on the battle map
+//   OpenIC2.Trial DATA --exchanges FILE --traces FOLDER    the same soldiers before and after the exchanges in these traces
 using System.Diagnostics;
 using OpenIC2.Strategy;
 using OpenIC2.Trial;
@@ -15,6 +16,11 @@ string[] names = ["rome", "carthage", "seleucid", "ptolemaic", "macedonia", "num
 if (Option("--arena", "") is { Length: > 0 } results)
 {
     Arena.Run(data, results, int.Parse(Option("--times", "1")));
+    return;
+}
+if (Option("--exchanges", "") is { Length: > 0 } fought)
+{
+    Arena.Exchanges(data, Directory.EnumerateFiles(Option("--traces", "."), "*.trace", SearchOption.AllDirectories).Order(StringComparer.Ordinal), fought);
     return;
 }
 int[] range = [.. Option("--seeds", "1").Split('-').Select(int.Parse)];

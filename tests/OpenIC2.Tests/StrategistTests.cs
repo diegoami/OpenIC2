@@ -134,4 +134,131 @@ public class StrategistTests
         var exact = new PlayerSeat(m, game, 0, new MapSelection(), events) { Exact = true };
         Assert.Equal((58, 612), (exact.Armies("", null)[1].Morale, exact.Unity));
     }
+
+    /// <summary>A plain with all cities in rows, and only the two armies of the constructor, now at war.</summary>
+    private void OpenCountry()
+    {
+        for (int code = MapCode.FirstLand; code <= MapCode.LastLand; code++) m.SetI16(Addresses.MoveCosts + code * 14, 1);
+        for (int x = 0; x < Addresses.MapWidth; x++)
+            for (int y = 0; y < Addresses.MapHeight; y++) m.SetI16(Addresses.Map + x * Addresses.MapColumnBytes + y * 2, MapCode.FirstLand);
+        for (int c = 0; c < City.Count; c++)
+        {
+            (int x, int y) = (3 + c % 40 * 6, 3 + c / 40 * 9);
+            m.SetI16(City.At(c) + City.X, x);
+            m.SetI16(City.At(c) + City.Y, y);
+            m.SetI16(City.At(c) + City.Fort, 100);
+            m.SetI16(City.At(c) + City.Population, 20);
+            m.SetI16(Addresses.Map + x * Addresses.MapColumnBytes + y * 2, MapCode.FirstCity);
+        }
+        for (int n = 0; n < Addresses.NationCount; n++) m.SetI16(Nation.At(n) + Nation.Capital, n);
+        m.SetI16(Nation.At(0) + Nation.Relations + 2, Relation.War);
+        m.SetI16(Nation.At(1) + Nation.Relations, Relation.War);
+        for (int side = 0; side < 2; side++) Put(side, 30 + 20 * side, 7);
+    }
+
+    private void Put(int army, int x, int y)
+    {
+        m.SetI16(Army.At(army) + Army.X, x);
+        m.SetI16(Army.At(army) + Army.Y, y);
+        m.SetI16(Army.At(army) + Army.Cell, MapCode.FirstLand);
+        m.SetI16(Addresses.Map + x * Addresses.MapColumnBytes + y * 2, MapCode.FirstArmy + army);
+    }
+
+    [Theory]
+    [InlineData(false, 8)]
+    [InlineData(true, 8)]
+    [InlineData(false, 30)]
+    public void AnArmyThatWaitsForRecruitsGivesWayToAStrongerEnemy(bool peace, int distance)
+    {
+        OpenCountry();
+        m.SetI16(Nation.At(0) + Nation.Mobilization, 100);                // nobody else is recruited
+        // One ready recruit becomes an army with a name of the strategist's, as in a game. Five more are still in training.
+        for (int i = 0; i < 6; i++)
+        {
+            int r = Nation.RecruitAt(0, i);
+            m.SetI16(r + Recruit.City, 0);
+            m.SetI16(r + Recruit.Type, 1);
+            m.SetI16(r + Recruit.Troops, 1000);
+            m.SetI16(r + Recruit.State, i == 0 ? 16 : 12);
+        }
+        m.SetI16(Army.At(0) + Army.Owner, -1);
+        m.SetI16(Addresses.Map + 30 * Addresses.MapColumnBytes + 7 * 2, MapCode.FirstLand);
+        var pilot = new Autopilot(m, game, 0, new MapSelection(), events, new Manner());
+        Assert.True(pilot.Seat.Order("mobilize", new() { ["slot"] = 0, ["new_army_id"] = "s1" }).Accepted);
+        ArmyRow recruit = pilot.Seat.Armies("", null).Single(a => a.Id == "s1");
+        int number = Enumerable.Range(0, m.I16(Addresses.ArmyCount)).First(a => m.I16(Army.At(a) + Army.Owner) == 0);
+        m.SetI16(Army.At(number) + Army.Moves, 6);
+        m.SetI16(Army.At(number) + Army.Supplies, 10);
+        m.SetI16(Addresses.Map + 50 * Addresses.MapColumnBytes + 7 * 2, MapCode.FirstLand);
+        for (int u = 0; u < 10; u++)
+        {
+            m.SetI16(Army.UnitAt(1, u) + Unit.Type, 1);
+            m.SetI16(Army.UnitAt(1, u) + Unit.Troops, 6000);
+            m.SetI16(Army.UnitAt(1, u) + Unit.Quality, 6);
+        }
+        Put(1, recruit.X + distance, recruit.Y);
+        if (peace)
+        {
+            m.SetI16(Nation.At(0) + Nation.Relations + 2, Relation.Peace);
+            m.SetI16(Nation.At(1) + Nation.Relations, Relation.Peace);
+        }
+        var said = new StringWriter();
+        pilot.Reasons = said;
+        pilot.PlayTurn();
+        ArmyRow now = pilot.Seat.Armies("", null).Single(a => a.Id == "s1"), enemy = pilot.Seat.Armies("", null).Single(a => a.Nation != now.Nation);
+        int Gap(ArmyRow a) => Math.Max(Math.Abs(a.X - enemy.X), Math.Abs(a.Y - enemy.Y));
+        if (!peace && distance == 8) Assert.True(Gap(now) > Gap(recruit), $"{recruit} {now} {said}");
+        else Assert.Equal((recruit.X, recruit.Y), (now.X, now.Y));
+    }
+
+    [Fact]
+    public void ArmiesExchangeUnitsThroughTheOriginalsDialog()
+    {
+        OpenCountry();
+        m.SetI16(Army.At(1) + Army.Owner, 0);
+        m.SetI16(Addresses.Map + 50 * Addresses.MapColumnBytes + 7 * 2, MapCode.FirstLand);
+        Put(1, 31, 7);
+        var seat = new PlayerSeat(m, game, 0, new MapSelection(), events);
+        string[] ids = [.. seat.Armies("", null).Select(a => a.Id)];
+        int[] Men(string id) => [.. seat.Force("", id)!.Units.Select(u => u.Troops)];
+        // The numbers in the steps are those before the first step.
+        Assert.True(seat.Order("army-transfer", new() { ["army_id"] = ids[0], ["partner_army_id"] = ids[1], ["unit_steps"] = new System.Text.Json.Nodes.JsonArray("a0:b", "b1:a", "a3:b") }).Accepted);
+        Assert.Equal([3000, 3000, 2000], Men(ids[0]));
+        Assert.Equal([2000, 2000, 2000, 3000, 3000], Men(ids[1]));
+        Assert.Equal((0, 0), (seat.Armies("", null)[0].Moves, seat.Armies("", null)[1].Moves));           // who takes in units has no moves left
+        Assert.True(seat.Order("army-transfer", new() { ["army_id"] = ids[1], ["partner_army_id"] = ids[0], ["units"] = new System.Text.Json.Nodes.JsonArray(4) }).Accepted);
+        Assert.Equal([3000, 3000, 2000, 3000], Men(ids[0]));
+
+        // A step too far changes nothing at all: 20 units, or 100,000 men.
+        for (int u = 0; u < 20; u++)
+        {
+            m.SetI16(Army.UnitAt(1, u) + Unit.Troops, 1000);
+            m.SetI16(Army.UnitAt(1, u) + Unit.Type, 1);
+        }
+        byte[] before = m.At(Addresses.Armies, Addresses.ArmyBytes * 2).ToArray();
+        Assert.False(seat.Order("army-transfer", new() { ["army_id"] = ids[0], ["partner_army_id"] = ids[1], ["unit_steps"] = new System.Text.Json.Nodes.JsonArray("a0:b", "b1:a") }).Accepted);
+        Assert.Equal(before, m.At(Addresses.Armies, Addresses.ArmyBytes * 2).ToArray());
+    }
+
+    [Fact]
+    public void TheForecastIsTheOtherProjects()
+    {
+        var army = new ForceView(60, null, [new("heavy_infantry", 4000, 5, false), new("archers", 2000, 6, false)]);
+        FocusForecast attack = FocusForecast.Estimate(army, army, attack: true, focusV3: true);
+        Assert.Equal((0.59238269, 0.28473694, 0.13168020), (Math.Round(attack.Win, 8), Math.Round(attack.OwnRetained, 8), Math.Round(attack.EnemyRetained, 8)));
+        Assert.Equal(0.5757484, FocusForecast.Estimate(army, army, attack: false, focusV3: true).Win, 7);
+        Assert.False(attack.CanAttack(urgent: false, precious: false));
+        Assert.True(attack.CanAttack(urgent: true, precious: false));
+        Assert.False(attack.CanAttack(urgent: true, precious: false, guard: 0.5));                       // more caution asks for better odds
+    }
+
+    [Fact]
+    public void APlayersArmyGetsNothingExtra()
+    {
+        m.SetI16(Addresses.BattleWords + 2, 1);
+        m.SetI16(Army.UnitAt(0, 3) + Unit.Troops, 9000);
+        game.BattleMap().Start();
+        Assert.Equal((58, 61), (m.I16(Army.At(0) + Army.Morale), m.I16(Army.At(1) + Army.Morale)));
+        Assert.Equal([3000, 3000, 3000, 9000], Enumerable.Range(0, 4).Select(u => (int)m.I16(BattleUnit.At(u) + BattleUnit.Troops)));      // not sorted by strength
+    }
 }

@@ -449,10 +449,11 @@ public sealed class PlayerSeat : IStrategistReads
                     {
                         (var from, var to) = fromA ? (ofA, ofB) : (ofB, ofA);
                         int line = from.IndexOf((fromA, unit));
-                        if (line >= 0) d.Transfer(fromA == (chosen == a), new HashSet<int> { line });
-                        if (line < 0 || refusal is not null)
+                        bool first = fromA == (chosen == a);
+                        if (line >= 0) d.Transfer(first, new HashSet<int> { line });
+                        if (line < 0 || d.Lists[first ? 0 : 1].Count == from.Count)     // no such unit, or no room for it
                         {
-                            refusal ??= "no such unit";
+                            refusal ??= "the unit does not go over";
                             d.Cancel();
                             return false;
                         }
