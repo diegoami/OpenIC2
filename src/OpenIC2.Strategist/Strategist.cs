@@ -427,13 +427,24 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
                 && group.Count(city => city.Loyalty < 42) > 6 && group.Any(city => city.Loyalty < 37));
         var fragile = homes.Count(city => city.Loyalty < 33 && !city.Capital) > Math.Max(1, homes.Count / 40);
         var pressed = _money + (2 * Math.Min(0, Net)) < -0.8 * _debtLimit;
-        var high = pressed ? Unity >= 520 && !rebirth : Unity >= 720 && !rebirth && !fragile && _money < 25_000;
+        var high = pressed ? Unity >= 520 && !rebirth : Unity >= CalmUnity && !rebirth && !fragile && _money < CalmMoney && !Wavering(homes);
         var rate = high ? 40 : 10;
         if (_own.TaxRatePercent != rate)
         {
             Order("set-tax", ("rate", rate));
         }
     }
+
+    /// <summary>Taxes are low with at least so much money. An experiment.</summary>
+    public int CalmMoney { get; set; } = 25_000;
+
+    /// <summary>Taxes are low below this unity. An experiment.</summary>
+    public int CalmUnity { get; set; } = 720;
+
+    /// <summary>Taxes are low, unless there are debts, while more than so many towns in a hundred would go over to an enemy once unity is under 650. An experiment.</summary>
+    public int CalmTowns { get; set; } = 100;
+
+    private bool Wavering(List<CityFact> homes) => _money > 0 && homes.Count(city => city.Loyalty < 70 && !city.Capital) * 100 > homes.Count * CalmTowns;
 
     /// <summary>
     /// A seat below its debt limit falls. In the last turn before a bill that would lead there, the battalions that cost most for what they

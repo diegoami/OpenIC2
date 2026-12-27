@@ -28,7 +28,8 @@ int turns = int.Parse(Option("--turns", "480"));
 bool map = Option("--battles", "map") == "map";
 string general = Option("--general", "focus3");
 var manner = new Manner(Option("--planning", "standard") == "conservative", general switch { "focus3" => 3, "focus2" => 2, "computer" => 0, _ => throw new ArgumentException(general) },
-    Option("--sight", "player") == "exact", Option("--arm", "baseline") is not "purse" and var arm ? arm : "baseline", FillPurses: Option("--arm", "") == "purse");
+    Option("--sight", "player") == "exact", Option("--arm", "baseline") is not "purse" and var arm ? arm : "baseline", FillPurses: Option("--arm", "") == "purse",
+    CalmMoney: int.Parse(Option("--calm-money", "25000")), CalmUnity: int.Parse(Option("--calm-unity", "720")), CalmTowns: int.Parse(Option("--calm-towns", "100")));
 bool verify = args.Contains("--verify");
 
 foreach (string nation in Option("--nations", "ptolemaic").Split(','))
