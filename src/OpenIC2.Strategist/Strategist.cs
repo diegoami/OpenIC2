@@ -571,7 +571,12 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
     /// <summary>Men in a battalion of light infantry that the mix asks for; the game allows 3,000 to 15,000. An experiment.</summary>
     public int LightMen { get; set; } = 15_000;
 
-    private int Men(string kind) => Mix != "" && kind == "light_infantry" ? LightMen : Kinds[kind].Size;
+    /// <summary>Of so many battalions of archers in the usual order, one is light infantry instead. 0 for none. An experiment.</summary>
+    public int LightEvery { get; set; }
+
+    private int _archers;
+
+    private int Men(string kind) => kind == "light_infantry" ? LightMen : Kinds[kind].Size;
 
     /// <summary>The next of the mix. A nation with a small army that cannot pay for it takes archers; one with a larger army saves.</summary>
     private string? Mixed(int left)
@@ -619,11 +624,18 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
                 cost = Kinds[kind].Size / 200 * Kinds[kind].Price;
             }
 
+            if (LightEvery > 0 && kind == "archers" && _archers % LightEvery == LightEvery - 1)
+            {
+                var price = LightMen / 200 * Kinds["light_infantry"].Price;
+                if (Left() >= price + (ahead * LightMen / 200 * Kinds["light_infantry"].Pay)) (kind, cost) = ("light_infantry", price);
+            }
+
             if (Left() < cost + (ahead * Men(kind) / 200 * Kinds[kind].Pay) || !Order("recruit-standing", ("city_id", town.Id), ("unit_type_id", kind), ("troops", Men(kind))))
             {
                 break;
             }
 
+            if (LightEvery > 0 && kind is "archers" or "light_infantry") _archers++;
             _money -= cost;
             bills += Men(kind) / 200 * Kinds[kind].Pay;
             _recruited++;
