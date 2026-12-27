@@ -72,3 +72,8 @@ Development, random numbers 701 to 704, 44 games each:
 
 One game with m stopped for good at turn 432: a computer nation divided by the strength of an army that had none, a fault of the original (see [M5](m5.md)) that did not depend on
 chance there. It is now corrected like the others (*Armies without strength do not stop the game*, see [M7](m7.md)); the game goes on to the end.
+
+## The list of games to watch
+
+With this in the program, all 16 nations played random numbers 101 to 130 again, with all fixes and in the three ways of [version 5](strategist-v5.md), 1,440 games ([table](strategist-search-0.1.5.tsv)): 107 won,
+732 nations lost, 601 at the time limit. All victories replayed. The program lists the two best games with each nation.
