@@ -212,7 +212,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         (Fixes.Shots, "Computer: no shooting without shots"), (Fixes.Spending, "Computer: no mercenaries or repairs it cannot pay"),
         (Fixes.Placement, "Computer: one unit on a square"), (Fixes.Hunger, "Armies short of supplies are recognised"),
         (Fixes.Leftovers, "Computer: no decisions by leftover memory"),
-        (Fixes.Revival, "Only fallen nations rise again"), (Fixes.Spelling, "Spelling"), (Fixes.All, "All fixes"), (Fixes.None, "None, as in 1996"),
+        (Fixes.Revival, "Only fallen nations rise again"), (Fixes.Weakness, "Armies without strength do not stop the game"), (Fixes.Spelling, "Spelling"), (Fixes.All, "All fixes"), (Fixes.None, "None, as in 1996"),
     ];
     private readonly List<(Fixes Fix, MenuItem Item)> fixItems = [];
 

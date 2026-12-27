@@ -41,7 +41,10 @@ public enum Fixes
     /// <summary>A nation that still has cities cannot rise again as if it had fallen, however low its unity.</summary>
     Revival = 1024,
 
-    All = 2047,
+    /// <summary>An army or fleet too weak to have any strength does not end the game with a division by zero.</summary>
+    Weakness = 2048,
+
+    All = 4095,
 }
 
 public sealed partial class Game
@@ -50,6 +53,9 @@ public sealed partial class Game
     public Fixes Fixes { get; set; }
 
     private bool Fixed(Fixes fix) => (Fixes & fix) != 0;
+
+    /// <summary>A strength to divide by. The original divides by zero if there is none; with the fix it counts as a hundredth of the other side's, at least 1.</summary>
+    private int Divisor(int strength, int other = 0) => strength == 0 && Fixed(Fixes.Weakness) ? Math.Max(1, other / 100) : strength;
 
     private string Spelled(string text) => Fixed(Fixes.Spelling) ? text.Replace("conquerred", "conquered").Replace("suuplies", "supplies") : text;
 }

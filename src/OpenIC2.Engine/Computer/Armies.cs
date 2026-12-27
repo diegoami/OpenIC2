@@ -176,7 +176,7 @@ public sealed partial class Game
             int army = Army.At(other);
             if (m.I16(army + Army.Owner) < 0 || m.I16(army + Army.Cell) < 0 || !AtWarWithCurrent(m.I16(army + Army.Owner)) || !CanReach(a, ArmyPlace(other))) continue;
             int distance = Distance(ArmyPlace(a), ArmyPlace(other)), defence = FieldStrength(other);
-            int value = strength * 110 / defence - distance;
+            int value = strength * 110 / Divisor(defence, strength) - distance;
             if (IsOverseas(ArmyPlace(other), ArmyPlace(a))) value -= value / 2;
             value = Math.Min(1000, value);
             if (strength > defence && distance < 7) value += 1000;
@@ -291,7 +291,7 @@ public sealed partial class Game
             last = 0;
             if (CityOfNationNextTo(owner, m.I16(fleet + Fleet.X), m.I16(fleet + Fleet.Y)) != -1) continue;
             int distance = Distance(FleetPlace(f), FleetPlace(other)), defence = FleetStrength(other);
-            int value = strength * 100 / defence - distance;
+            int value = strength * 100 / Divisor(defence, strength) - distance;
             last = distance;
             if (strength > defence && distance < 18) value *= 2;
             if (value > best) (found, best, way) = (other, (short)value, (short)distance);

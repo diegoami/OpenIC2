@@ -51,7 +51,7 @@ public sealed partial class Game
         m.SetI16(city + City.Population, Math.Max(m.I16(city + City.Population), (short)(m.I16(city + City.MaxPopulation) / 6 + 1)));
         DrawCity(c);
 
-        short losses = Math.Max((short)1, Math.Min((short)15, (short)(defence * 6 / attack)));
+        short losses = Math.Max((short)1, Math.Min((short)15, (short)(defence * 6 / Divisor(attack, defence))));
         short attacker = m.I16(army + Army.Owner);
         DamageArmy(a, losses);
         m.SetI16(army + Army.Moves, 0);
@@ -71,7 +71,7 @@ public sealed partial class Game
     private void Batter(int address, int defence, int attack)
     {
         int value = m.I16(address);
-        short left = Math.Min((short)(value * 19 / 20 + 1), (short)(value * defence / attack));
+        short left = Math.Min((short)(value * 19 / 20 + 1), (short)(value * defence / Divisor(attack, defence)));
         m.SetI16(address, Math.Max((short)(value * 3 / 4), left));
     }
 
@@ -243,7 +243,7 @@ public sealed partial class Game
         else
         {
             (winner, loser) = (loser, winner);
-            if (fought is null) DamageArmy(d, (short)(attack * 40 / defence));
+            if (fought is null) DamageArmy(d, (short)(attack * 40 / Divisor(defence)));
             TakeGoods(defender, attacker);      // here the original does not limit the supplies
             GainExperience(d);
             RemoveArmy(a);

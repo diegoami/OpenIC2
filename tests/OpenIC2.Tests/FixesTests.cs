@@ -123,6 +123,39 @@ public class FixesTests
         Assert.Equal(counted, m.I16(Nation.At(1) + Nation.Cities));
     }
 
+    [Fact]
+    public void AnArmyWithoutStrengthStormsACityInVain()
+    {
+        m.SetI16(Addresses.ArmyCount, 1);
+        m.SetI16(Army.At(0) + Army.Morale, 80);
+        Unit(0, 0, troops: 60);
+        Assert.Throws<DivideByZeroException>(() => game.AttackCity(0, 1));
+        m.SetI16(Army.UnitAt(0, 0) + Engine.Unit.Troops, 60);
+        game.Fixes = Fixes.Weakness;
+        game.AttackCity(0, 1);
+        Assert.Equal((1, 48), (m.I16(City.At(1) + City.Owner), m.I16(City.At(1) + City.Population)));      // the least harm an attack does
+    }
+
+    [Fact]
+    public void AnArmyWithoutStrengthIsAnEasyTarget()
+    {
+        game.Fixes = Fixes.Weakness;
+        m.SetI16(Addresses.ArmyCount, 2);
+        m.SetI16(Army.At(1) + Army.Owner, 1);
+        for (int a = 0; a < 2; a++)
+        {
+            m.SetI16(Army.At(a) + Army.Morale, 80);
+            Unit(a, 0, troops: (short)(a == 0 ? 9000 : 60));
+        }
+        game.AttackArmy(0, 1);
+        Assert.Equal((0, -1), (m.I16(Army.At(0) + Army.Owner), m.I16(Army.At(1) + Army.Owner)));
+        Unit(0, 0, troops: 60);
+        Unit(1, 0, troops: 60);
+        m.SetI16(Army.At(1) + Army.Owner, 1);
+        game.AttackArmy(0, 1);                                   // neither has any
+        Assert.Equal(-1, m.I16(Army.At(0) + Army.Owner));
+    }
+
     [Theory]
     [InlineData(Fixes.None, 2000)]
     [InlineData(Fixes.Recruits, 300)]
