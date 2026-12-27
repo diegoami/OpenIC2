@@ -8,7 +8,7 @@ namespace OpenIC2.Strategy;
 /// <param name="Exact">Reads the game's own numbers instead of what a player sees.</param>
 /// <param name="FillPurses">Gives an army its mercenaries' pay for one quarter at every visit to a town.</param>
 /// <param name="Arm">An experiment: "caution", "roles", "both", "specialists" or "combined", or "zero" and "one" to check it.</param>
-public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false, int CalmMoney = 25_000, int CalmUnity = 720, int CalmTowns = 100, int WaverUnity = 1000, string Mix = "");
+public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false, int CalmMoney = 25_000, int CalmUnity = 720, int CalmTowns = 100, int WaverUnity = 1000, string Mix = "", int LightMen = 15_000);
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
@@ -28,7 +28,7 @@ public sealed class Autopilot
         player = new Strategist(settings, focusPlanning: General is not null)
         {
             UseFocusV3 = manner.General == 3, Preservation = manner.Careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard,
-            Trial = manner.Arm, Paying = manner.FillPurses, CalmMoney = manner.CalmMoney, CalmUnity = manner.CalmUnity, CalmTowns = manner.CalmTowns, WaverUnity = manner.WaverUnity, Mix = manner.Mix, Mobilized = () => Seat.Mobilized,
+            Trial = manner.Arm, Paying = manner.FillPurses, CalmMoney = manner.CalmMoney, CalmUnity = manner.CalmUnity, CalmTowns = manner.CalmTowns, WaverUnity = manner.WaverUnity, Mix = manner.Mix, LightMen = manner.LightMen, Mobilized = () => Seat.Mobilized,
         };
         place = new Seat(Seat, "", Seat.NationId, Seat.Order);
     }

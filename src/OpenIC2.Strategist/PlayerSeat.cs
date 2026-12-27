@@ -547,6 +547,7 @@ public sealed class PlayerSeat : IStrategistReads
                     d.ChooseCity(line);
                     d.ChooseType(type);
                     for (int i = 0; i < 40; i++) d.ChangeSize(true, false);
+                    for (int i = 0; i < 40 && d.Numbers[2] > size; i++) d.ChangeSize(d.Numbers[2] - size >= 1000, true);
                     if (d.Numbers[2] == size) d.RecruitUnit();
                     else refusal = $"size {d.Numbers[2]}";
                 }

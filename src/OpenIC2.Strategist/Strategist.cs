@@ -568,6 +568,11 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
     /// <summary>The battalions to recruit, in turn: H and L for heavy and light infantry, A for archers, C and K for light and heavy cavalry. Nothing for the usual order. An experiment.</summary>
     public string Mix { get; set; } = "";
 
+    /// <summary>Men in a battalion of light infantry that the mix asks for; the game allows 3,000 to 15,000. An experiment.</summary>
+    public int LightMen { get; set; } = 15_000;
+
+    private int Men(string kind) => Mix != "" && kind == "light_infantry" ? LightMen : Kinds[kind].Size;
+
     /// <summary>The next of the mix. A nation with a small army that cannot pay for it takes archers; one with a larger army saves.</summary>
     private string? Mixed(int left)
     {
@@ -575,7 +580,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         {
             'H' => "heavy_infantry", 'L' => "light_infantry", 'A' => "archers", 'C' => "light_cavalry", 'K' => "heavy_cavalry", var other => throw new ArgumentException($"no troops '{other}'"),
         };
-        return left >= Kinds[kind].Size / 200 * Kinds[kind].Price ? kind : Mine.Sum(army => army.Troops) < 25_000 ? "archers" : null;
+        return left >= Men(kind) / 200 * Kinds[kind].Price ? kind : Mine.Sum(army => army.Troops) < 25_000 ? "archers" : null;
     }
 
     private void Recruit()
@@ -596,7 +601,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
             var town = towns[_recruited / 20 % towns.Count];
             var kind = Mix != "" ? Mixed(Left()) : Roles ? Needed(town, Left(), ahead) : NextKind();
             if (kind == null) break;
-            var cost = Kinds[kind].Size / 200 * Kinds[kind].Price;
+            var cost = Men(kind) / 200 * Kinds[kind].Price;
             if (Mix == "" && !Roles && settings.Quality && kind == "light_infantry")
             {
                 kind = "heavy_infantry";
@@ -614,13 +619,13 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
                 cost = Kinds[kind].Size / 200 * Kinds[kind].Price;
             }
 
-            if (Left() < cost + (ahead * Kinds[kind].Size / 200 * Kinds[kind].Pay) || !Order("recruit-standing", ("city_id", town.Id), ("unit_type_id", kind), ("troops", Kinds[kind].Size)))
+            if (Left() < cost + (ahead * Men(kind) / 200 * Kinds[kind].Pay) || !Order("recruit-standing", ("city_id", town.Id), ("unit_type_id", kind), ("troops", Men(kind))))
             {
                 break;
             }
 
             _money -= cost;
-            bills += Kinds[kind].Size / 200 * Kinds[kind].Pay;
+            bills += Men(kind) / 200 * Kinds[kind].Pay;
             _recruited++;
         }
     }
