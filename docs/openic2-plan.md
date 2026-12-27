@@ -76,7 +76,7 @@ Each ends in something that runs and a stated result.
 | **M4 Battles** | Instant and tactical battles, Computer general | The recorded battle corpus replays exactly |
 | **M5 Computer nations** | The strategic AI and full seat order | Multi-turn runs with all 16 nations match, same seed |
 | **M6 Playable** | Map, windows, sounds and help from the player's own files | A full human game can be played on Windows and Linux |
-| **M7 Beyond the original** | Optional fixes, larger windows, faster play, later mods or multiplayer | Each is an option; defaults still match |
+| **M7 Beyond the original** | Optional fixes, larger windows, faster play, later mods or multiplayer | Each is an option; the engine's defaults still match (since 2026-12-27 the program itself corrects faults by default) |
 
 **M1 is the decision point.** It tests the riskiest assumptions (state layout, random draws, emulator comparison) on code
 that is already well understood. Continue only if it works. Its measured pace then gives the first honest estimate for M2–M5.

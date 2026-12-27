@@ -8,7 +8,8 @@ namespace OpenIC2.Strategy;
 /// Enemy units' quality and morale are guessed, as the original does not tell them. Their shots can be counted, as every one is shown.
 /// </summary>
 /// <param name="exact">Reads the game's own numbers instead, as the first trials did.</param>
-public sealed class Focus(GameMemory m, bool third, bool exact = false)
+/// <param name="fixes">The game's, so that its plans are tried by the same rules.</param>
+public sealed class Focus(GameMemory m, bool third, bool exact = false, Func<Fixes>? fixes = null)
 {
     private const int Width = Game.Battle.Width, Height = Game.Battle.Height, HomeRows = 3, Side = Army.UnitCount;
 
@@ -127,7 +128,7 @@ public sealed class Focus(GameMemory m, bool third, bool exact = false)
             copy.SetI16(u + BattleUnit.Morale, spirit);
         }
         var end = new Unseen();
-        Game.Battle battle = new Game(copy, end) { Chance = limit => limit / 2 }.BattleMap();
+        Game.Battle battle = new Game(copy, end) { Fixes = fixes?.Invoke() ?? Fixes.None, Chance = limit => limit / 2 }.BattleMap();
         Lead(battle, copy, plan, false, attacking, () => end.Over, guess: false, () => { }, () => { });
         if (!end.Over) battle.EndTurn();
 

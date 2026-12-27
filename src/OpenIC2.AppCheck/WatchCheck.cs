@@ -22,6 +22,18 @@ static class WatchCheck
         }
         if (first == 0)
         {
+            foreach (bool debug in (bool[])[false, true])
+            {
+                string empty = Directory.CreateTempSubdirectory("openic2").FullName;
+                var view = new MainView(files, new Settings(), Path.Combine(empty, "settings.json"), debug);
+                var shown = new Window { Width = 1100, Height = 760, Content = view };
+                shown.Show();
+                Dispatcher.UIThread.RunJobs();
+                bool menu = view.GetVisualDescendants().OfType<MenuItem>().Any(i => i.Header is "Fixes");
+                Expect(menu == debug && view.Game.Fixes == Fixes.All, $"{(debug ? "debug mode shows" : "without debug mode there is no")} menu Fixes, and all fixes are on");
+                shown.Close();
+                Directory.Delete(empty, true);
+            }
             LookOn(files, pictures, Expect);
             Conquests(files, pictures, Expect);
         }
@@ -53,7 +65,7 @@ static class WatchCheck
             Dispatcher.UIThread.RunJobs();
             string[] kept = [.. Directory.EnumerateFiles(folder, "turn *.sav", SearchOption.AllDirectories).Order(StringComparer.Ordinal)];
             // The game keeps its date from the last turn, in which the last city fell.
-            Expect(end.Contains("conquerred the Mediterranean") == (v.Cities == City.Count) && (turn, cities) == (v.Turn, v.Cities) && kept.Length - v.Turn is 0 or 1 && !view.Watching,
+            Expect(end.Contains("conquered the Mediterranean") == (v.Cities == City.Count) && (turn, cities) == (v.Turn, v.Cities) && kept.Length - v.Turn is 0 or 1 && !view.Watching,
                 $"nation {v.Nation}, number {v.Seed}: turn {turn}, {cities} cities, {kept.Length} saved games, {clock.Elapsed.TotalSeconds:0} s. {end}");
             if (kept.Length > 50)
             {

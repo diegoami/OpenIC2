@@ -42,7 +42,8 @@ public sealed partial class MainView : UserControl, IGameEvents
     public event Action<string>? TitleChanged;
     public event Action? QuitWanted;
 
-    public MainView(OriginalFiles files, Settings settings, string settingsFile)
+    /// <param name="debug">Shows the menu Fixes.</param>
+    public MainView(OriginalFiles files, Settings settings, string settingsFile, bool debug = false)
     {
         (this.files, this.settings, this.settingsFile) = (files, settings, settingsFile);
         game = new Game(m, this);
@@ -90,7 +91,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         infoWindow.Resized += () => Information.Show(Information.Lines, Information.ShowsNews);
         desk.Children.AddRange([mapWindow, areaWindow, infoWindow]);
 
-        Menu bar = MakeMenu(main);
+        Menu bar = MakeMenu(main, debug);
         var toolbar = new Border { Background = Look.Face, Child = tools, Height = ButtonsHeight };
         DockPanel.SetDock(bar, Dock.Top);
         DockPanel.SetDock(toolbar, Dock.Top);
@@ -131,7 +132,7 @@ public sealed partial class MainView : UserControl, IGameEvents
 
     private readonly List<MenuItem> dropDown = [];
 
-    private Menu MakeMenu(FormObject main)
+    private Menu MakeMenu(FormObject main, bool debug)
     {
         var bar = new Menu { Background = Look.Face };
         foreach (FormObject o in main.Part("MainMenu").Parts) bar.Items.Add(Item(o));
@@ -182,7 +183,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             if (fix == Fixes.All) fixes.Items.Add(new Separator());
             fixes.Items.Add(item);
         }
-        bar.Items.Insert(bar.Items.Count - 1, fixes);
+        if (debug) bar.Items.Insert(bar.Items.Count - 1, fixes);
         bar.Items.Insert(bar.Items.Count - 1, MakeWatchMenu());
         return bar;
 

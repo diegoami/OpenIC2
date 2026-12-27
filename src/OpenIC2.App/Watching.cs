@@ -119,7 +119,7 @@ public sealed partial class MainView : IStage
         Add(number, 150, 224);
         Add(keep, 20, 258);
         Text("Keep every turn as a saved game (65 MB for a whole game)", 40, 258, 370);
-        Text(settings is { Fixes: Fixes.None, ComputerBattlesOnMap: false } ? "The same number gives the same game." : "You play with other rules than in 1996 (menus Rules and Fixes), so these games will take another course.", 20, 282);
+        Text(settings is { Fixes: Fixes.All, ComputerBattlesOnMap: false } ? "The same number gives the same game." : "You have changed the menu Rules or Fixes, so these games will take another course.", 20, 282);
         ShowModal(view, close =>
         {
             foreach (bool yes in (bool[])[true, false])

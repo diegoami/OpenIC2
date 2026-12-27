@@ -13,10 +13,10 @@ public sealed class Table : IGameEvents, IStage
     private bool battleOver;
 
     /// <param name="map">Battles on the battle map, as the original has them for a player. Otherwise by the formula for computer nations.</param>
-    public Table(byte[] data, uint seed, int nation, bool map, bool othersOnMap, Manner manner)
+    public Table(byte[] data, uint seed, int nation, bool map, bool othersOnMap, Manner manner, Fixes fixes = Fixes.None)
     {
         this.map = map;
-        game = new Game(m, this) { ComputerBattlesOnMap = othersOnMap };
+        game = new Game(m, this) { ComputerBattlesOnMap = othersOnMap, Fixes = fixes };
         GameFiles.LoadData(m, new MemoryStream(data));
         m.SetU32(Addresses.RandomSeed, seed);
         game.InitialiseNewGame(600, 0);

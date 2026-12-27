@@ -1,7 +1,7 @@
 // A trial: can the strategist win under the original's rules? See docs/strategist-trial.md.
 //
 //   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general focus3|focus2|computer] [--sight player|exact]
-//       [--planning standard|conservative] [--others formula|map] [--turns N] [--trace FILE] [--refused]
+//       [--planning standard|conservative] [--others formula|map] [--fixes none|all] [--turns N] [--trace FILE] [--refused]
 //       [--arm baseline|caution|roles|both|specialists|combined|purse|zero|one] [--verify] [--verify-all]
 //
 //   OpenIC2.Trial DATA --arena FILE [--times N]    what a unit of each type adds to a small army on the battle map
@@ -35,7 +35,7 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
     for (int seed = range[0]; seed <= range[^1]; seed++)
     {
         var clock = Stopwatch.StartNew();
-        Table NewTable() => new(data, (uint)seed, Array.IndexOf(names, nation), map, Option("--others", "formula") == "map", manner);
+        Table NewTable() => new(data, (uint)seed, Array.IndexOf(names, nation), map, Option("--others", "formula") == "map", manner, Option("--fixes", "none") == "all" ? OpenIC2.Engine.Fixes.All : OpenIC2.Engine.Fixes.None);
         var table = NewTable();
         var record = verify ? new Replay() : null;
         record?.Record(table);

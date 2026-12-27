@@ -14,7 +14,8 @@ the player's own copy of the game. The owner changed its scope from evidence che
   code. Add a deliberate mistake to `harness/mutants.py` for each new rule, and see it caught. If catching it
   takes luck, set the situation up on purpose.
 - Keep the original's bugs. A deviation needs a stated reason in the code and in the milestone report.
-- Corrections are options in `Fixes`, off by default. With all of them off every comparison with the original must still hold.
+- Corrections are options in `Fixes`, off by default in the engine. With all of them off every comparison with the original must still hold.
+- The program turns them all on (the owner's decision, 2026-12-27) and shows the menu *Fixes* only with `--debug`.
 - "Matched" means on the inputs tried. Say which. Never claim equality in general.
 
 ## Windows

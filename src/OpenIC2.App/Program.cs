@@ -10,7 +10,7 @@ namespace OpenIC2.App;
 
 public static class Program
 {
-    /// <summary>Arguments, all optional: --original FOLDER, and a saved game to open.</summary>
+    /// <summary>Arguments, all optional: --original FOLDER, --debug for the menu Fixes, and a saved game to open.</summary>
     [STAThread]
     public static int Main(string[] args) => BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
 
@@ -38,6 +38,7 @@ public sealed class MainWindow : Window
 {
     private readonly string settingsFile;
     private readonly string? save;
+    private readonly bool debug;
     private bool mayClose;
 
     public MainWindow(string[] args, string settingsFile)
@@ -49,10 +50,14 @@ public sealed class MainWindow : Window
         FontFamily = Look.Letters;
         FontSize = Look.LetterSize;
         WindowState = WindowState.Maximized;
+        debug = args.Contains("--debug");
+        args = [.. args.Where(a => a != "--debug")];
         int at = Array.IndexOf(args, "--original");
         string? folder = at >= 0 && at + 1 < args.Length ? args[at + 1] : null;
         save = args.Where((_, i) => at < 0 || (i != at && i != at + 1)).FirstOrDefault();
         Settings settings = Settings.Load(settingsFile);
+        // Without the menu nobody could see or change a choice made in debug mode, or by a version in which no fix was the default.
+        if (!debug) settings = settings with { Fixes = OpenIC2.Engine.Fixes.All };
         Start(folder ?? settings.Folder, settings);
     }
 
@@ -75,7 +80,7 @@ public sealed class MainWindow : Window
         }
         settings = settings with { Folder = folder };
         settings.Save(settingsFile);
-        var view = new MainView(files, settings, settingsFile);
+        var view = new MainView(files, settings, settingsFile, debug);
         Content = view;
         view.TitleChanged += title => Title = title.Replace("Imperial Conquest 2", "OpenIC2");
         view.QuitWanted += Close;

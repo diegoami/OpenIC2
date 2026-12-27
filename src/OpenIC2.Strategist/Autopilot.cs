@@ -22,7 +22,7 @@ public sealed class Autopilot
     {
         this.m = m;
         Seat = new PlayerSeat(m, game, nation, selection, stage) { Exact = manner.Exact };
-        General = manner.General == 0 ? null : new Focus(m, manner.General == 3, manner.Exact);
+        General = manner.General == 0 ? null : new Focus(m, manner.General == 3, manner.Exact, () => game.Fixes);
         StrategistSettings settings = manner.Careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
         player = new Strategist(settings, focusPlanning: General is not null)
         {
