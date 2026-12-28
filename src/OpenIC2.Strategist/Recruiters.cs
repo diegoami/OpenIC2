@@ -23,7 +23,7 @@ public sealed partial class Strategist
         SendRecruiter();
         foreach (var id in _recruiters.Order(StringComparer.Ordinal).ToList())
         {
-            if (_armies.TryGetValue(id, out var army))
+            if (_armies.TryGetValue(id, out var army) && !Interrupted(army, 'r'))
             {
                 GoRound(army);
             }

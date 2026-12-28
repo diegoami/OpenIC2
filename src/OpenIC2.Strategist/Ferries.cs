@@ -266,6 +266,7 @@ public sealed partial class Strategist
                 continue;
             }
 
+            if (Interrupted(army, 'f')) continue;
             _reserved.Add(army.Id);
             _boarding.Add(army.Id);
             wanted--;
