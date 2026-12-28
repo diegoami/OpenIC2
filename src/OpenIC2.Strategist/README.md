@@ -7,5 +7,6 @@ A program that leads one nation in the player's place, see [the trial](../../doc
   an army that waits for recruits now gives way to a stronger enemy. Both projects have the same owner; here the files are under this project's licence. Issue and task numbers in their comments are that project's.
 - `Focus.cs` follows Focus 2 and 3 of the same commit (`ImprovedComputerGeneral.cs` and `FocusV3.cs`), but tries its plans with OpenIC2's own rules.
 - `Adaptive.cs` and `Specialize.cs` are from commit `e702d780` and only used in [a trial](../../docs/strategist-v5.md). `FillPurses` in `Strategist.cs` is OpenIC2's own.
+- `Council.cs` is OpenIC2's own: it weighs fleets, taxes and defence in the situation at hand, see [the council](../../docs/council.md).
 - `PlayerSeat.cs` is what the strategist sees and how it gives orders: only through what a player has, clicks on the map and the original's dialogs.
 - `Autopilot.cs` puts them together. The window and the trial are its stages.
