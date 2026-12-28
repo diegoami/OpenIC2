@@ -36,6 +36,10 @@ public sealed class Table : IGameEvents, IStage
     /// <summary>What the original says at the end of the game.</summary>
     public string End { get; private set; } = "";
 
+    /// <summary>The turn in which that was. Other nations can still move on to the next.</summary>
+    public int? EndTurnNumber { get; private set; }
+
+    /// <summary>Also to be called once before the first turn: an enemy can attack before it.</summary>
     public void Fight()
     {
         while (battle is not null)
@@ -89,6 +93,7 @@ public sealed class Table : IGameEvents, IStage
     public void HumanLeaderFalls(int nation)
     {
         End = game.FallenLeaderReport()[1];
+        EndTurnNumber ??= Pilot?.Seat.Turn;
         game.LeaveToComputer();
     }
 

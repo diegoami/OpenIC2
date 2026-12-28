@@ -41,6 +41,7 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
         record?.Record(table);
         using TextWriter? trace = Option("--trace", "") is { Length: > 0 } file ? new StreamWriter(file) : null;
         table.Pilot.Reasons = trace;
+        table.Fight();
         PlayerSeat seat = table.Pilot.Seat;
         var held = new List<int>();
         int peak = 0;
@@ -64,7 +65,7 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
         }
         int cities = seat.Holds(seat.Me);
         string result = table.End.Contains("Mediterranean") ? "WON" : table.End.Contains("20 years") ? "time" : seat.Over ? "lost" : stuck ? "stuck" : "stopped";
-        Console.WriteLine($"{nation} {seed} {(map ? general : "formula")} {result} turn {seat.Turn} cities {cities} peak {Math.Max(peak, cities)} every 60 turns [{string.Join(' ', held)}] battles {seat.BattlesWon}/{seat.Battles} "
+        Console.WriteLine($"{nation} {seed} {(map ? general : "formula")} {result} turn {table.EndTurnNumber ?? seat.Turn} cities {cities} peak {Math.Max(peak, cities)} every 60 turns [{string.Join(' ', held)}] battles {seat.BattlesWon}/{seat.Battles} "
             + $"faults {seat.Faults} lost clicks {table.Pilot.General?.Lost}/{table.Pilot.General?.Orders} {clock.Elapsed.TotalSeconds:0} s | {table.End}");
         if (record is not null) Console.WriteLine($"    given {record.Orders}, " + (result == "WON" || args.Contains("--verify-all") ? $"played again from the record: {record.Play(NewTable()) ?? $"the same in all {record.Turns} turns"}" : "not played again"));
         if (args.Contains("--refused")) foreach (var (what, count) in seat.Refused.OrderByDescending(r => r.Value).Take(20)) Console.WriteLine($"    {count,6} {what}");
