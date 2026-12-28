@@ -44,7 +44,10 @@ public enum Fixes
     /// <summary>An army or fleet too weak to have any strength does not end the game with a division by zero, and one that has lost every man leaves the map.</summary>
     Weakness = 2048,
 
-    All = 4095,
+    /// <summary>An army lost at sea is struck from the fleet that carried it, not from the first fleet on the same square.</summary>
+    Cargo = 4096,
+
+    All = 8191,
 }
 
 public sealed partial class Game

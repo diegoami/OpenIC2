@@ -174,6 +174,36 @@ public class FixesTests
     }
 
     [Theory]
+    [InlineData(Fixes.None, -1)]
+    [InlineData(Fixes.Cargo, 0)]
+    public void AnArmyLostAtSeaLeavesItsOwnFleet(Fixes fixes, short stillAboard)
+    {
+        game.Fixes = fixes;
+        m.SetI16(Addresses.ArmyCount, 2);
+        m.SetI16(Addresses.FleetCount, 3);
+        for (int f = 0; f < 3; f++)         // two fleets of nation 1 on one square, each with an army, and a strong one of nation 0 beside them
+        {
+            m.SetI16(Fleet.At(f) + Fleet.Owner, f < 2 ? 1 : 0);
+            m.SetI16(Fleet.At(f) + Fleet.X, f < 2 ? 5 : 6);
+            m.SetI16(Fleet.At(f) + Fleet.Y, 5);
+            m.SetI16(Fleet.At(f) + Fleet.Countdown, -1);
+            m.SetI16(Fleet.At(f) + Fleet.Ships, f < 2 ? 10 : 100);
+            m.SetI16(Fleet.At(f) + Fleet.Condition, 100);
+            m.SetI16(Fleet.At(f) + Fleet.Army, f < 2 ? f : -1);
+        }
+        for (int a = 0; a < 2; a++)
+        {
+            m.SetI16(Army.At(a) + Army.Owner, 1);
+            m.SetI16(Army.At(a) + Army.X, 5);
+            m.SetI16(Army.At(a) + Army.Y, 5);
+            m.SetI16(Army.At(a) + Army.Cell, -1);
+            Unit(a, 0);
+        }
+        game.AttackFleet(2, 1);
+        Assert.Equal((-1, stillAboard), (m.I16(Fleet.At(1) + Fleet.Owner), m.I16(Fleet.At(0) + Fleet.Army)));
+    }
+
+    [Theory]
     [InlineData(Fixes.None, 2000)]
     [InlineData(Fixes.Recruits, 300)]
     public void ANewRecruitIsTheOneThatGoes(Fixes fixes, short left)
