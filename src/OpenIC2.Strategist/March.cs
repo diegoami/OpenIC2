@@ -281,7 +281,7 @@ public sealed partial class Strategist
 
     private bool CanStrike(Stack army, Stack other)
     {
-        var raider = settings.RaidTurns > 6 && _raids.Any(raid => _map.Distance(raid.Tile, other.Tile) <= 9);
+        var raider = settings.RaidTurns > 6 && _raids.Any(raid => _map.Distance(raid.Tile, other.Tile) <= 9) || Menacing(other);
         if (FocusPlanning)
         {
             var odds = Forecast(army, other, true);
@@ -527,7 +527,7 @@ public sealed partial class Strategist
                 var intercept = Turns(Beside(other.Tile));
                 found.Add(new Target(HuntScore(army, other, intercept), "army:" + other.Id, intercept));
             }
-            if (near == 0 && !wards && !hunted)
+            if (near == 0 && !wards && !hunted && !Menacing(other))
             {
                 continue;
             }
@@ -537,6 +537,10 @@ public sealed partial class Strategist
             if (FocusPlanning && CapitalDanger(other) && turns <= 6)
             {
                 found.Add(new Target(80 / turns, "army:" + other.Id, turns));
+            }
+            else if (Menacing(other) && turns <= settings.RaidTurns)
+            {
+                found.Add(new Target(Math.Max(raider ? 40 : 0, DefendWeight * Math.Min(Menace(other), 6)) / turns, "army:" + other.Id, turns));
             }
             else if (raider && near > 0 && turns <= settings.RaidTurns)
             {
