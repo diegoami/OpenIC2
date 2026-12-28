@@ -1,0 +1,1321 @@
+version	nation	seed	result	fall	turn	cities	armies_destroyed	battles_lost
+today	armenia	1001	lost	debt	168	12	3	3
+today	armenia	1002	lost	debt	101	9	1	1
+today	armenia	1003	lost	debt	128	21	2	5
+today	armenia	1004	lost	debt	167	16	4	4
+today	armenia	1005	lost	debt	48	10	1	1
+today	armenia	1006	lost	debt	113	13	1	2
+today	armenia	1007	lost	unpopular	115	9	3	4
+today	armenia	1008	lost	unpopular	201	36	6	8
+today	armenia	1009	lost	debt	37	8	1	1
+today	armenia	1010	lost	conquered	50	0	0	1
+today	armenia	1011	lost	debt	402	22	6	6
+today	armenia	1012	lost	debt	144	10	3	3
+today	armenia	1013	lost	debt	42	7	0	0
+today	armenia	1014	lost	debt	35	8	2	2
+today	armenia	1015	lost	debt	39	6	1	1
+today	armenia	1016	lost	debt	286	20	6	8
+today	armenia	1017	lost	debt	31	8	0	0
+today	armenia	1018	lost	debt	26	7	0	0
+today	armenia	1019	lost	unpopular	222	45	4	6
+today	armenia	1020	lost	debt	114	17	0	0
+today	bithynia	1001	lost	conquered	95	0	0	0
+today	bithynia	1002	lost	debt	180	17	2	2
+today	bithynia	1003	time		480	129	4	4
+today	bithynia	1004	lost	debt	15	8	0	0
+today	bithynia	1005	time		480	142	6	9
+today	bithynia	1006	lost	debt	42	10	2	2
+today	bithynia	1007	lost	debt	79	13	1	1
+today	bithynia	1008	time		480	172	4	4
+today	bithynia	1009	lost	debt	180	27	0	3
+today	bithynia	1010	time		480	310	8	7
+today	bithynia	1011	time		480	179	5	6
+today	bithynia	1012	lost	conquered	32	0	0	0
+today	bithynia	1013	lost	debt	58	12	1	1
+today	bithynia	1014	time		480	40	8	9
+today	bithynia	1015	lost	debt	136	17	2	3
+today	bithynia	1016	time		480	170	5	9
+today	bithynia	1017	time		480	166	9	14
+today	bithynia	1018	time		480	106	8	8
+today	bithynia	1019	lost	debt	36	10	0	0
+today	bithynia	1020	lost	debt	30	12	0	1
+today	carthage	1001	WON		422	334	4	5
+today	carthage	1002	time		480	188	12	17
+today	carthage	1003	WON		438	334	6	7
+today	carthage	1004	time		480	263	14	15
+today	carthage	1005	time		480	212	16	19
+today	carthage	1006	lost	unpopular	388	221	8	12
+today	carthage	1007	WON		443	334	10	10
+today	carthage	1008	WON		477	334	9	10
+today	carthage	1009	time		480	219	9	15
+today	carthage	1010	time		480	264	7	12
+today	carthage	1011	time		480	192	20	22
+today	carthage	1012	WON		467	334	8	10
+today	carthage	1013	time		480	191	13	19
+today	carthage	1014	WON		452	334	11	11
+today	carthage	1015	time		480	319	10	13
+today	carthage	1016	time		480	257	11	15
+today	carthage	1017	time		480	228	12	12
+today	carthage	1018	time		480	291	14	20
+today	carthage	1019	WON		444	334	6	6
+today	carthage	1020	WON		462	334	10	13
+today	greece	1001	time		480	177	10	11
+today	greece	1002	time		480	297	7	10
+today	greece	1003	time		480	292	8	13
+today	greece	1004	time		480	290	7	9
+today	greece	1005	time		480	241	5	9
+today	greece	1006	time		480	306	2	5
+today	greece	1007	time		480	219	12	13
+today	greece	1008	time		480	267	6	9
+today	greece	1009	time		480	295	7	8
+today	greece	1010	time		480	242	11	14
+today	greece	1011	time		480	285	9	9
+today	greece	1012	time		480	268	13	15
+today	greece	1013	time		480	144	7	7
+today	greece	1014	time		480	310	7	8
+today	greece	1015	time		480	195	7	10
+today	greece	1016	time		480	268	5	7
+today	greece	1017	time		480	293	3	6
+today	greece	1018	time		480	242	5	9
+today	greece	1019	time		480	324	4	9
+today	greece	1020	time		480	285	8	11
+today	macedonia	1001	time		480	154	6	10
+today	macedonia	1002	lost	conquered	162	0	5	6
+today	macedonia	1003	lost	unpopular	163	13	3	5
+today	macedonia	1004	time		480	223	7	11
+today	macedonia	1005	time		480	191	12	13
+today	macedonia	1006	time		480	252	9	14
+today	macedonia	1007	time		480	270	8	8
+today	macedonia	1008	time		480	243	9	8
+today	macedonia	1009	lost	debt	48	23	0	0
+today	macedonia	1010	time		480	297	6	12
+today	macedonia	1011	time		480	282	7	8
+today	macedonia	1012	time		480	291	5	4
+today	macedonia	1013	time		480	35	10	12
+today	macedonia	1014	lost	unpopular	200	11	6	7
+today	macedonia	1015	time		480	242	8	12
+today	macedonia	1016	time		480	160	8	11
+today	macedonia	1017	time		480	207	7	14
+today	macedonia	1018	lost	debt	64	16	1	1
+today	macedonia	1019	time		480	221	5	8
+today	macedonia	1020	time		480	284	7	10
+today	media	1001	time		480	186	11	12
+today	media	1002	time		480	195	10	15
+today	media	1003	time		480	240	9	9
+today	media	1004	time		480	216	9	11
+today	media	1005	time		480	249	7	7
+today	media	1006	time		480	167	11	12
+today	media	1007	time		480	172	9	9
+today	media	1008	time		480	257	11	10
+today	media	1009	time		480	255	8	12
+today	media	1010	time		480	193	8	10
+today	media	1011	time		480	152	9	11
+today	media	1012	time		480	160	11	12
+today	media	1013	time		480	291	3	5
+today	media	1014	lost	debt	82	18	2	2
+today	media	1015	time		480	191	5	5
+today	media	1016	time		480	124	15	19
+today	media	1017	lost	debt	118	19	0	0
+today	media	1018	time		480	184	8	12
+today	media	1019	time		480	234	6	9
+today	media	1020	lost	debt	36	18	0	1
+today	numidia	1001	lost	debt	35	9	0	1
+today	numidia	1002	lost	debt	152	12	1	1
+today	numidia	1003	time		480	63	12	13
+today	numidia	1004	lost	conquered	70	0	0	0
+today	numidia	1005	lost	conquered	102	0	4	4
+today	numidia	1006	lost	conquered	73	0	1	1
+today	numidia	1007	time		480	189	5	7
+today	numidia	1008	time		480	39	5	8
+today	numidia	1009	time		480	39	2	4
+today	numidia	1010	lost	debt	107	6	1	1
+today	numidia	1011	lost	debt	44	6	0	0
+today	numidia	1012	time		480	57	6	9
+today	numidia	1013	lost	debt	39	12	1	1
+today	numidia	1014	lost	conquered	86	0	2	2
+today	numidia	1015	lost	conquered	63	0	2	2
+today	numidia	1016	lost	conquered	42	0	1	1
+today	numidia	1017	lost	conquered	76	0	2	2
+today	numidia	1018	lost	debt	36	7	1	1
+today	numidia	1019	lost	conquered	52	0	1	1
+today	numidia	1020	lost	unpopular	106	7	1	2
+today	ptolemaic	1001	time		480	326	7	9
+today	ptolemaic	1002	WON		346	334	2	5
+today	ptolemaic	1003	time		480	305	7	11
+today	ptolemaic	1004	WON		432	334	5	7
+today	ptolemaic	1005	WON		470	334	7	10
+today	ptolemaic	1006	WON		438	334	4	6
+today	ptolemaic	1007	WON		367	334	6	9
+today	ptolemaic	1008	WON		433	334	4	6
+today	ptolemaic	1009	WON		370	334	8	12
+today	ptolemaic	1010	WON		401	334	3	5
+today	ptolemaic	1011	WON		400	334	10	13
+today	ptolemaic	1012	lost	debt	313	175	6	8
+today	ptolemaic	1013	time		480	328	8	11
+today	ptolemaic	1014	WON		423	334	0	6
+today	ptolemaic	1015	time		480	273	4	5
+today	ptolemaic	1016	WON		366	334	4	6
+today	ptolemaic	1017	WON		340	334	1	4
+today	ptolemaic	1018	time		480	316	6	9
+today	ptolemaic	1019	WON		344	334	2	6
+today	ptolemaic	1020	WON		344	334	5	7
+today	rome	1001	time		480	235	11	11
+today	rome	1002	time		480	257	10	13
+today	rome	1003	time		480	223	6	8
+today	rome	1004	time		480	303	6	7
+today	rome	1005	time		480	234	9	13
+today	rome	1006	time		480	226	8	12
+today	rome	1007	time		480	254	12	15
+today	rome	1008	time		480	253	7	9
+today	rome	1009	time		480	187	8	13
+today	rome	1010	time		480	268	4	7
+today	rome	1011	time		480	311	7	7
+today	rome	1012	time		480	271	7	13
+today	rome	1013	time		480	306	3	5
+today	rome	1014	time		480	145	11	15
+today	rome	1015	time		480	151	9	11
+today	rome	1016	lost	unpopular	219	79	3	6
+today	rome	1017	time		480	236	8	7
+today	rome	1018	time		480	223	14	22
+today	rome	1019	time		480	254	6	14
+today	rome	1020	time		480	266	8	12
+today	seleucid	1001	WON		414	334	4	6
+today	seleucid	1002	time		480	308	9	12
+today	seleucid	1003	WON		376	334	8	9
+today	seleucid	1004	WON		412	334	5	7
+today	seleucid	1005	time		480	308	6	8
+today	seleucid	1006	WON		479	334	5	8
+today	seleucid	1007	WON		359	334	6	6
+today	seleucid	1008	WON		396	334	3	5
+today	seleucid	1009	WON		470	334	4	7
+today	seleucid	1010	WON		410	334	5	7
+today	seleucid	1011	time		480	320	7	9
+today	seleucid	1012	time		480	272	7	14
+today	seleucid	1013	time		480	290	3	7
+today	seleucid	1014	time		480	327	8	16
+today	seleucid	1015	WON		445	334	6	8
+today	seleucid	1016	time		480	309	10	12
+today	seleucid	1017	time		480	314	4	7
+today	seleucid	1018	WON		393	334	8	8
+today	seleucid	1019	WON		392	334	4	8
+today	seleucid	1020	WON		460	334	4	6
+today	thracia	1001	lost	unpopular	168	20	5	5
+today	thracia	1002	time		480	223	7	13
+today	thracia	1003	lost	unpopular	116	18	6	7
+today	thracia	1004	time		480	81	10	11
+today	thracia	1005	lost	debt	256	28	3	4
+today	thracia	1006	lost	debt	105	7	2	3
+today	thracia	1007	lost	debt	76	20	3	3
+today	thracia	1008	lost	debt	81	13	1	1
+today	thracia	1009	lost	conquered	360	0	4	8
+today	thracia	1010	time		480	240	11	12
+today	thracia	1011	lost	unpopular	328	127	8	11
+today	thracia	1012	lost	debt	113	13	3	3
+today	thracia	1013	time		480	56	6	13
+today	thracia	1014	lost	debt	35	8	1	1
+today	thracia	1015	time		480	236	10	12
+today	thracia	1016	time		480	288	3	6
+today	thracia	1017	lost	conquered	104	0	1	1
+today	thracia	1018	time		480	256	12	16
+today	thracia	1019	lost	unpopular	338	136	17	18
+today	thracia	1020	time		480	213	3	6
+r	armenia	1001	lost	debt	168	12	3	3
+r	armenia	1002	lost	debt	214	26	6	6
+r	armenia	1003	time		480	190	4	6
+r	armenia	1004	lost	debt	167	16	4	4
+r	armenia	1005	lost	debt	48	10	1	1
+r	armenia	1006	time		480	132	6	9
+r	armenia	1007	time		480	118	8	10
+r	armenia	1008	time		480	72	8	10
+r	armenia	1009	lost	debt	37	8	1	1
+r	armenia	1010	lost	conquered	50	0	0	1
+r	armenia	1011	time		480	173	7	8
+r	armenia	1012	time		480	94	4	5
+r	armenia	1013	lost	debt	42	7	0	0
+r	armenia	1014	lost	debt	35	8	2	2
+r	armenia	1015	lost	debt	39	6	1	1
+r	armenia	1016	time		480	87	10	10
+r	armenia	1017	lost	debt	31	8	0	0
+r	armenia	1018	lost	debt	26	7	0	0
+r	armenia	1019	time		480	99	11	12
+r	armenia	1020	lost	debt	114	17	0	0
+r	bithynia	1001	lost	conquered	95	0	0	0
+r	bithynia	1002	lost	debt	110	16	0	1
+r	bithynia	1003	time		480	137	1	5
+r	bithynia	1004	lost	debt	15	8	0	0
+r	bithynia	1005	time		480	149	4	5
+r	bithynia	1006	lost	debt	42	10	2	2
+r	bithynia	1007	lost	debt	79	13	1	1
+r	bithynia	1008	time		480	152	3	5
+r	bithynia	1009	time		480	30	6	8
+r	bithynia	1010	time		480	192	5	7
+r	bithynia	1011	time		480	260	3	5
+r	bithynia	1012	lost	conquered	32	0	0	0
+r	bithynia	1013	time		480	175	8	8
+r	bithynia	1014	time		480	166	2	2
+r	bithynia	1015	lost	debt	136	17	2	3
+r	bithynia	1016	time		480	28	4	4
+r	bithynia	1017	lost	unpopular	162	12	0	4
+r	bithynia	1018	lost	debt	254	22	5	8
+r	bithynia	1019	lost	debt	36	10	0	0
+r	bithynia	1020	lost	debt	30	12	0	1
+r	carthage	1001	time		480	261	14	16
+r	carthage	1002	time		480	202	7	13
+r	carthage	1003	time		480	305	15	16
+r	carthage	1004	time		480	293	3	8
+r	carthage	1005	lost	unpopular	407	179	7	7
+r	carthage	1006	lost	unpopular	418	158	9	14
+r	carthage	1007	WON		407	334	8	8
+r	carthage	1008	time		480	254	10	13
+r	carthage	1009	time		480	198	6	10
+r	carthage	1010	time		480	320	11	12
+r	carthage	1011	time		480	198	13	15
+r	carthage	1012	time		480	300	11	12
+r	carthage	1013	time		480	179	11	13
+r	carthage	1014	time		480	269	10	11
+r	carthage	1015	WON		413	334	11	12
+r	carthage	1016	time		480	217	8	13
+r	carthage	1017	time		480	252	10	11
+r	carthage	1018	time		480	184	17	20
+r	carthage	1019	WON		424	334	11	12
+r	carthage	1020	time		480	308	6	7
+r	greece	1001	time		480	269	4	6
+r	greece	1002	lost	unpopular	345	132	13	14
+r	greece	1003	WON		475	334	3	4
+r	greece	1004	time		480	289	5	7
+r	greece	1005	time		480	175	4	6
+r	greece	1006	time		480	241	8	9
+r	greece	1007	WON		472	334	6	7
+r	greece	1008	time		480	256	5	10
+r	greece	1009	time		480	304	3	4
+r	greece	1010	time		480	324	5	6
+r	greece	1011	time		480	212	8	9
+r	greece	1012	time		480	253	5	8
+r	greece	1013	time		480	264	9	14
+r	greece	1014	time		480	297	8	8
+r	greece	1015	WON		474	334	3	5
+r	greece	1016	time		480	300	5	8
+r	greece	1017	time		480	253	4	9
+r	greece	1018	time		480	218	7	9
+r	greece	1019	lost	unpopular	414	196	10	13
+r	greece	1020	time		480	233	11	11
+r	macedonia	1001	time		480	215	7	9
+r	macedonia	1002	time		480	181	7	7
+r	macedonia	1003	lost	debt	114	51	1	1
+r	macedonia	1004	time		480	261	6	8
+r	macedonia	1005	time		480	275	2	2
+r	macedonia	1006	time		480	208	7	7
+r	macedonia	1007	time		480	241	6	7
+r	macedonia	1008	time		480	231	6	8
+r	macedonia	1009	lost	debt	48	23	0	0
+r	macedonia	1010	time		480	295	5	8
+r	macedonia	1011	time		480	272	9	11
+r	macedonia	1012	time		480	265	5	7
+r	macedonia	1013	lost	unpopular	157	10	5	6
+r	macedonia	1014	time		480	134	2	7
+r	macedonia	1015	time		480	208	7	10
+r	macedonia	1016	lost	unpopular	169	17	7	9
+r	macedonia	1017	time		480	286	11	13
+r	macedonia	1018	lost	unpopular	118	11	3	5
+r	macedonia	1019	time		480	201	6	9
+r	macedonia	1020	time		480	253	6	7
+r	media	1001	time		480	180	5	9
+r	media	1002	time		480	143	11	10
+r	media	1003	time		480	276	6	6
+r	media	1004	time		480	193	13	15
+r	media	1005	time		480	173	10	11
+r	media	1006	time		480	217	4	5
+r	media	1007	time		480	267	6	9
+r	media	1008	time		480	222	2	6
+r	media	1009	lost	unpopular	150	102	3	4
+r	media	1010	time		480	210	6	8
+r	media	1011	time		480	121	9	11
+r	media	1012	time		480	173	3	4
+r	media	1013	time		480	178	3	6
+r	media	1014	lost	debt	82	18	2	2
+r	media	1015	time		480	241	7	7
+r	media	1016	time		480	148	10	12
+r	media	1017	lost	debt	118	19	0	0
+r	media	1018	time		480	193	4	6
+r	media	1019	time		480	218	8	12
+r	media	1020	lost	debt	36	18	0	1
+r	numidia	1001	lost	debt	78	11	0	0
+r	numidia	1002	lost	debt	152	12	1	1
+r	numidia	1003	time		480	36	4	6
+r	numidia	1004	lost	conquered	217	0	1	2
+r	numidia	1005	lost	conquered	53	0	1	1
+r	numidia	1006	lost	conquered	73	0	1	1
+r	numidia	1007	time		480	128	6	6
+r	numidia	1008	time		480	46	3	3
+r	numidia	1009	time		480	23	3	5
+r	numidia	1010	lost	debt	107	6	1	1
+r	numidia	1011	lost	conquered	56	0	2	2
+r	numidia	1012	time		480	25	4	8
+r	numidia	1013	lost	debt	39	12	1	1
+r	numidia	1014	lost	debt	48	7	1	1
+r	numidia	1015	lost	conquered	63	0	2	2
+r	numidia	1016	lost	debt	37	6	1	1
+r	numidia	1017	lost	conquered	76	0	2	2
+r	numidia	1018	lost	debt	36	7	1	1
+r	numidia	1019	lost	conquered	52	0	1	1
+r	numidia	1020	lost	unpopular	106	7	1	2
+r	ptolemaic	1001	time		480	310	9	11
+r	ptolemaic	1002	WON		406	334	2	7
+r	ptolemaic	1003	time		480	303	8	11
+r	ptolemaic	1004	WON		423	334	3	5
+r	ptolemaic	1005	time		480	309	7	9
+r	ptolemaic	1006	WON		451	334	8	9
+r	ptolemaic	1007	time		480	322	7	12
+r	ptolemaic	1008	WON		412	334	4	5
+r	ptolemaic	1009	WON		317	334	2	5
+r	ptolemaic	1010	WON		404	334	3	6
+r	ptolemaic	1011	time		480	281	7	12
+r	ptolemaic	1012	WON		426	334	6	11
+r	ptolemaic	1013	WON		433	334	6	8
+r	ptolemaic	1014	WON		457	334	1	7
+r	ptolemaic	1015	WON		406	334	2	7
+r	ptolemaic	1016	WON		425	334	8	9
+r	ptolemaic	1017	time		480	290	13	14
+r	ptolemaic	1018	WON		430	334	4	7
+r	ptolemaic	1019	WON		421	334	5	7
+r	ptolemaic	1020	WON		459	334	5	9
+r	rome	1001	time		480	250	7	9
+r	rome	1002	time		480	254	5	5
+r	rome	1003	time		480	240	4	5
+r	rome	1004	time		480	219	4	7
+r	rome	1005	time		480	265	8	10
+r	rome	1006	time		480	268	4	10
+r	rome	1007	lost	unpopular	195	104	2	3
+r	rome	1008	time		480	265	3	7
+r	rome	1009	time		480	271	4	6
+r	rome	1010	time		480	284	9	11
+r	rome	1011	time		480	149	8	13
+r	rome	1012	time		480	279	3	7
+r	rome	1013	time		480	252	6	10
+r	rome	1014	time		480	249	9	14
+r	rome	1015	time		480	259	2	3
+r	rome	1016	time		480	143	7	9
+r	rome	1017	lost	unpopular	143	36	3	4
+r	rome	1018	time		480	230	12	15
+r	rome	1019	time		480	234	6	8
+r	rome	1020	time		480	314	4	7
+r	seleucid	1001	WON		376	334	5	6
+r	seleucid	1002	time		480	270	6	9
+r	seleucid	1003	time		480	307	7	13
+r	seleucid	1004	time		480	257	9	12
+r	seleucid	1005	WON		414	334	6	10
+r	seleucid	1006	WON		351	334	7	8
+r	seleucid	1007	time		480	315	7	11
+r	seleucid	1008	WON		378	334	3	6
+r	seleucid	1009	WON		426	334	4	6
+r	seleucid	1010	WON		431	334	3	6
+r	seleucid	1011	WON		340	334	4	5
+r	seleucid	1012	WON		461	334	6	8
+r	seleucid	1013	time		480	322	3	4
+r	seleucid	1014	time		480	238	8	12
+r	seleucid	1015	time		480	244	3	4
+r	seleucid	1016	WON		422	334	4	7
+r	seleucid	1017	time		480	328	5	9
+r	seleucid	1018	WON		473	334	5	5
+r	seleucid	1019	WON		451	334	4	6
+r	seleucid	1020	time		480	325	5	8
+r	thracia	1001	lost	unpopular	168	20	5	5
+r	thracia	1002	time		480	258	4	6
+r	thracia	1003	time		480	163	8	10
+r	thracia	1004	time		480	135	8	9
+r	thracia	1005	time		480	51	8	8
+r	thracia	1006	lost	debt	105	7	2	3
+r	thracia	1007	lost	debt	76	20	3	3
+r	thracia	1008	lost	debt	81	13	1	1
+r	thracia	1009	time		480	32	6	7
+r	thracia	1010	lost	unpopular	191	19	5	5
+r	thracia	1011	time		480	248	11	12
+r	thracia	1012	lost	debt	113	13	3	3
+r	thracia	1013	lost	unpopular	150	7	4	6
+r	thracia	1014	lost	debt	35	8	1	1
+r	thracia	1015	lost	unpopular	158	16	5	5
+r	thracia	1016	time		480	297	5	7
+r	thracia	1017	lost	conquered	104	0	1	1
+r	thracia	1018	time		480	228	14	18
+r	thracia	1019	time		480	177	11	12
+r	thracia	1020	time		480	151	9	14
+rf	armenia	1001	lost	debt	168	12	3	3
+rf	armenia	1002	lost	debt	214	26	6	6
+rf	armenia	1003	time		480	190	4	6
+rf	armenia	1004	lost	debt	167	16	4	4
+rf	armenia	1005	lost	debt	48	10	1	1
+rf	armenia	1006	time		480	132	6	9
+rf	armenia	1007	time		480	118	8	10
+rf	armenia	1008	time		480	72	8	10
+rf	armenia	1009	lost	debt	37	8	1	1
+rf	armenia	1010	lost	conquered	50	0	0	1
+rf	armenia	1011	time		480	173	7	8
+rf	armenia	1012	time		480	94	4	5
+rf	armenia	1013	lost	debt	42	7	0	0
+rf	armenia	1014	lost	debt	35	8	2	2
+rf	armenia	1015	lost	debt	39	6	1	1
+rf	armenia	1016	time		480	87	10	10
+rf	armenia	1017	lost	debt	31	8	0	0
+rf	armenia	1018	lost	debt	26	7	0	0
+rf	armenia	1019	time		480	99	11	12
+rf	armenia	1020	lost	debt	114	17	0	0
+rf	bithynia	1001	lost	conquered	95	0	0	0
+rf	bithynia	1002	lost	debt	110	16	0	1
+rf	bithynia	1003	time		480	137	1	5
+rf	bithynia	1004	lost	debt	15	8	0	0
+rf	bithynia	1005	time		480	149	4	5
+rf	bithynia	1006	lost	debt	42	10	2	2
+rf	bithynia	1007	lost	debt	79	13	1	1
+rf	bithynia	1008	time		480	152	3	5
+rf	bithynia	1009	time		480	30	4	8
+rf	bithynia	1010	time		480	195	5	7
+rf	bithynia	1011	time		480	260	3	5
+rf	bithynia	1012	lost	conquered	32	0	0	0
+rf	bithynia	1013	time		480	175	8	8
+rf	bithynia	1014	time		480	166	2	2
+rf	bithynia	1015	lost	debt	136	17	2	3
+rf	bithynia	1016	time		480	28	4	4
+rf	bithynia	1017	lost	unpopular	162	12	0	4
+rf	bithynia	1018	lost	debt	254	22	5	8
+rf	bithynia	1019	lost	debt	36	10	0	0
+rf	bithynia	1020	lost	debt	30	12	0	1
+rf	carthage	1001	time		480	272	12	14
+rf	carthage	1002	time		480	251	6	13
+rf	carthage	1003	WON		461	334	12	14
+rf	carthage	1004	time		480	231	5	10
+rf	carthage	1005	time		480	282	9	11
+rf	carthage	1006	time		480	281	7	10
+rf	carthage	1007	time		480	249	10	13
+rf	carthage	1008	time		480	253	13	14
+rf	carthage	1009	time		480	212	6	11
+rf	carthage	1010	time		480	272	11	11
+rf	carthage	1011	time		480	325	10	15
+rf	carthage	1012	WON		475	334	8	8
+rf	carthage	1013	time		480	258	14	19
+rf	carthage	1014	lost	unpopular	357	216	8	8
+rf	carthage	1015	time		480	313	11	12
+rf	carthage	1016	time		480	236	12	16
+rf	carthage	1017	WON		462	334	9	9
+rf	carthage	1018	time		480	211	13	17
+rf	carthage	1019	WON		411	334	12	12
+rf	carthage	1020	WON		423	334	6	8
+rf	greece	1001	time		480	269	4	6
+rf	greece	1002	time		480	246	14	15
+rf	greece	1003	WON		475	334	3	4
+rf	greece	1004	time		480	289	5	7
+rf	greece	1005	time		480	276	3	2
+rf	greece	1006	time		480	236	4	5
+rf	greece	1007	time		480	253	5	6
+rf	greece	1008	time		480	256	5	10
+rf	greece	1009	time		480	304	3	4
+rf	greece	1010	time		480	319	3	6
+rf	greece	1011	lost	unpopular	449	196	12	15
+rf	greece	1012	time		480	253	5	8
+rf	greece	1013	time		480	269	5	7
+rf	greece	1014	WON		463	334	4	5
+rf	greece	1015	time		480	265	5	6
+rf	greece	1016	WON		473	334	1	4
+rf	greece	1017	time		480	242	5	9
+rf	greece	1018	time		480	249	5	5
+rf	greece	1019	lost	unpopular	414	196	10	13
+rf	greece	1020	lost	unpopular	384	220	10	11
+rf	macedonia	1001	time		480	164	8	9
+rf	macedonia	1002	time		480	142	6	7
+rf	macedonia	1003	lost	debt	114	51	1	1
+rf	macedonia	1004	time		480	238	8	9
+rf	macedonia	1005	time		480	274	1	1
+rf	macedonia	1006	time		480	221	8	7
+rf	macedonia	1007	time		480	248	2	2
+rf	macedonia	1008	time		480	217	7	11
+rf	macedonia	1009	lost	debt	48	23	0	0
+rf	macedonia	1010	time		480	295	5	8
+rf	macedonia	1011	time		480	262	12	14
+rf	macedonia	1012	time		480	235	4	7
+rf	macedonia	1013	lost	unpopular	157	10	5	6
+rf	macedonia	1014	time		480	134	2	7
+rf	macedonia	1015	time		480	235	10	13
+rf	macedonia	1016	lost	unpopular	169	17	7	9
+rf	macedonia	1017	time		480	244	10	13
+rf	macedonia	1018	lost	unpopular	118	11	3	5
+rf	macedonia	1019	time		480	148	3	6
+rf	macedonia	1020	time		480	232	6	6
+rf	media	1001	time		480	181	6	10
+rf	media	1002	time		480	143	11	10
+rf	media	1003	time		480	255	6	6
+rf	media	1004	time		480	199	10	10
+rf	media	1005	time		480	173	10	11
+rf	media	1006	time		480	217	4	5
+rf	media	1007	time		480	269	4	8
+rf	media	1008	time		480	220	4	8
+rf	media	1009	lost	unpopular	150	102	3	4
+rf	media	1010	time		480	189	6	10
+rf	media	1011	lost	debt	270	43	3	3
+rf	media	1012	time		480	173	3	4
+rf	media	1013	time		480	178	3	6
+rf	media	1014	lost	debt	82	18	2	2
+rf	media	1015	time		480	249	7	7
+rf	media	1016	time		480	175	8	9
+rf	media	1017	lost	debt	118	19	0	0
+rf	media	1018	time		480	193	4	6
+rf	media	1019	time		480	241	4	7
+rf	media	1020	lost	debt	36	18	0	1
+rf	numidia	1001	lost	debt	78	11	0	0
+rf	numidia	1002	lost	debt	152	12	1	1
+rf	numidia	1003	time		480	36	4	6
+rf	numidia	1004	lost	conquered	217	0	1	2
+rf	numidia	1005	lost	conquered	53	0	1	1
+rf	numidia	1006	lost	conquered	73	0	1	1
+rf	numidia	1007	time		480	179	7	7
+rf	numidia	1008	time		480	46	3	3
+rf	numidia	1009	time		480	23	3	5
+rf	numidia	1010	lost	debt	107	6	1	1
+rf	numidia	1011	lost	conquered	56	0	2	2
+rf	numidia	1012	time		480	25	4	8
+rf	numidia	1013	lost	debt	39	12	1	1
+rf	numidia	1014	lost	debt	48	7	1	1
+rf	numidia	1015	lost	conquered	63	0	2	2
+rf	numidia	1016	lost	debt	37	6	1	1
+rf	numidia	1017	lost	conquered	76	0	2	2
+rf	numidia	1018	lost	debt	36	7	1	1
+rf	numidia	1019	lost	conquered	52	0	1	1
+rf	numidia	1020	lost	unpopular	106	7	1	2
+rf	ptolemaic	1001	time		480	325	6	8
+rf	ptolemaic	1002	WON		388	334	2	4
+rf	ptolemaic	1003	time		480	303	8	11
+rf	ptolemaic	1004	WON		394	334	1	4
+rf	ptolemaic	1005	time		480	289	5	7
+rf	ptolemaic	1006	WON		374	334	3	5
+rf	ptolemaic	1007	WON		402	334	4	5
+rf	ptolemaic	1008	WON		412	334	4	5
+rf	ptolemaic	1009	WON		300	334	2	3
+rf	ptolemaic	1010	WON		404	334	3	6
+rf	ptolemaic	1011	time		480	326	3	5
+rf	ptolemaic	1012	WON		399	334	9	12
+rf	ptolemaic	1013	WON		433	334	6	8
+rf	ptolemaic	1014	time		480	327	1	6
+rf	ptolemaic	1015	WON		400	334	2	5
+rf	ptolemaic	1016	time		480	317	8	10
+rf	ptolemaic	1017	time		480	295	8	8
+rf	ptolemaic	1018	WON		403	334	3	5
+rf	ptolemaic	1019	time		480	328	5	6
+rf	ptolemaic	1020	WON		440	334	5	8
+rf	rome	1001	time		480	294	6	6
+rf	rome	1002	time		480	238	6	7
+rf	rome	1003	time		480	240	4	5
+rf	rome	1004	lost	unpopular	455	191	4	6
+rf	rome	1005	time		480	266	7	9
+rf	rome	1006	time		480	268	4	10
+rf	rome	1007	time		480	199	8	10
+rf	rome	1008	time		480	265	3	7
+rf	rome	1009	lost	unpopular	248	129	6	10
+rf	rome	1010	time		480	276	8	10
+rf	rome	1011	time		480	149	8	13
+rf	rome	1012	time		480	246	9	12
+rf	rome	1013	time		480	240	6	10
+rf	rome	1014	time		480	177	4	10
+rf	rome	1015	time		480	250	3	4
+rf	rome	1016	time		480	265	8	9
+rf	rome	1017	lost	unpopular	143	36	3	4
+rf	rome	1018	lost	unpopular	377	146	9	11
+rf	rome	1019	time		480	234	6	8
+rf	rome	1020	time		480	277	5	8
+rf	seleucid	1001	WON		400	334	5	6
+rf	seleucid	1002	time		480	297	3	6
+rf	seleucid	1003	WON		440	334	6	7
+rf	seleucid	1004	time		480	308	5	7
+rf	seleucid	1005	WON		414	334	6	10
+rf	seleucid	1006	WON		351	334	7	8
+rf	seleucid	1007	WON		456	334	6	11
+rf	seleucid	1008	WON		391	334	4	6
+rf	seleucid	1009	WON		426	334	4	6
+rf	seleucid	1010	time		480	326	4	6
+rf	seleucid	1011	WON		374	334	1	3
+rf	seleucid	1012	time		480	277	9	10
+rf	seleucid	1013	time		480	265	5	5
+rf	seleucid	1014	time		480	207	7	9
+rf	seleucid	1015	time		480	270	3	4
+rf	seleucid	1016	WON		472	334	4	8
+rf	seleucid	1017	time		480	318	2	6
+rf	seleucid	1018	time		480	225	4	5
+rf	seleucid	1019	WON		443	334	5	7
+rf	seleucid	1020	time		480	302	8	14
+rf	thracia	1001	lost	unpopular	168	20	5	5
+rf	thracia	1002	time		480	233	6	12
+rf	thracia	1003	time		480	163	8	10
+rf	thracia	1004	time		480	135	8	9
+rf	thracia	1005	time		480	51	8	8
+rf	thracia	1006	lost	debt	105	7	2	3
+rf	thracia	1007	lost	debt	76	20	3	3
+rf	thracia	1008	lost	debt	81	13	1	1
+rf	thracia	1009	time		480	32	6	7
+rf	thracia	1010	lost	unpopular	191	19	5	5
+rf	thracia	1011	lost	unpopular	248	111	2	3
+rf	thracia	1012	lost	debt	113	13	3	3
+rf	thracia	1013	lost	unpopular	150	7	4	6
+rf	thracia	1014	lost	debt	35	8	1	1
+rf	thracia	1015	lost	unpopular	158	16	5	5
+rf	thracia	1016	time		480	303	2	3
+rf	thracia	1017	lost	conquered	104	0	1	1
+rf	thracia	1018	time		480	300	8	10
+rf	thracia	1019	time		480	217	7	9
+rf	thracia	1020	time		480	148	10	15
+rfs	armenia	1001	lost	debt	238	17	5	6
+rfs	armenia	1002	lost	debt	42	7	0	0
+rfs	armenia	1003	time		480	148	5	4
+rfs	armenia	1004	lost	debt	167	16	4	4
+rfs	armenia	1005	lost	debt	54	12	0	0
+rfs	armenia	1006	lost	debt	40	9	1	1
+rfs	armenia	1007	time		480	167	6	6
+rfs	armenia	1008	lost	debt	32	13	0	0
+rfs	armenia	1009	lost	debt	40	7	0	0
+rfs	armenia	1010	time		480	117	5	9
+rfs	armenia	1011	lost	debt	154	20	3	3
+rfs	armenia	1012	lost	debt	167	11	2	4
+rfs	armenia	1013	lost	debt	42	7	0	0
+rfs	armenia	1014	lost	debt	39	16	1	1
+rfs	armenia	1015	lost	debt	39	6	1	1
+rfs	armenia	1016	time		480	277	3	4
+rfs	armenia	1017	lost	debt	36	7	0	0
+rfs	armenia	1018	lost	debt	26	7	0	0
+rfs	armenia	1019	lost	debt	163	22	3	5
+rfs	armenia	1020	lost	debt	102	13	2	2
+rfs	bithynia	1001	lost	conquered	95	0	0	0
+rfs	bithynia	1002	time		480	140	2	5
+rfs	bithynia	1003	time		480	177	4	5
+rfs	bithynia	1004	lost	debt	15	8	0	0
+rfs	bithynia	1005	time		480	175	6	7
+rfs	bithynia	1006	lost	debt	42	10	2	2
+rfs	bithynia	1007	lost	debt	86	12	2	2
+rfs	bithynia	1008	lost	debt	151	15	3	3
+rfs	bithynia	1009	lost	debt	154	14	2	2
+rfs	bithynia	1010	lost	debt	128	15	2	2
+rfs	bithynia	1011	time		480	261	4	7
+rfs	bithynia	1012	lost	conquered	32	0	0	0
+rfs	bithynia	1013	time		480	154	7	9
+rfs	bithynia	1014	time		480	179	1	4
+rfs	bithynia	1015	lost	unpopular	119	6	2	3
+rfs	bithynia	1016	lost	debt	82	9	0	0
+rfs	bithynia	1017	lost	debt	37	13	1	1
+rfs	bithynia	1018	time		480	62	4	8
+rfs	bithynia	1019	lost	debt	36	10	0	0
+rfs	bithynia	1020	lost	debt	30	12	0	1
+rfs	carthage	1001	time		480	304	9	12
+rfs	carthage	1002	time		480	311	6	8
+rfs	carthage	1003	time		480	249	9	11
+rfs	carthage	1004	WON		449	334	3	4
+rfs	carthage	1005	time		480	328	11	12
+rfs	carthage	1006	time		480	325	7	8
+rfs	carthage	1007	time		480	302	6	10
+rfs	carthage	1008	time		480	199	9	12
+rfs	carthage	1009	time		480	236	10	13
+rfs	carthage	1010	time		480	234	10	10
+rfs	carthage	1011	time		480	310	13	17
+rfs	carthage	1012	WON		415	334	10	14
+rfs	carthage	1013	time		480	192	5	8
+rfs	carthage	1014	WON		371	334	5	5
+rfs	carthage	1015	time		480	322	11	15
+rfs	carthage	1016	lost	unpopular	450	166	7	10
+rfs	carthage	1017	time		480	324	7	7
+rfs	carthage	1018	time		480	225	15	17
+rfs	carthage	1019	time		480	257	11	13
+rfs	carthage	1020	WON		422	334	5	8
+rfs	greece	1001	time		480	255	7	8
+rfs	greece	1002	time		480	273	11	15
+rfs	greece	1003	time		480	194	7	9
+rfs	greece	1004	time		480	308	1	2
+rfs	greece	1005	time		480	247	5	6
+rfs	greece	1006	lost	unpopular	380	192	4	9
+rfs	greece	1007	time		480	319	9	9
+rfs	greece	1008	time		480	200	8	9
+rfs	greece	1009	time		480	234	9	11
+rfs	greece	1010	WON		428	334	2	2
+rfs	greece	1011	time		480	292	8	9
+rfs	greece	1012	lost	unpopular	354	125	6	9
+rfs	greece	1013	time		480	254	8	10
+rfs	greece	1014	time		480	214	7	12
+rfs	greece	1015	time		480	296	7	6
+rfs	greece	1016	WON		473	334	1	4
+rfs	greece	1017	time		480	263	6	10
+rfs	greece	1018	time		480	283	6	8
+rfs	greece	1019	time		480	312	5	7
+rfs	greece	1020	time		480	271	6	9
+rfs	macedonia	1001	time		480	252	5	5
+rfs	macedonia	1002	time		480	246	3	5
+rfs	macedonia	1003	time		480	253	6	8
+rfs	macedonia	1004	time		480	270	5	4
+rfs	macedonia	1005	time		480	207	10	10
+rfs	macedonia	1006	time		480	304	3	4
+rfs	macedonia	1007	time		480	286	5	6
+rfs	macedonia	1008	time		480	290	4	4
+rfs	macedonia	1009	lost	debt	48	23	0	0
+rfs	macedonia	1010	time		480	269	2	3
+rfs	macedonia	1011	time		480	254	8	7
+rfs	macedonia	1012	time		480	278	3	7
+rfs	macedonia	1013	lost	unpopular	157	10	4	7
+rfs	macedonia	1014	time		480	295	3	6
+rfs	macedonia	1015	time		480	190	8	12
+rfs	macedonia	1016	time		480	134	13	15
+rfs	macedonia	1017	time		480	244	10	13
+rfs	macedonia	1018	lost	debt	67	14	1	1
+rfs	macedonia	1019	time		480	211	4	4
+rfs	macedonia	1020	time		480	267	4	7
+rfs	media	1001	time		480	197	5	7
+rfs	media	1002	time		480	249	4	6
+rfs	media	1003	time		480	234	9	11
+rfs	media	1004	time		480	244	6	7
+rfs	media	1005	time		480	177	7	9
+rfs	media	1006	time		480	175	7	7
+rfs	media	1007	time		480	265	4	8
+rfs	media	1008	time		480	174	5	8
+rfs	media	1009	time		480	282	1	2
+rfs	media	1010	time		480	145	12	11
+rfs	media	1011	time		480	208	5	7
+rfs	media	1012	time		480	187	6	6
+rfs	media	1013	time		480	239	5	7
+rfs	media	1014	lost	debt	82	18	2	2
+rfs	media	1015	time		480	240	7	8
+rfs	media	1016	time		480	168	9	11
+rfs	media	1017	time		480	16	2	3
+rfs	media	1018	lost	unpopular	298	23	6	8
+rfs	media	1019	time		480	181	5	7
+rfs	media	1020	time		480	189	7	8
+rfs	numidia	1001	lost	debt	78	11	0	0
+rfs	numidia	1002	lost	debt	31	13	0	0
+rfs	numidia	1003	lost	debt	414	18	5	5
+rfs	numidia	1004	time		480	11	1	3
+rfs	numidia	1005	lost	debt	93	8	1	1
+rfs	numidia	1006	lost	conquered	73	0	1	1
+rfs	numidia	1007	lost	debt	64	13	0	0
+rfs	numidia	1008	lost	debt	134	7	1	1
+rfs	numidia	1009	time		480	15	1	2
+rfs	numidia	1010	lost	debt	82	7	1	1
+rfs	numidia	1011	lost	conquered	58	0	2	2
+rfs	numidia	1012	time		480	31	4	5
+rfs	numidia	1013	lost	debt	39	12	1	1
+rfs	numidia	1014	lost	debt	48	7	1	1
+rfs	numidia	1015	lost	conquered	63	0	2	2
+rfs	numidia	1016	lost	debt	37	6	1	1
+rfs	numidia	1017	lost	conquered	76	0	2	2
+rfs	numidia	1018	lost	debt	36	7	1	1
+rfs	numidia	1019	lost	conquered	52	0	1	1
+rfs	numidia	1020	lost	debt	277	9	1	1
+rfs	ptolemaic	1001	WON		423	334	3	6
+rfs	ptolemaic	1002	WON		472	334	4	8
+rfs	ptolemaic	1003	time		480	306	6	8
+rfs	ptolemaic	1004	WON		394	334	1	4
+rfs	ptolemaic	1005	time		480	316	9	12
+rfs	ptolemaic	1006	WON		465	334	5	8
+rfs	ptolemaic	1007	WON		374	334	8	14
+rfs	ptolemaic	1008	WON		449	334	6	10
+rfs	ptolemaic	1009	WON		446	334	4	12
+rfs	ptolemaic	1010	time		480	326	6	7
+rfs	ptolemaic	1011	WON		472	334	3	6
+rfs	ptolemaic	1012	WON		431	334	8	9
+rfs	ptolemaic	1013	WON		361	334	2	3
+rfs	ptolemaic	1014	time		480	296	5	7
+rfs	ptolemaic	1015	WON		400	334	2	5
+rfs	ptolemaic	1016	WON		461	334	10	12
+rfs	ptolemaic	1017	time		480	327	10	10
+rfs	ptolemaic	1018	WON		463	334	3	6
+rfs	ptolemaic	1019	WON		374	334	5	5
+rfs	ptolemaic	1020	WON		344	334	3	4
+rfs	rome	1001	time		480	294	6	6
+rfs	rome	1002	time		480	278	6	8
+rfs	rome	1003	time		480	308	4	10
+rfs	rome	1004	time		480	124	1	4
+rfs	rome	1005	time		480	273	5	8
+rfs	rome	1006	time		480	237	2	7
+rfs	rome	1007	time		480	300	3	5
+rfs	rome	1008	time		480	254	3	7
+rfs	rome	1009	time		480	269	5	8
+rfs	rome	1010	lost	unpopular	471	140	8	10
+rfs	rome	1011	time		480	273	5	6
+rfs	rome	1012	time		480	245	7	8
+rfs	rome	1013	time		480	283	6	9
+rfs	rome	1014	lost	unpopular	278	106	2	4
+rfs	rome	1015	time		480	234	5	6
+rfs	rome	1016	lost	unpopular	339	124	4	8
+rfs	rome	1017	lost	unpopular	148	31	3	3
+rfs	rome	1018	lost	unpopular	377	146	9	11
+rfs	rome	1019	time		480	288	6	7
+rfs	rome	1020	time		480	290	6	8
+rfs	seleucid	1001	time		480	281	7	10
+rfs	seleucid	1002	time		480	325	3	6
+rfs	seleucid	1003	time		480	267	7	10
+rfs	seleucid	1004	time		480	328	3	6
+rfs	seleucid	1005	time		480	301	10	15
+rfs	seleucid	1006	WON		394	334	7	8
+rfs	seleucid	1007	WON		451	334	9	10
+rfs	seleucid	1008	time		480	327	5	9
+rfs	seleucid	1009	WON		451	334	7	10
+rfs	seleucid	1010	WON		400	334	3	6
+rfs	seleucid	1011	WON		352	334	2	4
+rfs	seleucid	1012	time		480	288	2	4
+rfs	seleucid	1013	time		480	273	11	13
+rfs	seleucid	1014	time		480	209	8	8
+rfs	seleucid	1015	time		480	326	7	8
+rfs	seleucid	1016	WON		391	334	7	11
+rfs	seleucid	1017	WON		437	334	5	8
+rfs	seleucid	1018	time		480	327	3	4
+rfs	seleucid	1019	WON		449	334	6	7
+rfs	seleucid	1020	time		480	318	6	10
+rfs	thracia	1001	time		480	208	5	6
+rfs	thracia	1002	time		480	237	7	8
+rfs	thracia	1003	lost	unpopular	78	22	3	4
+rfs	thracia	1004	lost	debt	61	29	1	1
+rfs	thracia	1005	lost	unpopular	191	24	2	2
+rfs	thracia	1006	lost	conquered	126	0	2	3
+rfs	thracia	1007	time		480	241	7	8
+rfs	thracia	1008	time		480	248	5	8
+rfs	thracia	1009	lost	unpopular	189	20	3	5
+rfs	thracia	1010	lost	unpopular	136	14	4	4
+rfs	thracia	1011	lost	unpopular	175	32	9	9
+rfs	thracia	1012	lost	debt	277	33	4	4
+rfs	thracia	1013	lost	unpopular	150	7	4	6
+rfs	thracia	1014	lost	debt	35	8	1	1
+rfs	thracia	1015	time		480	243	7	11
+rfs	thracia	1016	time		480	312	3	5
+rfs	thracia	1017	lost	conquered	104	0	1	1
+rfs	thracia	1018	time		480	283	7	10
+rfs	thracia	1019	lost	unpopular	197	49	1	4
+rfs	thracia	1020	time		480	142	11	12
+rfk	armenia	1001	lost	debt	168	12	3	3
+rfk	armenia	1002	time		480	165	3	3
+rfk	armenia	1003	lost	debt	288	19	2	4
+rfk	armenia	1004	lost	debt	167	16	4	4
+rfk	armenia	1005	lost	debt	48	10	1	1
+rfk	armenia	1006	lost	debt	113	13	1	2
+rfk	armenia	1007	lost	unpopular	115	9	3	4
+rfk	armenia	1008	lost	debt	89	12	3	3
+rfk	armenia	1009	lost	debt	37	8	1	1
+rfk	armenia	1010	lost	conquered	50	0	0	1
+rfk	armenia	1011	lost	debt	297	24	5	5
+rfk	armenia	1012	time		480	41	8	9
+rfk	armenia	1013	lost	debt	42	7	0	0
+rfk	armenia	1014	lost	debt	35	8	2	2
+rfk	armenia	1015	lost	debt	39	6	1	1
+rfk	armenia	1016	time		480	149	6	7
+rfk	armenia	1017	lost	debt	31	8	0	0
+rfk	armenia	1018	lost	debt	26	7	0	0
+rfk	armenia	1019	time		480	172	6	8
+rfk	armenia	1020	lost	debt	114	17	0	0
+rfk	bithynia	1001	lost	conquered	95	0	0	0
+rfk	bithynia	1002	lost	debt	110	16	0	1
+rfk	bithynia	1003	time		480	110	4	4
+rfk	bithynia	1004	lost	debt	15	8	0	0
+rfk	bithynia	1005	time		480	159	2	5
+rfk	bithynia	1006	lost	debt	42	10	2	2
+rfk	bithynia	1007	lost	debt	79	13	1	1
+rfk	bithynia	1008	time		480	167	4	4
+rfk	bithynia	1009	lost	unpopular	439	18	7	12
+rfk	bithynia	1010	time		480	290	7	7
+rfk	bithynia	1011	time		480	179	5	6
+rfk	bithynia	1012	lost	conquered	32	0	0	0
+rfk	bithynia	1013	lost	debt	58	12	1	1
+rfk	bithynia	1014	time		480	137	9	10
+rfk	bithynia	1015	lost	debt	136	17	2	3
+rfk	bithynia	1016	time		480	116	4	7
+rfk	bithynia	1017	time		480	181	1	7
+rfk	bithynia	1018	time		480	93	7	9
+rfk	bithynia	1019	lost	debt	36	10	0	0
+rfk	bithynia	1020	lost	debt	30	12	0	1
+rfk	carthage	1001	WON		462	334	5	5
+rfk	carthage	1002	time		480	215	8	14
+rfk	carthage	1003	time		480	254	10	13
+rfk	carthage	1004	time		480	203	12	14
+rfk	carthage	1005	lost	unpopular	419	260	4	8
+rfk	carthage	1006	time		480	309	5	6
+rfk	carthage	1007	time		480	311	10	9
+rfk	carthage	1008	time		480	269	5	12
+rfk	carthage	1009	time		480	290	4	9
+rfk	carthage	1010	time		480	273	10	10
+rfk	carthage	1011	lost	unpopular	457	191	9	10
+rfk	carthage	1012	time		480	204	6	11
+rfk	carthage	1013	time		480	328	8	10
+rfk	carthage	1014	WON		446	334	9	11
+rfk	carthage	1015	time		480	320	13	13
+rfk	carthage	1016	time		480	235	13	17
+rfk	carthage	1017	lost	unpopular	450	189	13	17
+rfk	carthage	1018	time		480	302	13	16
+rfk	carthage	1019	time		480	222	14	18
+rfk	carthage	1020	time		480	270	11	13
+rfk	greece	1001	lost	unpopular	449	229	7	9
+rfk	greece	1002	time		480	289	8	14
+rfk	greece	1003	time		480	297	5	8
+rfk	greece	1004	time		480	221	7	9
+rfk	greece	1005	time		480	234	7	8
+rfk	greece	1006	time		480	236	6	12
+rfk	greece	1007	time		480	263	6	8
+rfk	greece	1008	time		480	266	4	7
+rfk	greece	1009	time		480	302	3	5
+rfk	greece	1010	time		480	262	8	9
+rfk	greece	1011	time		480	184	6	7
+rfk	greece	1012	time		480	224	9	14
+rfk	greece	1013	lost	debt	479	177	3	4
+rfk	greece	1014	lost	unpopular	333	204	5	7
+rfk	greece	1015	time		480	249	5	5
+rfk	greece	1016	time		480	252	3	6
+rfk	greece	1017	time		480	292	8	6
+rfk	greece	1018	time		480	230	6	8
+rfk	greece	1019	time		480	294	12	13
+rfk	greece	1020	time		480	265	8	11
+rfk	macedonia	1001	time		480	240	6	8
+rfk	macedonia	1002	time		480	227	5	6
+rfk	macedonia	1003	time		480	232	7	8
+rfk	macedonia	1004	time		480	256	5	10
+rfk	macedonia	1005	time		480	280	4	7
+rfk	macedonia	1006	time		480	221	7	10
+rfk	macedonia	1007	time		480	226	6	8
+rfk	macedonia	1008	time		480	225	10	10
+rfk	macedonia	1009	lost	debt	48	23	0	0
+rfk	macedonia	1010	time		480	218	5	7
+rfk	macedonia	1011	time		480	227	7	7
+rfk	macedonia	1012	time		480	155	6	8
+rfk	macedonia	1013	time		480	147	4	8
+rfk	macedonia	1014	time		480	233	4	5
+rfk	macedonia	1015	time		480	249	9	9
+rfk	macedonia	1016	lost	unpopular	301	16	8	11
+rfk	macedonia	1017	time		480	227	2	3
+rfk	macedonia	1018	lost	debt	64	16	1	1
+rfk	macedonia	1019	time		480	229	5	7
+rfk	macedonia	1020	time		480	287	7	8
+rfk	media	1001	time		480	255	9	9
+rfk	media	1002	time		480	158	16	19
+rfk	media	1003	time		480	190	10	10
+rfk	media	1004	time		480	229	9	10
+rfk	media	1005	time		480	174	9	9
+rfk	media	1006	time		480	175	6	7
+rfk	media	1007	time		480	211	11	12
+rfk	media	1008	lost	unpopular	259	123	7	7
+rfk	media	1009	time		480	238	6	8
+rfk	media	1010	time		480	153	9	12
+rfk	media	1011	time		480	157	9	9
+rfk	media	1012	time		480	155	7	10
+rfk	media	1013	time		480	289	1	2
+rfk	media	1014	lost	debt	82	18	2	2
+rfk	media	1015	time		480	216	5	6
+rfk	media	1016	time		480	211	3	6
+rfk	media	1017	lost	debt	118	19	0	0
+rfk	media	1018	lost	unpopular	225	83	4	7
+rfk	media	1019	time		480	225	5	10
+rfk	media	1020	lost	debt	36	18	0	1
+rfk	numidia	1001	lost	debt	35	9	0	1
+rfk	numidia	1002	lost	debt	152	12	1	1
+rfk	numidia	1003	time		480	70	7	7
+rfk	numidia	1004	lost	conquered	236	0	4	6
+rfk	numidia	1005	lost	conquered	53	0	1	1
+rfk	numidia	1006	lost	conquered	73	0	1	1
+rfk	numidia	1007	time		480	80	7	10
+rfk	numidia	1008	time		480	85	4	3
+rfk	numidia	1009	time		480	25	2	4
+rfk	numidia	1010	lost	debt	107	6	1	1
+rfk	numidia	1011	lost	debt	44	6	0	0
+rfk	numidia	1012	time		480	175	2	3
+rfk	numidia	1013	lost	debt	39	12	1	1
+rfk	numidia	1014	lost	conquered	86	0	2	2
+rfk	numidia	1015	lost	conquered	63	0	2	2
+rfk	numidia	1016	lost	debt	63	10	0	1
+rfk	numidia	1017	lost	conquered	76	0	2	2
+rfk	numidia	1018	lost	debt	36	7	1	1
+rfk	numidia	1019	lost	conquered	52	0	1	1
+rfk	numidia	1020	lost	unpopular	106	7	1	2
+rfk	ptolemaic	1001	time		480	268	5	6
+rfk	ptolemaic	1002	WON		352	334	2	4
+rfk	ptolemaic	1003	time		480	324	6	8
+rfk	ptolemaic	1004	WON		418	334	9	13
+rfk	ptolemaic	1005	WON		371	334	3	5
+rfk	ptolemaic	1006	time		480	325	9	11
+rfk	ptolemaic	1007	time		480	326	5	7
+rfk	ptolemaic	1008	time		480	311	5	7
+rfk	ptolemaic	1009	time		480	327	6	9
+rfk	ptolemaic	1010	lost	debt	276	163	4	5
+rfk	ptolemaic	1011	WON		403	334	4	5
+rfk	ptolemaic	1012	time		480	302	9	15
+rfk	ptolemaic	1013	time		480	320	3	5
+rfk	ptolemaic	1014	WON		430	334	1	6
+rfk	ptolemaic	1015	time		480	303	5	7
+rfk	ptolemaic	1016	WON		433	334	5	8
+rfk	ptolemaic	1017	time		480	328	3	5
+rfk	ptolemaic	1018	WON		455	334	3	8
+rfk	ptolemaic	1019	WON		309	334	3	4
+rfk	ptolemaic	1020	WON		407	334	3	6
+rfk	rome	1001	lost	unpopular	400	159	8	11
+rfk	rome	1002	lost	unpopular	215	125	5	5
+rfk	rome	1003	time		480	257	5	7
+rfk	rome	1004	time		480	246	6	10
+rfk	rome	1005	time		480	238	4	8
+rfk	rome	1006	time		480	247	8	9
+rfk	rome	1007	lost	unpopular	275	136	7	10
+rfk	rome	1008	time		480	263	4	7
+rfk	rome	1009	time		480	234	5	8
+rfk	rome	1010	time		480	232	5	8
+rfk	rome	1011	time		480	258	3	6
+rfk	rome	1012	lost	unpopular	347	116	3	4
+rfk	rome	1013	lost	unpopular	176	53	1	2
+rfk	rome	1014	lost	unpopular	400	133	7	7
+rfk	rome	1015	time		480	285	6	10
+rfk	rome	1016	time		480	279	5	8
+rfk	rome	1017	lost	unpopular	479	153	9	13
+rfk	rome	1018	lost	unpopular	296	134	5	7
+rfk	rome	1019	lost	unpopular	453	227	2	5
+rfk	rome	1020	time		480	269	10	17
+rfk	seleucid	1001	WON		435	334	7	10
+rfk	seleucid	1002	time		480	292	4	8
+rfk	seleucid	1003	WON		425	334	4	8
+rfk	seleucid	1004	WON		372	334	9	9
+rfk	seleucid	1005	WON		340	334	6	10
+rfk	seleucid	1006	WON		366	334	1	3
+rfk	seleucid	1007	time		480	316	6	10
+rfk	seleucid	1008	time		480	327	1	3
+rfk	seleucid	1009	time		480	324	8	8
+rfk	seleucid	1010	WON		407	334	7	7
+rfk	seleucid	1011	WON		411	334	7	9
+rfk	seleucid	1012	WON		463	334	6	8
+rfk	seleucid	1013	time		480	327	6	11
+rfk	seleucid	1014	time		480	323	8	8
+rfk	seleucid	1015	WON		330	334	6	6
+rfk	seleucid	1016	WON		352	334	3	5
+rfk	seleucid	1017	time		480	174	6	11
+rfk	seleucid	1018	WON		445	334	6	9
+rfk	seleucid	1019	time		480	324	11	11
+rfk	seleucid	1020	WON		439	334	3	6
+rfk	thracia	1001	lost	unpopular	168	20	5	5
+rfk	thracia	1002	time		480	182	11	14
+rfk	thracia	1003	time		480	210	9	13
+rfk	thracia	1004	time		480	146	6	7
+rfk	thracia	1005	lost	unpopular	309	37	4	4
+rfk	thracia	1006	lost	debt	105	7	2	3
+rfk	thracia	1007	lost	debt	76	20	3	3
+rfk	thracia	1008	lost	debt	81	13	1	1
+rfk	thracia	1009	time		480	15	6	8
+rfk	thracia	1010	time		480	201	7	8
+rfk	thracia	1011	lost	unpopular	321	119	5	7
+rfk	thracia	1012	lost	debt	113	13	3	3
+rfk	thracia	1013	lost	unpopular	251	9	6	9
+rfk	thracia	1014	lost	debt	35	8	1	1
+rfk	thracia	1015	lost	unpopular	243	33	7	7
+rfk	thracia	1016	time		480	290	2	2
+rfk	thracia	1017	lost	conquered	104	0	1	1
+rfk	thracia	1018	time		480	284	7	9
+rfk	thracia	1019	time		480	242	6	10
+rfk	thracia	1020	lost	unpopular	327	79	6	9
+rfsk	armenia	1001	lost	debt	238	17	5	6
+rfsk	armenia	1002	lost	debt	42	7	0	0
+rfsk	armenia	1003	lost	debt	356	12	4	4
+rfsk	armenia	1004	lost	debt	167	16	4	4
+rfsk	armenia	1005	lost	debt	54	12	0	0
+rfsk	armenia	1006	lost	debt	40	9	1	1
+rfsk	armenia	1007	lost	debt	80	8	1	1
+rfsk	armenia	1008	lost	debt	32	13	0	0
+rfsk	armenia	1009	lost	debt	40	7	0	0
+rfsk	armenia	1010	lost	debt	227	20	4	7
+rfsk	armenia	1011	time		480	175	6	7
+rfsk	armenia	1012	lost	debt	285	15	4	6
+rfsk	armenia	1013	lost	debt	42	7	0	0
+rfsk	armenia	1014	lost	debt	184	10	3	5
+rfsk	armenia	1015	lost	debt	39	6	1	1
+rfsk	armenia	1016	time		480	241	2	2
+rfsk	armenia	1017	lost	debt	36	7	0	0
+rfsk	armenia	1018	lost	debt	26	7	0	0
+rfsk	armenia	1019	time		480	50	7	10
+rfsk	armenia	1020	lost	debt	142	15	2	3
+rfsk	bithynia	1001	lost	conquered	95	0	0	0
+rfsk	bithynia	1002	time		480	194	3	4
+rfsk	bithynia	1003	time		480	188	3	3
+rfsk	bithynia	1004	lost	debt	15	8	0	0
+rfsk	bithynia	1005	lost	unpopular	278	42	7	9
+rfsk	bithynia	1006	lost	debt	42	10	2	2
+rfsk	bithynia	1007	lost	debt	86	12	2	2
+rfsk	bithynia	1008	time		480	37	2	4
+rfsk	bithynia	1009	lost	debt	112	15	2	2
+rfsk	bithynia	1010	time		480	171	3	6
+rfsk	bithynia	1011	time		480	170	5	6
+rfsk	bithynia	1012	lost	conquered	32	0	0	0
+rfsk	bithynia	1013	time		480	190	6	6
+rfsk	bithynia	1014	lost	unpopular	370	33	1	6
+rfsk	bithynia	1015	lost	unpopular	119	6	2	3
+rfsk	bithynia	1016	time		480	179	4	6
+rfsk	bithynia	1017	lost	debt	37	13	1	1
+rfsk	bithynia	1018	time		480	98	3	4
+rfsk	bithynia	1019	lost	debt	36	10	0	0
+rfsk	bithynia	1020	lost	debt	30	12	0	1
+rfsk	carthage	1001	WON		461	334	10	13
+rfsk	carthage	1002	time		480	220	7	13
+rfsk	carthage	1003	time		480	196	10	11
+rfsk	carthage	1004	time		480	214	10	12
+rfsk	carthage	1005	WON		400	334	5	6
+rfsk	carthage	1006	time		480	281	5	6
+rfsk	carthage	1007	WON		452	334	11	10
+rfsk	carthage	1008	time		480	273	5	9
+rfsk	carthage	1009	time		480	242	17	22
+rfsk	carthage	1010	WON		448	334	6	11
+rfsk	carthage	1011	time		480	282	5	9
+rfsk	carthage	1012	time		480	254	7	8
+rfsk	carthage	1013	lost	unpopular	199	147	5	6
+rfsk	carthage	1014	WON		473	334	8	10
+rfsk	carthage	1015	time		480	325	12	15
+rfsk	carthage	1016	time		480	209	9	12
+rfsk	carthage	1017	time		480	285	14	19
+rfsk	carthage	1018	time		480	306	12	14
+rfsk	carthage	1019	WON		379	334	2	4
+rfsk	carthage	1020	time		480	326	9	10
+rfsk	greece	1001	time		480	241	8	12
+rfsk	greece	1002	time		480	251	7	7
+rfsk	greece	1003	time		480	282	3	4
+rfsk	greece	1004	time		480	244	8	10
+rfsk	greece	1005	time		480	219	5	7
+rfsk	greece	1006	time		480	265	3	7
+rfsk	greece	1007	lost	unpopular	469	211	12	12
+rfsk	greece	1008	time		480	259	6	12
+rfsk	greece	1009	time		480	265	3	5
+rfsk	greece	1010	time		480	308	4	5
+rfsk	greece	1011	time		480	291	8	7
+rfsk	greece	1012	time		480	182	11	14
+rfsk	greece	1013	lost	unpopular	396	127	4	6
+rfsk	greece	1014	time		480	263	1	7
+rfsk	greece	1015	time		480	249	5	5
+rfsk	greece	1016	time		480	274	1	4
+rfsk	greece	1017	time		480	293	2	4
+rfsk	greece	1018	time		480	299	6	6
+rfsk	greece	1019	time		480	268	8	9
+rfsk	greece	1020	time		480	295	7	8
+rfsk	macedonia	1001	lost	unpopular	241	98	0	3
+rfsk	macedonia	1002	time		480	180	3	4
+rfsk	macedonia	1003	time		480	241	5	4
+rfsk	macedonia	1004	time		480	285	5	6
+rfsk	macedonia	1005	time		480	304	4	5
+rfsk	macedonia	1006	time		480	279	6	6
+rfsk	macedonia	1007	time		480	226	6	8
+rfsk	macedonia	1008	time		480	203	6	7
+rfsk	macedonia	1009	lost	debt	48	23	0	0
+rfsk	macedonia	1010	time		480	217	0	3
+rfsk	macedonia	1011	time		480	183	8	8
+rfsk	macedonia	1012	time		480	288	2	4
+rfsk	macedonia	1013	lost	unpopular	157	10	4	7
+rfsk	macedonia	1014	time		480	151	4	8
+rfsk	macedonia	1015	time		480	268	7	9
+rfsk	macedonia	1016	lost	unpopular	167	21	5	7
+rfsk	macedonia	1017	time		480	230	6	8
+rfsk	macedonia	1018	lost	debt	67	14	1	1
+rfsk	macedonia	1019	time		480	188	5	6
+rfsk	macedonia	1020	time		480	198	6	7
+rfsk	media	1001	time		480	234	7	7
+rfsk	media	1002	time		480	226	8	11
+rfsk	media	1003	time		480	174	9	10
+rfsk	media	1004	lost	unpopular	225	56	9	9
+rfsk	media	1005	lost	unpopular	400	194	5	5
+rfsk	media	1006	time		480	177	7	9
+rfsk	media	1007	lost	unpopular	197	35	7	9
+rfsk	media	1008	time		480	162	4	5
+rfsk	media	1009	time		480	196	7	8
+rfsk	media	1010	time		480	192	6	6
+rfsk	media	1011	time		480	200	5	8
+rfsk	media	1012	time		480	143	5	8
+rfsk	media	1013	time		480	158	8	9
+rfsk	media	1014	lost	debt	82	18	2	2
+rfsk	media	1015	time		480	260	3	3
+rfsk	media	1016	lost	unpopular	210	61	3	4
+rfsk	media	1017	time		480	38	5	6
+rfsk	media	1018	time		480	186	3	4
+rfsk	media	1019	time		480	226	9	9
+rfsk	media	1020	time		480	209	7	9
+rfsk	numidia	1001	lost	debt	139	7	2	3
+rfsk	numidia	1002	lost	debt	31	13	0	0
+rfsk	numidia	1003	time		480	45	3	3
+rfsk	numidia	1004	lost	debt	258	8	1	1
+rfsk	numidia	1005	lost	debt	93	8	1	1
+rfsk	numidia	1006	lost	conquered	73	0	1	1
+rfsk	numidia	1007	time		480	39	6	7
+rfsk	numidia	1008	lost	debt	134	7	1	1
+rfsk	numidia	1009	time		480	17	1	1
+rfsk	numidia	1010	lost	debt	82	7	1	1
+rfsk	numidia	1011	lost	debt	41	8	0	0
+rfsk	numidia	1012	time		480	184	4	4
+rfsk	numidia	1013	lost	debt	39	12	1	1
+rfsk	numidia	1014	time		480	173	5	6
+rfsk	numidia	1015	lost	conquered	63	0	2	2
+rfsk	numidia	1016	lost	debt	63	10	0	1
+rfsk	numidia	1017	lost	conquered	76	0	2	2
+rfsk	numidia	1018	lost	debt	36	7	1	1
+rfsk	numidia	1019	lost	conquered	52	0	1	1
+rfsk	numidia	1020	lost	conquered	398	0	1	1
+rfsk	ptolemaic	1001	time		480	253	7	10
+rfsk	ptolemaic	1002	time		480	272	8	10
+rfsk	ptolemaic	1003	WON		465	334	6	9
+rfsk	ptolemaic	1004	WON		391	334	7	9
+rfsk	ptolemaic	1005	WON		436	334	6	12
+rfsk	ptolemaic	1006	WON		445	334	6	9
+rfsk	ptolemaic	1007	WON		406	334	7	9
+rfsk	ptolemaic	1008	time		480	317	3	5
+rfsk	ptolemaic	1009	WON		429	334	4	8
+rfsk	ptolemaic	1010	time		480	316	10	14
+rfsk	ptolemaic	1011	time		480	327	3	5
+rfsk	ptolemaic	1012	WON		354	334	5	6
+rfsk	ptolemaic	1013	WON		353	334	4	6
+rfsk	ptolemaic	1014	WON		385	334	1	2
+rfsk	ptolemaic	1015	WON		471	334	2	4
+rfsk	ptolemaic	1016	WON		440	334	6	8
+rfsk	ptolemaic	1017	time		480	327	3	5
+rfsk	ptolemaic	1018	WON		477	334	5	7
+rfsk	ptolemaic	1019	WON		326	334	4	6
+rfsk	ptolemaic	1020	WON		471	334	6	6
+rfsk	rome	1001	time		480	272	4	4
+rfsk	rome	1002	lost	unpopular	215	125	5	5
+rfsk	rome	1003	time		480	242	3	5
+rfsk	rome	1004	time		480	188	10	11
+rfsk	rome	1005	time		480	203	7	10
+rfsk	rome	1006	time		480	151	6	14
+rfsk	rome	1007	lost	unpopular	275	136	7	10
+rfsk	rome	1008	time		480	237	2	5
+rfsk	rome	1009	time		480	201	4	9
+rfsk	rome	1010	time		480	241	8	9
+rfsk	rome	1011	time		480	318	6	9
+rfsk	rome	1012	time		480	136	5	8
+rfsk	rome	1013	time		480	236	9	8
+rfsk	rome	1014	time		480	244	10	13
+rfsk	rome	1015	time		480	197	7	8
+rfsk	rome	1016	time		480	201	5	6
+rfsk	rome	1017	time		480	192	7	8
+rfsk	rome	1018	time		480	245	3	6
+rfsk	rome	1019	time		480	260	9	8
+rfsk	rome	1020	time		480	246	3	6
+rfsk	seleucid	1001	lost	unpopular	226	154	3	3
+rfsk	seleucid	1002	time		480	290	4	8
+rfsk	seleucid	1003	WON		331	334	3	3
+rfsk	seleucid	1004	WON		367	334	7	7
+rfsk	seleucid	1005	WON		340	334	6	10
+rfsk	seleucid	1006	WON		403	334	4	6
+rfsk	seleucid	1007	time		480	238	7	11
+rfsk	seleucid	1008	lost	unpopular	207	149	0	2
+rfsk	seleucid	1009	time		480	233	7	10
+rfsk	seleucid	1010	WON		402	334	6	6
+rfsk	seleucid	1011	WON		384	334	2	6
+rfsk	seleucid	1012	WON		394	334	5	7
+rfsk	seleucid	1013	time		480	327	2	6
+rfsk	seleucid	1014	WON		475	334	9	11
+rfsk	seleucid	1015	time		480	191	5	6
+rfsk	seleucid	1016	WON		420	334	8	9
+rfsk	seleucid	1017	time		480	269	7	10
+rfsk	seleucid	1018	WON		400	334	1	3
+rfsk	seleucid	1019	time		480	327	6	6
+rfsk	seleucid	1020	WON		443	334	6	7
+rfsk	thracia	1001	time		480	262	3	6
+rfsk	thracia	1002	time		480	234	7	10
+rfsk	thracia	1003	time		480	119	9	13
+rfsk	thracia	1004	lost	debt	61	29	1	1
+rfsk	thracia	1005	lost	unpopular	152	18	2	2
+rfsk	thracia	1006	lost	conquered	126	0	2	3
+rfsk	thracia	1007	time		480	304	4	7
+rfsk	thracia	1008	time		480	263	6	7
+rfsk	thracia	1009	lost	unpopular	181	27	0	1
+rfsk	thracia	1010	lost	unpopular	136	14	4	4
+rfsk	thracia	1011	lost	unpopular	175	32	9	9
+rfsk	thracia	1012	lost	unpopular	387	50	8	8
+rfsk	thracia	1013	lost	unpopular	251	9	6	9
+rfsk	thracia	1014	lost	debt	35	8	1	1
+rfsk	thracia	1015	time		480	216	7	10
+rfsk	thracia	1016	time		480	227	8	9
+rfsk	thracia	1017	lost	conquered	104	0	1	1
+rfsk	thracia	1018	time		480	254	3	8
+rfsk	thracia	1019	time		480	266	6	7
+rfsk	thracia	1020	time		480	160	8	11
