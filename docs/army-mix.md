@@ -54,8 +54,32 @@ H is a battalion of heavy infantry, A archers, L light infantry, C light cavalry
 
 HHA alone kept up, so it played 330 games: 54 won and 108 lost, against 52 and 102 today, −2.7 ± 5.3. Neither better nor worse.
 
-Pay goes by men, and so does the part of the recruiting limit that depends on size, but a man of the light infantry has a fifth of the field strength of a heavy one. For the pay of 8,000 light infantry a nation keeps two battalions of
-archers, which count 21,000 in a siege instead of 8,000. This is the likely reason, not a tested one. Mercenaries do not use up the recruiting limit; the strategist hires light infantry as before.
+### Why the others do worse
+
+Four random numbers with each nation were played again with full accounts. Turn 48, the 30 games of 44 in which the nation lives in all versions, means:
+
+| | Towns | Recruiting limit used | Treasury | Pay a quarter | Battalions | Field strength | Siege strength |
+|---|---|---|---|---|---|---|---|
+| Today | 66 | 97% | −3,750 | 1,345 | 53 | 144,000 | 379,000 |
+| HHA | 57 | 78% | −8,181 | 1,311 | 39 | 138,000 | 241,000 |
+| HA | 69 | 87% | −6,512 | 1,276 | 45 | 137,000 | 296,000 |
+| Every second A is L, 8,000 | 61 | 99% | −3,169 | 1,274 | 41 | 116,000 | 289,000 |
+| HHAL, 8,000 | 61 | 90% | −5,478 | 1,585 | 46 | 149,000 | 299,000 |
+| HALA, 15,000 | 58 | 98% | −1,445 | 1,336 | 42 | 107,000 | 353,000 |
+
+A nation can be short of two things, money and the recruiting limit:
+
+| One battalion | Price | Pay a quarter | Field | Siege |
+|---|---|---|---|---|
+| Heavy infantry, 6,000 | 600 | 60 | 6,000 | 6,000 |
+| Archers, 3,500 | 70 | 17 | 1,400 | 10,500 |
+| Light infantry, 8,000 | 80 | 40 | 1,600 | 8,000 |
+
+- **Light infantry wastes the limit.** With the same limit used and the same pay as today, the army has 19% less field and 24% less siege strength. At 15,000 men the money even stays in the treasury, because the
+  limit is full. The gap stays for the whole game.
+- **Heavy infantry early wastes money.** The nation is at its debts before the limit is used, and storms fewer towns: Media had 28 towns instead of 39 at turn 48 with HHA (30 random numbers), Bithynia a lower credit
+  limit for the whole game. Fewer towns mean less credit. Those who live long enough catch up later.
+- Today's order, many archers first and more heavy infantry later, fits both. That is why it is hard to beat.
 
 ## Armies with too many archers
 

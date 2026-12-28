@@ -565,7 +565,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
             : number % 2 == 0 ? "heavy_infantry" : _money > 0 ? "light_infantry" : "archers";
     }
 
-    /// <summary>The battalions to recruit, in turn: H and L for heavy and light infantry, A for archers, C and K for light and heavy cavalry. Nothing for the usual order. An experiment.</summary>
+    /// <summary>The battalions to recruit, in turn: H and L for heavy and light infantry, A for archers, C and K for light and heavy cavalry. "scarce" chooses by what the nation is short of. Nothing for the usual order. An experiment.</summary>
     public string Mix { get; set; } = "";
 
     /// <summary>Men in a battalion of light infantry that the mix asks for; the game allows 3,000 to 15,000. An experiment.</summary>
@@ -576,11 +576,23 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
 
     private int _archers;
 
+    private int _heavy;
+
     private int Men(string kind) => kind == "light_infantry" ? LightMen : Kinds[kind].Size;
 
     /// <summary>The next of the mix. A nation with a small army that cannot pay for it takes archers; one with a larger army saves.</summary>
     private string? Mixed(int left)
     {
+        if (Mix == "scarce")
+        {
+            // Archers cost a ninth of heavy infantry and storm towns better, so they are for a nation short of money. Once the recruiting limit is what stops it, every battalion has to
+            // be worth its place: heavy infantry.
+            var share = 0.3 + (0.45 * Math.Clamp((Mobilized!() - 75) / 20.0, 0, 1));
+            var wanted = _heavy < share * (_recruited + 1);
+            var pays = left >= Kinds["heavy_infantry"].Size / 200 * Kinds["heavy_infantry"].Price;
+            return wanted && pays ? "heavy_infantry" : wanted && share > 0.5 && Mine.Sum(army => army.Troops) >= 25_000 ? null : "archers";
+        }
+
         var kind = Mix[_recruited % Mix.Length] switch
         {
             'H' => "heavy_infantry", 'L' => "light_infantry", 'A' => "archers", 'C' => "light_cavalry", 'K' => "heavy_cavalry", var other => throw new ArgumentException($"no troops '{other}'"),
@@ -635,6 +647,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
                 break;
             }
 
+            if (kind == "heavy_infantry") _heavy++;
             if (LightEvery > 0 && kind is "archers" or "light_infantry") _archers++;
             _money -= cost;
             bills += Men(kind) / 200 * Kinds[kind].Pay;
