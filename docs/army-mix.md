@@ -52,6 +52,8 @@ H is a battalion of heavy infantry, A archers, L light infantry, C light cavalry
 | Today, every fourth A is L | 8,000 | 10 | 43 | −25 ± 9 |
 | Today, every second A is L | 8,000 | 10 | 41 | −35 ± 9 |
 
+HHA alone kept up, so it played 330 games: 54 won and 108 lost, against 52 and 102 today, −2.7 ± 5.3. Neither better nor worse.
+
 Pay goes by men, and so does the part of the recruiting limit that depends on size, but a man of the light infantry has a fifth of the field strength of a heavy one. For the pay of 8,000 light infantry a nation keeps two battalions of
 archers, which count 21,000 in a siege instead of 8,000. This is the likely reason, not a tested one. Mercenaries do not use up the recruiting limit; the strategist hires light infantry as before.
 
