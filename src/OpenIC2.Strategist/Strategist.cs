@@ -59,6 +59,9 @@ public sealed record StrategistSettings
     /// <summary>Strikes at such capitals under way at the same time.</summary>
     public int Strikes { get; init; } = 2;
 
+    /// <summary>Fleets that lie ready, or are being built, before a crossing is planned: they take twelve turns. An experiment.</summary>
+    public int ReadyFleets { get; init; }
+
     /// <summary>How many tiles of detour a crossing without a voyage is worth.</summary>
     public int Voyage { get; init; } = 40;
 

@@ -50,6 +50,28 @@ public sealed partial class Strategist
                 Run(route, fleet);
             }
         }
+
+        ReadyFleets();
+    }
+
+    /// <summary>Orders a fleet before anybody needs it, at the port nearest to where most of our stacks stand, while there are towns to take across the sea.</summary>
+    private void ReadyFleets()
+    {
+        if (settings.ReadyFleets == 0 || _turn >= 440 || Spare < 3_000) return;
+        var taken = _routes.Concat(_missions.Select(mission => mission.Route).OfType<Route>()).Select(route => route.Fleet).ToHashSet();
+        if (_fleets.Values.Count(fleet => !taken.Contains(fleet.Id) && fleet.Ships >= 60) >= settings.ReadyFleets) return;
+        var shores = Shores();
+        var from = shores.Values.Where(shore => shore.Stacks.Count >= 2).OrderByDescending(shore => shore.Stacks.Count).ThenBy(shore => shore.Id).FirstOrDefault();
+        if (from is null || from.RivalTowns > Math.Max(20, from.OwnTowns) || !shores.Values.Any(to => to.Id != from.Id && to.RivalTowns > 12)) return;
+        foreach (var home in Homes.Where(home => _map.Shores(Tile(home)).Contains(from.Id) && _map.Near(Tile(home)).Any(_map.IsSea))
+            .OrderBy(home => from.Stacks.Sum(stack => _map.Distance(stack.Tile, Tile(home)))).ThenBy(home => home.Id, StringComparer.Ordinal).Take(4).ToList())
+        {
+            if (!Order("order-fleet", ("city_id", home.Id), ("ships", 100), ("new_fleet_id", "f" + NewName()))) continue;
+            _money -= 1_200;
+            ReadFleets();
+            Say($"  100 ships in advance at {home.Id}");
+            return;
+        }
     }
 
     private void PlanRoutes()
