@@ -9,3 +9,6 @@ A program that leads one nation in the player's place, see [the trial](../../doc
 - `Adaptive.cs` and `Specialize.cs` are from commit `e702d780` and only used in [a trial](../../docs/strategist-v5.md). `FillPurses` in `Strategist.cs` is OpenIC2's own.
 - `PlayerSeat.cs` is what the strategist sees and how it gives orders: only through what a player has, clicks on the map and the original's dialogs.
 - `Autopilot.cs` puts them together. The window and the trial are its stages.
+
+Trials that changed nothing in the program: [credit for lost towns](../../docs/finance.md), [taxes, mixes of troops and early defence](../../docs/army-mix.md), [guard](../../docs/guard.md) and
+[finishing before the deadline](../../docs/speed.md). [Armies in danger](../../docs/rescue.md) did.
