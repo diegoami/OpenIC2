@@ -39,6 +39,7 @@ public sealed class Replay
         table.Script = this;
         PlayerSeat seat = table.Pilot.Seat;
         table.Pilot.Seat.Ordered = null;
+        table.Fight();
         while (next < lines.Count)
         {
             string[] line = lines[next++].Split(' ', 3);

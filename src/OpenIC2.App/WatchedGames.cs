@@ -7,38 +7,38 @@ public sealed partial record WatchedGame
     /// </summary>
     public static readonly WatchedGame[] All =
     [
-        new(0, 111, Style.Paying, 432, 334, 334),
-        new(0, 101, Style.Careful, 439, 334, 334),
-        new(1, 101, Style.Paying, 364, 334, 334),
-        new(1, 105, Style.Careful, 365, 334, 334),
-        new(2, 107, Style.Paying, 370, 334, 334),
-        new(2, 106, Style.Standard, 372, 334, 334),
-        new(3, 117, Style.Paying, 333, 334, 334),
-        new(3, 126, Style.Careful, 333, 334, 334),
-        new(4, 122, Style.Paying, 480, 319, 319),
-        new(4, 123, Style.Paying, 480, 305, 306),
-        new(5, 128, Style.Careful, 480, 176, 176),
-        new(5, 103, Style.Standard, 480, 84, 84),
-        new(6, 113, Style.Standard, 480, 139, 139),
-        new(6, 104, Style.Standard, 480, 71, 71),
-        new(7, 113, Style.Paying, 424, 334, 334),
-        new(7, 107, Style.Careful, 480, 325, 326),
-        new(8, 128, Style.Careful, 480, 237, 249),
-        new(8, 114, Style.Careful, 480, 224, 224),
-        new(9, 111, Style.Standard, 120, 0, 18),
-        new(9, 113, Style.Standard, 60, 9, 16),
-        new(10, 130, Style.Standard, 82, 8, 14),
+        new(0, 116, Style.Paying, 416, 334, 334),
+        new(0, 128, Style.Paying, 444, 334, 334),
+        new(1, 115, Style.Careful, 310, 334, 334),
+        new(1, 116, Style.Paying, 392, 334, 334),
+        new(2, 127, Style.Standard, 351, 334, 334),
+        new(2, 108, Style.Paying, 352, 334, 334),
+        new(3, 116, Style.Paying, 301, 334, 334),
+        new(3, 124, Style.Standard, 320, 334, 334),
+        new(4, 117, Style.Careful, 480, 316, 316),
+        new(4, 124, Style.Paying, 480, 315, 315),
+        new(5, 104, Style.Standard, 480, 103, 112),
+        new(5, 101, Style.Standard, 480, 76, 79),
+        new(6, 105, Style.Paying, 480, 243, 243),
+        new(6, 114, Style.Standard, 480, 156, 161),
+        new(7, 127, Style.Paying, 445, 334, 334),
+        new(7, 125, Style.Careful, 460, 334, 334),
+        new(8, 126, Style.Standard, 480, 249, 249),
+        new(8, 129, Style.Paying, 480, 249, 249),
+        new(9, 124, Style.Careful, 50, 0, 16),
+        new(9, 113, Style.Standard, 39, 9, 14),
+        new(10, 130, Style.Standard, 86, 9, 14),
         new(10, 103, Style.Standard, 66, 13, 14),
-        new(11, 126, Style.Paying, 480, 279, 279),
-        new(11, 102, Style.Paying, 480, 272, 272),
-        new(12, 118, Style.Standard, 30, 7, 12),
-        new(12, 117, Style.Careful, 102, 7, 11),
-        new(13, 111, Style.Paying, 425, 334, 334),
-        new(13, 106, Style.Standard, 480, 283, 288),
-        new(14, 114, Style.Paying, 451, 334, 334),
-        new(14, 113, Style.Paying, 474, 334, 334),
-        new(15, 130, Style.Paying, 480, 306, 306),
-        new(15, 129, Style.Paying, 480, 294, 300),
+        new(11, 122, Style.Paying, 480, 326, 326),
+        new(11, 105, Style.Standard, 480, 279, 279),
+        new(12, 118, Style.Standard, 33, 0, 11),
+        new(12, 128, Style.Standard, 31, 0, 11),
+        new(13, 109, Style.Standard, 480, 316, 316),
+        new(13, 120, Style.Paying, 480, 245, 245),
+        new(14, 108, Style.Standard, 480, 326, 326),
+        new(14, 122, Style.Paying, 480, 324, 324),
+        new(15, 106, Style.Paying, 480, 311, 312),
+        new(15, 130, Style.Standard, 480, 300, 300),
     ];
 
     /// <summary>
@@ -55,13 +55,13 @@ public sealed partial record WatchedGame
         Style.Standard,    // Numidia
         Style.Standard,    // Gaul
         Style.Careful,    // Greece
-        Style.Careful,    // Celtiberia
+        Style.Standard,    // Celtiberia
         Style.Standard,    // Illyria
         Style.Standard,    // Dacia
         Style.Standard,    // Bithynia
         Style.Standard,    // Galatia
         Style.Standard,    // Armenia
         Style.Standard,    // Media
-        Style.Careful,    // Thracia
+        Style.Standard,    // Thracia
     ];
 }

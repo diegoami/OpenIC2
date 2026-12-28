@@ -2,7 +2,7 @@
 //
 //   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general focus3|focus2|computer] [--sight player|exact]
 //       [--planning standard|conservative] [--others formula|map] [--fixes none|all] [--turns N] [--trace FILE] [--refused]
-//       [--arm baseline|caution|roles|both|specialists|combined|purse|zero|one] [--verify] [--verify-all]
+//       [--arm baseline|caution|roles|both|specialists|combined|purse|zero|one] [--no-council] [--verify] [--verify-all]
 //
 //   OpenIC2.Trial DATA --arena FILE [--times N]    what a unit of each type adds to a small army on the battle map
 //   OpenIC2.Trial DATA --exchanges FILE --traces FOLDER    the same soldiers before and after the exchanges in these traces
@@ -28,7 +28,7 @@ int turns = int.Parse(Option("--turns", "480"));
 bool map = Option("--battles", "map") == "map";
 string general = Option("--general", "focus3");
 var manner = new Manner(Option("--planning", "standard") == "conservative", general switch { "focus3" => 3, "focus2" => 2, "computer" => 0, _ => throw new ArgumentException(general) },
-    Option("--sight", "player") == "exact", Option("--arm", "baseline") is not "purse" and var arm ? arm : "baseline", FillPurses: Option("--arm", "") == "purse");
+    Option("--sight", "player") == "exact", Option("--arm", "baseline") is not "purse" and var arm ? arm : "baseline", FillPurses: Option("--arm", "") == "purse", Council: !args.Contains("--no-council"));
 bool verify = args.Contains("--verify");
 
 foreach (string nation in Option("--nations", "ptolemaic").Split(','))
@@ -41,6 +41,7 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
         record?.Record(table);
         using TextWriter? trace = Option("--trace", "") is { Length: > 0 } file ? new StreamWriter(file) : null;
         table.Pilot.Reasons = trace;
+        table.Fight();
         PlayerSeat seat = table.Pilot.Seat;
         var held = new List<int>();
         int peak = 0;
@@ -64,7 +65,7 @@ foreach (string nation in Option("--nations", "ptolemaic").Split(','))
         }
         int cities = seat.Holds(seat.Me);
         string result = table.End.Contains("Mediterranean") ? "WON" : table.End.Contains("20 years") ? "time" : seat.Over ? "lost" : stuck ? "stuck" : "stopped";
-        Console.WriteLine($"{nation} {seed} {(map ? general : "formula")} {result} turn {seat.Turn} cities {cities} peak {Math.Max(peak, cities)} every 60 turns [{string.Join(' ', held)}] battles {seat.BattlesWon}/{seat.Battles} "
+        Console.WriteLine($"{nation} {seed} {(map ? general : "formula")} {result} turn {table.EndTurnNumber ?? seat.Turn} cities {cities} peak {Math.Max(peak, cities)} every 60 turns [{string.Join(' ', held)}] battles {seat.BattlesWon}/{seat.Battles} "
             + $"faults {seat.Faults} lost clicks {table.Pilot.General?.Lost}/{table.Pilot.General?.Orders} {clock.Elapsed.TotalSeconds:0} s | {table.End}");
         if (record is not null) Console.WriteLine($"    given {record.Orders}, " + (result == "WON" || args.Contains("--verify-all") ? $"played again from the record: {record.Play(NewTable()) ?? $"the same in all {record.Turns} turns"}" : "not played again"));
         if (args.Contains("--refused")) foreach (var (what, count) in seat.Refused.OrderByDescending(r => r.Value).Take(20)) Console.WriteLine($"    {count,6} {what}");

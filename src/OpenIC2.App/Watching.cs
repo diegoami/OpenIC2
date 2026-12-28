@@ -162,7 +162,7 @@ public sealed partial class MainView : IStage
             game.CentreOnCity(capital, (int)UnitMap.Width, (int)UnitMap.Height);
             UnitMap.Restore();
         }
-        Lead(manner, folder, $"{nations[nation].ToLowerInvariant()}-{seed}");
+        Lead(nation, manner, folder, $"{nations[nation].ToLowerInvariant()}-{seed}");
     }
 
     /// <summary>The strategist goes on with the present game.</summary>
@@ -175,7 +175,7 @@ public sealed partial class MainView : IStage
             Tell("The strategist can only join a game with one player.");
             return;
         }
-        Lead(WatchedGame.MannerFor(players[0], null), null, "");
+        Lead(players[0], WatchedGame.MannerFor(players[0], null), null, "");
     });
 
     private void ShowBar()
@@ -206,7 +206,8 @@ public sealed partial class MainView : IStage
     private sealed class PlayerTakesOver : Exception;
 
     /// <summary>Plays turn after turn, until the game is over or the player takes the nation back.</summary>
-    private void Lead(Manner manner, string? folder, string name)
+    /// <remarks>Which nation has to be said: if an enemy attacks before the first turn, it is the enemy's turn, and the battle has begun.</remarks>
+    private void Lead(int nation, Manner manner, string? folder, string name)
     {
         byte[] turn = m.Image.ToArray();
         (Watching, stop, oneTurn) = (true, false, false);
@@ -214,7 +215,7 @@ public sealed partial class MainView : IStage
         Pause(true);                // the player looks around first, chooses the speed, and lets it begin
         try
         {
-            pilot = new Autopilot(m, game, Current, selection, this, manner);
+            pilot = new Autopilot(m, game, nation, selection, this, manner);
             record = folder is null ? null : new WatchRecord(folder, name, text => Tell(text));
             pilot.Reasons = new Lines(line =>
             {

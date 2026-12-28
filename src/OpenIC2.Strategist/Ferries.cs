@@ -50,6 +50,8 @@ public sealed partial class Strategist
                 Run(route, fleet);
             }
         }
+
+        OrderFleetInAdvance();
     }
 
     private void PlanRoutes()
