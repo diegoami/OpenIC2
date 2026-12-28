@@ -44,6 +44,11 @@ fewer, about what chance alone moves.
 - Falls to unpopularity went from 66 to 36. No single change before had achieved that.
 - By nation: Thracia lost 21 leaders instead of 34, Ptolemaic won 42 games instead of 30, Carthage 15 instead of 19, Numidia lost 50 leaders instead of 47. For one nation the numbers are small.
 
+## The list of games to watch
+
+With the council, all 16 nations played random numbers 101 to 130 again, with all fixes and in the three ways of [version 5](strategist-v5.md), 1,440 games ([table](strategist-search-0.1.6.tsv)): 121 won, 710 nations lost,
+609 at the time limit. The same games without it, [for version 0.1.5](strategist-search-0.1.5.tsv): 107, 732 and 601. All victories replayed. The program lists the two best games with each nation.
+
 ## Next
 
 One decision at a time, each with its own test: protecting armies that hire, more risk when time runs out, armies with a bad mix.
