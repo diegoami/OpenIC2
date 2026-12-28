@@ -318,6 +318,7 @@ public sealed partial class Strategist
         }
 
         var stay = shores[route.From].RivalTowns == 0 ? 0 : Done(shores, route.From) ? Math.Min(2, stacks.Count / 4) : (stacks.Count + 2) / 3;
+        if (settings.TownsPerGuard > 0) stay = Math.Min(stacks.Count, Math.Max(stay, (shores[route.From].OwnTowns / settings.TownsPerGuard) - (shores[route.From].Stacks.Count - stacks.Count)));
         // Avoid evacuating the last expedition only to order a return crossing next turn.
         if (Finishing && shores[route.From].RivalTowns > 0)
             stay = Math.Max(stay, stacks.Count - Math.Max(0, shores[route.From].Stacks.Count - 2));

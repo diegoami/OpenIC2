@@ -62,6 +62,9 @@ public sealed record StrategistSettings
     /// <summary>Fleets that lie ready, or are being built, before a crossing is planned: they take twelve turns. An experiment.</summary>
     public int ReadyFleets { get; init; }
 
+    /// <summary>For every so many of our towns on a landmass one stack stays there when the others cross the sea. 0 for the usual few. An experiment.</summary>
+    public int TownsPerGuard { get; init; }
+
     /// <summary>How many tiles of detour a crossing without a voyage is worth.</summary>
     public int Voyage { get; init; } = 40;
 
