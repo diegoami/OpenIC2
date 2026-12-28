@@ -106,4 +106,42 @@ public sealed partial class Strategist
             return;
         }
     }
+
+    /// <summary>Whether the council decides which mercenaries are paid ahead, instead of all or none by the nation. For a trial.</summary>
+    public bool CouncilPays { get; set; }
+
+    /// <summary>
+    /// An army gets money only beside a town, and what is not in its purse at the end of the quarter makes its mercenaries leave. So at every visit it gets their pay for the quarter, if
+    /// they are worth it: the part of the army that they are, for the time until others would have taken their place. A nation at the end of its credit pays only for what it cannot spare.
+    /// </summary>
+    private void PayAhead()
+    {
+        const int Turns = 18;       // the quarter, and two more until as many are hired, led to the front and fit
+        _money = Status().You.Treasury;
+        var visits = new List<(Stack Army, int Missing, double Gain)>();
+        foreach (var army in Mine)
+        {
+            if (!_map.Near(army.Tile).Any(tile => _townAt.TryGetValue(tile, out var town) && !Hostile(town.Owner))) continue;
+            var units = Roster(army).Units;
+            var due = units.Where(unit => unit.Mercenary).Sum(unit => unit.Troops / 200 * Kinds[unit.UnitTypeId].Pay * unit.Quality / 5);
+            var missing = Math.Min(1000, due + 20) - army.Money;
+            if (due == 0 || missing <= 0) continue;
+            double Worth(UnitView unit) => Fighting(unit) + (Breach(unit) / 10_500.0);
+            var share = units.Where(unit => unit.Mercenary).Sum(Worth) / units.Sum(Worth);
+            visits.Add((army, missing, share * Math.Clamp(army.Siege / 20_000.0, 0.15, 1) * TownsAnArmyTurn * Turns));
+        }
+
+        foreach (var (army, missing, gain) in visits.OrderByDescending(visit => visit.Gain / visit.Missing).ThenBy(visit => visit.Army.Id, StringComparer.Ordinal))
+        {
+            var beyond = Math.Max(0, missing - Spare);     // what goes beyond the credit line brings the leader's fall nearer
+            var cost = (missing / 1_000.0 * Thousand) + (beyond / 1_000.0 * 5);
+            if (gain <= cost)
+            {
+                Say($"  council: no pay ahead for {army.Id}, worth {gain:F2} towns against {cost:F2} for {missing} talents; need of money {_need:F2}");
+                continue;
+            }
+
+            if (Order("transfer-money", ("unit_id", army.Id), ("amount", missing))) _money -= missing;
+        }
+    }
 }

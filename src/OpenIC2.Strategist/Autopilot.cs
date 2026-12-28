@@ -9,7 +9,7 @@ namespace OpenIC2.Strategy;
 /// <param name="FillPurses">Gives an army its mercenaries' pay for one quarter at every visit to a town.</param>
 /// <param name="Council">Weighs fleets, taxes and defence in the situation at hand. Without it fixed limits decide, as up to version 0.1.5.</param>
 /// <param name="Arm">An experiment: "caution", "roles", "both", "specialists" or "combined", or "zero" and "one" to check it.</param>
-public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false, bool Council = true);
+public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool FillPurses = false, bool Council = true, bool CouncilPays = false);
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
@@ -29,7 +29,7 @@ public sealed class Autopilot
         player = new Strategist(settings, focusPlanning: General is not null)
         {
             UseFocusV3 = manner.General == 3, Preservation = manner.Careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard,
-            Trial = manner.Arm, Paying = manner.FillPurses, Council = manner.Council, Mobilized = () => Seat.Mobilized,
+            Trial = manner.Arm, Paying = manner.FillPurses, Council = manner.Council, CouncilPays = manner.CouncilPays, Mobilized = () => Seat.Mobilized,
         };
         place = new Seat(Seat, "", Seat.NationId, Seat.Order);
     }

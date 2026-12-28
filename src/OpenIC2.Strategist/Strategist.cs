@@ -214,7 +214,8 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         }
 
         ReadArmies();
-        if (Paying) FillPurses();
+        if (Council && CouncilPays) PayAhead();
+        else if (Paying) FillPurses();
         if (Specialists) Specialize();
         _held = [.. Homes.Select(home => home.Id)];
         _before = Mine.ToDictionary(army => army.Id, StringComparer.Ordinal);
