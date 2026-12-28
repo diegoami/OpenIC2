@@ -40,14 +40,16 @@ fewer, about what chance alone moves.
 
 - Lost only by one of them: 72 with fixed limits, 47 with the council (p = 0.027). Towns +6.4 (99% range +0.4 to +12.4).
 - Won only by one of them: 45 with the council, 34 without (p = 0.26). That it wins more is not shown.
+- Afterwards a fault turned up in the trial program: in 27 of the 60 pairs with Ptolemaic an enemy attacked before the first turn, and the strategist's first order was given with that battle still open, in the
+  enemy's turn. Both versions had it. All 120 games with Ptolemaic were played again without it: four ended differently, and the result is the same, 97 wins to 86, 183 nations lost to 208, +6.4 towns.
 - In the 550 pairs of development before, it was level: 82 wins to 81, 162 nations lost to 167.
 - Falls to unpopularity went from 66 to 36. No single change before had achieved that.
 - By nation: Thracia lost 21 leaders instead of 34, Ptolemaic won 42 games instead of 30, Carthage 15 instead of 19, Numidia lost 50 leaders instead of 47. For one nation the numbers are small.
 
 ## The list of games to watch
 
-With the council, all 16 nations played random numbers 101 to 130 again, with all fixes and in the three ways of [version 5](strategist-v5.md), 1,440 games ([table](strategist-search-0.1.6.tsv)): 121 won, 710 nations lost,
-609 at the time limit. The same games without it, [for version 0.1.5](strategist-search-0.1.5.tsv): 107, 732 and 601. All victories replayed. The program lists the two best games with each nation.
+With the council, all 16 nations played random numbers 101 to 130 again, with all fixes and in the three ways of [version 5](strategist-v5.md), 1,440 games ([table](strategist-search-0.1.6.tsv)): 122 won, 710 nations lost,
+608 at the time limit. The same games without it, [for version 0.1.5](strategist-search-0.1.5.tsv): 107, 732 and 601. All victories replayed. The program lists the two best games with each nation.
 
 ## Next
 

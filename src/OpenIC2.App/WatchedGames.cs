@@ -32,7 +32,7 @@ public sealed partial record WatchedGame
         new(11, 122, Style.Paying, 480, 326, 326),
         new(11, 105, Style.Standard, 480, 279, 279),
         new(12, 118, Style.Standard, 33, 0, 11),
-        new(12, 128, Style.Standard, 32, 0, 11),
+        new(12, 128, Style.Standard, 31, 0, 11),
         new(13, 109, Style.Standard, 480, 316, 316),
         new(13, 120, Style.Paying, 480, 245, 245),
         new(14, 108, Style.Standard, 480, 326, 326),
