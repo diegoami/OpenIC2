@@ -1,4 +1,4 @@
-# Loyal towns and other mixes of troops: trials
+# Loyal towns, other mixes of troops and early defence: trials
 
 **Result so far: nothing of this is in the program.** No version plays clearly better than today's strategist, and all with recruited light infantry play worse. These are development games; no version has earned
 a deciding test with a plan fixed in advance.
@@ -81,6 +81,8 @@ A nation can be short of two things, money and the recruiting limit:
   limit for the whole game. Fewer towns mean less credit. Those who live long enough catch up later.
 - Today's order, many archers first and more heavy infantry later, fits both. That is why it is hard to beat.
 
+*Scarce* follows from this: about 30% heavy infantry while money is short, up to 75% once the recruiting limit is nearly full. 110 games: 18 won, 38 lost, +2.2 ± 8.9. Level with today.
+
 ## Armies with too many archers
 
 Such an army goes beside a better mixed one in reach, also without an enemy near. They become one army, or exchange battalions until both have about the same share of archers. 110 games each:
@@ -92,3 +94,20 @@ Such an army goes beside a better mixed one in reach, also without an enemy near
 | over 35% | 254 / 339 | 15 | 36 | 791 of 7,436 | −2.5 ± 6.8 |
 
 It works as meant but does not help.
+
+## Defence before the first town falls
+
+Today an army goes after an enemy army among our towns if it is up to 6 turns away, and up to 14 turns away once a town near it has fallen. In the trial (`Defence.cs`) it also goes up to 14 turns if that enemy could
+cost several towns: the one it storms, and at a unity of up to about 750 the disloyal ones around it.
+
+| Goes for enemies that could cost | Weight | Games | Won | Lost | Difference |
+|---|---|---|---|---|---|
+| Today | | 110 | 20 | 33 | |
+| two towns | 12 a town | 110 | 20 | 28 | +5.8 ± 5.3 |
+| two towns | 25 a town | 110 | 18 | 33 | +0.3 ± 4.8 |
+| one town | 12 a town | 110 | 16 | 37 | −12 ± 8 |
+| Today | | 330 | 52 | 102 | |
+| two towns | 12 a town | 330 | 51 | 101 | +2.2 ± 3.1 |
+
+The best of the three looked good in the first 110 games. In the 220 that followed it won 31 games to 32, lost 73 nations to 69, and held 0.4 ± 3.9 towns more. It does not help, and falls to unpopularity were not
+fewer (26 to 18).
