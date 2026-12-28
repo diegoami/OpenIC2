@@ -546,7 +546,7 @@ public sealed partial class Strategist
             }
             else if (Menacing(other) && turns <= settings.RaidTurns)
             {
-                found.Add(new Target(Math.Max(raider ? 40 : 0, DefendWeight * Math.Min(Menace(other), 6)) / turns, "army:" + other.Id, turns));
+                found.Add(new Target(Math.Max(raider ? 40 : 0, Council.Contains('d') ? DefenceWeight(other) : DefendWeight * Math.Min(Menace(other), 6)) / turns, "army:" + other.Id, turns));
             }
             else if (raider && near > 0 && turns <= settings.RaidTurns)
             {

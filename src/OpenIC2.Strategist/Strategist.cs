@@ -198,6 +198,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         _seat = seat;
         Open();
         Diplomacy();
+        Assess();
         Tax();
         Mobilize();
         Merge();
@@ -434,6 +435,13 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         var fragile = homes.Count(city => city.Loyalty < 33 && !city.Capital) > Math.Max(1, homes.Count / 40);
         var pressed = _money + (2 * Math.Min(0, Net)) < -0.8 * _debtLimit;
         var high = pressed ? Unity >= 520 && !rebirth : Unity >= CalmUnity && !rebirth && !fragile && _money < CalmMoney && !Wavering(homes);
+        if (Council.Contains('t') && !pressed && Unity >= 720 && !rebirth && !fragile)
+        {
+            var (gain, cost) = HighTaxes(homes);
+            high = gain > cost * (_own.TaxRatePercent >= 40 ? 0.75 : 1.33);     // no change for a trifle
+            if ((_own.TaxRatePercent >= 40) != high) Say($"  council: taxes {(high ? "up" : "down")}, worth {gain:F2} towns a turn against {cost:F2}; need of money {_need:F2}, danger {_danger:F2}, haste {_haste:F2}");
+        }
+
         var rate = high ? 40 : 10;
         if (_own.TaxRatePercent != rate)
         {

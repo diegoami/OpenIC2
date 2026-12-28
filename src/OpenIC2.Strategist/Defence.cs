@@ -35,5 +35,5 @@ public sealed partial class Strategist
         return _menace[foe.Id] = worst;
     }
 
-    private bool Menacing(Stack foe) => DefendWeight > 0 && Menace(foe) >= DefendTowns;
+    private bool Menacing(Stack foe) => Council.Contains('d') ? DefenceWeight(foe) > 0 : DefendWeight > 0 && Menace(foe) >= DefendTowns;
 }

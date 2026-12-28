@@ -57,12 +57,20 @@ public sealed partial class Strategist
     /// <summary>Orders a fleet before anybody needs it, at the port nearest to where most of our stacks stand, while there are towns to take across the sea.</summary>
     private void ReadyFleets()
     {
-        if (settings.ReadyFleets == 0 || _turn >= 440 || Spare < 3_000) return;
+        if ((settings.ReadyFleets == 0 && !Council.Contains('f')) || _turn >= 440 || Spare < (Council.Contains('f') ? FleetPrice : 3_000)) return;
         var taken = _routes.Concat(_missions.Select(mission => mission.Route).OfType<Route>()).Select(route => route.Fleet).ToHashSet();
-        if (_fleets.Values.Count(fleet => !taken.Contains(fleet.Id) && fleet.Ships >= 60) >= settings.ReadyFleets) return;
+        if (_fleets.Values.Count(fleet => !taken.Contains(fleet.Id) && fleet.Ships >= 60) >= Math.Max(1, settings.ReadyFleets)) return;
         var shores = Shores();
         var from = shores.Values.Where(shore => shore.Stacks.Count >= 2).OrderByDescending(shore => shore.Stacks.Count).ThenBy(shore => shore.Id).FirstOrDefault();
-        if (from is null || from.RivalTowns > Math.Max(20, from.OwnTowns) || !shores.Values.Any(to => to.Id != from.Id && to.RivalTowns > 12)) return;
+        if (from is null) return;
+        if (Council.Contains('f'))
+        {
+            var (gain, cost) = FleetInAdvance(from, shores);
+            if (gain <= cost) return;
+            Say($"  council: a fleet in advance, worth {gain:F2} towns against {cost:F2}; {from.Stacks.Count} armies, {from.RivalTowns} rival towns left here; need of money {_need:F2}, danger {_danger:F2}, haste {_haste:F2}");
+        }
+        else if (from.RivalTowns > Math.Max(20, from.OwnTowns) || !shores.Values.Any(to => to.Id != from.Id && to.RivalTowns > 12)) return;
+
         foreach (var home in Homes.Where(home => _map.Shores(Tile(home)).Contains(from.Id) && _map.Near(Tile(home)).Any(_map.IsSea))
             .OrderBy(home => from.Stacks.Sum(stack => _map.Distance(stack.Tile, Tile(home)))).ThenBy(home => home.Id, StringComparer.Ordinal).Take(4).ToList())
         {
