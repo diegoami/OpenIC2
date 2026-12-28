@@ -5,7 +5,7 @@ namespace OpenIC2.Strategy;
 /// </summary>
 public sealed partial class Strategist
 {
-    /// <summary>Letters: r for armies that go round for mercenaries, f for armies on their way to a ferry, s for sieges.</summary>
+    /// <summary>Letters: r for armies that go round for mercenaries, f for armies on their way to a ferry, s for sieges, k to keep the errand if there is a safe square in reach.</summary>
     public string Guards { get; set; } = "";
 
     /// <summary>In danger, it leaves its errand for this turn: joins another army, goes to a safe square, fights if it is cornered and has a chance, or runs.</summary>
@@ -14,6 +14,17 @@ public sealed partial class Strategist
         if (!Guards.Contains(errand) || !Threatened(army.Tile, army)) return false;
         var reach = Reach(army);
         var how = "joins";
+        if (Guards.Contains('k') && army.Moves > 0 && reach.Any(step => !Threatened(step.Key, army)))
+        {
+            if (errand == 'r') return false;     // going round, it only stops on safe squares anyway
+            var aside = reach.Where(step => !Threatened(step.Key, army)).OrderBy(step => step.Value).ThenBy(step => step.Key).First().Key;
+            Go(army, aside);
+            Supply(army);
+            _reserved.Add(army.Id);
+            Say($"  guard {errand}: {army.Id} ({army.Troops} men) steps aside");
+            return true;
+        }
+
         if (!JoinInDanger(army, reach))
         {
             if (army.Moves <= 0) return false;
