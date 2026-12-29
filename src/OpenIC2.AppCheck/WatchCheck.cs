@@ -110,7 +110,8 @@ static class WatchCheck
         }, TimeSpan.FromMilliseconds(250));
         void Step()
         {
-            if (clock.Elapsed > TimeSpan.FromSeconds(50)) view.StopWatching();
+            // The limit includes the map animations before the first battle, even at 4x speed.
+            if (clock.Elapsed > TimeSpan.FromMinutes(2)) view.StopWatching();
             Picture($"watch {step} {clock.Elapsed.TotalSeconds:00}");
             switch (step)
             {

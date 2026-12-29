@@ -6,10 +6,10 @@ done, change it or delete the file.
 ## Where things stand
 
 - **Released:** 0.1.6, tag `v0.1.6` on `main` (03d8e97). The strategist has [the council](council.md), a decision layer for fleets, taxes and home defence.
-- **Prepared for review:** [0.1.7](releases/v0.1.7.md) on `claude/council-pay-1798492585`. The council decides whether to pay mercenaries ahead for each army. The old rule by nation is gone. Four game traces
+- **Reviewed:** [0.1.7](releases/v0.1.7.md) is in [PR 33](https://github.com/diegoami/OpenIC2/pull/33) against `main`. The council decides whether to pay mercenaries ahead for each army. Four game traces
   matched `8b3feb3` with `--council-pays`, in both Standard and Careful play.
 - **Fleet cargo:** an army lost at sea leaves the fleet that carried it. The program turns on `Fixes.Cargo` with the other [fixes](m7.md). The M2, M3 and M5 checks with fixes off still agreed with the original on the cases tried.
-- **Games to watch:** 960 games in Standard and Careful produced the new list. All 32 listed games played to their expected endings through `OpenIC2.AppCheck`.
+- **Games to watch:** 960 games in Standard and Careful produced the new list. All 32 listed games again reached their expected end turns and town counts through `OpenIC2.AppCheck`. The Watch controls passed after giving the test two minutes to reach a battle.
 - **[PR 31](https://github.com/diegoami/OpenIC2/pull/31)**: reports only (taxes, army mixes, early defence, guard, faster finishes). Ready, waits for the owner's word. The reports link to the branch
   `claude/loyal-towns-1798407116`, which holds the trial code: do not delete it.
 - **The lab**, [open_imperial_conquest_lab](https://github.com/diegoami/open_imperial_conquest_lab), branch `claude/lucid-johnson-p90zde`: the plans and results of *finance*, *council* and *pay* are pushed there, but not merged
@@ -31,7 +31,7 @@ No regression, so by the plan it goes in. It is not shown to be stronger, and no
 
 ## Next
 
-1. Review the 0.1.7 PR against `main`. Merge only on the owner's word.
+1. Merge [PR 33](https://github.com/diegoami/OpenIC2/pull/33) only on the owner's word.
 2. The owner pushes the tag. Then check the tag, checksums, package contents, program version and startup in the published release.
 
 Then one decision at a time, each with its own trial: how armies that go round for mercenaries are protected, more risk when time runs out, joining for armies with a bad mix.
