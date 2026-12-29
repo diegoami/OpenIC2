@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Threading;
 using OpenIC2.App;
 using OpenIC2.Original;
@@ -29,7 +30,8 @@ public class WindowTests
         {
             try
             {
-                AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
+                AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+                    .With(new FontManagerOptions { DefaultFamilyName = Look.BundledLetters }).SetupWithoutStarting();
                 test();
             }
             catch (Exception e)

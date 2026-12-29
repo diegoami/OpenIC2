@@ -1,4 +1,4 @@
-# Handoff, 2026-12-28
+# Handoff, 2026-12-29
 
 For a session that goes on with OpenIC2 somewhere else. Read [CLAUDE.md](../CLAUDE.md) first: its rules hold. This file says where things stand and what it does not say. When something here is
 done, change it or delete the file.
@@ -6,11 +6,10 @@ done, change it or delete the file.
 ## Where things stand
 
 - **Released:** 0.1.6, tag `v0.1.6` on `main` (03d8e97). The strategist has [the council](council.md), a decision layer for fleets, taxes and home defence.
-- **Branch `claude/council-pay-1798492585`** (this file is on it), no PR yet. It has three things that `main` lacks:
-  1. **Pay by decision**, `PayAhead` in `Council.cs`, still off (`CouncilPays`, in the trial `--council-pays`). It passed its deciding test, see below.
-  2. **A thirteenth fix, `Fixes.Cargo`**: an army lost at sea is struck from the fleet that carried it ([M7](m7.md)). Without it a watched game can break off, also in 0.1.6. It is rare. With all fixes off, m2, m3
-     and 200 games of m5 still agree with the original.
-  3. `harness/watch_search.py`, the search for the list of games to watch.
+- **Prepared for review:** [0.1.7](releases/v0.1.7.md) on `claude/council-pay-1798492585`. The council decides whether to pay mercenaries ahead for each army. The old rule by nation is gone. Four game traces
+  matched `8b3feb3` with `--council-pays`, in both Standard and Careful play.
+- **Fleet cargo:** an army lost at sea leaves the fleet that carried it. The program turns on `Fixes.Cargo` with the other [fixes](m7.md). The M2, M3 and M5 checks with fixes off still agreed with the original on the cases tried.
+- **Games to watch:** 960 games in Standard and Careful produced the new list. All 32 listed games played to their expected endings through `OpenIC2.AppCheck`.
 - **[PR 31](https://github.com/diegoami/OpenIC2/pull/31)**: reports only (taxes, army mixes, early defence, guard, faster finishes). Ready, waits for the owner's word. The reports link to the branch
   `claude/loyal-towns-1798407116`, which holds the trial code: do not delete it.
 - **The lab**, [open_imperial_conquest_lab](https://github.com/diegoami/open_imperial_conquest_lab), branch `claude/lucid-johnson-p90zde`: the plans and results of *finance*, *council* and *pay* are pushed there, but not merged
@@ -30,14 +29,10 @@ done, change it or delete the file.
 
 No regression, so by the plan it goes in. It is not shown to be stronger, and not better than always paying; 7% more armies are destroyed. Say so in the notes.
 
-## Next: version 0.1.7
+## Next
 
-1. Turn `CouncilPays` on for good. The rule by nation (`Paying`, `FillPurses`, `Style.Paying`) is then without effect. Take it out: the list of games and `Usual` in `WatchedGames.cs` keep only *Standard* and *Careful*, and
-   `harness/watch_search.py` needs only those two ways, 960 games. Check with a few games that the traces are the same as with `--council-pays` in the tested build (8b3feb3).
-2. Add the result to `docs/council.md`.
-3. Search again, build `OpenIC2.AppCheck`, and play **all 32 listed games in the window** before saying that they pass. A PR was once opened too early with that claim.
-4. Version, release notes (`docs/releases/`, take the last one as a pattern), all checks, `./package.sh`, then a PR. Merge only on the owner's word. The owner pushes the tag; then check the release: tag, checksums,
-   no original files, version, that it starts.
+1. Review the 0.1.7 PR against `main`. Merge only on the owner's word.
+2. The owner pushes the tag. Then check the tag, checksums, package contents, program version and startup in the published release.
 
 Then one decision at a time, each with its own trial: how armies that go round for mercenaries are protected, more risk when time runs out, joining for armies with a bad mix.
 

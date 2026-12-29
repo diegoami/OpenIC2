@@ -1,10 +1,10 @@
 """Search for the games that the menu Watch lists, and write src/OpenIC2.App/WatchedGames.cs.
 
-Every nation plays random numbers 101 to 130 in the three ways of docs/strategist-v5.md, with all fixes. Needed after every change to the strategist, the engine or the fixes,
-because the same number then gives another game. With four processors it takes about an hour and a half; it goes on where it stopped.
+Every nation plays random numbers 101 to 130 in the Standard and Careful styles, with all fixes. Rerun after changes to the strategist, the engine or the fixes,
+because the same number then gives another game. Use a new work folder for a new build. The search resumes from completed games in that folder.
 
     dotnet build src/OpenIC2.Trial -c Release -o local/trial
-    python3 harness/watch_search.py --data "/path/to/Imperial Conquest 2.dat" --out docs/strategist-search-VERSION.tsv
+    python3 harness/watch_search.py --data "/path/to/Imperial Conquest 2.dat" --out docs/strategist-search-VERSION.tsv --work local/watch-search-VERSION
 
 Then build src/OpenIC2.AppCheck and play the list in the window: OpenIC2.AppCheck ORIGINAL --watch --first N --games 1, for N from 0 to 31.
 """
@@ -13,8 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NATIONS = "rome carthage seleucid ptolemaic macedonia numidia gaul greece celtiberia illyria dacia bithynia galatia armenia media thracia".split()
-WAYS = {"standard": ("Standard", ["--planning", "standard"]), "conservative": ("Careful", ["--planning", "conservative"]), "purse": ("Paying", ["--arm", "purse"])}
-PAYING = ("ptolemaic", "seleucid", "carthage")
+WAYS = {"standard": "Standard", "conservative": "Careful"}
 LINE = re.compile(r"(\w+) (\d+) \S+ (\w+) turn (\d+) cities (\d+) peak (\d+)")
 
 
@@ -24,7 +23,7 @@ def play(cell, a):
     if done.exists():
         return
     env = dict(os.environ, DOTNET_gcConcurrent="0", DOTNET_GCgen0size="0x4000000", DOTNET_TieredPGO="0")
-    r = subprocess.run(["dotnet", str(a.trial), a.data, "--nations", nation, "--seeds", str(seed), "--fixes", "all", *WAYS[way][1], "--verify"], capture_output=True, text=True,
+    r = subprocess.run(["dotnet", str(a.trial), a.data, "--nations", nation, "--seeds", str(seed), "--fixes", "all", "--planning", way, "--verify"], capture_output=True, text=True,
                        timeout=900, env=env)
     if r.returncode or not LINE.match(r.stdout):
         raise RuntimeError(f"{cell}: {r.stderr[-800:]}")
@@ -47,9 +46,9 @@ def write_list(rows):
         for g in sorted(games[nation]):
             best.setdefault(g[1], g)            # one game for each random number
         for _, seed, way, turn, cities, peak, _ in list(best.values())[:2]:
-            lines.append(f"        new({i}, {seed}, Style.{list(WAYS.values())[way][0]}, {turn}, {cities}, {peak}),\n")
+            lines.append(f"        new({i}, {seed}, Style.{list(WAYS.values())[way]}, {turn}, {cities}, {peak}),\n")
         score = lambda way: (sum(g[6] == "WON" for g in games[nation] if g[2] == way), sum(g[4] for g in games[nation] if g[2] == way))
-        usual.append(f"        Style.{'Paying' if nation in PAYING else 'Careful' if score(1) > score(0) else 'Standard'},    // {nation.capitalize()}\n")
+        usual.append(f"        Style.{'Careful' if score(1) > score(0) else 'Standard'},    // {nation.capitalize()}\n")
     target = ROOT / "src/OpenIC2.App/WatchedGames.cs"
     head, rest = target.read_text().split("    [\n", 1)
     middle = rest[rest.index("    ];"):].split("    [\n", 1)

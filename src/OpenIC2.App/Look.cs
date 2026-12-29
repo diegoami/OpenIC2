@@ -18,7 +18,8 @@ public static class Look
     public static readonly IBrush Face = new SolidColorBrush(0xFFC0C0C0), Shadow = new SolidColorBrush(0xFF808080), Title = new SolidColorBrush(0xFF000080);
 
     /// <summary>The original's font where it is installed, otherwise a free one with letters of the same widths.</summary>
-    public static readonly FontFamily Letters = new("Book Antiqua, avares://OpenIC2/Fonts#TeX Gyre Pagella");
+    public static readonly FontFamily Letters = new($"Book Antiqua, {BundledLetters}");
+    public const string BundledLetters = "avares://OpenIC2/Fonts#TeX Gyre Pagella";
     public const double LetterSize = 13;
 
     /// <summary>The information window and the warnings at the end of a turn have letters of 9 points, original 0x43B394 and original 0x459828.</summary>

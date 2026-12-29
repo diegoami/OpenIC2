@@ -2,7 +2,7 @@ namespace OpenIC2.Strategy;
 
 /// <summary>
 /// OpenIC2's own: one place that weighs what the nation could do against what it costs in the situation at hand, instead of a limit for each rule. Everything is counted
-/// in towns: what a choice brings or costs until it has done its work. Fleets, taxes and the defence of our own land come before it so far. See docs/council.md.
+/// in towns: what a choice brings or costs until it has done its work. It weighs fleets, taxes, defence and mercenary pay. See docs/council.md.
 /// </summary>
 public sealed partial class Strategist
 {
@@ -106,9 +106,6 @@ public sealed partial class Strategist
             return;
         }
     }
-
-    /// <summary>Whether the council decides which mercenaries are paid ahead, instead of all or none by the nation. For a trial.</summary>
-    public bool CouncilPays { get; set; }
 
     /// <summary>
     /// An army gets money only beside a town, and what is not in its purse at the end of the quarter makes its mercenaries leave. So at every visit it gets their pay for the quarter, if

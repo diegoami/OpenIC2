@@ -214,8 +214,7 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
         }
 
         ReadArmies();
-        if (Council && CouncilPays) PayAhead();
-        else if (Paying) FillPurses();
+        if (Council) PayAhead();
         if (Specialists) Specialize();
         _held = [.. Homes.Select(home => home.Id)];
         _before = Mine.ToDictionary(army => army.Id, StringComparer.Ordinal);
@@ -743,25 +742,6 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
                 army.Troops += offer.Troops;
                 army.Money -= cost;
                 _offers.Remove(offer);
-            }
-        }
-    }
-
-    /// <summary>OpenIC2: fills purses at every visit, see <see cref="FillPurses"/>.</summary>
-    public bool Paying { get; set; }
-
-    /// <summary>
-    /// OpenIC2: only beside a town can an army be given money, and it is seldom there when the quarter ends. So every visit fills its purse for one quarter.
-    /// </summary>
-    private void FillPurses()
-    {
-        foreach (var army in Mine.ToList())
-        {
-            var due = _seat.Reads.Force(_seat.Token, army.Id)!.Units.Where(unit => unit.Mercenary)
-                .Sum(unit => unit.Troops / 200 * Kinds[unit.UnitTypeId].Pay * unit.Quality / 5);
-            if (due > 0 && army.Money < Math.Min(1000, due + 20) && _map.Near(army.Tile).Any(tile => _townAt.TryGetValue(tile, out var town) && !Hostile(town.Owner)))
-            {
-                Order("transfer-money", ("unit_id", army.Id), ("amount", Math.Min(1000, due + 20) - army.Money));
             }
         }
     }
