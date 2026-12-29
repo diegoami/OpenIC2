@@ -130,7 +130,8 @@ public sealed partial class Strategist
 
         foreach (var (army, missing, gain) in visits.OrderByDescending(visit => visit.Gain / visit.Missing).ThenBy(visit => visit.Army.Id, StringComparer.Ordinal))
         {
-            var beyond = Math.Max(0, missing - Spare);     // what goes beyond the credit line brings the leader's fall nearer
+            // The 0.1.7 trial priced the full resulting shortfall, including debt already beyond the credit line.
+            var beyond = Math.Max(0, missing - Spare);
             var cost = (missing / 1_000.0 * Thousand) + (beyond / 1_000.0 * 5);
             if (gain <= cost)
             {
