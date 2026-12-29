@@ -174,6 +174,79 @@ public class FixesTests
     }
 
     [Theory]
+    [InlineData(Fixes.None, -1)]
+    [InlineData(Fixes.Cargo, 0)]
+    public void AnArmyLostAtSeaLeavesItsOwnFleet(Fixes fixes, short stillAboard)
+    {
+        game.Fixes = fixes;
+        m.SetI16(Addresses.ArmyCount, 2);
+        m.SetI16(Addresses.FleetCount, 3);
+        for (int f = 0; f < 3; f++)         // two fleets of nation 1 on one square, each with an army, and a strong one of nation 0 beside them
+        {
+            m.SetI16(Fleet.At(f) + Fleet.Owner, f < 2 ? 1 : 0);
+            m.SetI16(Fleet.At(f) + Fleet.X, f < 2 ? 5 : 6);
+            m.SetI16(Fleet.At(f) + Fleet.Y, 5);
+            m.SetI16(Fleet.At(f) + Fleet.Countdown, -1);
+            m.SetI16(Fleet.At(f) + Fleet.Ships, f < 2 ? 10 : 100);
+            m.SetI16(Fleet.At(f) + Fleet.Condition, 100);
+            m.SetI16(Fleet.At(f) + Fleet.Army, f < 2 ? f : -1);
+        }
+        for (int a = 0; a < 2; a++)
+        {
+            m.SetI16(Army.At(a) + Army.Owner, 1);
+            m.SetI16(Army.At(a) + Army.X, 5);
+            m.SetI16(Army.At(a) + Army.Y, 5);
+            m.SetI16(Army.At(a) + Army.Cell, -1);
+            Unit(a, 0);
+        }
+        game.AttackFleet(2, 1);
+        Assert.Equal((-1, stillAboard), (m.I16(Fleet.At(1) + Fleet.Owner), m.I16(Fleet.At(0) + Fleet.Army)));
+    }
+
+    [Theory]
+    [InlineData(Fixes.None, 2)]
+    [InlineData(Fixes.Cargo, 1)]
+    public void FleetDamageStopsAfterTheLastEmbarkedUnit(Fixes fixes, int casualtyDraws)
+    {
+        var draws = new List<int>();
+        var battle = new Game(m, new NoGameEvents())
+        {
+            Fixes = fixes,
+            Chance = limit =>
+            {
+                draws.Add(limit);
+                return limit == 3 ? 2 : 0;
+            }
+        };
+        m.SetI16(Addresses.ArmyCount, 1);
+        m.SetI16(Addresses.FleetCount, 2);
+        for (int f = 0; f < 2; f++)
+        {
+            m.SetI16(Fleet.At(f) + Fleet.Owner, f);
+            m.SetI16(Fleet.At(f) + Fleet.X, 5 + f);
+            m.SetI16(Fleet.At(f) + Fleet.Y, 5);
+            m.SetI16(Fleet.At(f) + Fleet.Countdown, -1);
+            m.SetI16(Fleet.At(f) + Fleet.Ships, f == 0 ? 100 : 95);
+            m.SetI16(Fleet.At(f) + Fleet.Condition, 100);
+            m.SetI16(Fleet.At(f) + Fleet.Army, f == 0 ? 0 : -1);
+        }
+        m.SetI16(Army.At(0) + Army.X, 5);
+        m.SetI16(Army.At(0) + Army.Y, 5);
+        m.SetI16(Army.At(0) + Army.Cell, -1);
+        // The last survivor is in slot 2. At 90% damage the fleet's casualty loop allows
+        // two removals, but its first draw hits the survivor and clears the cargo.
+        Unit(0, 2);
+
+        battle.AttackFleet(0, 1);
+
+        Assert.Equal(0, m.I16(Fleet.At(0) + Fleet.Owner));
+        Assert.Equal(-1, m.I16(Fleet.At(0) + Fleet.Army));
+        Assert.Equal(-1, m.I16(Army.At(0) + Army.Owner));
+        Assert.Equal(3, draws[2 + Army.UnitCount]);
+        Assert.Equal(casualtyDraws, draws.Count - (2 + Army.UnitCount));
+    }
+
+    [Theory]
     [InlineData(Fixes.None, 2000)]
     [InlineData(Fixes.Recruits, 300)]
     public void ANewRecruitIsTheOneThatGoes(Fixes fixes, short left)

@@ -4,8 +4,8 @@
 //   OpenIC2.AppCheck ORIGINAL --endings [--games N] [--first N] [--keep FOLDER] [--pictures FOLDER]
 //   OpenIC2.AppCheck ORIGINAL --watch [--games N] [--first N] [--pictures FOLDER]
 //
-// With --watch the strategist plays the games that the program says it wins, in the window without any pause, and each must end in the turn it says. The
-// first one is also watched for a while at the usual speed, with all buttons of the bar.
+// With --watch the strategist plays the listed games in the window without pauses and checks their end turns and city counts.
+// A shorter run tests the controls of the Watch bar.
 //
 // With --endings the games run to each of their ends: all cities taken, twenty years over, conquered, overthrown, and deposed by an unpaid army. The
 // player gets help that the rules do not give, but every order goes through the window.
@@ -16,6 +16,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Interactivity;
+using Avalonia.Media;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
@@ -24,7 +25,12 @@ using OpenIC2.Engine;
 
 int Option(string name, int otherwise) => Array.IndexOf(args, name) is >= 0 and var i ? int.Parse(args[i + 1]) : otherwise;
 string? pictures = Array.IndexOf(args, "--pictures") is >= 0 and var p ? args[p + 1] : null;
-AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false }).SetupWithoutStarting();
+AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatformOptions { UseHeadlessDrawing = false })
+    .With(new FontManagerOptions
+    {
+        DefaultFamilyName = Look.BundledLetters,
+        FontFamilyMappings = new Dictionary<string, FontFamily> { ["Book Antiqua"] = new(Look.BundledLetters) },
+    }).SetupWithoutStarting();
 OriginalFiles files = OriginalFiles.Open(args[0]);
 if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", WatchedGame.All.Length), pictures);
 string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s

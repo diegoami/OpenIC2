@@ -2,7 +2,7 @@
 //
 //   OpenIC2.Trial DATA --nations ptolemaic,seleucid --seeds 1-10 [--battles map|formula] [--general focus3|focus2|computer] [--sight player|exact]
 //       [--planning standard|conservative] [--others formula|map] [--fixes none|all] [--turns N] [--trace FILE] [--refused]
-//       [--arm baseline|caution|roles|both|specialists|combined|purse|zero|one] [--no-council] [--verify] [--verify-all]
+//       [--arm baseline|caution|roles|both|specialists|combined|zero|one] [--no-council] [--verify] [--verify-all]
 //
 //   OpenIC2.Trial DATA --arena FILE [--times N]    what a unit of each type adds to a small army on the battle map
 //   OpenIC2.Trial DATA --exchanges FILE --traces FOLDER    the same soldiers before and after the exchanges in these traces
@@ -28,7 +28,7 @@ int turns = int.Parse(Option("--turns", "480"));
 bool map = Option("--battles", "map") == "map";
 string general = Option("--general", "focus3");
 var manner = new Manner(Option("--planning", "standard") == "conservative", general switch { "focus3" => 3, "focus2" => 2, "computer" => 0, _ => throw new ArgumentException(general) },
-    Option("--sight", "player") == "exact", Option("--arm", "baseline") is not "purse" and var arm ? arm : "baseline", FillPurses: Option("--arm", "") == "purse", Council: !args.Contains("--no-council"));
+    Option("--sight", "player") == "exact", Option("--arm", "baseline"), Council: !args.Contains("--no-council"));
 bool verify = args.Contains("--verify");
 
 foreach (string nation in Option("--nations", "ptolemaic").Split(','))

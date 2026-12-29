@@ -2,7 +2,7 @@ namespace OpenIC2.Strategy;
 
 /// <summary>
 /// OpenIC2's own: one place that weighs what the nation could do against what it costs in the situation at hand, instead of a limit for each rule. Everything is counted
-/// in towns: what a choice brings or costs until it has done its work. Fleets, taxes and the defence of our own land come before it so far. See docs/council.md.
+/// in towns: what a choice brings or costs until it has done its work. It weighs fleets, taxes, defence and mercenary pay. See docs/council.md.
 /// </summary>
 public sealed partial class Strategist
 {
@@ -104,6 +104,42 @@ public sealed partial class Strategist
             ReadFleets();
             Say($"  100 ships in advance at {home.Id}");
             return;
+        }
+    }
+
+    /// <summary>
+    /// An army gets money only beside a town, and what is not in its purse at the end of the quarter makes its mercenaries leave. So at every visit it gets their pay for the quarter, if
+    /// they are worth it: the part of the army that they are, for the time until others would have taken their place. A nation at the end of its credit pays only for what it cannot spare.
+    /// </summary>
+    private void PayAhead()
+    {
+        const int Turns = 18;       // the quarter, and two more until as many are hired, led to the front and fit
+        _money = Status().You.Treasury;
+        var visits = new List<(Stack Army, int Missing, double Gain)>();
+        foreach (var army in Mine)
+        {
+            if (!_map.Near(army.Tile).Any(tile => _townAt.TryGetValue(tile, out var town) && !Hostile(town.Owner))) continue;
+            var units = Roster(army).Units;
+            var due = units.Where(unit => unit.Mercenary).Sum(unit => unit.Troops / 200 * Kinds[unit.UnitTypeId].Pay * unit.Quality / 5);
+            var missing = Math.Min(1000, due + 20) - army.Money;
+            if (due == 0 || missing <= 0) continue;
+            double Worth(UnitView unit) => Fighting(unit) + (Breach(unit) / 10_500.0);
+            var share = units.Where(unit => unit.Mercenary).Sum(Worth) / units.Sum(Worth);
+            visits.Add((army, missing, share * Math.Clamp(army.Siege / 20_000.0, 0.15, 1) * TownsAnArmyTurn * Turns));
+        }
+
+        foreach (var (army, missing, gain) in visits.OrderByDescending(visit => visit.Gain / visit.Missing).ThenBy(visit => visit.Army.Id, StringComparer.Ordinal))
+        {
+            // The 0.1.7 trial priced the full resulting shortfall, including debt already beyond the credit line.
+            var beyond = Math.Max(0, missing - Spare);
+            var cost = (missing / 1_000.0 * Thousand) + (beyond / 1_000.0 * 5);
+            if (gain <= cost)
+            {
+                Say($"  council: no pay ahead for {army.Id}, worth {gain:F2} towns against {cost:F2} for {missing} talents; need of money {_need:F2}");
+                continue;
+            }
+
+            if (Order("transfer-money", ("unit_id", army.Id), ("amount", missing))) _money -= missing;
         }
     }
 }

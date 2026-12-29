@@ -195,6 +195,28 @@ public class StrategistTests
     }
 
     [Theory]
+    [InlineData(true, 20_000, 210)]
+    [InlineData(true, -1_000_000, 0)]
+    [InlineData(false, 20_000, 0)]
+    public void TheCouncilWeighsPayAheadAgainstAvailableCredit(bool council, int treasury, int purse)
+    {
+        OpenCountry();
+        Put(0, 4, 3);
+        m.SetI16(Addresses.Year, 270);
+        m.SetI16(Addresses.Week, 1);
+        m.SetI16(Nation.At(0) + Nation.Mobilization, 100);
+        m.SetI32(Nation.At(0) + Nation.Treasury, treasury);
+        m.SetI16(Army.At(0) + Army.Moves, 0);
+        m.SetI16(Army.At(0) + Army.Supplies, 100);
+        for (int u = 0; u < 4; u++) m.SetI16(Army.UnitAt(0, u) + Unit.Label, 1);
+
+        var pilot = new Autopilot(m, game, 0, new MapSelection(), events, new Manner(Council: council));
+        pilot.PlayTurn();
+
+        Assert.Equal(purse, m.I16(Army.At(0) + Army.Money)); // 209 talents requested, 210 moved in the dialog.
+    }
+
+    [Theory]
     [InlineData(false, 8)]
     [InlineData(true, 8)]
     [InlineData(false, 30)]

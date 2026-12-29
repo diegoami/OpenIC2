@@ -52,7 +52,13 @@ public sealed partial class Game
         int army = Army.At(a);
         short x = m.I16(army + Army.X), y = m.I16(army + Army.Y), covered = m.I16(army + Army.Cell);
         if (covered > -1) m.SetI16(Cell(x, y), covered);
-        // With no fleet there, the original writes just before the first fleet's record, and so does this.
+        else if (Fixed(Fixes.Cargo))
+        {
+            for (int f = 0; f < m.I16(FleetCount); f++)
+                if (m.I16(Fleet.At(f) + Fleet.Army) == a) m.SetI16(Fleet.At(f) + Fleet.Army, -1);
+        }
+        // With no fleet there, the original writes just before the first fleet's record, and so does this. With two on one square it may be the wrong one, and the other then
+        // carries an army that is gone, or later somebody else's that gets its number.
         else m.SetI16(Fleet.At(FindFleet(x, y)) + Fleet.Army, -1);
         m.SetI16(army + Army.Owner, -1);
     }
@@ -99,7 +105,7 @@ public sealed partial class Game
         if (Aboard() > -1 && damage > 70)
         {
             short lost = (short)((short)ArmyUnits(Aboard()) * damage / 250);
-            for (int i = 0; i <= lost; i++) RemoveUnit(Aboard(), Random(ArmyUnits(Aboard())));
+            for (int i = 0; i <= lost && (Aboard() > -1 || !Fixed(Fixes.Cargo)); i++) RemoveUnit(Aboard(), Random(ArmyUnits(Aboard())));
         }
         DrawFleet(f);
     }

@@ -95,6 +95,7 @@ static class WatchCheck
     /// <summary>A few turns at a speed one can follow: wait, look around, one more turn, take over in a battle, and hand the nation back.</summary>
     private static void LookOn(OriginalFiles files, string? pictures, Action<bool, string> expect)
     {
+        const int Seleucid = 2;
         string folder = Directory.CreateTempSubdirectory("openic2").FullName;
         (MainView view, Window window) = Open(files, folder, new Settings(Speed: 4, FastBattles: true), hurry: false);
         GameMemory m = view.Memory;
@@ -109,7 +110,8 @@ static class WatchCheck
         }, TimeSpan.FromMilliseconds(250));
         void Step()
         {
-            if (clock.Elapsed > TimeSpan.FromSeconds(50)) view.StopWatching();
+            // The limit includes the map animations before the first battle, even at 4x speed.
+            if (clock.Elapsed > TimeSpan.FromMinutes(2)) view.StopWatching();
             Picture($"watch {step} {clock.Elapsed.TotalSeconds:00}");
             switch (step)
             {
@@ -120,7 +122,7 @@ static class WatchCheck
                     step++;
                     Press(view.WatchBar.Wait);
                     break;
-                case 0 when view.Watching && Turn(m) >= 1 && view.Battlefield is null && view.Modal is null:
+                case 0 when view.Watching && Turn(m) >= 1 && m.I16(Addresses.CurrentNation) == Seleucid && view.Battlefield is null && view.Modal is null:
                     Press(view.WatchBar.Wait);
                     step++;
                     break;
@@ -146,7 +148,7 @@ static class WatchCheck
                     step++;
                     break;
                 case 3 when view.Waits:
-                    expect(Turn(m) == held + 1, "one more turn");
+                    expect(Turn(m) == held + 1, $"one more turn, from {held} to {Turn(m)}");
                     Press(view.WatchBar.FastBattles);
                     Press(view.WatchBar.Speeds[1].Button);
                     expect(!view.WatchBar.FastBattles.Classes.Contains("chosen") && view.WatchBar.Speeds.Count(s => s.Button.Classes.Contains("chosen")) == 1
@@ -161,7 +163,7 @@ static class WatchCheck
                     break;
             }
         }
-        view.Watch(2, 105, new Manner(), null);
+        view.Watch(Seleucid, 105, new Manner(), null);
         expect(step == 5 && !view.Watching && view.Battlefield is not null && m.U8(Addresses.InBattle) != 0, "the player takes over in the middle of a battle");
         // The player finishes it, and answers what follows.
         using var __ = DispatcherTimer.Run(() =>

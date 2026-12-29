@@ -246,7 +246,7 @@ public sealed class PlayerSeat : IStrategistReads
             bool building = F(f, Fleet.Countdown) >= 0;
             int yard = building ? City.At(F(f, Fleet.Condition)) : 0;
             rows.Add(new(fleetIds[f], NationId, building ? m.I16(yard + City.X) : F(f, Fleet.X), building ? m.I16(yard + City.Y) : F(f, Fleet.Y), building ? 0 : F(f, Fleet.Moves), F(f, Fleet.Ships),
-                building ? 100 : F(f, Fleet.Condition), building ? 0 : F(f, Fleet.Supplies), building ? 0 : F(f, Fleet.Money), building, F(f, Fleet.Army) >= 0 ? armyIds[F(f, Fleet.Army)] : null));
+                building ? 100 : F(f, Fleet.Condition), building ? 0 : F(f, Fleet.Supplies), building ? 0 : F(f, Fleet.Money), building, F(f, Fleet.Army) is >= 0 and var aboard && aboard < armyIds.Count ? armyIds[aboard] : null));
         }
         return rows;
     }

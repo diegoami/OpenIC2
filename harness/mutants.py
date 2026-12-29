@@ -1,6 +1,7 @@
-"""Checks that harness/m1.py, m2.py, m3.py, m3_dialogs.py, m4.py, m5.py and m6.py notice mistakes: builds deliberately wrong copies of the port and expects each to fail.
+"""Builds deliberately wrong copies of OpenIC2 and checks that the comparisons or unit tests catch them.
 
   python3 harness/mutants.py --saves DIR ...
+  python3 harness/mutants.py --milestone 7
 
 The folders must include saves made during a battle, or mistakes in the battle block go unnoticed.
 
@@ -18,6 +19,7 @@ from pathlib import Path
 os.environ.setdefault("DOTNET_CLI_TELEMETRY_OPTOUT", "1")
 ROOT = Path(__file__).resolve().parent.parent
 PROBE = ROOT / "src/OpenIC2.Probe/bin/Release/net10.0"
+TESTS = ROOT / "tests/OpenIC2.Tests/bin/Release/net10.0"
 M1 = [  # description, file, original text, wrong text
     ("random: multiplier", "DelphiRandom.cs", "0x08088405u", "0x08088404u"),
     ("random: signed limit", "DelphiRandom.cs", "(ulong)(uint)limit * seed) >> 32", "(ulong)((long)limit * seed)) >> 32"),
@@ -314,22 +316,46 @@ WINDOWS = [
 ]
 
 
+UNIT_TESTS = {
+    ("cargo: clear the fleet on the army's square", "Game.Units.cs", "else if (Fixed(Fixes.Cargo))", "else if (Fixed(Fixes.None))"):
+        ("OpenIC2.Engine", "FixesTests.AnArmyLostAtSeaLeavesItsOwnFleet"),
+    ("cargo: keep removing units after cargo is gone", "Game.Units.cs", "i <= lost && (Aboard() > -1 || !Fixed(Fixes.Cargo))", "i <= lost"):
+        ("OpenIC2.Engine", "FixesTests.FleetDamageStopsAfterTheLastEmbarkedUnit"),
+    ("council: never pay mercenaries ahead", "Council.cs", "            if (gain <= cost)\n", "            if (gain <= cost + 1)\n"):
+        ("OpenIC2.Strategist", "StrategistTests.TheCouncilWeighsPayAheadAgainstAvailableCredit"),
+    ("council: pay mercenaries ahead regardless of cost", "Council.cs", "            if (gain <= cost)\n", "            if (gain <= 0)\n"):
+        ("OpenIC2.Strategist", "StrategistTests.TheCouncilWeighsPayAheadAgainstAvailableCredit"),
+}
+
+
 def run(mutant, saves):
     name, file, old, new = mutant
+    assembly, test = UNIT_TESTS.get(mutant, ("OpenIC2.Engine", ""))
     with tempfile.TemporaryDirectory() as d:
         work = Path(d)
         shutil.copy(ROOT / "Directory.Build.props", work)
-        shutil.copytree(ROOT / "src/OpenIC2.Engine", work / "engine", ignore=shutil.ignore_patterns("bin", "obj"))
-        shutil.copytree(PROBE, work / "probe")
-        source = work / "engine" / file
+        ignored = shutil.ignore_patterns("bin", "obj")
+        shutil.copytree(ROOT / "src/OpenIC2.Engine", work / "OpenIC2.Engine", ignore=ignored)
+        if assembly == "OpenIC2.Strategist":
+            shutil.copytree(ROOT / "src/OpenIC2.Strategist", work / assembly, ignore=ignored)
+        source = work / assembly / file
         text = source.read_text(encoding="utf-8")
         if text.count(old) != 1:
             return name, f"STALE: text found {text.count(old)} times"
         source.write_text(text.replace(old, new), encoding="utf-8")
-        build = subprocess.run(["dotnet", "build", "engine/OpenIC2.Engine.csproj", "-c", "Release", "--nologo", "-v", "q",
+        build = subprocess.run(["dotnet", "build", f"{assembly}/{assembly}.csproj", "-c", "Release", "--nologo", "-v", "q",
                                 "-o", str(work / "out")], cwd=work, capture_output=True, text=True)
         if build.returncode:
             return name, "DOES NOT BUILD"
+        if test:
+            shutil.copytree(TESTS, work / "tests")
+            shutil.copy(work / f"out/{assembly}.dll", work / "tests")
+            check = subprocess.run(["dotnet", "vstest", "OpenIC2.Tests.dll", f"--TestCaseFilter:FullyQualifiedName=OpenIC2.Tests.{test}"],
+                                   cwd=work / "tests", capture_output=True, text=True)
+            if check.returncode:
+                return name, f"caught by: {test}" if f"Failed OpenIC2.Tests.{test}" in check.stdout else "TEST RUN FAILED"
+            return name, "MISSED"
+        shutil.copytree(PROBE, work / "probe")
         shutil.copy(work / "out/OpenIC2.Engine.dll", work / "probe")
         script = "m1.py" if mutant in M1 else "m2.py" if mutant in M2 else "m3.py" if mutant in M3 else "m4.py" if mutant in BATTLES else "m5.py" if mutant in COMPUTER else "m6.py" if mutant in WINDOWS else "m3_dialogs.py"
         options = ["--fail-fast", "--games", "400"] if mutant in BATTLES else ["--fail-fast", "--games", "360"] if mutant in COMPUTER else ["--games", "100"] if mutant in WINDOWS else ["--fail-fast", "--games", "400", "--only", name.split(":")[0]] if mutant in DIALOGS else ["--fail-fast", "--games", "440"] if mutant in M3 else ["--quick", "--limit", "20"] if mutant in M1 else [
@@ -345,15 +371,19 @@ def run(mutant, saves):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--saves", nargs="+", required=True)
-    parser.add_argument("--milestone", type=int, choices=(1, 2, 3, 4, 5, 6), help="only the mistakes in one milestone's rules")
+    parser.add_argument("--saves", nargs="+", default=[], help="required for mutants checked against the original")
+    parser.add_argument("--milestone", type=int, choices=range(1, 8), help="only the mistakes in one milestone's rules")
     parser.add_argument("--only", default="", help="run mutants whose description contains this")
     parser.add_argument("--part", default="1/1", help="run a share of them, such as 2/3")
     a = parser.parse_args()
     part, parts = map(int, a.part.split("/"))
-    chosen = [m for m in ([M1, M2, M3 + DIALOGS, BATTLES, COMPUTER, WINDOWS][a.milestone - 1] if a.milestone else M1 + M2 + M3 + DIALOGS + BATTLES + COMPUTER + WINDOWS) if a.only in m[0]]
+    milestones = [M1, M2, M3 + DIALOGS, BATTLES, COMPUTER, WINDOWS, list(UNIT_TESTS)]
+    mutants = milestones[a.milestone - 1] if a.milestone else [m for group in milestones for m in group]
+    chosen = [m for m in mutants if a.only in m[0]][part - 1::parts]
+    if not a.saves and any(m not in UNIT_TESTS for m in chosen):
+        parser.error("--saves is required for mutants checked against the original")
     with ThreadPoolExecutor(4) as pool:
-        results = list(pool.map(lambda m: run(m, a.saves), chosen[part - 1::parts]))
+        results = list(pool.map(lambda m: run(m, a.saves), chosen))
     for name, outcome in results:
         print(f"{name}: {outcome}")
     caught = sum(outcome.startswith("caught") for _, outcome in results)

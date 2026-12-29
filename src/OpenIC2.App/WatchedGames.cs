@@ -3,65 +3,64 @@ namespace OpenIC2.App;
 public sealed partial record WatchedGame
 {
     /// <summary>
-    /// The two best games with each nation, out of 90, with all fixes: random numbers 101 to 130, each with every way of playing. A victory is better the earlier it comes.
+    /// The two best games with each nation out of 60, with all fixes and random numbers 101 to 130 in Standard and Careful. Earlier victories rank first.
     /// </summary>
     public static readonly WatchedGame[] All =
     [
-        new(0, 116, Style.Paying, 416, 334, 334),
-        new(0, 128, Style.Paying, 444, 334, 334),
-        new(1, 115, Style.Careful, 310, 334, 334),
-        new(1, 116, Style.Paying, 392, 334, 334),
-        new(2, 127, Style.Standard, 351, 334, 334),
-        new(2, 108, Style.Paying, 352, 334, 334),
-        new(3, 116, Style.Paying, 301, 334, 334),
-        new(3, 124, Style.Standard, 320, 334, 334),
-        new(4, 117, Style.Careful, 480, 316, 316),
-        new(4, 124, Style.Paying, 480, 315, 315),
-        new(5, 104, Style.Standard, 480, 103, 112),
-        new(5, 101, Style.Standard, 480, 76, 79),
-        new(6, 105, Style.Paying, 480, 243, 243),
-        new(6, 114, Style.Standard, 480, 156, 161),
-        new(7, 127, Style.Paying, 445, 334, 334),
-        new(7, 125, Style.Careful, 460, 334, 334),
-        new(8, 126, Style.Standard, 480, 249, 249),
-        new(8, 129, Style.Paying, 480, 249, 249),
+        new(0, 128, Style.Standard, 444, 334, 334),
+        new(0, 111, Style.Standard, 478, 334, 334),
+        new(1, 123, Style.Careful, 380, 334, 334),
+        new(1, 116, Style.Careful, 387, 334, 334),
+        new(2, 106, Style.Careful, 325, 334, 334),
+        new(2, 115, Style.Standard, 343, 334, 334),
+        new(3, 116, Style.Standard, 300, 334, 334),
+        new(3, 128, Style.Standard, 302, 334, 334),
+        new(4, 116, Style.Standard, 480, 325, 325),
+        new(4, 118, Style.Careful, 480, 299, 301),
+        new(5, 104, Style.Standard, 480, 158, 167),
+        new(5, 123, Style.Careful, 480, 68, 68),
+        new(6, 114, Style.Standard, 480, 267, 267),
+        new(6, 113, Style.Standard, 480, 222, 222),
+        new(7, 114, Style.Careful, 391, 334, 334),
+        new(7, 117, Style.Careful, 420, 334, 334),
+        new(8, 118, Style.Standard, 480, 264, 264),
+        new(8, 105, Style.Careful, 480, 246, 248),
         new(9, 124, Style.Careful, 50, 0, 16),
         new(9, 113, Style.Standard, 39, 9, 14),
         new(10, 130, Style.Standard, 86, 9, 14),
         new(10, 103, Style.Standard, 66, 13, 14),
-        new(11, 122, Style.Paying, 480, 326, 326),
-        new(11, 105, Style.Standard, 480, 279, 279),
+        new(11, 108, Style.Standard, 480, 310, 310),
+        new(11, 110, Style.Careful, 480, 287, 287),
+        new(12, 110, Style.Careful, 51, 0, 11),
         new(12, 118, Style.Standard, 33, 0, 11),
-        new(12, 128, Style.Standard, 31, 0, 11),
-        new(13, 109, Style.Standard, 480, 316, 316),
-        new(13, 120, Style.Paying, 480, 245, 245),
-        new(14, 108, Style.Standard, 480, 326, 326),
-        new(14, 122, Style.Paying, 480, 324, 324),
-        new(15, 106, Style.Paying, 480, 311, 312),
-        new(15, 130, Style.Standard, 480, 300, 300),
+        new(13, 109, Style.Standard, 480, 320, 320),
+        new(13, 110, Style.Standard, 480, 249, 249),
+        new(14, 124, Style.Careful, 421, 334, 334),
+        new(14, 106, Style.Standard, 452, 334, 334),
+        new(15, 103, Style.Standard, 480, 324, 324),
+        new(15, 130, Style.Standard, 480, 296, 297),
     ];
 
     /// <summary>
-    /// How the strategist plays each nation when the game is not a listed one. Paying is for the nations that it clearly helps, see docs/strategist-v5.md. For the others the better of
-    /// the first two ways in the same games: more victories, else more cities at the end.
+    /// How the strategist plays each nation when the game is not a listed one. Standard or Careful, whichever won more games, then whichever held more cities at the end.
     /// </summary>
     public static readonly Style[] Usual =
     [
-        Style.Careful,    // Rome
-        Style.Paying,    // Carthage
-        Style.Paying,    // Seleucid
-        Style.Paying,    // Ptolemaic
-        Style.Standard,    // Macedonia
+        Style.Standard,    // Rome
+        Style.Standard,    // Carthage
+        Style.Careful,    // Seleucid
+        Style.Standard,    // Ptolemaic
+        Style.Careful,    // Macedonia
         Style.Standard,    // Numidia
         Style.Standard,    // Gaul
         Style.Careful,    // Greece
-        Style.Standard,    // Celtiberia
+        Style.Careful,    // Celtiberia
         Style.Standard,    // Illyria
         Style.Standard,    // Dacia
         Style.Standard,    // Bithynia
         Style.Standard,    // Galatia
         Style.Standard,    // Armenia
-        Style.Standard,    // Media
+        Style.Careful,    // Media
         Style.Standard,    // Thracia
     ];
 }
