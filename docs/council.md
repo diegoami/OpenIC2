@@ -50,7 +50,7 @@ fewer, about what chance alone moves.
 ## Paying mercenaries ahead
 
 In 0.1.6 the strategist always set aside a quarter's pay at town visits with Ptolemaic, Seleucid and Carthage. With 0.1.7 the council decides for each army of every nation. It considers the
-armies that get the most for their money first. Any new transfer reduces the credit available for the next one.
+armies that get the most for their money first. After each successful transfer the council reduces its credit estimate by the requested amount. The supply dialog can round the amount or draw it from a nearby fleet.
 
 The deciding test played 1,980 games, eleven nations with 60 random numbers each in three versions. The fleet cargo fix was on in all three.
 [Plan](https://github.com/diegoami/open_imperial_conquest_lab/blob/a5282ef/experiments/openic2/pay.json) · [Results and every game](https://github.com/diegoami/open_imperial_conquest_lab/tree/dbf8223/results/openic2/pay)

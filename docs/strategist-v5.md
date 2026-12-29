@@ -115,13 +115,14 @@ With `DATA` the original's data file:
 ```sh
 dotnet build src/OpenIC2.Trial -c Release
 T=src/OpenIC2.Trial/bin/Release/net10.0/OpenIC2.Trial
-$T DATA --nations rome --seeds 401-430 --arm baseline --verify      # or caution, roles, both, specialists, combined, purse
+$T DATA --nations rome --seeds 401-430 --arm baseline --verify      # or caution, roles, both, specialists, combined
 $T DATA --arena arena.tsv
 $T DATA --nations rome --seeds 301 --arm specialists --trace traces/rome-301.trace
 $T DATA --exchanges exchanges.tsv --traces traces
 ```
 
 `--verify` plays every victory again from its record, `--verify-all` every game.
+Version 0.1.7 removed `--arm purse`. The option is available in the `v0.1.6` checkout.
 
 ## Second test of `purse`, planned on 2026-12-27 before its first game
 
