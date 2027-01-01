@@ -143,7 +143,8 @@ public sealed partial class Game
             if (!CurrentIsHuman && MapCode.IsLand(code) && MoveCost(code) > m.I16(army + Army.Moves)) m.SetI16(army + Army.Moves, 0);
             return false;
         }
-        int from = Cell(m.I16(army + Army.X), m.I16(army + Army.Y));
+        (int X, int Y) previous = (m.I16(army + Army.X), m.I16(army + Army.Y));
+        int from = Cell(previous.X, previous.Y);
         short sign = m.I16(from);
         m.SetI16(from, m.I16(army + Army.Cell));
         m.SetI16(army + Army.Cell, code);
@@ -152,6 +153,7 @@ public sealed partial class Game
         m.SetI16(Cell(x, y), sign);
         Add16(army + Army.Moves, -MoveCost(code));
         if (CurrentIsHuman) events.PlaySound(1);
+        else events.ComputerMoved(previous, (x, y));
         return true;
     }
 
@@ -165,7 +167,8 @@ public sealed partial class Game
             if (!CurrentIsHuman && code < MapCode.FirstLand && MoveCost(code) > m.I16(fleet + Fleet.Moves)) m.SetI16(fleet + Fleet.Moves, 0);
             return false;
         }
-        int from = Cell(m.I16(fleet + Fleet.X), m.I16(fleet + Fleet.Y));
+        (int X, int Y) previous = (m.I16(fleet + Fleet.X), m.I16(fleet + Fleet.Y));
+        int from = Cell(previous.X, previous.Y);
         short sign = m.I16(from);
         m.SetI16(from, m.I16(fleet + Fleet.Cell));
         m.SetI16(fleet + Fleet.X, x);
@@ -180,6 +183,7 @@ public sealed partial class Game
             m.SetI16(army + Army.Y, y);
         }
         if (CurrentIsHuman) events.PlaySound(2);
+        else events.ComputerMoved(previous, (x, y));
         return true;
     }
 
