@@ -147,7 +147,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
         bar.Items.Insert(bar.Items.Count - 1, size);         // these five are not in the original
         var speed = new MenuItem { Header = "Speed" };
-        foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(1, "As in 1996"), (2, "Twice as fast"), (4, "Four times as fast"), (NoPauses, "Without pauses")])
+        foreach (var (factor, text) in (ReadOnlySpan<(int, string)>)[(OriginalSpeed, "As in 1996"), (2, "Twice as fast"), (4, "Four times as fast"), (NoPauses, "Without pauses")])
         {
             int f = factor;
             var item = new MenuItem { Header = text };
@@ -250,12 +250,13 @@ public sealed partial class MainView : UserControl, IGameEvents
     private readonly List<(Fixes Fix, MenuItem Item)> fixItems = [];
 
     private const int NoPauses = 0;
+    private const int OriginalSpeed = 1;
     private readonly List<(int Factor, MenuItem Item)> speedItems = [];
 
     /// <summary>Divides the time that steps, sounds and the pauses in battles take. 0 leaves it out, and units arrive at once.</summary>
     public void SetSpeed(int factor)
     {
-        if (!speedItems.Any(s => s.Factor == factor)) factor = 1;
+        if (!speedItems.Any(s => s.Factor == factor)) factor = OriginalSpeed;
         foreach (var (f, item) in speedItems) item.Icon = f == factor ? new TextBlock { Text = "•" } : null;
         watchBar.ShowSpeed(factor, settings.FastBattles);
         if (factor == settings.Speed) return;
@@ -829,9 +830,8 @@ public sealed partial class MainView : UserControl, IGameEvents
         string? file = files.Sound(number);
         if (file is not null && battle is not null && settings.Speed > 0 && OperatingSystem.IsWindows())
         {
-            // Let the window respond while Windows plays the entire cue before the next battle action.
-            WaitFor(Task.Run(() => Sounds.PlayWindowsToEnd(file)));
-            HoldStill();
+            if (settings.Speed == OriginalSpeed) pendingBattleSound = file;
+            else PlayBattleSound(file);
             return;
         }
         bool walks = battle is null && mapWindow.IsVisible && Playing && m.U8(Record + Nation.Human) != 0;

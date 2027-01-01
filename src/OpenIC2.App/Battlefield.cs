@@ -61,6 +61,7 @@ public sealed partial class MainView
     private InnerWindow? battleWindow;
     private bool battleOver, takeOver;
     private bool fighting;          // a fast battle, without a battle map
+    private string? pendingBattleSound;
 
     /// <summary>The battle map while there is a battle.</summary>
     public BattleView? Battlefield => battleWindow?.Inside as BattleView;
@@ -150,6 +151,22 @@ public sealed partial class MainView
     }
 
     public void BattleTurnEnds() => ShowBattle();
+
+    public void BattleActionCompleted()
+    {
+        if (pendingBattleSound is not { } file) return;
+        pendingBattleSound = null;
+        ShowBattle();
+        PlayBattleSound(file);
+    }
+
+    private void PlayBattleSound(string file)
+    {
+        // Keep processing window events while the cue plays to the end.
+        WaitFor(Task.Run(() => Sounds.PlayWindowsToEnd(file)));
+        HoldStill();
+    }
+
     public bool TakeOver()
     {
         if (fighting) return false;
@@ -165,6 +182,7 @@ public sealed partial class MainView
     {
         if (battleWindow is not null) desk.Children.Remove(battleWindow);
         (battle, battleWindow, battleOver, fighting) = (null, null, false, false);
+        pendingBattleSound = null;
         infoWindow.IsVisible = false;
     }
 

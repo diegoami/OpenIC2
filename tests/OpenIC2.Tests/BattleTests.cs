@@ -9,7 +9,10 @@ public class BattleTests
     private sealed class Player : IGameEvents
     {
         public bool Over;
-        public void PlaySound(int number) { }
+        public Action<int>? SoundRequested;
+        public Action? ActionCompleted;
+        public void PlaySound(int number) => SoundRequested?.Invoke(number);
+        public void BattleActionCompleted() => ActionCompleted?.Invoke();
         public void NationEnabled(int nation) { }
         public void NationDisabled(int nation) { }
         public void RefreshWindows() { }
@@ -92,8 +95,23 @@ public class BattleTests
         Game.Battle battle = game.BattleMap();
         battle.Start();
         battle.EndTurn();
+        var steps = new List<(string Event, (short, short) Position)>();
+        player.SoundRequested = number =>
+        {
+            Assert.Equal(1, number);
+            steps.Add(("sound", Place(0)));
+        };
+        player.ActionCompleted = () => steps.Add(("ready to show", Place(0)));
         battle.Click(0, 0, rightButton: false);
         battle.Click(6, 0, rightButton: false);
+        Assert.Equal(
+            new (string, (short, short))[]
+            {
+                ("sound", (0, 0)), ("ready to show", (1, 0)),
+                ("sound", (1, 0)), ("ready to show", (2, 0)),
+                ("sound", (2, 0)), ("ready to show", (3, 0)),
+            },
+            steps);
         Assert.Equal((3, 0), Place(0));
         Assert.Equal(0, Get(0, BattleUnit.Moves));
     }
@@ -114,7 +132,17 @@ public class BattleTests
         m.SetI16(Addresses.BattleGrid, Game.Battle.Empty);
         m.SetI16(BattleUnit.At(0) + BattleUnit.X, x);
         m.SetI16(BattleUnit.At(0) + BattleUnit.Y, y - 3);
+        var cues = new List<int>();
+        player.SoundRequested = cues.Add;
+        player.ActionCompleted = () =>
+        {
+            Assert.Equal(new[] { 3 }, cues);
+            Assert.Equal(" SHOOTS AT", battle.Information[4]);
+            Assert.Equal(new[] { Place(0), Place(20) }, battle.Fighting);
+            cues.Clear();
+        };
         battle.Click(x, y, rightButton: true);
+        Assert.Empty(cues);
         Assert.Equal((3, 2), (Get(0, BattleUnit.Shots), Get(0, BattleUnit.Moves)));
         Assert.Equal(" SHOOTS AT", battle.Information[4]);
     }
