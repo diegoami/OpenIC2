@@ -156,7 +156,12 @@ public sealed class PlayerSeat : IStrategistReads
     }
 
     private NationRow Row(int n) => new(nations[n], m.I16(Nation.At(n) + Nation.Unity) <= 0, Holds(n), n == Me || Exact ? m.I32(Nation.At(n) + Nation.Treasury) : 0, UnityOf(n),
-        n == Me ? null : m.I16(Nation.At(Me) + Nation.Relations + n * 2) switch { Relation.Peace => "peace", Relation.Trade => "trade", Relation.Alliance => "alliance", Relation.War => "war", _ => "cooling" });
+        n == Me ? null : m.I16(Nation.At(Me) + Nation.Relations + n * 2) switch { Relation.Peace => "peace", Relation.Trade => "trade", Relation.Alliance => "alliance", Relation.War => "war", _ => "cooling" })
+    {
+        // The nation information window lists all of a nation’s wars.
+        AtWar = Enumerable.Range(0, Addresses.NationCount).Any(other =>
+            m.I16(Nation.At(n) + Nation.Relations + other * 2) == Relation.War),
+    };
 
     public IReadOnlyList<NationRow> Nations(string token) => [.. Enumerable.Range(0, Addresses.NationCount).Select(Row)];
 
@@ -580,6 +585,7 @@ public sealed class PlayerSeat : IStrategistReads
                 d.Accept();
                 return true;
             }
+            case "propose-alliance": return Propose(Array.IndexOf(nations, Word("nation_id")), Relation.Alliance);
             case "propose-trade": return Propose(Array.IndexOf(nations, Word("nation_id")), Relation.Trade);
             case "accept-offer":
                 answered = true;

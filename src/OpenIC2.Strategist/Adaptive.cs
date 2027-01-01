@@ -1,14 +1,15 @@
 
 namespace OpenIC2.Strategy;
 
-// Research build only. No campaign or player setting.
+// Optional strategist profiles used in trials and recorded Watch games.
 public sealed partial class Strategist
 {
     internal string Trial { get; set; } = "baseline";
     internal Func<int>? Mobilized { get; set; }
     private bool Roles => Specialists || Trial is "roles" or "both";
     private double _budget, _expansion, _battle;
-    private double Credit => settings.Credit - 0.25 * _budget;
+    private bool Survival => Trial == "survival";
+    private double Credit => Survival ? 0 : settings.Credit - 0.25 * _budget;
     private int HoldUnity => settings.HoldUnity + (int)Math.Round(50 * _expansion);
     private static double Unit(double x) => Math.Clamp(x, 0, 1);
 

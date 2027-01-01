@@ -333,6 +333,12 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
 
     private bool Order(string verb, params (string Name, JsonNode? Value)[] arguments)
     {
+        // The dialog moves whole tens of talents. Keep existing scenario debt separate from new purse transfers.
+        if (Survival && verb == "transfer-money")
+        {
+            int amount = arguments.Single(item => item.Name == "amount").Value!.GetValue<int>();
+            if (Status().You.Treasury < (amount + 9) / 10 * 10) return false;
+        }
         var json = new JsonObject();
         foreach (var (name, value) in arguments)
         {
@@ -391,8 +397,32 @@ public sealed partial class Strategist(StrategistSettings settings, bool tactica
             }
             else
             {
-                var good = decision.Text.Contains("trade", StringComparison.Ordinal) || decision.Text.Contains("peace", StringComparison.Ordinal);
+                bool acceptsAlliance = Survival && decision.Text.Contains("alliance", StringComparison.Ordinal)
+                    && _nations.TryGetValue(decision.Id, out var partner) && !partner.AtWar;
+                var good = acceptsAlliance || decision.Text.Contains("trade", StringComparison.Ordinal) || decision.Text.Contains("peace", StringComparison.Ordinal);
+                if (acceptsAlliance && !refused)
+                {
+                    if (Order("accept-offer")) Say($"  survival: accepted alliance with {decision.Id}");
+                    ReadNations();
+                    continue;
+                }
                 Order(good && !refused ? "accept-offer" : "decline-offer");
+            }
+        }
+
+        if (Survival && _turn < 24 && !_nations[Me].AtWar
+            && !_nations.Values.Any(nation => nation.RelationToYou == "alliance"))
+        {
+            var homes = Homes.ToArray();
+            var partner = _nations.Values.Where(nation => nation.RelationToYou is "peace" or "trade"
+                    && !nation.AtWar && !nation.Eliminated
+                    && _cities.Values.Any(town => town.Owner == nation.Id
+                        && homes.Any(home => Geography.Distance(home.X, home.Y, town.X, town.Y) <= 12)))
+                .OrderByDescending(nation => nation.Cities).ThenBy(nation => nation.Id, StringComparer.Ordinal).FirstOrDefault();
+            if (partner is not null && Order("propose-alliance", ("nation_id", partner.Id)))
+            {
+                Say($"  survival: allied with {partner.Id}");
+                ReadNations();
             }
         }
 

@@ -429,7 +429,8 @@ public sealed partial class Strategist
             && (Hostile(aim) || aim == _aims[0]));
         void Consider(CityFact town, Func<string, double> weigh)
         {
-            if (town.Owner == Me || !_nations.ContainsKey(town.Owner))
+            if (town.Owner == Me || !_nations.ContainsKey(town.Owner)
+                || (Survival && (_nations[town.Owner].RelationToYou == "alliance" || (_turn < 24 && !Hostile(town.Owner)))))
             {
                 return;
             }

@@ -10,7 +10,10 @@ public sealed record SeatSummaryView(int Treasury, int Unity, int Cities);
 public sealed record DecisionView(string Kind, string Id, string Text);
 public sealed record CampaignStatusView(CalendarView Calendar, SeatSummaryView You, IReadOnlyList<DecisionView> Decisions);
 public sealed record MapView(int X, int Y, int Width, int Height, int WorldWidth, int WorldHeight, IReadOnlyList<string> Rows, IReadOnlyList<string> Legend);
-public sealed record NationRow(string Id, bool Eliminated, int Cities, int Treasury, int Unity, string? RelationToYou);
+public sealed record NationRow(string Id, bool Eliminated, int Cities, int Treasury, int Unity, string? RelationToYou)
+{
+    public bool AtWar { get; init; }
+}
 public sealed record UnitView(string UnitTypeId, int Troops, int Quality, bool Mercenary);
 public sealed record ArmyRow(string Id, string Nation, int X, int Y, int Moves, int Morale, int Troops, int Units, int SupplyTons, int Money, bool Aboard, int FieldStrength, int? SiegeStrength);
 public sealed record FleetRow(string Id, string Nation, int X, int Y, int Moves, int Ships, int ConditionPercent, int SupplyTons, int Money, bool UnderConstruction, string? CarriedArmyId);
