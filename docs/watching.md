@@ -32,6 +32,11 @@ These games reached the 20-year limit with the highest town counts recorded for 
 | Gaul | 114 | Standard | All | 267 |
 | Celtiberia | 118 | Standard | All | 264 |
 | Numidia | 128 | Careful, combined | Off | 248 |
+| Illyria | 157 | Survival | All | 143 |
+
+Illyria's Survival profile seeks an early alliance with a strong neighbour at peace, holds off on attacking neutral towns during the first year,
+and budgets voluntary spending against cash on hand. Seed 157 allies with Greece on turn zero and peaks at 151 towns.
+[Lab trials](https://github.com/diegoami/open_imperial_conquest_lab/pull/42)
 
 While it plays, a bar at the bottom says what it does and why:
 

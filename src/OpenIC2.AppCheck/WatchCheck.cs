@@ -98,8 +98,8 @@ static class WatchCheck
     {
         string folder = Directory.CreateTempSubdirectory("openic2").FullName;
         (MainView view, Window window) = Open(files, folder, new Settings(Speed: 0), hurry: true);
-        const int Numidia = 5;
-        bool submitted = false, started = false;
+        const int Illyria = 9, Greece = 7;
+        bool submitted = false, started = false, allied = false;
         using var timer = DispatcherTimer.Run(() =>
         {
             if (view.Fault is { } fault && view.Modal is { } message)
@@ -119,7 +119,7 @@ static class WatchCheck
                     var keep = choice.Children.OfType<CheckBox>().Single();
                     foreach (var (index, number, towns) in new (int, string, int)[]
                     {
-                        (13, "109", 321), (15, "135", 325), (6, "114", 267), (8, "118", 264), (Numidia, "128", 248),
+                        (13, "109", 321), (15, "135", 325), (6, "114", 267), (8, "118", 264), (5, "128", 248), (Illyria, "157", 143),
                     })
                     {
                         nation.SelectedIndex = index;
@@ -134,19 +134,29 @@ static class WatchCheck
                     expect(seed.Text == "116", "selecting another profile fills its seed");
                     seed.Text = "117";
                     expect(list.SelectedItem is "Custom game", "editing the seed switches to a custom game");
-                    nation.SelectedIndex = Numidia;
+                    nation.SelectedIndex = Illyria;
                     expect(keep.IsChecked == false, "watching starts without keeping saves");
                     Press(choice.Children.OfType<Button>().Single(b => b.Content is "OK"));
                 });
             }
             if (!view.Waits) return true;
-            started = Turn(view.Memory) == 0 && view.Memory.U8(Nation.At(Numidia) + Nation.Human) != 0
-                && view.Game.Fixes == Fixes.None && !view.Game.ComputerBattlesOnMap;
+            if (!started && Turn(view.Memory) == 0)
+            {
+                started = view.Memory.U8(Nation.At(Illyria) + Nation.Human) != 0
+                    && view.Game.Fixes == Fixes.All && !view.Game.ComputerBattlesOnMap;
+                if (started)
+                {
+                    Press(view.WatchBar.OneTurn);
+                    return true;
+                }
+            }
+            allied = Turn(view.Memory) == 1
+                && view.Memory.I16(Nation.At(Illyria) + Nation.Relations + Greece * 2) == Relation.Alliance;
             view.StopWatching();
             return false;
         }, TimeSpan.FromMilliseconds(20));
         view.ChooseWatched();
-        expect(started && view.Game.Fixes == Fixes.All, "the menu starts Numidia at turn zero with its listed rules and restores the current rules when stopped");
+        expect(started && allied, "the menu starts Illyria at turn zero, and its opening forms the alliance with Greece");
         window.Close();
         Directory.Delete(folder, true);
     }

@@ -106,5 +106,10 @@ public sealed partial record WatchedGame
             Profile = new(Careful: true, Arm: "combined"),
             Fixes = Fixes.None,
         },
+        new(9, 157, Style.Standard, 480, 143, 151)
+        {
+            ProfileName = "Survival",
+            Profile = new(Arm: "survival"),
+        },
     ];
 }
