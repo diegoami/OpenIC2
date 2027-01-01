@@ -157,11 +157,11 @@ public sealed partial class MainView
         if (pendingBattleSound is not { } file) return;
         pendingBattleSound = null;
         ShowBattle();
-        PlayBattleSound(file);
-    }
-
-    private void PlayBattleSound(string file)
-    {
+        if (settings.Speed == NoPauses)
+        {
+            Sounds.Play(file);
+            return;
+        }
         // Keep processing window events while the cue plays to the end.
         WaitFor(Task.Run(() => Sounds.PlayWindowsToEnd(file)));
         HoldStill();

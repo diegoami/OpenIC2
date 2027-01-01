@@ -828,10 +828,9 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         if (Hurry || fighting) return;
         string? file = files.Sound(number);
-        if (file is not null && battle is not null && settings.Speed > 0 && OperatingSystem.IsWindows())
+        if (battle is not null && OperatingSystem.IsWindows())
         {
-            if (settings.Speed == OriginalSpeed) pendingBattleSound = file;
-            else PlayBattleSound(file);
+            pendingBattleSound = file;
             return;
         }
         bool walks = battle is null && mapWindow.IsVisible && Playing && m.U8(Record + Nation.Human) != 0;
