@@ -90,5 +90,21 @@ public sealed partial record WatchedGame
             ProfileName = "Capital strikes",
             Profile = new() { Settings = new StrategistSettings { PrizeTowns = 4, Strikes = 3 } },
         },
+        new(13, 109, Style.Standard, 480, 321, 321)
+        {
+            ProfileName = "Small shores",
+            Profile = new() { Settings = new StrategistSettings { SmallShore = 1 } },
+        },
+        new(15, 135, Style.Standard, 480, 325, 325)
+        {
+            ProfileName = "Capital strikes",
+            Profile = new() { Settings = new StrategistSettings { PrizeTowns = 4, Strikes = 3 } },
+        },
+        new(5, 128, Style.Careful, 480, 248, 248)
+        {
+            ProfileName = "Careful, combined",
+            Profile = new(Careful: true, Arm: "combined"),
+            Fixes = Fixes.None,
+        },
     ];
 }

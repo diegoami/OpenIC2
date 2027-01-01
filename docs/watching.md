@@ -22,6 +22,16 @@ of 0.92, a unity threshold of 700 and a 14-unit marching stack. Macedonia seed 1
 original all-fixes entry reached 325 towns. Bithynia seed 108 won on turn 474 with Capital strikes, which permits three concurrent
 strikes and considers a capital a prize from four towns.
 
+These games reached the 20-year limit with the highest town counts recorded for their nations on the 0.1.7 rules:
+
+| Nation | Seed | Profile | Fixes | Towns |
+|---|---:|---|---|---:|
+| Armenia | 109 | Small shores | All | 321 |
+| Thracia | 135 | Capital strikes | All | 325 |
+| Gaul | 114 | Standard | All | 267 |
+| Celtiberia | 118 | Standard | All | 264 |
+| Numidia | 128 | Careful, combined | Off | 248 |
+
 While it plays, a bar at the bottom says what it does and why:
 
 - **Wait** stops it, and **Go on** lets it continue. While it waits, you can move the maps, click on units and cities, and look at the news and the balance sheet.
