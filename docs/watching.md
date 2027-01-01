@@ -38,15 +38,18 @@ Illyria's Survival profile seeks an early alliance with a strong neighbour at pe
 and budgets voluntary spending against cash on hand. Seed 157 allies with Greece on turn zero and peaks at 151 towns.
 [Lab trials](https://github.com/diegoami/open_imperial_conquest_lab/pull/42)
 
-While it plays, a bar at the bottom says what it does and why:
+While it plays, the main toolbar shows the nation, turn and city count. The Watch buttons have tooltips:
 
 - **Wait** stops it, and **Go on** lets it continue. While it waits, you can move the maps, click on units and cities, and look at the news and the balance sheet.
 - **One turn** plays up to the start of the next turn and waits there.
 - **I take over** gives you the nation, also in the middle of a battle.
 
-When the strategist takes a town, the map stays there for one and a half seconds, at any speed. The town has a red frame, and so have those it brings with it. The bar names them.
+The **Bot log** is at the bottom left and **News** is at the bottom right. Each has its own horizontal and vertical scrollbars. Drag the divider between the two
+logs to change their widths, or the divider above them to change their height. Scrolling up lets you read earlier entries while play continues.
 
-The bar also has the choices of the menu **Speed**, which you can change at any time. A whole game takes hours at the speed of 1996, because of its battles. With *4 x* and *Fast battles* it goes by quickly enough to follow
+When the strategist takes a town, the map stays there for one and a half seconds, at any speed. The town has a red frame, and so have those it brings with it. The Bot log names them.
+
+The toolbar also has the choices of the menu **Speed**, which you can change at any time. A whole game takes hours at the speed of 1996, because of its battles. With *4 x* and *Fast battles* it goes by quickly enough to follow
 the campaign, and without pauses it is over in about a minute.
 
 ## The record
@@ -73,4 +76,4 @@ src/OpenIC2.AppCheck/bin/Release/net10.0/OpenIC2.AppCheck ORIGINAL --watch
 ```
 
 plays the listed games in the window without a screen. Each has to end in the turn and with the cities the program says, with every turn saved. Another game is watched at four times the
-speed with all buttons of the bar.
+speed with the toolbar buttons and both logs.

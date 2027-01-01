@@ -33,7 +33,8 @@ public sealed partial class MainView
         areaWindow.IsVisible = mapWindow.IsVisible = infoWindow.IsVisible = true;
         UnitMap.Paint();
         Area.Paint();
-        ShowNews();
+        if (Watching && UnitMap.OpponentView is { } view) ShowNation(view.Nation);
+        else ShowNews();
     }
 
     private void ContinueAfterBattle()
@@ -47,7 +48,8 @@ public sealed partial class MainView
         {
             EndOpponentView();
             OpenWindows();
-            ShowNews();
+            if (Watching) ShowNation(Current);
+            else ShowNews();
         }
     }
 

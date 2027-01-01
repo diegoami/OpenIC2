@@ -1,9 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Primitives;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using OpenIC2.App;
 using OpenIC2.Original;
 using Xunit;
@@ -121,8 +124,53 @@ public class WindowTests
         information.Show(["Nation -Rome", "   ( Gaul )"], news: false);
         Dispatcher.UIThread.RunJobs();
         Assert.Equal(2, information.Lines.Count);
+        CheckWatchLogs(window);
         window.Close();
     });
+
+    private static void CheckWatchLogs(Window window)
+    {
+        window.Width = 560;
+        window.Height = 300;
+        var logs = new WatchLogs();
+        window.Content = logs;
+        window.UpdateLayout();
+        string longLine = new('X', 120);
+        for (int i = 0; i < 80; i++) logs.Say($"Bot entry {i} {longLine}");
+        logs.ShowNews([.. Enumerable.Range(0, 40).Select(i => $"News {i} {longLine}")]);
+        window.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(80, logs.BotLines.Count);
+        Assert.StartsWith("Bot entry 0 ", logs.BotLines[0]);
+        Assert.StartsWith("News 39 ", logs.NewsLines[^1]);
+        var lists = logs.GetVisualDescendants().OfType<ListBox>().ToArray();
+        Assert.Equal(2, lists.Length);
+        foreach (ListBox list in lists)
+        {
+            var scroll = Assert.IsType<ScrollViewer>(list.Scroll);
+            Assert.Equal(ScrollBarVisibility.Visible, scroll.HorizontalScrollBarVisibility);
+            Assert.Equal(ScrollBarVisibility.Visible, scroll.VerticalScrollBarVisibility);
+            Assert.True(scroll.Offset.Y > 0);
+            Assert.True(scroll.Extent.Width > scroll.Viewport.Width);
+        }
+
+        var botScroll = Assert.IsType<ScrollViewer>(lists[0].Scroll);
+        botScroll.Offset = new Vector(25, 16);
+        logs.Say("A new action");
+        window.UpdateLayout();
+        Dispatcher.UIThread.RunJobs();
+        Assert.Equal(new Vector(25, 16), botScroll.Offset);
+
+        GridSplitter divider = Assert.Single(logs.Children.OfType<GridSplitter>());
+        double width = lists[0].Bounds.Width;
+        Point handle = divider.TranslatePoint(new Point(divider.Bounds.Width / 2, divider.Bounds.Height / 2), window)!.Value;
+        Point moved = handle + new Vector(40, 0);
+        window.MouseDown(handle, MouseButton.Left, RawInputModifiers.None);
+        window.MouseMove(moved, RawInputModifiers.LeftMouseButton);
+        window.MouseUp(moved, MouseButton.Left, RawInputModifiers.None);
+        window.UpdateLayout();
+        Assert.True(lists[0].Bounds.Width > width);
+    }
 
     [Fact]
     public void AFolderWithoutTheOriginalIsExplained()
