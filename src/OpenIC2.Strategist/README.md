@@ -10,3 +10,6 @@ A program that leads one nation in the player's place, see [the trial](../../doc
 - `Council.cs` is OpenIC2's own. It weighs fleets, taxes, defence and mercenary pay in the situation at hand. See [the council](../../docs/council.md).
 - `PlayerSeat.cs` is what the strategist sees and how it gives orders: only through what a player has, clicks on the map and the original's dialogs.
 - `Autopilot.cs` puts them together. The window and the trial are its stages.
+
+Trials that changed nothing in the program: [credit for lost towns](../../docs/finance.md), [taxes, mixes of troops and early defence](../../docs/army-mix.md), [guard](../../docs/guard.md) and
+[finishing before the deadline](../../docs/speed.md). [Armies in danger](../../docs/rescue.md) did.

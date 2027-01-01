@@ -1,0 +1,3961 @@
+version	nation	seed	result	fall	turn	cities
+today	armenia	1001	lost	debt	168	12
+today	armenia	1002	lost	debt	101	9
+today	armenia	1003	lost	debt	128	21
+today	armenia	1004	lost	debt	167	16
+today	armenia	1005	lost	debt	48	10
+today	armenia	1006	lost	debt	113	13
+today	armenia	1007	lost	unpopular	115	9
+today	armenia	1008	lost	unpopular	201	36
+today	armenia	1009	lost	debt	37	8
+today	armenia	1010	lost	conquered	50	0
+today	armenia	1011	lost	debt	402	22
+today	armenia	1012	lost	debt	144	10
+today	armenia	1013	lost	debt	42	7
+today	armenia	1014	lost	debt	35	8
+today	armenia	1015	lost	debt	39	6
+today	armenia	1016	lost	debt	286	20
+today	armenia	1017	lost	debt	31	8
+today	armenia	1018	lost	debt	26	7
+today	armenia	1019	lost	unpopular	222	45
+today	armenia	1020	lost	debt	114	17
+today	armenia	1021	lost	conquered	58	0
+today	armenia	1022	lost	debt	23	7
+today	armenia	1023	lost	debt	40	6
+today	armenia	1024	lost	debt	59	6
+today	armenia	1025	lost	debt	38	6
+today	armenia	1026	time		480	176
+today	armenia	1027	lost	debt	35	8
+today	armenia	1028	lost	debt	66	7
+today	armenia	1029	lost	debt	102	13
+today	armenia	1030	lost	debt	36	9
+today	bithynia	1001	lost	conquered	95	0
+today	bithynia	1002	lost	debt	180	17
+today	bithynia	1003	time		480	129
+today	bithynia	1004	lost	debt	15	8
+today	bithynia	1005	time		480	142
+today	bithynia	1006	lost	debt	42	10
+today	bithynia	1007	lost	debt	79	13
+today	bithynia	1008	time		480	172
+today	bithynia	1009	lost	debt	180	27
+today	bithynia	1010	time		480	310
+today	bithynia	1011	time		480	179
+today	bithynia	1012	lost	conquered	32	0
+today	bithynia	1013	lost	debt	58	12
+today	bithynia	1014	time		480	40
+today	bithynia	1015	lost	debt	136	17
+today	bithynia	1016	time		480	170
+today	bithynia	1017	time		480	166
+today	bithynia	1018	time		480	106
+today	bithynia	1019	lost	debt	36	10
+today	bithynia	1020	lost	debt	30	12
+today	bithynia	1021	lost	debt	63	9
+today	bithynia	1022	time		480	215
+today	bithynia	1023	lost	unpopular	407	25
+today	bithynia	1024	lost	debt	15	8
+today	bithynia	1025	time		480	119
+today	bithynia	1026	lost	debt	238	21
+today	bithynia	1027	lost	debt	65	6
+today	bithynia	1028	lost	debt	15	8
+today	bithynia	1029	lost	debt	173	20
+today	bithynia	1030	lost	debt	143	15
+today	carthage	1001	WON		422	334
+today	carthage	1002	time		480	188
+today	carthage	1003	WON		438	334
+today	carthage	1004	time		480	263
+today	carthage	1005	time		480	212
+today	carthage	1006	lost	unpopular	388	221
+today	carthage	1007	WON		443	334
+today	carthage	1008	WON		477	334
+today	carthage	1009	time		480	219
+today	carthage	1010	time		480	264
+today	carthage	1011	time		480	192
+today	carthage	1012	WON		467	334
+today	carthage	1013	time		480	191
+today	carthage	1014	WON		452	334
+today	carthage	1015	time		480	319
+today	carthage	1016	time		480	257
+today	carthage	1017	time		480	228
+today	carthage	1018	time		480	291
+today	carthage	1019	WON		444	334
+today	carthage	1020	WON		462	334
+today	carthage	1021	time		480	264
+today	carthage	1022	time		480	288
+today	carthage	1023	time		480	295
+today	carthage	1024	time		480	229
+today	carthage	1025	time		480	201
+today	carthage	1026	time		480	181
+today	carthage	1027	time		480	218
+today	carthage	1028	WON		417	334
+today	carthage	1029	lost	unpopular	361	218
+today	carthage	1030	WON		452	334
+today	greece	1001	time		480	177
+today	greece	1002	time		480	297
+today	greece	1003	time		480	292
+today	greece	1004	time		480	290
+today	greece	1005	time		480	241
+today	greece	1006	time		480	306
+today	greece	1007	time		480	219
+today	greece	1008	time		480	267
+today	greece	1009	time		480	295
+today	greece	1010	time		480	242
+today	greece	1011	time		480	285
+today	greece	1012	time		480	268
+today	greece	1013	time		480	144
+today	greece	1014	time		480	310
+today	greece	1015	time		480	195
+today	greece	1016	time		480	268
+today	greece	1017	time		480	293
+today	greece	1018	time		480	242
+today	greece	1019	time		480	324
+today	greece	1020	time		480	285
+today	greece	1021	time		480	285
+today	greece	1022	time		480	288
+today	greece	1023	time		480	272
+today	greece	1024	time		480	223
+today	greece	1025	time		480	247
+today	greece	1026	time		480	231
+today	greece	1027	time		480	322
+today	greece	1028	time		480	290
+today	greece	1029	time		480	290
+today	greece	1030	time		480	188
+today	macedonia	1001	time		480	154
+today	macedonia	1002	lost	conquered	162	0
+today	macedonia	1003	lost	unpopular	163	13
+today	macedonia	1004	time		480	223
+today	macedonia	1005	time		480	191
+today	macedonia	1006	time		480	252
+today	macedonia	1007	time		480	270
+today	macedonia	1008	time		480	243
+today	macedonia	1009	lost	debt	48	23
+today	macedonia	1010	time		480	297
+today	macedonia	1011	time		480	282
+today	macedonia	1012	time		480	291
+today	macedonia	1013	time		480	35
+today	macedonia	1014	lost	unpopular	200	11
+today	macedonia	1015	time		480	242
+today	macedonia	1016	time		480	160
+today	macedonia	1017	time		480	207
+today	macedonia	1018	lost	debt	64	16
+today	macedonia	1019	time		480	221
+today	macedonia	1020	time		480	284
+today	macedonia	1021	time		480	133
+today	macedonia	1022	time		480	239
+today	macedonia	1023	time		480	305
+today	macedonia	1024	time		480	241
+today	macedonia	1025	time		480	227
+today	macedonia	1026	time		480	204
+today	macedonia	1027	lost	conquered	258	0
+today	macedonia	1028	lost	debt	33	9
+today	macedonia	1029	time		480	244
+today	macedonia	1030	time		480	253
+today	media	1001	time		480	186
+today	media	1002	time		480	195
+today	media	1003	time		480	240
+today	media	1004	time		480	216
+today	media	1005	time		480	249
+today	media	1006	time		480	167
+today	media	1007	time		480	172
+today	media	1008	time		480	257
+today	media	1009	time		480	255
+today	media	1010	time		480	193
+today	media	1011	time		480	152
+today	media	1012	time		480	160
+today	media	1013	time		480	291
+today	media	1014	lost	debt	82	18
+today	media	1015	time		480	191
+today	media	1016	time		480	124
+today	media	1017	lost	debt	118	19
+today	media	1018	time		480	184
+today	media	1019	time		480	234
+today	media	1020	lost	debt	36	18
+today	media	1021	time		480	167
+today	media	1022	time		480	231
+today	media	1023	time		480	175
+today	media	1024	lost	unpopular	419	46
+today	media	1025	time		480	234
+today	media	1026	time		480	159
+today	media	1027	time		480	175
+today	media	1028	time		480	211
+today	media	1029	time		480	176
+today	media	1030	time		480	170
+today	numidia	1001	lost	debt	35	9
+today	numidia	1002	lost	debt	152	12
+today	numidia	1003	time		480	63
+today	numidia	1004	lost	conquered	70	0
+today	numidia	1005	lost	conquered	102	0
+today	numidia	1006	lost	conquered	73	0
+today	numidia	1007	time		480	189
+today	numidia	1008	time		480	39
+today	numidia	1009	time		480	39
+today	numidia	1010	lost	debt	107	6
+today	numidia	1011	lost	debt	44	6
+today	numidia	1012	time		480	57
+today	numidia	1013	lost	debt	39	12
+today	numidia	1014	lost	conquered	86	0
+today	numidia	1015	lost	conquered	63	0
+today	numidia	1016	lost	conquered	42	0
+today	numidia	1017	lost	conquered	76	0
+today	numidia	1018	lost	debt	36	7
+today	numidia	1019	lost	conquered	52	0
+today	numidia	1020	lost	unpopular	106	7
+today	numidia	1021	time		480	34
+today	numidia	1022	lost	conquered	102	0
+today	numidia	1023	lost	debt	103	6
+today	numidia	1024	time		480	19
+today	numidia	1025	lost	unpopular	359	26
+today	numidia	1026	lost	conquered	176	0
+today	numidia	1027	lost	debt	71	10
+today	numidia	1028	lost	debt	42	10
+today	numidia	1029	lost	debt	50	8
+today	numidia	1030	time		480	23
+today	ptolemaic	1001	time		480	326
+today	ptolemaic	1002	WON		346	334
+today	ptolemaic	1003	time		480	305
+today	ptolemaic	1004	WON		432	334
+today	ptolemaic	1005	WON		470	334
+today	ptolemaic	1006	WON		438	334
+today	ptolemaic	1007	WON		367	334
+today	ptolemaic	1008	WON		433	334
+today	ptolemaic	1009	WON		370	334
+today	ptolemaic	1010	WON		401	334
+today	ptolemaic	1011	WON		400	334
+today	ptolemaic	1012	lost	debt	313	175
+today	ptolemaic	1013	time		480	328
+today	ptolemaic	1014	WON		423	334
+today	ptolemaic	1015	time		480	273
+today	ptolemaic	1016	WON		366	334
+today	ptolemaic	1017	WON		340	334
+today	ptolemaic	1018	time		480	316
+today	ptolemaic	1019	WON		344	334
+today	ptolemaic	1020	WON		344	334
+today	ptolemaic	1021	time		480	319
+today	ptolemaic	1022	WON		380	334
+today	ptolemaic	1023	WON		407	334
+today	ptolemaic	1024	time		480	299
+today	ptolemaic	1025	WON		409	334
+today	ptolemaic	1026	WON		327	334
+today	ptolemaic	1027	WON		405	334
+today	ptolemaic	1028	WON		443	334
+today	ptolemaic	1029	WON		417	334
+today	ptolemaic	1030	WON		391	334
+today	rome	1001	time		480	235
+today	rome	1002	time		480	257
+today	rome	1003	time		480	223
+today	rome	1004	time		480	303
+today	rome	1005	time		480	234
+today	rome	1006	time		480	226
+today	rome	1007	time		480	254
+today	rome	1008	time		480	253
+today	rome	1009	time		480	187
+today	rome	1010	time		480	268
+today	rome	1011	time		480	311
+today	rome	1012	time		480	271
+today	rome	1013	time		480	306
+today	rome	1014	time		480	145
+today	rome	1015	time		480	151
+today	rome	1016	lost	unpopular	219	79
+today	rome	1017	time		480	236
+today	rome	1018	time		480	223
+today	rome	1019	time		480	254
+today	rome	1020	time		480	266
+today	rome	1021	time		480	276
+today	rome	1022	lost	unpopular	279	118
+today	rome	1023	time		480	233
+today	rome	1024	time		480	258
+today	rome	1025	time		480	251
+today	rome	1026	time		480	264
+today	rome	1027	time		480	284
+today	rome	1028	time		480	130
+today	rome	1029	lost	unpopular	421	184
+today	rome	1030	time		480	139
+today	seleucid	1001	WON		414	334
+today	seleucid	1002	time		480	308
+today	seleucid	1003	WON		376	334
+today	seleucid	1004	WON		412	334
+today	seleucid	1005	time		480	308
+today	seleucid	1006	WON		479	334
+today	seleucid	1007	WON		359	334
+today	seleucid	1008	WON		396	334
+today	seleucid	1009	WON		470	334
+today	seleucid	1010	WON		410	334
+today	seleucid	1011	time		480	320
+today	seleucid	1012	time		480	272
+today	seleucid	1013	time		480	290
+today	seleucid	1014	time		480	327
+today	seleucid	1015	WON		445	334
+today	seleucid	1016	time		480	309
+today	seleucid	1017	time		480	314
+today	seleucid	1018	WON		393	334
+today	seleucid	1019	WON		392	334
+today	seleucid	1020	WON		460	334
+today	seleucid	1021	WON		359	334
+today	seleucid	1022	WON		400	334
+today	seleucid	1023	WON		418	334
+today	seleucid	1024	time		480	326
+today	seleucid	1025	WON		376	334
+today	seleucid	1026	WON		367	334
+today	seleucid	1027	WON		423	334
+today	seleucid	1028	WON		428	334
+today	seleucid	1029	WON		459	334
+today	seleucid	1030	time		480	319
+today	thracia	1001	lost	unpopular	168	20
+today	thracia	1002	time		480	223
+today	thracia	1003	lost	unpopular	116	18
+today	thracia	1004	time		480	81
+today	thracia	1005	lost	debt	256	28
+today	thracia	1006	lost	debt	105	7
+today	thracia	1007	lost	debt	76	20
+today	thracia	1008	lost	debt	81	13
+today	thracia	1009	lost	conquered	360	0
+today	thracia	1010	time		480	240
+today	thracia	1011	lost	unpopular	328	127
+today	thracia	1012	lost	debt	113	13
+today	thracia	1013	time		480	56
+today	thracia	1014	lost	debt	35	8
+today	thracia	1015	time		480	236
+today	thracia	1016	time		480	288
+today	thracia	1017	lost	conquered	104	0
+today	thracia	1018	time		480	256
+today	thracia	1019	lost	unpopular	338	136
+today	thracia	1020	time		480	213
+today	thracia	1021	time		480	248
+today	thracia	1022	time		480	135
+today	thracia	1023	time		480	143
+today	thracia	1024	lost	debt	85	15
+today	thracia	1025	time		480	240
+today	thracia	1026	time		480	160
+today	thracia	1027	lost	debt	32	9
+today	thracia	1028	time		480	232
+today	thracia	1029	time		480	247
+today	thracia	1030	lost	debt	152	24
+tax-money-5000	armenia	1001	lost	debt	168	12
+tax-money-5000	armenia	1002	lost	debt	101	9
+tax-money-5000	armenia	1003	lost	debt	128	21
+tax-money-5000	armenia	1004	lost	debt	167	16
+tax-money-5000	armenia	1005	lost	debt	48	10
+tax-money-5000	armenia	1006	lost	debt	113	13
+tax-money-5000	armenia	1007	lost	unpopular	115	9
+tax-money-5000	armenia	1008	lost	unpopular	201	36
+tax-money-5000	armenia	1009	lost	debt	37	8
+tax-money-5000	armenia	1010	lost	conquered	50	0
+tax-money-5000	bithynia	1001	lost	conquered	95	0
+tax-money-5000	bithynia	1002	lost	debt	180	17
+tax-money-5000	bithynia	1003	time		480	129
+tax-money-5000	bithynia	1004	lost	debt	15	8
+tax-money-5000	bithynia	1005	time		480	152
+tax-money-5000	bithynia	1006	lost	debt	42	10
+tax-money-5000	bithynia	1007	lost	debt	79	13
+tax-money-5000	bithynia	1008	time		480	165
+tax-money-5000	bithynia	1009	lost	debt	180	27
+tax-money-5000	bithynia	1010	time		480	327
+tax-money-5000	carthage	1001	time		480	244
+tax-money-5000	carthage	1002	time		480	247
+tax-money-5000	carthage	1003	time		480	321
+tax-money-5000	carthage	1004	time		480	261
+tax-money-5000	carthage	1005	time		480	235
+tax-money-5000	carthage	1006	time		480	197
+tax-money-5000	carthage	1007	WON		405	334
+tax-money-5000	carthage	1008	WON		473	334
+tax-money-5000	carthage	1009	time		480	290
+tax-money-5000	carthage	1010	WON		403	334
+tax-money-5000	greece	1001	time		480	217
+tax-money-5000	greece	1002	time		480	277
+tax-money-5000	greece	1003	time		480	288
+tax-money-5000	greece	1004	time		480	190
+tax-money-5000	greece	1005	time		480	234
+tax-money-5000	greece	1006	time		480	209
+tax-money-5000	greece	1007	time		480	291
+tax-money-5000	greece	1008	time		480	238
+tax-money-5000	greece	1009	time		480	276
+tax-money-5000	greece	1010	lost	unpopular	331	126
+tax-money-5000	macedonia	1001	time		480	154
+tax-money-5000	macedonia	1002	lost	conquered	162	0
+tax-money-5000	macedonia	1003	lost	unpopular	163	13
+tax-money-5000	macedonia	1004	time		480	300
+tax-money-5000	macedonia	1005	time		480	280
+tax-money-5000	macedonia	1006	time		480	222
+tax-money-5000	macedonia	1007	time		480	276
+tax-money-5000	macedonia	1008	time		480	290
+tax-money-5000	macedonia	1009	lost	debt	48	23
+tax-money-5000	macedonia	1010	time		480	280
+tax-money-5000	media	1001	time		480	182
+tax-money-5000	media	1002	time		480	186
+tax-money-5000	media	1003	time		480	228
+tax-money-5000	media	1004	time		480	260
+tax-money-5000	media	1005	time		480	182
+tax-money-5000	media	1006	time		480	168
+tax-money-5000	media	1007	time		480	174
+tax-money-5000	media	1008	time		480	175
+tax-money-5000	media	1009	time		480	226
+tax-money-5000	media	1010	time		480	200
+tax-money-5000	numidia	1001	lost	debt	35	9
+tax-money-5000	numidia	1002	lost	debt	152	12
+tax-money-5000	numidia	1003	time		480	48
+tax-money-5000	numidia	1004	lost	conquered	70	0
+tax-money-5000	numidia	1005	lost	conquered	102	0
+tax-money-5000	numidia	1006	lost	conquered	73	0
+tax-money-5000	numidia	1007	time		480	174
+tax-money-5000	numidia	1008	time		480	161
+tax-money-5000	numidia	1009	time		480	54
+tax-money-5000	numidia	1010	lost	debt	107	6
+tax-money-5000	ptolemaic	1001	time		480	313
+tax-money-5000	ptolemaic	1002	time		480	319
+tax-money-5000	ptolemaic	1003	WON		457	334
+tax-money-5000	ptolemaic	1004	WON		390	334
+tax-money-5000	ptolemaic	1005	WON		347	334
+tax-money-5000	ptolemaic	1006	WON		460	334
+tax-money-5000	ptolemaic	1007	time		480	189
+tax-money-5000	ptolemaic	1008	time		480	327
+tax-money-5000	ptolemaic	1009	WON		374	334
+tax-money-5000	ptolemaic	1010	WON		458	334
+tax-money-5000	rome	1001	time		480	236
+tax-money-5000	rome	1002	time		480	302
+tax-money-5000	rome	1003	time		480	247
+tax-money-5000	rome	1004	time		480	257
+tax-money-5000	rome	1005	time		480	267
+tax-money-5000	rome	1006	time		480	178
+tax-money-5000	rome	1007	time		480	170
+tax-money-5000	rome	1008	time		480	297
+tax-money-5000	rome	1009	lost	unpopular	401	128
+tax-money-5000	rome	1010	time		480	247
+tax-money-5000	seleucid	1001	WON		449	334
+tax-money-5000	seleucid	1002	WON		438	334
+tax-money-5000	seleucid	1003	WON		402	334
+tax-money-5000	seleucid	1004	WON		431	334
+tax-money-5000	seleucid	1005	WON		355	334
+tax-money-5000	seleucid	1006	WON		449	334
+tax-money-5000	seleucid	1007	WON		387	334
+tax-money-5000	seleucid	1008	WON		389	334
+tax-money-5000	seleucid	1009	time		480	311
+tax-money-5000	seleucid	1010	WON		386	334
+tax-money-5000	thracia	1001	lost	unpopular	168	20
+tax-money-5000	thracia	1002	time		480	216
+tax-money-5000	thracia	1003	lost	unpopular	116	18
+tax-money-5000	thracia	1004	time		480	71
+tax-money-5000	thracia	1005	lost	debt	256	28
+tax-money-5000	thracia	1006	lost	debt	105	7
+tax-money-5000	thracia	1007	lost	debt	76	20
+tax-money-5000	thracia	1008	lost	debt	81	13
+tax-money-5000	thracia	1009	lost	conquered	360	0
+tax-money-5000	thracia	1010	time		480	239
+tax-money-0	armenia	1001	lost	debt	168	12
+tax-money-0	armenia	1002	lost	debt	101	9
+tax-money-0	armenia	1003	lost	debt	128	21
+tax-money-0	armenia	1004	lost	debt	167	16
+tax-money-0	armenia	1005	lost	debt	48	10
+tax-money-0	armenia	1006	lost	debt	113	13
+tax-money-0	armenia	1007	lost	unpopular	115	9
+tax-money-0	armenia	1008	lost	unpopular	201	36
+tax-money-0	armenia	1009	lost	debt	37	8
+tax-money-0	armenia	1010	lost	conquered	50	0
+tax-money-0	bithynia	1001	lost	conquered	95	0
+tax-money-0	bithynia	1002	lost	debt	180	17
+tax-money-0	bithynia	1003	time		480	130
+tax-money-0	bithynia	1004	lost	debt	15	8
+tax-money-0	bithynia	1005	time		480	150
+tax-money-0	bithynia	1006	lost	debt	42	10
+tax-money-0	bithynia	1007	lost	debt	79	13
+tax-money-0	bithynia	1008	time		480	168
+tax-money-0	bithynia	1009	lost	debt	180	27
+tax-money-0	bithynia	1010	time		480	317
+tax-money-0	carthage	1001	WON		446	334
+tax-money-0	carthage	1002	time		480	270
+tax-money-0	carthage	1003	time		480	317
+tax-money-0	carthage	1004	time		480	298
+tax-money-0	carthage	1005	WON		437	334
+tax-money-0	carthage	1006	time		480	274
+tax-money-0	carthage	1007	time		480	311
+tax-money-0	carthage	1008	time		480	204
+tax-money-0	carthage	1009	time		480	328
+tax-money-0	carthage	1010	WON		475	334
+tax-money-0	greece	1001	time		480	306
+tax-money-0	greece	1002	time		480	283
+tax-money-0	greece	1003	time		480	288
+tax-money-0	greece	1004	time		480	275
+tax-money-0	greece	1005	time		480	283
+tax-money-0	greece	1006	time		480	261
+tax-money-0	greece	1007	time		480	227
+tax-money-0	greece	1008	time		480	293
+tax-money-0	greece	1009	time		480	277
+tax-money-0	greece	1010	time		480	242
+tax-money-0	macedonia	1001	time		480	239
+tax-money-0	macedonia	1002	time		480	267
+tax-money-0	macedonia	1003	time		480	256
+tax-money-0	macedonia	1004	lost	debt	35	14
+tax-money-0	macedonia	1005	time		480	290
+tax-money-0	macedonia	1006	lost	unpopular	299	136
+tax-money-0	macedonia	1007	time		480	289
+tax-money-0	macedonia	1008	time		480	285
+tax-money-0	macedonia	1009	lost	debt	48	23
+tax-money-0	macedonia	1010	time		480	14
+tax-money-0	media	1001	time		480	192
+tax-money-0	media	1002	time		480	194
+tax-money-0	media	1003	time		480	240
+tax-money-0	media	1004	time		480	219
+tax-money-0	media	1005	time		480	258
+tax-money-0	media	1006	time		480	173
+tax-money-0	media	1007	time		480	171
+tax-money-0	media	1008	time		480	259
+tax-money-0	media	1009	time		480	199
+tax-money-0	media	1010	time		480	200
+tax-money-0	numidia	1001	lost	debt	35	9
+tax-money-0	numidia	1002	time		480	34
+tax-money-0	numidia	1003	time		480	40
+tax-money-0	numidia	1004	lost	conquered	70	0
+tax-money-0	numidia	1005	lost	conquered	102	0
+tax-money-0	numidia	1006	lost	conquered	73	0
+tax-money-0	numidia	1007	time		480	198
+tax-money-0	numidia	1008	time		480	38
+tax-money-0	numidia	1009	time		480	37
+tax-money-0	numidia	1010	lost	debt	107	6
+tax-money-0	ptolemaic	1001	time		480	235
+tax-money-0	ptolemaic	1002	WON		406	334
+tax-money-0	ptolemaic	1003	WON		436	334
+tax-money-0	ptolemaic	1004	WON		399	334
+tax-money-0	ptolemaic	1005	WON		454	334
+tax-money-0	ptolemaic	1006	WON		476	334
+tax-money-0	ptolemaic	1007	time		480	327
+tax-money-0	ptolemaic	1008	WON		440	334
+tax-money-0	ptolemaic	1009	WON		471	334
+tax-money-0	ptolemaic	1010	time		480	326
+tax-money-0	rome	1001	time		480	247
+tax-money-0	rome	1002	time		480	212
+tax-money-0	rome	1003	time		480	228
+tax-money-0	rome	1004	time		480	253
+tax-money-0	rome	1005	time		480	189
+tax-money-0	rome	1006	time		480	268
+tax-money-0	rome	1007	time		480	176
+tax-money-0	rome	1008	time		480	228
+tax-money-0	rome	1009	time		480	241
+tax-money-0	rome	1010	time		480	328
+tax-money-0	seleucid	1001	lost	debt	344	181
+tax-money-0	seleucid	1002	WON		433	334
+tax-money-0	seleucid	1003	WON		402	334
+tax-money-0	seleucid	1004	time		480	310
+tax-money-0	seleucid	1005	WON		467	334
+tax-money-0	seleucid	1006	time		480	316
+tax-money-0	seleucid	1007	WON		428	334
+tax-money-0	seleucid	1008	WON		358	334
+tax-money-0	seleucid	1009	time		480	325
+tax-money-0	seleucid	1010	WON		414	334
+tax-money-0	thracia	1001	lost	unpopular	168	20
+tax-money-0	thracia	1002	time		480	172
+tax-money-0	thracia	1003	lost	unpopular	116	18
+tax-money-0	thracia	1004	time		480	109
+tax-money-0	thracia	1005	lost	debt	256	28
+tax-money-0	thracia	1006	lost	debt	105	7
+tax-money-0	thracia	1007	lost	debt	76	20
+tax-money-0	thracia	1008	lost	debt	81	13
+tax-money-0	thracia	1009	lost	conquered	360	0
+tax-money-0	thracia	1010	time		480	235
+tax-wavering-50	armenia	1001	lost	debt	168	12
+tax-wavering-50	armenia	1002	lost	debt	101	9
+tax-wavering-50	armenia	1003	lost	debt	128	21
+tax-wavering-50	armenia	1004	lost	debt	167	16
+tax-wavering-50	armenia	1005	lost	debt	48	10
+tax-wavering-50	armenia	1006	lost	debt	113	13
+tax-wavering-50	armenia	1007	lost	unpopular	115	9
+tax-wavering-50	armenia	1008	lost	unpopular	201	36
+tax-wavering-50	armenia	1009	lost	debt	37	8
+tax-wavering-50	armenia	1010	lost	conquered	50	0
+tax-wavering-50	bithynia	1001	lost	conquered	95	0
+tax-wavering-50	bithynia	1002	lost	debt	180	17
+tax-wavering-50	bithynia	1003	time		480	130
+tax-wavering-50	bithynia	1004	lost	debt	15	8
+tax-wavering-50	bithynia	1005	time		480	150
+tax-wavering-50	bithynia	1006	lost	debt	42	10
+tax-wavering-50	bithynia	1007	lost	debt	79	13
+tax-wavering-50	bithynia	1008	time		480	168
+tax-wavering-50	bithynia	1009	lost	debt	180	27
+tax-wavering-50	bithynia	1010	time		480	325
+tax-wavering-50	carthage	1001	lost	unpopular	419	292
+tax-wavering-50	carthage	1002	time		480	303
+tax-wavering-50	carthage	1003	time		480	261
+tax-wavering-50	carthage	1004	time		480	248
+tax-wavering-50	carthage	1005	WON		388	334
+tax-wavering-50	carthage	1006	time		480	218
+tax-wavering-50	carthage	1007	WON		410	334
+tax-wavering-50	carthage	1008	time		480	259
+tax-wavering-50	carthage	1009	time		480	220
+tax-wavering-50	carthage	1010	time		480	328
+tax-wavering-50	greece	1001	time		480	323
+tax-wavering-50	greece	1002	time		480	290
+tax-wavering-50	greece	1003	time		480	288
+tax-wavering-50	greece	1004	time		480	275
+tax-wavering-50	greece	1005	time		480	283
+tax-wavering-50	greece	1006	time		480	262
+tax-wavering-50	greece	1007	time		480	227
+tax-wavering-50	greece	1008	time		480	230
+tax-wavering-50	greece	1009	time		480	278
+tax-wavering-50	greece	1010	time		480	280
+tax-wavering-50	macedonia	1001	time		480	162
+tax-wavering-50	macedonia	1002	lost	conquered	162	0
+tax-wavering-50	macedonia	1003	lost	unpopular	163	13
+tax-wavering-50	macedonia	1004	time		480	255
+tax-wavering-50	macedonia	1005	time		480	192
+tax-wavering-50	macedonia	1006	time		480	216
+tax-wavering-50	macedonia	1007	time		480	289
+tax-wavering-50	macedonia	1008	time		480	299
+tax-wavering-50	macedonia	1009	lost	debt	48	23
+tax-wavering-50	macedonia	1010	time		480	273
+tax-wavering-50	media	1001	time		480	193
+tax-wavering-50	media	1002	time		480	194
+tax-wavering-50	media	1003	time		480	240
+tax-wavering-50	media	1004	time		480	219
+tax-wavering-50	media	1005	time		480	242
+tax-wavering-50	media	1006	time		480	173
+tax-wavering-50	media	1007	time		480	171
+tax-wavering-50	media	1008	time		480	231
+tax-wavering-50	media	1009	time		480	199
+tax-wavering-50	media	1010	time		480	200
+tax-wavering-50	numidia	1001	lost	debt	35	9
+tax-wavering-50	numidia	1002	time		480	37
+tax-wavering-50	numidia	1003	time		480	46
+tax-wavering-50	numidia	1004	lost	conquered	70	0
+tax-wavering-50	numidia	1005	lost	conquered	102	0
+tax-wavering-50	numidia	1006	lost	conquered	73	0
+tax-wavering-50	numidia	1007	time		480	183
+tax-wavering-50	numidia	1008	time		480	42
+tax-wavering-50	numidia	1009	time		480	37
+tax-wavering-50	numidia	1010	lost	debt	107	6
+tax-wavering-50	ptolemaic	1001	time		480	235
+tax-wavering-50	ptolemaic	1002	WON		450	334
+tax-wavering-50	ptolemaic	1003	WON		429	334
+tax-wavering-50	ptolemaic	1004	WON		399	334
+tax-wavering-50	ptolemaic	1005	WON		447	334
+tax-wavering-50	ptolemaic	1006	time		480	323
+tax-wavering-50	ptolemaic	1007	time		480	327
+tax-wavering-50	ptolemaic	1008	WON		437	334
+tax-wavering-50	ptolemaic	1009	WON		471	334
+tax-wavering-50	ptolemaic	1010	time		480	326
+tax-wavering-50	rome	1001	time		480	241
+tax-wavering-50	rome	1002	time		480	212
+tax-wavering-50	rome	1003	time		480	247
+tax-wavering-50	rome	1004	time		480	286
+tax-wavering-50	rome	1005	time		480	215
+tax-wavering-50	rome	1006	time		480	268
+tax-wavering-50	rome	1007	time		480	183
+tax-wavering-50	rome	1008	time		480	265
+tax-wavering-50	rome	1009	time		480	237
+tax-wavering-50	rome	1010	time		480	263
+tax-wavering-50	seleucid	1001	lost	debt	344	181
+tax-wavering-50	seleucid	1002	WON		433	334
+tax-wavering-50	seleucid	1003	WON		402	334
+tax-wavering-50	seleucid	1004	time		480	318
+tax-wavering-50	seleucid	1005	time		480	327
+tax-wavering-50	seleucid	1006	time		480	316
+tax-wavering-50	seleucid	1007	time		480	328
+tax-wavering-50	seleucid	1008	WON		379	334
+tax-wavering-50	seleucid	1009	time		480	325
+tax-wavering-50	seleucid	1010	WON		414	334
+tax-wavering-50	thracia	1001	lost	unpopular	168	20
+tax-wavering-50	thracia	1002	time		480	172
+tax-wavering-50	thracia	1003	lost	unpopular	116	18
+tax-wavering-50	thracia	1004	time		480	109
+tax-wavering-50	thracia	1005	lost	debt	256	28
+tax-wavering-50	thracia	1006	lost	debt	105	7
+tax-wavering-50	thracia	1007	lost	debt	76	20
+tax-wavering-50	thracia	1008	lost	debt	81	13
+tax-wavering-50	thracia	1009	lost	conquered	360	0
+tax-wavering-50	thracia	1010	time		480	235
+tax-money-5000-unity-800	armenia	1001	time		480	182
+tax-money-5000-unity-800	armenia	1002	time		480	190
+tax-money-5000-unity-800	armenia	1003	time		480	173
+tax-money-5000-unity-800	armenia	1004	time		480	160
+tax-money-5000-unity-800	armenia	1005	lost	debt	48	10
+tax-money-5000-unity-800	armenia	1006	time		480	171
+tax-money-5000-unity-800	armenia	1007	time		480	194
+tax-money-5000-unity-800	armenia	1008	time		480	174
+tax-money-5000-unity-800	armenia	1009	lost	debt	39	7
+tax-money-5000-unity-800	armenia	1010	lost	conquered	50	0
+tax-money-5000-unity-800	bithynia	1001	lost	conquered	95	0
+tax-money-5000-unity-800	bithynia	1002	lost	debt	45	7
+tax-money-5000-unity-800	bithynia	1003	time		480	188
+tax-money-5000-unity-800	bithynia	1004	lost	debt	15	8
+tax-money-5000-unity-800	bithynia	1005	time		480	39
+tax-money-5000-unity-800	bithynia	1006	lost	debt	61	8
+tax-money-5000-unity-800	bithynia	1007	time		480	195
+tax-money-5000-unity-800	bithynia	1008	time		480	155
+tax-money-5000-unity-800	bithynia	1009	time		480	180
+tax-money-5000-unity-800	bithynia	1010	lost	debt	53	12
+tax-money-5000-unity-800	carthage	1001	WON		387	334
+tax-money-5000-unity-800	carthage	1002	time		480	290
+tax-money-5000-unity-800	carthage	1003	time		480	185
+tax-money-5000-unity-800	carthage	1004	time		480	299
+tax-money-5000-unity-800	carthage	1005	WON		458	334
+tax-money-5000-unity-800	carthage	1006	WON		479	334
+tax-money-5000-unity-800	carthage	1007	time		480	280
+tax-money-5000-unity-800	carthage	1008	time		480	266
+tax-money-5000-unity-800	carthage	1009	time		480	318
+tax-money-5000-unity-800	carthage	1010	time		480	282
+tax-money-5000-unity-800	greece	1001	time		480	281
+tax-money-5000-unity-800	greece	1002	time		480	290
+tax-money-5000-unity-800	greece	1003	time		480	321
+tax-money-5000-unity-800	greece	1004	time		480	201
+tax-money-5000-unity-800	greece	1005	time		480	288
+tax-money-5000-unity-800	greece	1006	time		480	282
+tax-money-5000-unity-800	greece	1007	time		480	290
+tax-money-5000-unity-800	greece	1008	time		480	238
+tax-money-5000-unity-800	greece	1009	time		480	307
+tax-money-5000-unity-800	greece	1010	time		480	287
+tax-money-5000-unity-800	macedonia	1001	time		480	154
+tax-money-5000-unity-800	macedonia	1002	time		480	57
+tax-money-5000-unity-800	macedonia	1003	lost	unpopular	163	13
+tax-money-5000-unity-800	macedonia	1004	time		480	300
+tax-money-5000-unity-800	macedonia	1005	time		480	280
+tax-money-5000-unity-800	macedonia	1006	time		480	255
+tax-money-5000-unity-800	macedonia	1007	time		480	276
+tax-money-5000-unity-800	macedonia	1008	time		480	235
+tax-money-5000-unity-800	macedonia	1009	lost	debt	48	23
+tax-money-5000-unity-800	macedonia	1010	time		480	280
+tax-money-5000-unity-800	media	1001	time		480	173
+tax-money-5000-unity-800	media	1002	time		480	207
+tax-money-5000-unity-800	media	1003	time		480	168
+tax-money-5000-unity-800	media	1004	lost	unpopular	197	65
+tax-money-5000-unity-800	media	1005	lost	debt	54	20
+tax-money-5000-unity-800	media	1006	time		480	173
+tax-money-5000-unity-800	media	1007	lost	debt	50	21
+tax-money-5000-unity-800	media	1008	time		480	156
+tax-money-5000-unity-800	media	1009	time		480	178
+tax-money-5000-unity-800	media	1010	time		480	177
+tax-money-5000-unity-800	numidia	1001	lost	debt	38	8
+tax-money-5000-unity-800	numidia	1002	time		480	40
+tax-money-5000-unity-800	numidia	1003	lost	debt	48	13
+tax-money-5000-unity-800	numidia	1004	lost	conquered	70	0
+tax-money-5000-unity-800	numidia	1005	lost	conquered	102	0
+tax-money-5000-unity-800	numidia	1006	lost	conquered	73	0
+tax-money-5000-unity-800	numidia	1007	lost	debt	90	14
+tax-money-5000-unity-800	numidia	1008	time		480	26
+tax-money-5000-unity-800	numidia	1009	time		480	23
+tax-money-5000-unity-800	numidia	1010	lost	debt	107	6
+tax-money-5000-unity-800	ptolemaic	1001	WON		408	334
+tax-money-5000-unity-800	ptolemaic	1002	lost	debt	286	176
+tax-money-5000-unity-800	ptolemaic	1003	WON		346	334
+tax-money-5000-unity-800	ptolemaic	1004	WON		349	334
+tax-money-5000-unity-800	ptolemaic	1005	WON		413	334
+tax-money-5000-unity-800	ptolemaic	1006	WON		460	334
+tax-money-5000-unity-800	ptolemaic	1007	WON		400	334
+tax-money-5000-unity-800	ptolemaic	1008	time		480	327
+tax-money-5000-unity-800	ptolemaic	1009	WON		379	334
+tax-money-5000-unity-800	ptolemaic	1010	WON		465	334
+tax-money-5000-unity-800	rome	1001	time		480	236
+tax-money-5000-unity-800	rome	1002	time		480	302
+tax-money-5000-unity-800	rome	1003	time		480	247
+tax-money-5000-unity-800	rome	1004	time		480	257
+tax-money-5000-unity-800	rome	1005	time		480	267
+tax-money-5000-unity-800	rome	1006	time		480	242
+tax-money-5000-unity-800	rome	1007	time		480	276
+tax-money-5000-unity-800	rome	1008	time		480	297
+tax-money-5000-unity-800	rome	1009	time		480	143
+tax-money-5000-unity-800	rome	1010	time		480	247
+tax-money-5000-unity-800	seleucid	1001	time		480	176
+tax-money-5000-unity-800	seleucid	1002	time		480	317
+tax-money-5000-unity-800	seleucid	1003	WON		427	334
+tax-money-5000-unity-800	seleucid	1004	WON		472	334
+tax-money-5000-unity-800	seleucid	1005	WON		411	334
+tax-money-5000-unity-800	seleucid	1006	WON		464	334
+tax-money-5000-unity-800	seleucid	1007	WON		404	334
+tax-money-5000-unity-800	seleucid	1008	WON		359	334
+tax-money-5000-unity-800	seleucid	1009	WON		445	334
+tax-money-5000-unity-800	seleucid	1010	time		480	327
+tax-money-5000-unity-800	thracia	1001	lost	unpopular	297	150
+tax-money-5000-unity-800	thracia	1002	time		480	148
+tax-money-5000-unity-800	thracia	1003	time		480	80
+tax-money-5000-unity-800	thracia	1004	time		480	274
+tax-money-5000-unity-800	thracia	1005	lost	unpopular	278	20
+tax-money-5000-unity-800	thracia	1006	lost	debt	91	6
+tax-money-5000-unity-800	thracia	1007	lost	unpopular	129	8
+tax-money-5000-unity-800	thracia	1008	lost	conquered	241	0
+tax-money-5000-unity-800	thracia	1009	lost	unpopular	285	8
+tax-money-5000-unity-800	thracia	1010	time		480	297
+tax-unity-800	armenia	1001	time		480	188
+tax-unity-800	armenia	1002	time		480	147
+tax-unity-800	armenia	1003	time		480	202
+tax-unity-800	armenia	1004	time		480	145
+tax-unity-800	armenia	1005	lost	debt	48	10
+tax-unity-800	armenia	1006	time		480	159
+tax-unity-800	armenia	1007	time		480	193
+tax-unity-800	armenia	1008	time		480	193
+tax-unity-800	armenia	1009	lost	debt	39	7
+tax-unity-800	armenia	1010	lost	conquered	50	0
+tax-unity-800	armenia	1011	time		480	154
+tax-unity-800	armenia	1012	time		480	175
+tax-unity-800	armenia	1013	lost	debt	42	7
+tax-unity-800	armenia	1014	lost	debt	61	17
+tax-unity-800	armenia	1015	lost	debt	39	6
+tax-unity-800	armenia	1016	time		480	140
+tax-unity-800	armenia	1017	lost	debt	150	15
+tax-unity-800	armenia	1018	lost	debt	24	9
+tax-unity-800	armenia	1019	lost	debt	204	16
+tax-unity-800	armenia	1020	lost	debt	31	12
+tax-unity-800	armenia	1021	lost	debt	54	10
+tax-unity-800	armenia	1022	lost	debt	23	7
+tax-unity-800	armenia	1023	lost	debt	40	6
+tax-unity-800	armenia	1024	lost	debt	59	6
+tax-unity-800	armenia	1025	lost	debt	38	6
+tax-unity-800	armenia	1026	lost	debt	125	33
+tax-unity-800	armenia	1027	lost	debt	35	8
+tax-unity-800	armenia	1028	lost	debt	144	7
+tax-unity-800	armenia	1029	lost	unpopular	257	63
+tax-unity-800	armenia	1030	lost	debt	36	9
+tax-unity-800	bithynia	1001	lost	conquered	95	0
+tax-unity-800	bithynia	1002	lost	debt	45	7
+tax-unity-800	bithynia	1003	time		480	220
+tax-unity-800	bithynia	1004	lost	debt	15	8
+tax-unity-800	bithynia	1005	time		480	39
+tax-unity-800	bithynia	1006	lost	debt	61	8
+tax-unity-800	bithynia	1007	time		480	186
+tax-unity-800	bithynia	1008	time		480	152
+tax-unity-800	bithynia	1009	time		480	175
+tax-unity-800	bithynia	1010	lost	debt	53	12
+tax-unity-800	bithynia	1011	lost	unpopular	102	21
+tax-unity-800	bithynia	1012	lost	conquered	32	0
+tax-unity-800	bithynia	1013	lost	debt	76	13
+tax-unity-800	bithynia	1014	time		480	190
+tax-unity-800	bithynia	1015	lost	debt	136	17
+tax-unity-800	bithynia	1016	time		480	157
+tax-unity-800	bithynia	1017	lost	debt	90	15
+tax-unity-800	bithynia	1018	time		480	208
+tax-unity-800	bithynia	1019	lost	debt	36	10
+tax-unity-800	bithynia	1020	time		480	57
+tax-unity-800	bithynia	1021	lost	debt	63	9
+tax-unity-800	bithynia	1022	lost	debt	244	24
+tax-unity-800	bithynia	1023	time		480	103
+tax-unity-800	bithynia	1024	lost	debt	15	8
+tax-unity-800	bithynia	1025	time		480	148
+tax-unity-800	bithynia	1026	time		480	147
+tax-unity-800	bithynia	1027	lost	debt	65	6
+tax-unity-800	bithynia	1028	lost	debt	15	8
+tax-unity-800	bithynia	1029	time		480	174
+tax-unity-800	bithynia	1030	lost	debt	198	23
+tax-unity-800	carthage	1001	time		480	238
+tax-unity-800	carthage	1002	time		480	326
+tax-unity-800	carthage	1003	time		480	223
+tax-unity-800	carthage	1004	WON		453	334
+tax-unity-800	carthage	1005	time		480	317
+tax-unity-800	carthage	1006	time		480	252
+tax-unity-800	carthage	1007	time		480	281
+tax-unity-800	carthage	1008	time		480	190
+tax-unity-800	carthage	1009	time		480	249
+tax-unity-800	carthage	1010	time		480	284
+tax-unity-800	carthage	1011	lost	unpopular	376	168
+tax-unity-800	carthage	1012	WON		355	334
+tax-unity-800	carthage	1013	time		480	217
+tax-unity-800	carthage	1014	time		480	241
+tax-unity-800	carthage	1015	lost	unpopular	467	194
+tax-unity-800	carthage	1016	time		480	296
+tax-unity-800	carthage	1017	time		480	289
+tax-unity-800	carthage	1018	time		480	325
+tax-unity-800	carthage	1019	time		480	203
+tax-unity-800	carthage	1020	time		480	249
+tax-unity-800	carthage	1021	WON		365	334
+tax-unity-800	carthage	1022	WON		451	334
+tax-unity-800	carthage	1023	time		480	311
+tax-unity-800	carthage	1024	time		480	206
+tax-unity-800	carthage	1025	time		480	265
+tax-unity-800	carthage	1026	WON		449	334
+tax-unity-800	carthage	1027	time		480	295
+tax-unity-800	carthage	1028	time		480	236
+tax-unity-800	carthage	1029	WON		433	334
+tax-unity-800	carthage	1030	time		480	291
+tax-unity-800	greece	1001	time		480	232
+tax-unity-800	greece	1002	time		480	244
+tax-unity-800	greece	1003	WON		476	334
+tax-unity-800	greece	1004	time		480	235
+tax-unity-800	greece	1005	time		480	290
+tax-unity-800	greece	1006	time		480	281
+tax-unity-800	greece	1007	time		480	250
+tax-unity-800	greece	1008	time		480	267
+tax-unity-800	greece	1009	time		480	291
+tax-unity-800	greece	1010	time		480	229
+tax-unity-800	greece	1011	time		480	276
+tax-unity-800	greece	1012	time		480	300
+tax-unity-800	greece	1013	time		480	279
+tax-unity-800	greece	1014	time		480	310
+tax-unity-800	greece	1015	time		480	187
+tax-unity-800	greece	1016	time		480	278
+tax-unity-800	greece	1017	time		480	287
+tax-unity-800	greece	1018	time		480	244
+tax-unity-800	greece	1019	time		480	203
+tax-unity-800	greece	1020	time		480	290
+tax-unity-800	greece	1021	time		480	277
+tax-unity-800	greece	1022	time		480	226
+tax-unity-800	greece	1023	time		480	299
+tax-unity-800	greece	1024	time		480	227
+tax-unity-800	greece	1025	time		480	297
+tax-unity-800	greece	1026	time		480	260
+tax-unity-800	greece	1027	lost	unpopular	159	60
+tax-unity-800	greece	1028	time		480	289
+tax-unity-800	greece	1029	time		480	281
+tax-unity-800	greece	1030	time		480	296
+tax-unity-800	macedonia	1001	time		480	154
+tax-unity-800	macedonia	1002	time		480	57
+tax-unity-800	macedonia	1003	lost	unpopular	163	13
+tax-unity-800	macedonia	1004	time		480	236
+tax-unity-800	macedonia	1005	time		480	254
+tax-unity-800	macedonia	1006	time		480	245
+tax-unity-800	macedonia	1007	time		480	270
+tax-unity-800	macedonia	1008	time		480	243
+tax-unity-800	macedonia	1009	lost	debt	48	23
+tax-unity-800	macedonia	1010	time		480	297
+tax-unity-800	macedonia	1011	time		480	281
+tax-unity-800	macedonia	1012	time		480	291
+tax-unity-800	macedonia	1013	time		480	7
+tax-unity-800	macedonia	1014	lost	debt	173	14
+tax-unity-800	macedonia	1015	time		480	270
+tax-unity-800	macedonia	1016	time		480	38
+tax-unity-800	macedonia	1017	time		480	275
+tax-unity-800	macedonia	1018	lost	debt	71	10
+tax-unity-800	macedonia	1019	time		480	256
+tax-unity-800	macedonia	1020	time		480	269
+tax-unity-800	macedonia	1021	time		480	241
+tax-unity-800	macedonia	1022	time		480	239
+tax-unity-800	macedonia	1023	time		480	305
+tax-unity-800	macedonia	1024	time		480	241
+tax-unity-800	macedonia	1025	lost	unpopular	416	196
+tax-unity-800	macedonia	1026	time		480	204
+tax-unity-800	macedonia	1027	lost	debt	169	17
+tax-unity-800	macedonia	1028	lost	debt	33	9
+tax-unity-800	macedonia	1029	time		480	247
+tax-unity-800	macedonia	1030	time		480	259
+tax-unity-800	media	1001	time		480	188
+tax-unity-800	media	1002	lost	unpopular	399	203
+tax-unity-800	media	1003	time		480	168
+tax-unity-800	media	1004	time		480	198
+tax-unity-800	media	1005	lost	debt	54	20
+tax-unity-800	media	1006	time		480	174
+tax-unity-800	media	1007	lost	debt	50	21
+tax-unity-800	media	1008	time		480	156
+tax-unity-800	media	1009	time		480	178
+tax-unity-800	media	1010	time		480	176
+tax-unity-800	media	1011	time		480	182
+tax-unity-800	media	1012	time		480	175
+tax-unity-800	media	1013	time		480	200
+tax-unity-800	media	1014	lost	debt	206	26
+tax-unity-800	media	1015	time		480	192
+tax-unity-800	media	1016	lost	unpopular	195	102
+tax-unity-800	media	1017	time		480	146
+tax-unity-800	media	1018	time		480	242
+tax-unity-800	media	1019	time		480	136
+tax-unity-800	media	1020	WON		467	334
+tax-unity-800	media	1021	time		480	185
+tax-unity-800	media	1022	time		480	124
+tax-unity-800	media	1023	lost	unpopular	159	31
+tax-unity-800	media	1024	time		480	186
+tax-unity-800	media	1025	time		480	219
+tax-unity-800	media	1026	time		480	263
+tax-unity-800	media	1027	lost	debt	159	23
+tax-unity-800	media	1028	time		480	326
+tax-unity-800	media	1029	WON		469	334
+tax-unity-800	media	1030	time		480	239
+tax-unity-800	numidia	1001	lost	debt	38	8
+tax-unity-800	numidia	1002	time		480	59
+tax-unity-800	numidia	1003	lost	debt	48	13
+tax-unity-800	numidia	1004	lost	conquered	70	0
+tax-unity-800	numidia	1005	lost	conquered	102	0
+tax-unity-800	numidia	1006	lost	conquered	73	0
+tax-unity-800	numidia	1007	lost	debt	90	14
+tax-unity-800	numidia	1008	time		480	20
+tax-unity-800	numidia	1009	time		480	22
+tax-unity-800	numidia	1010	lost	debt	107	6
+tax-unity-800	numidia	1011	lost	debt	44	6
+tax-unity-800	numidia	1012	time		480	18
+tax-unity-800	numidia	1013	lost	debt	34	13
+tax-unity-800	numidia	1014	time		480	30
+tax-unity-800	numidia	1015	lost	conquered	63	0
+tax-unity-800	numidia	1016	lost	conquered	42	0
+tax-unity-800	numidia	1017	lost	conquered	67	0
+tax-unity-800	numidia	1018	lost	debt	36	7
+tax-unity-800	numidia	1019	lost	conquered	52	0
+tax-unity-800	numidia	1020	lost	unpopular	106	7
+tax-unity-800	numidia	1021	lost	debt	53	13
+tax-unity-800	numidia	1022	lost	conquered	84	0
+tax-unity-800	numidia	1023	lost	conquered	116	0
+tax-unity-800	numidia	1024	lost	conquered	105	0
+tax-unity-800	numidia	1025	time		480	169
+tax-unity-800	numidia	1026	time		480	72
+tax-unity-800	numidia	1027	lost	debt	110	11
+tax-unity-800	numidia	1028	lost	debt	42	11
+tax-unity-800	numidia	1029	lost	debt	64	11
+tax-unity-800	numidia	1030	lost	debt	36	13
+tax-unity-800	ptolemaic	1001	WON		415	334
+tax-unity-800	ptolemaic	1002	WON		360	334
+tax-unity-800	ptolemaic	1003	WON		440	334
+tax-unity-800	ptolemaic	1004	WON		382	334
+tax-unity-800	ptolemaic	1005	WON		361	334
+tax-unity-800	ptolemaic	1006	WON		438	334
+tax-unity-800	ptolemaic	1007	WON		375	334
+tax-unity-800	ptolemaic	1008	WON		420	334
+tax-unity-800	ptolemaic	1009	WON		359	334
+tax-unity-800	ptolemaic	1010	time		480	286
+tax-unity-800	ptolemaic	1011	WON		307	334
+tax-unity-800	ptolemaic	1012	WON		479	334
+tax-unity-800	ptolemaic	1013	time		480	328
+tax-unity-800	ptolemaic	1014	time		480	322
+tax-unity-800	ptolemaic	1015	WON		354	334
+tax-unity-800	ptolemaic	1016	time		480	320
+tax-unity-800	ptolemaic	1017	time		480	296
+tax-unity-800	ptolemaic	1018	WON		425	334
+tax-unity-800	ptolemaic	1019	WON		344	334
+tax-unity-800	ptolemaic	1020	WON		409	334
+tax-unity-800	ptolemaic	1021	WON		388	334
+tax-unity-800	ptolemaic	1022	WON		347	334
+tax-unity-800	ptolemaic	1023	WON		417	334
+tax-unity-800	ptolemaic	1024	WON		422	334
+tax-unity-800	ptolemaic	1025	WON		382	334
+tax-unity-800	ptolemaic	1026	WON		327	334
+tax-unity-800	ptolemaic	1027	WON		450	334
+tax-unity-800	ptolemaic	1028	WON		389	334
+tax-unity-800	ptolemaic	1029	WON		417	334
+tax-unity-800	ptolemaic	1030	WON		449	334
+tax-unity-800	rome	1001	lost	unpopular	469	211
+tax-unity-800	rome	1002	time		480	262
+tax-unity-800	rome	1003	time		480	280
+tax-unity-800	rome	1004	time		480	237
+tax-unity-800	rome	1005	time		480	235
+tax-unity-800	rome	1006	time		480	262
+tax-unity-800	rome	1007	time		480	276
+tax-unity-800	rome	1008	time		480	248
+tax-unity-800	rome	1009	time		480	259
+tax-unity-800	rome	1010	time		480	317
+tax-unity-800	rome	1011	time		480	311
+tax-unity-800	rome	1012	time		480	234
+tax-unity-800	rome	1013	time		480	215
+tax-unity-800	rome	1014	time		480	224
+tax-unity-800	rome	1015	time		480	158
+tax-unity-800	rome	1016	time		480	144
+tax-unity-800	rome	1017	time		480	256
+tax-unity-800	rome	1018	time		480	219
+tax-unity-800	rome	1019	time		480	216
+tax-unity-800	rome	1020	time		480	266
+tax-unity-800	rome	1021	time		480	174
+tax-unity-800	rome	1022	lost	unpopular	266	119
+tax-unity-800	rome	1023	time		480	233
+tax-unity-800	rome	1024	time		480	248
+tax-unity-800	rome	1025	time		480	257
+tax-unity-800	rome	1026	time		480	233
+tax-unity-800	rome	1027	time		480	284
+tax-unity-800	rome	1028	time		480	119
+tax-unity-800	rome	1029	time		480	271
+tax-unity-800	rome	1030	time		480	140
+tax-unity-800	seleucid	1001	time		480	176
+tax-unity-800	seleucid	1002	WON		475	334
+tax-unity-800	seleucid	1003	WON		386	334
+tax-unity-800	seleucid	1004	time		480	318
+tax-unity-800	seleucid	1005	time		480	327
+tax-unity-800	seleucid	1006	time		480	322
+tax-unity-800	seleucid	1007	WON		385	334
+tax-unity-800	seleucid	1008	WON		399	334
+tax-unity-800	seleucid	1009	WON		449	334
+tax-unity-800	seleucid	1010	WON		313	334
+tax-unity-800	seleucid	1011	WON		476	334
+tax-unity-800	seleucid	1012	time		480	285
+tax-unity-800	seleucid	1013	WON		423	334
+tax-unity-800	seleucid	1014	time		480	328
+tax-unity-800	seleucid	1015	time		480	259
+tax-unity-800	seleucid	1016	WON		395	334
+tax-unity-800	seleucid	1017	WON		409	334
+tax-unity-800	seleucid	1018	WON		446	334
+tax-unity-800	seleucid	1019	time		480	327
+tax-unity-800	seleucid	1020	time		480	276
+tax-unity-800	seleucid	1021	time		480	304
+tax-unity-800	seleucid	1022	lost	unpopular	310	168
+tax-unity-800	seleucid	1023	time		480	321
+tax-unity-800	seleucid	1024	WON		420	334
+tax-unity-800	seleucid	1025	time		480	228
+tax-unity-800	seleucid	1026	WON		461	334
+tax-unity-800	seleucid	1027	time		480	301
+tax-unity-800	seleucid	1028	WON		463	334
+tax-unity-800	seleucid	1029	WON		445	334
+tax-unity-800	seleucid	1030	time		480	314
+tax-unity-800	thracia	1001	lost	unpopular	297	150
+tax-unity-800	thracia	1002	time		480	148
+tax-unity-800	thracia	1003	time		480	80
+tax-unity-800	thracia	1004	time		480	237
+tax-unity-800	thracia	1005	lost	unpopular	278	20
+tax-unity-800	thracia	1006	lost	debt	91	6
+tax-unity-800	thracia	1007	lost	unpopular	129	8
+tax-unity-800	thracia	1008	lost	conquered	241	0
+tax-unity-800	thracia	1009	lost	unpopular	285	8
+tax-unity-800	thracia	1010	time		480	298
+tax-unity-800	thracia	1011	time		480	10
+tax-unity-800	thracia	1012	lost	unpopular	179	34
+tax-unity-800	thracia	1013	lost	unpopular	174	8
+tax-unity-800	thracia	1014	time		480	162
+tax-unity-800	thracia	1015	time		480	89
+tax-unity-800	thracia	1016	time		480	278
+tax-unity-800	thracia	1017	lost	conquered	104	0
+tax-unity-800	thracia	1018	time		480	249
+tax-unity-800	thracia	1019	time		480	267
+tax-unity-800	thracia	1020	time		480	217
+tax-unity-800	thracia	1021	time		480	210
+tax-unity-800	thracia	1022	time		480	229
+tax-unity-800	thracia	1023	lost	unpopular	362	140
+tax-unity-800	thracia	1024	lost	conquered	105	0
+tax-unity-800	thracia	1025	time		480	284
+tax-unity-800	thracia	1026	time		480	200
+tax-unity-800	thracia	1027	time		480	97
+tax-unity-800	thracia	1028	lost	unpopular	169	51
+tax-unity-800	thracia	1029	lost	debt	269	9
+tax-unity-800	thracia	1030	time		480	73
+tax-wavering-50-unity-800	armenia	1001	lost	debt	168	12
+tax-wavering-50-unity-800	armenia	1002	lost	debt	101	9
+tax-wavering-50-unity-800	armenia	1003	lost	debt	128	21
+tax-wavering-50-unity-800	armenia	1004	lost	debt	167	16
+tax-wavering-50-unity-800	armenia	1005	lost	debt	48	10
+tax-wavering-50-unity-800	armenia	1006	lost	debt	113	13
+tax-wavering-50-unity-800	armenia	1007	lost	unpopular	115	9
+tax-wavering-50-unity-800	armenia	1008	lost	unpopular	201	36
+tax-wavering-50-unity-800	armenia	1009	lost	debt	37	8
+tax-wavering-50-unity-800	armenia	1010	lost	conquered	50	0
+tax-wavering-50-unity-800	armenia	1011	lost	debt	402	22
+tax-wavering-50-unity-800	armenia	1012	lost	debt	144	10
+tax-wavering-50-unity-800	armenia	1013	lost	debt	42	7
+tax-wavering-50-unity-800	armenia	1014	lost	debt	35	8
+tax-wavering-50-unity-800	armenia	1015	lost	debt	39	6
+tax-wavering-50-unity-800	armenia	1016	lost	debt	286	20
+tax-wavering-50-unity-800	armenia	1017	lost	debt	31	8
+tax-wavering-50-unity-800	armenia	1018	lost	debt	26	7
+tax-wavering-50-unity-800	armenia	1019	lost	unpopular	222	45
+tax-wavering-50-unity-800	armenia	1020	lost	debt	114	17
+tax-wavering-50-unity-800	armenia	1021	lost	conquered	58	0
+tax-wavering-50-unity-800	armenia	1022	lost	debt	23	7
+tax-wavering-50-unity-800	armenia	1023	lost	debt	40	6
+tax-wavering-50-unity-800	armenia	1024	lost	debt	59	6
+tax-wavering-50-unity-800	armenia	1025	lost	debt	38	6
+tax-wavering-50-unity-800	armenia	1026	time		480	196
+tax-wavering-50-unity-800	armenia	1027	lost	debt	35	8
+tax-wavering-50-unity-800	armenia	1028	lost	debt	66	7
+tax-wavering-50-unity-800	armenia	1029	lost	debt	102	13
+tax-wavering-50-unity-800	armenia	1030	lost	debt	36	9
+tax-wavering-50-unity-800	bithynia	1001	lost	conquered	95	0
+tax-wavering-50-unity-800	bithynia	1002	lost	debt	180	17
+tax-wavering-50-unity-800	bithynia	1003	time		480	129
+tax-wavering-50-unity-800	bithynia	1004	lost	debt	15	8
+tax-wavering-50-unity-800	bithynia	1005	time		480	142
+tax-wavering-50-unity-800	bithynia	1006	lost	debt	42	10
+tax-wavering-50-unity-800	bithynia	1007	lost	debt	79	13
+tax-wavering-50-unity-800	bithynia	1008	time		480	172
+tax-wavering-50-unity-800	bithynia	1009	lost	debt	180	27
+tax-wavering-50-unity-800	bithynia	1010	time		480	326
+tax-wavering-50-unity-800	bithynia	1011	time		480	185
+tax-wavering-50-unity-800	bithynia	1012	lost	conquered	32	0
+tax-wavering-50-unity-800	bithynia	1013	lost	debt	58	12
+tax-wavering-50-unity-800	bithynia	1014	time		480	40
+tax-wavering-50-unity-800	bithynia	1015	lost	debt	136	17
+tax-wavering-50-unity-800	bithynia	1016	time		480	170
+tax-wavering-50-unity-800	bithynia	1017	time		480	166
+tax-wavering-50-unity-800	bithynia	1018	time		480	106
+tax-wavering-50-unity-800	bithynia	1019	lost	debt	36	10
+tax-wavering-50-unity-800	bithynia	1020	lost	debt	30	12
+tax-wavering-50-unity-800	bithynia	1021	lost	debt	63	9
+tax-wavering-50-unity-800	bithynia	1022	time		480	220
+tax-wavering-50-unity-800	bithynia	1023	lost	unpopular	407	25
+tax-wavering-50-unity-800	bithynia	1024	lost	debt	15	8
+tax-wavering-50-unity-800	bithynia	1025	time		480	119
+tax-wavering-50-unity-800	bithynia	1026	lost	debt	238	21
+tax-wavering-50-unity-800	bithynia	1027	lost	debt	65	6
+tax-wavering-50-unity-800	bithynia	1028	lost	debt	15	8
+tax-wavering-50-unity-800	bithynia	1029	lost	debt	173	20
+tax-wavering-50-unity-800	bithynia	1030	lost	debt	143	15
+tax-wavering-50-unity-800	carthage	1001	WON		440	334
+tax-wavering-50-unity-800	carthage	1002	time		480	189
+tax-wavering-50-unity-800	carthage	1003	WON		460	334
+tax-wavering-50-unity-800	carthage	1004	time		480	263
+tax-wavering-50-unity-800	carthage	1005	time		480	200
+tax-wavering-50-unity-800	carthage	1006	WON		387	334
+tax-wavering-50-unity-800	carthage	1007	WON		471	334
+tax-wavering-50-unity-800	carthage	1008	WON		477	334
+tax-wavering-50-unity-800	carthage	1009	time		480	188
+tax-wavering-50-unity-800	carthage	1010	time		480	244
+tax-wavering-50-unity-800	carthage	1011	lost	unpopular	465	181
+tax-wavering-50-unity-800	carthage	1012	WON		463	334
+tax-wavering-50-unity-800	carthage	1013	time		480	191
+tax-wavering-50-unity-800	carthage	1014	time		480	178
+tax-wavering-50-unity-800	carthage	1015	time		480	319
+tax-wavering-50-unity-800	carthage	1016	time		480	184
+tax-wavering-50-unity-800	carthage	1017	time		480	263
+tax-wavering-50-unity-800	carthage	1018	time		480	269
+tax-wavering-50-unity-800	carthage	1019	WON		444	334
+tax-wavering-50-unity-800	carthage	1020	WON		462	334
+tax-wavering-50-unity-800	carthage	1021	WON		461	334
+tax-wavering-50-unity-800	carthage	1022	time		480	288
+tax-wavering-50-unity-800	carthage	1023	WON		398	334
+tax-wavering-50-unity-800	carthage	1024	lost	unpopular	466	183
+tax-wavering-50-unity-800	carthage	1025	time		480	229
+tax-wavering-50-unity-800	carthage	1026	time		480	292
+tax-wavering-50-unity-800	carthage	1027	time		480	245
+tax-wavering-50-unity-800	carthage	1028	WON		478	334
+tax-wavering-50-unity-800	carthage	1029	time		480	316
+tax-wavering-50-unity-800	carthage	1030	WON		452	334
+tax-wavering-50-unity-800	greece	1001	time		480	294
+tax-wavering-50-unity-800	greece	1002	time		480	297
+tax-wavering-50-unity-800	greece	1003	time		480	292
+tax-wavering-50-unity-800	greece	1004	time		480	235
+tax-wavering-50-unity-800	greece	1005	time		480	235
+tax-wavering-50-unity-800	greece	1006	time		480	306
+tax-wavering-50-unity-800	greece	1007	time		480	219
+tax-wavering-50-unity-800	greece	1008	time		480	267
+tax-wavering-50-unity-800	greece	1009	time		480	294
+tax-wavering-50-unity-800	greece	1010	time		480	242
+tax-wavering-50-unity-800	greece	1011	time		480	285
+tax-wavering-50-unity-800	greece	1012	time		480	143
+tax-wavering-50-unity-800	greece	1013	lost	unpopular	235	114
+tax-wavering-50-unity-800	greece	1014	time		480	310
+tax-wavering-50-unity-800	greece	1015	time		480	232
+tax-wavering-50-unity-800	greece	1016	time		480	268
+tax-wavering-50-unity-800	greece	1017	time		480	258
+tax-wavering-50-unity-800	greece	1018	time		480	242
+tax-wavering-50-unity-800	greece	1019	time		480	324
+tax-wavering-50-unity-800	greece	1020	time		480	285
+tax-wavering-50-unity-800	greece	1021	time		480	285
+tax-wavering-50-unity-800	greece	1022	time		480	288
+tax-wavering-50-unity-800	greece	1023	time		480	272
+tax-wavering-50-unity-800	greece	1024	lost	unpopular	295	128
+tax-wavering-50-unity-800	greece	1025	time		480	266
+tax-wavering-50-unity-800	greece	1026	time		480	231
+tax-wavering-50-unity-800	greece	1027	time		480	223
+tax-wavering-50-unity-800	greece	1028	time		480	290
+tax-wavering-50-unity-800	greece	1029	time		480	263
+tax-wavering-50-unity-800	greece	1030	time		480	188
+tax-wavering-50-unity-800	macedonia	1001	time		480	154
+tax-wavering-50-unity-800	macedonia	1002	lost	conquered	162	0
+tax-wavering-50-unity-800	macedonia	1003	lost	unpopular	163	13
+tax-wavering-50-unity-800	macedonia	1004	time		480	258
+tax-wavering-50-unity-800	macedonia	1005	time		480	307
+tax-wavering-50-unity-800	macedonia	1006	time		480	189
+tax-wavering-50-unity-800	macedonia	1007	time		480	270
+tax-wavering-50-unity-800	macedonia	1008	time		480	243
+tax-wavering-50-unity-800	macedonia	1009	lost	debt	48	23
+tax-wavering-50-unity-800	macedonia	1010	time		480	297
+tax-wavering-50-unity-800	macedonia	1011	time		480	281
+tax-wavering-50-unity-800	macedonia	1012	time		480	291
+tax-wavering-50-unity-800	macedonia	1013	time		480	125
+tax-wavering-50-unity-800	macedonia	1014	lost	unpopular	200	11
+tax-wavering-50-unity-800	macedonia	1015	time		480	242
+tax-wavering-50-unity-800	macedonia	1016	time		480	140
+tax-wavering-50-unity-800	macedonia	1017	time		480	227
+tax-wavering-50-unity-800	macedonia	1018	lost	debt	64	16
+tax-wavering-50-unity-800	macedonia	1019	time		480	256
+tax-wavering-50-unity-800	macedonia	1020	time		480	284
+tax-wavering-50-unity-800	macedonia	1021	time		480	126
+tax-wavering-50-unity-800	macedonia	1022	time		480	239
+tax-wavering-50-unity-800	macedonia	1023	time		480	305
+tax-wavering-50-unity-800	macedonia	1024	time		480	241
+tax-wavering-50-unity-800	macedonia	1025	time		480	146
+tax-wavering-50-unity-800	macedonia	1026	time		480	204
+tax-wavering-50-unity-800	macedonia	1027	lost	conquered	258	0
+tax-wavering-50-unity-800	macedonia	1028	lost	debt	33	9
+tax-wavering-50-unity-800	macedonia	1029	time		480	247
+tax-wavering-50-unity-800	macedonia	1030	time		480	253
+tax-wavering-50-unity-800	media	1001	time		480	186
+tax-wavering-50-unity-800	media	1002	time		480	195
+tax-wavering-50-unity-800	media	1003	time		480	237
+tax-wavering-50-unity-800	media	1004	time		480	220
+tax-wavering-50-unity-800	media	1005	time		480	249
+tax-wavering-50-unity-800	media	1006	time		480	167
+tax-wavering-50-unity-800	media	1007	time		480	172
+tax-wavering-50-unity-800	media	1008	time		480	257
+tax-wavering-50-unity-800	media	1009	time		480	255
+tax-wavering-50-unity-800	media	1010	time		480	189
+tax-wavering-50-unity-800	media	1011	time		480	152
+tax-wavering-50-unity-800	media	1012	time		480	150
+tax-wavering-50-unity-800	media	1013	time		480	291
+tax-wavering-50-unity-800	media	1014	lost	debt	82	18
+tax-wavering-50-unity-800	media	1015	time		480	224
+tax-wavering-50-unity-800	media	1016	time		480	124
+tax-wavering-50-unity-800	media	1017	lost	debt	118	19
+tax-wavering-50-unity-800	media	1018	time		480	184
+tax-wavering-50-unity-800	media	1019	time		480	220
+tax-wavering-50-unity-800	media	1020	lost	debt	36	18
+tax-wavering-50-unity-800	media	1021	time		480	168
+tax-wavering-50-unity-800	media	1022	time		480	231
+tax-wavering-50-unity-800	media	1023	time		480	175
+tax-wavering-50-unity-800	media	1024	lost	unpopular	419	46
+tax-wavering-50-unity-800	media	1025	time		480	311
+tax-wavering-50-unity-800	media	1026	time		480	157
+tax-wavering-50-unity-800	media	1027	time		480	175
+tax-wavering-50-unity-800	media	1028	time		480	211
+tax-wavering-50-unity-800	media	1029	time		480	174
+tax-wavering-50-unity-800	media	1030	time		480	170
+tax-wavering-50-unity-800	numidia	1001	lost	debt	35	9
+tax-wavering-50-unity-800	numidia	1002	time		480	27
+tax-wavering-50-unity-800	numidia	1003	time		480	31
+tax-wavering-50-unity-800	numidia	1004	lost	conquered	70	0
+tax-wavering-50-unity-800	numidia	1005	lost	conquered	102	0
+tax-wavering-50-unity-800	numidia	1006	lost	conquered	73	0
+tax-wavering-50-unity-800	numidia	1007	time		480	174
+tax-wavering-50-unity-800	numidia	1008	time		480	46
+tax-wavering-50-unity-800	numidia	1009	time		480	39
+tax-wavering-50-unity-800	numidia	1010	lost	debt	107	6
+tax-wavering-50-unity-800	numidia	1011	lost	debt	44	6
+tax-wavering-50-unity-800	numidia	1012	time		480	31
+tax-wavering-50-unity-800	numidia	1013	lost	debt	39	12
+tax-wavering-50-unity-800	numidia	1014	lost	unpopular	460	6
+tax-wavering-50-unity-800	numidia	1015	lost	conquered	63	0
+tax-wavering-50-unity-800	numidia	1016	lost	conquered	42	0
+tax-wavering-50-unity-800	numidia	1017	lost	conquered	76	0
+tax-wavering-50-unity-800	numidia	1018	lost	debt	36	7
+tax-wavering-50-unity-800	numidia	1019	lost	conquered	52	0
+tax-wavering-50-unity-800	numidia	1020	lost	unpopular	106	7
+tax-wavering-50-unity-800	numidia	1021	time		480	76
+tax-wavering-50-unity-800	numidia	1022	lost	conquered	102	0
+tax-wavering-50-unity-800	numidia	1023	lost	debt	103	6
+tax-wavering-50-unity-800	numidia	1024	lost	conquered	113	0
+tax-wavering-50-unity-800	numidia	1025	time		480	67
+tax-wavering-50-unity-800	numidia	1026	lost	conquered	176	0
+tax-wavering-50-unity-800	numidia	1027	lost	debt	71	10
+tax-wavering-50-unity-800	numidia	1028	lost	debt	42	10
+tax-wavering-50-unity-800	numidia	1029	lost	debt	50	8
+tax-wavering-50-unity-800	numidia	1030	time		480	23
+tax-wavering-50-unity-800	ptolemaic	1001	time		480	326
+tax-wavering-50-unity-800	ptolemaic	1002	WON		346	334
+tax-wavering-50-unity-800	ptolemaic	1003	time		480	282
+tax-wavering-50-unity-800	ptolemaic	1004	WON		432	334
+tax-wavering-50-unity-800	ptolemaic	1005	WON		470	334
+tax-wavering-50-unity-800	ptolemaic	1006	WON		438	334
+tax-wavering-50-unity-800	ptolemaic	1007	WON		367	334
+tax-wavering-50-unity-800	ptolemaic	1008	WON		420	334
+tax-wavering-50-unity-800	ptolemaic	1009	time		480	328
+tax-wavering-50-unity-800	ptolemaic	1010	WON		401	334
+tax-wavering-50-unity-800	ptolemaic	1011	WON		400	334
+tax-wavering-50-unity-800	ptolemaic	1012	WON		464	334
+tax-wavering-50-unity-800	ptolemaic	1013	time		480	328
+tax-wavering-50-unity-800	ptolemaic	1014	WON		423	334
+tax-wavering-50-unity-800	ptolemaic	1015	time		480	288
+tax-wavering-50-unity-800	ptolemaic	1016	WON		386	334
+tax-wavering-50-unity-800	ptolemaic	1017	WON		340	334
+tax-wavering-50-unity-800	ptolemaic	1018	time		480	316
+tax-wavering-50-unity-800	ptolemaic	1019	WON		344	334
+tax-wavering-50-unity-800	ptolemaic	1020	WON		440	334
+tax-wavering-50-unity-800	ptolemaic	1021	time		480	322
+tax-wavering-50-unity-800	ptolemaic	1022	WON		380	334
+tax-wavering-50-unity-800	ptolemaic	1023	time		480	327
+tax-wavering-50-unity-800	ptolemaic	1024	time		480	299
+tax-wavering-50-unity-800	ptolemaic	1025	WON		360	334
+tax-wavering-50-unity-800	ptolemaic	1026	WON		327	334
+tax-wavering-50-unity-800	ptolemaic	1027	WON		408	334
+tax-wavering-50-unity-800	ptolemaic	1028	WON		471	334
+tax-wavering-50-unity-800	ptolemaic	1029	WON		417	334
+tax-wavering-50-unity-800	ptolemaic	1030	WON		406	334
+tax-wavering-50-unity-800	rome	1001	lost	unpopular	469	211
+tax-wavering-50-unity-800	rome	1002	time		480	262
+tax-wavering-50-unity-800	rome	1003	time		480	280
+tax-wavering-50-unity-800	rome	1004	time		480	251
+tax-wavering-50-unity-800	rome	1005	time		480	235
+tax-wavering-50-unity-800	rome	1006	time		480	262
+tax-wavering-50-unity-800	rome	1007	time		480	276
+tax-wavering-50-unity-800	rome	1008	time		480	248
+tax-wavering-50-unity-800	rome	1009	time		480	259
+tax-wavering-50-unity-800	rome	1010	time		480	317
+tax-wavering-50-unity-800	rome	1011	time		480	311
+tax-wavering-50-unity-800	rome	1012	time		480	271
+tax-wavering-50-unity-800	rome	1013	time		480	306
+tax-wavering-50-unity-800	rome	1014	time		480	224
+tax-wavering-50-unity-800	rome	1015	time		480	151
+tax-wavering-50-unity-800	rome	1016	time		480	290
+tax-wavering-50-unity-800	rome	1017	time		480	256
+tax-wavering-50-unity-800	rome	1018	time		480	219
+tax-wavering-50-unity-800	rome	1019	time		480	168
+tax-wavering-50-unity-800	rome	1020	time		480	266
+tax-wavering-50-unity-800	rome	1021	time		480	276
+tax-wavering-50-unity-800	rome	1022	lost	unpopular	266	119
+tax-wavering-50-unity-800	rome	1023	time		480	233
+tax-wavering-50-unity-800	rome	1024	time		480	248
+tax-wavering-50-unity-800	rome	1025	time		480	257
+tax-wavering-50-unity-800	rome	1026	time		480	233
+tax-wavering-50-unity-800	rome	1027	time		480	284
+tax-wavering-50-unity-800	rome	1028	time		480	130
+tax-wavering-50-unity-800	rome	1029	time		480	271
+tax-wavering-50-unity-800	rome	1030	time		480	144
+tax-wavering-50-unity-800	seleucid	1001	WON		414	334
+tax-wavering-50-unity-800	seleucid	1002	time		480	322
+tax-wavering-50-unity-800	seleucid	1003	WON		414	334
+tax-wavering-50-unity-800	seleucid	1004	time		480	324
+tax-wavering-50-unity-800	seleucid	1005	time		480	308
+tax-wavering-50-unity-800	seleucid	1006	WON		479	334
+tax-wavering-50-unity-800	seleucid	1007	time		480	325
+tax-wavering-50-unity-800	seleucid	1008	WON		396	334
+tax-wavering-50-unity-800	seleucid	1009	WON		470	334
+tax-wavering-50-unity-800	seleucid	1010	WON		410	334
+tax-wavering-50-unity-800	seleucid	1011	time		480	320
+tax-wavering-50-unity-800	seleucid	1012	time		480	272
+tax-wavering-50-unity-800	seleucid	1013	WON		417	334
+tax-wavering-50-unity-800	seleucid	1014	time		480	327
+tax-wavering-50-unity-800	seleucid	1015	WON		340	334
+tax-wavering-50-unity-800	seleucid	1016	time		480	309
+tax-wavering-50-unity-800	seleucid	1017	time		480	314
+tax-wavering-50-unity-800	seleucid	1018	WON		381	334
+tax-wavering-50-unity-800	seleucid	1019	WON		392	334
+tax-wavering-50-unity-800	seleucid	1020	WON		464	334
+tax-wavering-50-unity-800	seleucid	1021	WON		359	334
+tax-wavering-50-unity-800	seleucid	1022	WON		376	334
+tax-wavering-50-unity-800	seleucid	1023	WON		418	334
+tax-wavering-50-unity-800	seleucid	1024	time		480	326
+tax-wavering-50-unity-800	seleucid	1025	WON		376	334
+tax-wavering-50-unity-800	seleucid	1026	WON		367	334
+tax-wavering-50-unity-800	seleucid	1027	WON		423	334
+tax-wavering-50-unity-800	seleucid	1028	WON		428	334
+tax-wavering-50-unity-800	seleucid	1029	WON		459	334
+tax-wavering-50-unity-800	seleucid	1030	time		480	319
+tax-wavering-50-unity-800	thracia	1001	lost	unpopular	168	20
+tax-wavering-50-unity-800	thracia	1002	time		480	232
+tax-wavering-50-unity-800	thracia	1003	lost	unpopular	116	18
+tax-wavering-50-unity-800	thracia	1004	time		480	131
+tax-wavering-50-unity-800	thracia	1005	lost	debt	256	28
+tax-wavering-50-unity-800	thracia	1006	lost	debt	105	7
+tax-wavering-50-unity-800	thracia	1007	lost	debt	76	20
+tax-wavering-50-unity-800	thracia	1008	lost	debt	81	13
+tax-wavering-50-unity-800	thracia	1009	lost	conquered	360	0
+tax-wavering-50-unity-800	thracia	1010	time		480	240
+tax-wavering-50-unity-800	thracia	1011	lost	unpopular	328	127
+tax-wavering-50-unity-800	thracia	1012	lost	debt	113	13
+tax-wavering-50-unity-800	thracia	1013	time		480	74
+tax-wavering-50-unity-800	thracia	1014	lost	debt	35	8
+tax-wavering-50-unity-800	thracia	1015	time		480	236
+tax-wavering-50-unity-800	thracia	1016	time		480	288
+tax-wavering-50-unity-800	thracia	1017	lost	conquered	104	0
+tax-wavering-50-unity-800	thracia	1018	time		480	256
+tax-wavering-50-unity-800	thracia	1019	lost	unpopular	338	136
+tax-wavering-50-unity-800	thracia	1020	time		480	241
+tax-wavering-50-unity-800	thracia	1021	time		480	248
+tax-wavering-50-unity-800	thracia	1022	time		480	135
+tax-wavering-50-unity-800	thracia	1023	time		480	143
+tax-wavering-50-unity-800	thracia	1024	lost	debt	85	15
+tax-wavering-50-unity-800	thracia	1025	time		480	237
+tax-wavering-50-unity-800	thracia	1026	time		480	138
+tax-wavering-50-unity-800	thracia	1027	lost	debt	32	9
+tax-wavering-50-unity-800	thracia	1028	time		480	232
+tax-wavering-50-unity-800	thracia	1029	time		480	251
+tax-wavering-50-unity-800	thracia	1030	lost	debt	152	24
+HA	armenia	1001	lost	debt	42	7
+HA	armenia	1002	lost	debt	68	13
+HA	armenia	1003	lost	conquered	40	0
+HA	armenia	1004	lost	debt	71	8
+HA	armenia	1005	lost	conquered	88	0
+HA	armenia	1006	lost	debt	78	12
+HA	armenia	1007	lost	conquered	71	0
+HA	armenia	1008	lost	debt	27	13
+HA	armenia	1009	lost	debt	36	7
+HA	armenia	1010	time		480	167
+HA	bithynia	1001	lost	conquered	19	0
+HA	bithynia	1002	lost	debt	61	9
+HA	bithynia	1003	lost	debt	234	20
+HA	bithynia	1004	lost	conquered	39	0
+HA	bithynia	1005	time		480	167
+HA	bithynia	1006	time		480	155
+HA	bithynia	1007	time		480	44
+HA	bithynia	1008	time		480	166
+HA	bithynia	1009	lost	debt	30	8
+HA	bithynia	1010	time		480	255
+HA	carthage	1001	time		480	310
+HA	carthage	1002	WON		437	334
+HA	carthage	1003	time		480	268
+HA	carthage	1004	time		480	255
+HA	carthage	1005	time		480	245
+HA	carthage	1006	lost	unpopular	408	184
+HA	carthage	1007	time		480	321
+HA	carthage	1008	time		480	313
+HA	carthage	1009	time		480	287
+HA	carthage	1010	lost	unpopular	427	172
+HA	greece	1001	time		480	270
+HA	greece	1002	time		480	268
+HA	greece	1003	time		480	293
+HA	greece	1004	time		480	285
+HA	greece	1005	time		480	164
+HA	greece	1006	lost	unpopular	240	110
+HA	greece	1007	lost	unpopular	137	77
+HA	greece	1008	lost	unpopular	270	139
+HA	greece	1009	time		480	223
+HA	greece	1010	time		480	272
+HA	macedonia	1001	time		480	218
+HA	macedonia	1002	lost	debt	204	14
+HA	macedonia	1003	time		480	269
+HA	macedonia	1004	lost	debt	60	30
+HA	macedonia	1005	time		480	37
+HA	macedonia	1006	time		480	222
+HA	macedonia	1007	time		480	161
+HA	macedonia	1008	time		480	132
+HA	macedonia	1009	time		480	63
+HA	macedonia	1010	time		480	162
+HA	media	1001	time		480	203
+HA	media	1002	time		480	221
+HA	media	1003	time		480	197
+HA	media	1004	lost	debt	186	48
+HA	media	1005	time		480	167
+HA	media	1006	lost	unpopular	362	142
+HA	media	1007	time		480	159
+HA	media	1008	time		480	21
+HA	media	1009	time		480	26
+HA	media	1010	time		480	240
+HA	numidia	1001	lost	conquered	63	0
+HA	numidia	1002	lost	debt	108	11
+HA	numidia	1003	lost	debt	23	7
+HA	numidia	1004	time		480	29
+HA	numidia	1005	lost	debt	46	9
+HA	numidia	1006	lost	conquered	68	0
+HA	numidia	1007	lost	debt	40	6
+HA	numidia	1008	lost	debt	322	13
+HA	numidia	1009	lost	debt	104	7
+HA	numidia	1010	time		480	39
+HA	ptolemaic	1001	WON		465	334
+HA	ptolemaic	1002	WON		452	334
+HA	ptolemaic	1003	WON		388	334
+HA	ptolemaic	1004	time		480	328
+HA	ptolemaic	1005	time		480	298
+HA	ptolemaic	1006	WON		404	334
+HA	ptolemaic	1007	time		480	304
+HA	ptolemaic	1008	time		480	310
+HA	ptolemaic	1009	WON		443	334
+HA	ptolemaic	1010	lost	unpopular	426	259
+HA	rome	1001	lost	unpopular	231	118
+HA	rome	1002	time		480	280
+HA	rome	1003	time		480	139
+HA	rome	1004	lost	unpopular	451	247
+HA	rome	1005	time		480	209
+HA	rome	1006	time		480	253
+HA	rome	1007	lost	unpopular	293	124
+HA	rome	1008	time		480	167
+HA	rome	1009	time		480	261
+HA	rome	1010	time		480	304
+HA	seleucid	1001	WON		472	334
+HA	seleucid	1002	WON		388	334
+HA	seleucid	1003	time		480	324
+HA	seleucid	1004	WON		396	334
+HA	seleucid	1005	WON		377	334
+HA	seleucid	1006	time		480	188
+HA	seleucid	1007	time		480	309
+HA	seleucid	1008	time		480	252
+HA	seleucid	1009	time		480	305
+HA	seleucid	1010	WON		410	334
+HA	thracia	1001	time		480	252
+HA	thracia	1002	time		480	247
+HA	thracia	1003	lost	debt	113	24
+HA	thracia	1004	lost	unpopular	108	17
+HA	thracia	1005	time		480	124
+HA	thracia	1006	lost	unpopular	150	12
+HA	thracia	1007	lost	debt	137	22
+HA	thracia	1008	lost	debt	191	18
+HA	thracia	1009	time		480	139
+HA	thracia	1010	lost	unpopular	175	28
+HHA	armenia	1001	lost	debt	46	7
+HHA	armenia	1002	lost	debt	47	7
+HHA	armenia	1003	lost	debt	134	12
+HHA	armenia	1004	time		480	192
+HHA	armenia	1005	lost	debt	162	14
+HHA	armenia	1006	time		480	179
+HHA	armenia	1007	time		480	139
+HHA	armenia	1008	time		480	203
+HHA	armenia	1009	time		480	27
+HHA	armenia	1010	time		480	51
+HHA	bithynia	1001	lost	unpopular	294	65
+HHA	bithynia	1002	time		480	68
+HHA	bithynia	1003	time		480	179
+HHA	bithynia	1004	lost	conquered	150	0
+HHA	bithynia	1005	lost	debt	204	47
+HHA	bithynia	1006	time		480	39
+HHA	bithynia	1007	lost	debt	57	15
+HHA	bithynia	1008	lost	debt	34	8
+HHA	bithynia	1009	time		480	85
+HHA	bithynia	1010	lost	debt	46	8
+HHA	carthage	1001	time		480	327
+HHA	carthage	1002	time		480	175
+HHA	carthage	1003	WON		426	334
+HHA	carthage	1004	WON		436	334
+HHA	carthage	1005	time		480	310
+HHA	carthage	1006	WON		458	334
+HHA	carthage	1007	WON		420	334
+HHA	carthage	1008	time		480	327
+HHA	carthage	1009	WON		468	334
+HHA	carthage	1010	lost	unpopular	394	189
+HHA	greece	1001	time		480	299
+HHA	greece	1002	time		480	220
+HHA	greece	1003	WON		479	334
+HHA	greece	1004	time		480	314
+HHA	greece	1005	time		480	264
+HHA	greece	1006	lost	unpopular	476	233
+HHA	greece	1007	time		480	253
+HHA	greece	1008	time		480	306
+HHA	greece	1009	time		480	267
+HHA	greece	1010	time		480	276
+HHA	macedonia	1001	time		480	238
+HHA	macedonia	1002	lost	unpopular	356	12
+HHA	macedonia	1003	time		480	143
+HHA	macedonia	1004	time		480	287
+HHA	macedonia	1005	lost	debt	130	11
+HHA	macedonia	1006	time		480	168
+HHA	macedonia	1007	time		480	151
+HHA	macedonia	1008	time		480	236
+HHA	macedonia	1009	lost	debt	36	25
+HHA	macedonia	1010	time		480	242
+HHA	media	1001	time		480	269
+HHA	media	1002	lost	debt	85	25
+HHA	media	1003	time		480	297
+HHA	media	1004	time		480	114
+HHA	media	1005	lost	debt	258	16
+HHA	media	1006	time		480	156
+HHA	media	1007	time		480	259
+HHA	media	1008	lost	debt	216	37
+HHA	media	1009	lost	debt	50	23
+HHA	media	1010	lost	debt	64	16
+HHA	numidia	1001	lost	debt	36	9
+HHA	numidia	1002	time		480	16
+HHA	numidia	1003	lost	debt	108	10
+HHA	numidia	1004	lost	conquered	39	0
+HHA	numidia	1005	lost	conquered	97	0
+HHA	numidia	1006	time		480	25
+HHA	numidia	1007	lost	conquered	310	0
+HHA	numidia	1008	lost	conquered	36	0
+HHA	numidia	1009	lost	debt	192	6
+HHA	numidia	1010	lost	debt	51	12
+HHA	ptolemaic	1001	WON		429	334
+HHA	ptolemaic	1002	WON		456	334
+HHA	ptolemaic	1003	WON		401	334
+HHA	ptolemaic	1004	WON		447	334
+HHA	ptolemaic	1005	time		480	323
+HHA	ptolemaic	1006	time		480	325
+HHA	ptolemaic	1007	time		480	318
+HHA	ptolemaic	1008	WON		308	334
+HHA	ptolemaic	1009	time		480	319
+HHA	ptolemaic	1010	WON		447	334
+HHA	rome	1001	time		480	328
+HHA	rome	1002	time		480	286
+HHA	rome	1003	time		480	297
+HHA	rome	1004	time		480	264
+HHA	rome	1005	time		480	291
+HHA	rome	1006	time		480	209
+HHA	rome	1007	time		480	321
+HHA	rome	1008	time		480	318
+HHA	rome	1009	time		480	196
+HHA	rome	1010	time		480	300
+HHA	seleucid	1001	time		480	325
+HHA	seleucid	1002	time		480	299
+HHA	seleucid	1003	WON		471	334
+HHA	seleucid	1004	time		480	327
+HHA	seleucid	1005	time		480	321
+HHA	seleucid	1006	WON		370	334
+HHA	seleucid	1007	WON		419	334
+HHA	seleucid	1008	WON		402	334
+HHA	seleucid	1009	WON		445	334
+HHA	seleucid	1010	time		480	310
+HHA	thracia	1001	time		480	229
+HHA	thracia	1002	time		480	238
+HHA	thracia	1003	lost	debt	75	7
+HHA	thracia	1004	time		480	231
+HHA	thracia	1005	time		480	127
+HHA	thracia	1006	lost	unpopular	105	13
+HHA	thracia	1007	time		480	128
+HHA	thracia	1008	lost	debt	60	11
+HHA	thracia	1009	lost	unpopular	119	12
+HHA	thracia	1010	lost	unpopular	145	28
+HAHC	armenia	1001	lost	debt	46	7
+HAHC	armenia	1002	lost	debt	60	8
+HAHC	armenia	1003	lost	debt	123	12
+HAHC	armenia	1004	lost	debt	30	12
+HAHC	armenia	1005	lost	debt	270	41
+HAHC	armenia	1006	time		480	82
+HAHC	armenia	1007	lost	debt	36	10
+HAHC	armenia	1008	time		480	99
+HAHC	armenia	1009	lost	debt	156	10
+HAHC	armenia	1010	time		480	194
+HAHC	bithynia	1001	lost	debt	18	8
+HAHC	bithynia	1002	time		480	175
+HAHC	bithynia	1003	lost	debt	34	9
+HAHC	bithynia	1004	lost	unpopular	273	30
+HAHC	bithynia	1005	lost	unpopular	263	22
+HAHC	bithynia	1006	lost	debt	124	18
+HAHC	bithynia	1007	time		480	60
+HAHC	bithynia	1008	lost	debt	29	9
+HAHC	bithynia	1009	time		480	49
+HAHC	bithynia	1010	time		480	155
+HAHC	carthage	1001	time		480	301
+HAHC	carthage	1002	time		480	203
+HAHC	carthage	1003	WON		441	334
+HAHC	carthage	1004	lost	unpopular	391	240
+HAHC	carthage	1005	WON		405	334
+HAHC	carthage	1006	time		480	263
+HAHC	carthage	1007	time		480	257
+HAHC	carthage	1008	time		480	295
+HAHC	carthage	1009	time		480	312
+HAHC	carthage	1010	time		480	192
+HAHC	greece	1001	lost	unpopular	445	212
+HAHC	greece	1002	time		480	241
+HAHC	greece	1003	time		480	320
+HAHC	greece	1004	lost	unpopular	266	125
+HAHC	greece	1005	time		480	142
+HAHC	greece	1006	time		480	274
+HAHC	greece	1007	WON		460	334
+HAHC	greece	1008	time		480	233
+HAHC	greece	1009	time		480	139
+HAHC	greece	1010	lost	unpopular	319	134
+HAHC	macedonia	1001	lost	unpopular	252	12
+HAHC	macedonia	1002	lost	unpopular	315	26
+HAHC	macedonia	1003	lost	debt	338	20
+HAHC	macedonia	1004	time		480	94
+HAHC	macedonia	1005	lost	unpopular	353	10
+HAHC	macedonia	1006	time		480	136
+HAHC	macedonia	1007	lost	conquered	134	0
+HAHC	macedonia	1008	lost	debt	189	11
+HAHC	macedonia	1009	lost	debt	36	23
+HAHC	macedonia	1010	lost	unpopular	297	15
+HAHC	media	1001	lost	debt	52	26
+HAHC	media	1002	time		480	154
+HAHC	media	1003	time		480	118
+HAHC	media	1004	time		480	41
+HAHC	media	1005	time		480	61
+HAHC	media	1006	time		480	30
+HAHC	media	1007	lost	debt	150	31
+HAHC	media	1008	time		480	14
+HAHC	media	1009	lost	debt	48	26
+HAHC	media	1010	time		480	113
+HAHC	numidia	1001	lost	conquered	63	0
+HAHC	numidia	1002	lost	conquered	142	0
+HAHC	numidia	1003	lost	debt	23	7
+HAHC	numidia	1004	lost	debt	67	6
+HAHC	numidia	1005	lost	debt	83	8
+HAHC	numidia	1006	lost	conquered	68	0
+HAHC	numidia	1007	lost	debt	36	7
+HAHC	numidia	1008	lost	conquered	40	0
+HAHC	numidia	1009	lost	unpopular	150	10
+HAHC	numidia	1010	lost	conquered	260	0
+HAHC	ptolemaic	1001	time		480	327
+HAHC	ptolemaic	1002	WON		358	334
+HAHC	ptolemaic	1003	WON		453	334
+HAHC	ptolemaic	1004	time		480	300
+HAHC	ptolemaic	1005	WON		412	334
+HAHC	ptolemaic	1006	time		480	328
+HAHC	ptolemaic	1007	WON		459	334
+HAHC	ptolemaic	1008	lost	unpopular	441	202
+HAHC	ptolemaic	1009	WON		419	334
+HAHC	ptolemaic	1010	time		480	183
+HAHC	rome	1001	lost	unpopular	371	136
+HAHC	rome	1002	time		480	139
+HAHC	rome	1003	lost	unpopular	411	138
+HAHC	rome	1004	lost	unpopular	383	118
+HAHC	rome	1005	time		480	144
+HAHC	rome	1006	lost	unpopular	419	139
+HAHC	rome	1007	time		480	135
+HAHC	rome	1008	time		480	143
+HAHC	rome	1009	time		480	145
+HAHC	rome	1010	time		480	139
+HAHC	seleucid	1001	WON		395	334
+HAHC	seleucid	1002	time		480	326
+HAHC	seleucid	1003	lost	unpopular	337	169
+HAHC	seleucid	1004	time		480	181
+HAHC	seleucid	1005	time		480	304
+HAHC	seleucid	1006	time		480	230
+HAHC	seleucid	1007	WON		296	334
+HAHC	seleucid	1008	time		480	185
+HAHC	seleucid	1009	time		480	322
+HAHC	seleucid	1010	time		480	328
+HAHC	thracia	1001	time		480	130
+HAHC	thracia	1002	time		480	19
+HAHC	thracia	1003	lost	debt	65	8
+HAHC	thracia	1004	lost	debt	113	15
+HAHC	thracia	1005	lost	conquered	119	0
+HAHC	thracia	1006	lost	unpopular	156	23
+HAHC	thracia	1007	time		480	241
+HAHC	thracia	1008	time		480	255
+HAHC	thracia	1009	lost	debt	46	10
+HAHC	thracia	1010	lost	debt	118	18
+HALA-15000	armenia	1001	lost	debt	44	10
+HALA-15000	armenia	1002	lost	debt	38	10
+HALA-15000	armenia	1003	lost	unpopular	286	43
+HALA-15000	armenia	1004	lost	debt	33	16
+HALA-15000	armenia	1005	lost	unpopular	182	39
+HALA-15000	armenia	1006	lost	debt	109	25
+HALA-15000	armenia	1007	lost	debt	108	23
+HALA-15000	armenia	1008	lost	debt	195	17
+HALA-15000	armenia	1009	lost	unpopular	289	30
+HALA-15000	armenia	1010	time		480	121
+HALA-15000	bithynia	1001	lost	debt	18	8
+HALA-15000	bithynia	1002	lost	debt	27	15
+HALA-15000	bithynia	1003	lost	debt	24	11
+HALA-15000	bithynia	1004	lost	debt	18	8
+HALA-15000	bithynia	1005	lost	debt	46	6
+HALA-15000	bithynia	1006	time		480	109
+HALA-15000	bithynia	1007	time		480	51
+HALA-15000	bithynia	1008	lost	debt	196	30
+HALA-15000	bithynia	1009	lost	unpopular	435	77
+HALA-15000	bithynia	1010	lost	debt	186	34
+HALA-15000	carthage	1001	time		480	187
+HALA-15000	carthage	1002	lost	unpopular	348	58
+HALA-15000	carthage	1003	lost	unpopular	305	76
+HALA-15000	carthage	1004	lost	unpopular	422	143
+HALA-15000	carthage	1005	lost	unpopular	252	74
+HALA-15000	carthage	1006	time		480	180
+HALA-15000	carthage	1007	lost	unpopular	218	48
+HALA-15000	carthage	1008	lost	unpopular	365	58
+HALA-15000	carthage	1009	lost	unpopular	329	44
+HALA-15000	carthage	1010	time		480	112
+HALA-15000	greece	1001	lost	unpopular	62	32
+HALA-15000	greece	1002	lost	unpopular	327	126
+HALA-15000	greece	1003	time		480	239
+HALA-15000	greece	1004	lost	unpopular	264	74
+HALA-15000	greece	1005	lost	unpopular	133	57
+HALA-15000	greece	1006	lost	unpopular	57	36
+HALA-15000	greece	1007	lost	unpopular	356	126
+HALA-15000	greece	1008	time		480	193
+HALA-15000	greece	1009	lost	unpopular	355	79
+HALA-15000	greece	1010	lost	unpopular	206	74
+HALA-15000	macedonia	1001	lost	conquered	214	0
+HALA-15000	macedonia	1002	lost	debt	98	22
+HALA-15000	macedonia	1003	lost	unpopular	183	27
+HALA-15000	macedonia	1004	lost	unpopular	110	25
+HALA-15000	macedonia	1005	time		480	115
+HALA-15000	macedonia	1006	lost	debt	36	15
+HALA-15000	macedonia	1007	lost	debt	115	19
+HALA-15000	macedonia	1008	lost	unpopular	153	25
+HALA-15000	macedonia	1009	lost	unpopular	362	28
+HALA-15000	macedonia	1010	lost	debt	24	18
+HALA-15000	media	1001	time		480	83
+HALA-15000	media	1002	lost	debt	38	19
+HALA-15000	media	1003	lost	unpopular	321	123
+HALA-15000	media	1004	time		480	160
+HALA-15000	media	1005	lost	unpopular	233	62
+HALA-15000	media	1006	lost	debt	117	23
+HALA-15000	media	1007	lost	unpopular	187	35
+HALA-15000	media	1008	lost	unpopular	226	85
+HALA-15000	media	1009	lost	unpopular	174	31
+HALA-15000	media	1010	lost	unpopular	420	113
+HALA-15000	numidia	1001	lost	conquered	40	0
+HALA-15000	numidia	1002	lost	debt	84	9
+HALA-15000	numidia	1003	lost	debt	106	12
+HALA-15000	numidia	1004	lost	conquered	101	0
+HALA-15000	numidia	1005	lost	unpopular	264	6
+HALA-15000	numidia	1006	lost	conquered	54	0
+HALA-15000	numidia	1007	lost	debt	30	7
+HALA-15000	numidia	1008	lost	conquered	50	0
+HALA-15000	numidia	1009	lost	conquered	34	0
+HALA-15000	numidia	1010	lost	unpopular	87	7
+HALA-15000	ptolemaic	1001	lost	unpopular	413	190
+HALA-15000	ptolemaic	1002	lost	unpopular	123	38
+HALA-15000	ptolemaic	1003	time		480	232
+HALA-15000	ptolemaic	1004	time		480	251
+HALA-15000	ptolemaic	1005	lost	unpopular	330	44
+HALA-15000	ptolemaic	1006	lost	unpopular	359	160
+HALA-15000	ptolemaic	1007	time		480	156
+HALA-15000	ptolemaic	1008	time		480	154
+HALA-15000	ptolemaic	1009	time		480	158
+HALA-15000	ptolemaic	1010	time		480	149
+HALA-15000	rome	1001	lost	unpopular	236	73
+HALA-15000	rome	1002	lost	unpopular	199	78
+HALA-15000	rome	1003	lost	unpopular	125	55
+HALA-15000	rome	1004	lost	unpopular	143	42
+HALA-15000	rome	1005	lost	unpopular	359	129
+HALA-15000	rome	1006	time		480	220
+HALA-15000	rome	1007	lost	unpopular	205	53
+HALA-15000	rome	1008	lost	unpopular	427	132
+HALA-15000	rome	1009	lost	unpopular	118	30
+HALA-15000	rome	1010	time		480	178
+HALA-15000	seleucid	1001	time		480	178
+HALA-15000	seleucid	1002	lost	debt	361	168
+HALA-15000	seleucid	1003	time		480	155
+HALA-15000	seleucid	1004	time		480	228
+HALA-15000	seleucid	1005	time		480	191
+HALA-15000	seleucid	1006	time		480	166
+HALA-15000	seleucid	1007	lost	unpopular	118	72
+HALA-15000	seleucid	1008	lost	unpopular	289	82
+HALA-15000	seleucid	1009	time		480	180
+HALA-15000	seleucid	1010	time		480	199
+HALA-15000	thracia	1001	lost	unpopular	240	33
+HALA-15000	thracia	1002	lost	unpopular	223	43
+HALA-15000	thracia	1003	lost	debt	128	26
+HALA-15000	thracia	1004	lost	unpopular	241	50
+HALA-15000	thracia	1005	lost	unpopular	159	40
+HALA-15000	thracia	1006	lost	conquered	78	0
+HALA-15000	thracia	1007	lost	unpopular	96	7
+HALA-15000	thracia	1008	lost	unpopular	283	64
+HALA-15000	thracia	1009	lost	unpopular	475	53
+HALA-15000	thracia	1010	time		480	167
+HALA-10000	armenia	1001	lost	debt	63	7
+HALA-10000	armenia	1002	lost	debt	42	13
+HALA-10000	armenia	1003	lost	debt	50	7
+HALA-10000	armenia	1004	time		480	190
+HALA-10000	armenia	1005	time		480	133
+HALA-10000	armenia	1006	lost	debt	103	14
+HALA-10000	armenia	1007	lost	debt	106	19
+HALA-10000	armenia	1008	lost	debt	36	11
+HALA-10000	armenia	1009	lost	unpopular	280	24
+HALA-10000	armenia	1010	lost	debt	79	10
+HALA-10000	bithynia	1001	lost	debt	20	6
+HALA-10000	bithynia	1002	time		480	102
+HALA-10000	bithynia	1003	time		480	110
+HALA-10000	bithynia	1004	lost	conquered	31	0
+HALA-10000	bithynia	1005	lost	unpopular	250	24
+HALA-10000	bithynia	1006	lost	debt	90	19
+HALA-10000	bithynia	1007	lost	debt	144	10
+HALA-10000	bithynia	1008	lost	unpopular	291	29
+HALA-10000	bithynia	1009	lost	conquered	67	0
+HALA-10000	bithynia	1010	lost	unpopular	343	23
+HALA-10000	carthage	1001	time		480	105
+HALA-10000	carthage	1002	time		480	98
+HALA-10000	carthage	1003	lost	unpopular	351	89
+HALA-10000	carthage	1004	lost	unpopular	285	44
+HALA-10000	carthage	1005	lost	unpopular	276	63
+HALA-10000	carthage	1006	lost	unpopular	309	46
+HALA-10000	carthage	1007	lost	unpopular	336	48
+HALA-10000	carthage	1008	time		480	191
+HALA-10000	carthage	1009	time		480	171
+HALA-10000	carthage	1010	time		480	193
+HALA-10000	greece	1001	time		480	149
+HALA-10000	greece	1002	time		480	232
+HALA-10000	greece	1003	lost	unpopular	177	67
+HALA-10000	greece	1004	time		480	261
+HALA-10000	greece	1005	lost	unpopular	64	30
+HALA-10000	greece	1006	time		480	174
+HALA-10000	greece	1007	time		480	164
+HALA-10000	greece	1008	lost	unpopular	420	124
+HALA-10000	greece	1009	time		480	225
+HALA-10000	greece	1010	time		480	251
+HALA-10000	macedonia	1001	lost	unpopular	365	136
+HALA-10000	macedonia	1002	lost	unpopular	155	33
+HALA-10000	macedonia	1003	lost	debt	73	29
+HALA-10000	macedonia	1004	lost	unpopular	106	25
+HALA-10000	macedonia	1005	lost	debt	45	15
+HALA-10000	macedonia	1006	lost	unpopular	220	48
+HALA-10000	macedonia	1007	time		480	97
+HALA-10000	macedonia	1008	lost	unpopular	228	25
+HALA-10000	macedonia	1009	lost	unpopular	234	20
+HALA-10000	macedonia	1010	lost	debt	78	36
+HALA-10000	media	1001	lost	unpopular	432	106
+HALA-10000	media	1002	lost	unpopular	315	42
+HALA-10000	media	1003	lost	unpopular	291	108
+HALA-10000	media	1004	lost	unpopular	186	89
+HALA-10000	media	1005	lost	debt	81	18
+HALA-10000	media	1006	lost	debt	196	36
+HALA-10000	media	1007	lost	debt	52	18
+HALA-10000	media	1008	lost	debt	77	21
+HALA-10000	media	1009	lost	unpopular	295	57
+HALA-10000	media	1010	lost	unpopular	346	74
+HALA-10000	numidia	1001	lost	conquered	122	0
+HALA-10000	numidia	1002	lost	conquered	105	0
+HALA-10000	numidia	1003	lost	debt	84	10
+HALA-10000	numidia	1004	lost	debt	60	6
+HALA-10000	numidia	1005	lost	unpopular	83	8
+HALA-10000	numidia	1006	lost	debt	66	7
+HALA-10000	numidia	1007	lost	unpopular	86	7
+HALA-10000	numidia	1008	lost	conquered	102	0
+HALA-10000	numidia	1009	lost	conquered	68	0
+HALA-10000	numidia	1010	lost	debt	36	6
+HALA-10000	ptolemaic	1001	time		480	261
+HALA-10000	ptolemaic	1002	time		480	275
+HALA-10000	ptolemaic	1003	time		480	186
+HALA-10000	ptolemaic	1004	time		480	281
+HALA-10000	ptolemaic	1005	time		480	186
+HALA-10000	ptolemaic	1006	time		480	202
+HALA-10000	ptolemaic	1007	lost	unpopular	283	170
+HALA-10000	ptolemaic	1008	lost	unpopular	323	52
+HALA-10000	ptolemaic	1009	lost	unpopular	381	191
+HALA-10000	ptolemaic	1010	lost	unpopular	456	185
+HALA-10000	rome	1001	lost	unpopular	442	143
+HALA-10000	rome	1002	lost	unpopular	393	131
+HALA-10000	rome	1003	time		480	177
+HALA-10000	rome	1004	lost	unpopular	73	42
+HALA-10000	rome	1005	lost	unpopular	117	55
+HALA-10000	rome	1006	time		480	169
+HALA-10000	rome	1007	time		480	265
+HALA-10000	rome	1008	lost	unpopular	237	53
+HALA-10000	rome	1009	lost	unpopular	196	68
+HALA-10000	rome	1010	time		480	139
+HALA-10000	seleucid	1001	lost	unpopular	322	197
+HALA-10000	seleucid	1002	lost	unpopular	330	152
+HALA-10000	seleucid	1003	WON		466	334
+HALA-10000	seleucid	1004	lost	unpopular	431	189
+HALA-10000	seleucid	1005	time		480	254
+HALA-10000	seleucid	1006	lost	unpopular	404	182
+HALA-10000	seleucid	1007	time		480	184
+HALA-10000	seleucid	1008	time		480	188
+HALA-10000	seleucid	1009	time		480	216
+HALA-10000	seleucid	1010	time		480	226
+HALA-10000	thracia	1001	lost	unpopular	203	29
+HALA-10000	thracia	1002	lost	unpopular	258	38
+HALA-10000	thracia	1003	lost	unpopular	418	47
+HALA-10000	thracia	1004	lost	unpopular	279	52
+HALA-10000	thracia	1005	lost	unpopular	318	44
+HALA-10000	thracia	1006	lost	unpopular	411	21
+HALA-10000	thracia	1007	lost	debt	87	10
+HALA-10000	thracia	1008	lost	debt	129	15
+HALA-10000	thracia	1009	lost	debt	112	17
+HALA-10000	thracia	1010	time		480	153
+HALA-8000	armenia	1001	lost	debt	66	13
+HALA-8000	armenia	1002	lost	unpopular	209	37
+HALA-8000	armenia	1003	lost	debt	180	26
+HALA-8000	armenia	1004	lost	debt	34	10
+HALA-8000	armenia	1005	lost	debt	107	10
+HALA-8000	armenia	1006	time		480	70
+HALA-8000	armenia	1007	lost	debt	71	20
+HALA-8000	armenia	1008	time		480	117
+HALA-8000	armenia	1009	lost	unpopular	449	79
+HALA-8000	armenia	1010	lost	debt	94	11
+HALA-8000	bithynia	1001	lost	conquered	26	0
+HALA-8000	bithynia	1002	lost	unpopular	65	19
+HALA-8000	bithynia	1003	lost	debt	138	23
+HALA-8000	bithynia	1004	lost	debt	44	9
+HALA-8000	bithynia	1005	lost	debt	22	15
+HALA-8000	bithynia	1006	lost	conquered	431	0
+HALA-8000	bithynia	1007	time		480	55
+HALA-8000	bithynia	1008	lost	unpopular	268	48
+HALA-8000	bithynia	1009	lost	debt	325	24
+HALA-8000	bithynia	1010	time		480	108
+HALA-8000	carthage	1001	time		480	103
+HALA-8000	carthage	1002	lost	unpopular	355	57
+HALA-8000	carthage	1003	time		480	180
+HALA-8000	carthage	1004	lost	unpopular	244	46
+HALA-8000	carthage	1005	time		480	50
+HALA-8000	carthage	1006	lost	unpopular	460	90
+HALA-8000	carthage	1007	time		480	189
+HALA-8000	carthage	1008	time		480	227
+HALA-8000	carthage	1009	lost	unpopular	344	64
+HALA-8000	carthage	1010	time		480	149
+HALA-8000	greece	1001	lost	unpopular	155	51
+HALA-8000	greece	1002	lost	unpopular	248	96
+HALA-8000	greece	1003	time		480	233
+HALA-8000	greece	1004	lost	unpopular	262	82
+HALA-8000	greece	1005	time		480	153
+HALA-8000	greece	1006	lost	unpopular	239	59
+HALA-8000	greece	1007	lost	unpopular	122	69
+HALA-8000	greece	1008	time		480	215
+HALA-8000	greece	1009	lost	unpopular	158	28
+HALA-8000	greece	1010	lost	unpopular	408	220
+HALA-8000	macedonia	1001	time		480	109
+HALA-8000	macedonia	1002	lost	unpopular	116	25
+HALA-8000	macedonia	1003	time		480	241
+HALA-8000	macedonia	1004	time		480	159
+HALA-8000	macedonia	1005	lost	unpopular	258	10
+HALA-8000	macedonia	1006	lost	unpopular	211	33
+HALA-8000	macedonia	1007	lost	unpopular	279	55
+HALA-8000	macedonia	1008	lost	debt	31	15
+HALA-8000	macedonia	1009	time		480	205
+HALA-8000	macedonia	1010	lost	unpopular	251	11
+HALA-8000	media	1001	lost	debt	42	20
+HALA-8000	media	1002	lost	unpopular	390	97
+HALA-8000	media	1003	lost	unpopular	265	95
+HALA-8000	media	1004	time		480	113
+HALA-8000	media	1005	lost	unpopular	182	72
+HALA-8000	media	1006	lost	debt	156	32
+HALA-8000	media	1007	lost	unpopular	259	57
+HALA-8000	media	1008	lost	debt	186	29
+HALA-8000	media	1009	lost	unpopular	316	38
+HALA-8000	media	1010	lost	unpopular	446	70
+HALA-8000	numidia	1001	lost	conquered	96	0
+HALA-8000	numidia	1002	lost	unpopular	182	9
+HALA-8000	numidia	1003	lost	conquered	100	0
+HALA-8000	numidia	1004	lost	conquered	74	0
+HALA-8000	numidia	1005	lost	conquered	253	0
+HALA-8000	numidia	1006	lost	conquered	64	0
+HALA-8000	numidia	1007	lost	conquered	129	0
+HALA-8000	numidia	1008	lost	unpopular	380	9
+HALA-8000	numidia	1009	lost	conquered	152	0
+HALA-8000	numidia	1010	lost	conquered	37	0
+HALA-8000	ptolemaic	1001	lost	unpopular	344	151
+HALA-8000	ptolemaic	1002	time		480	192
+HALA-8000	ptolemaic	1003	time		480	186
+HALA-8000	ptolemaic	1004	time		480	196
+HALA-8000	ptolemaic	1005	time		480	227
+HALA-8000	ptolemaic	1006	time		480	290
+HALA-8000	ptolemaic	1007	time		480	195
+HALA-8000	ptolemaic	1008	time		480	187
+HALA-8000	ptolemaic	1009	time		480	263
+HALA-8000	ptolemaic	1010	time		480	177
+HALA-8000	rome	1001	lost	unpopular	451	238
+HALA-8000	rome	1002	time		480	224
+HALA-8000	rome	1003	time		480	66
+HALA-8000	rome	1004	time		480	156
+HALA-8000	rome	1005	lost	unpopular	468	123
+HALA-8000	rome	1006	lost	unpopular	479	220
+HALA-8000	rome	1007	time		480	157
+HALA-8000	rome	1008	time		480	154
+HALA-8000	rome	1009	lost	unpopular	358	145
+HALA-8000	rome	1010	time		480	181
+HALA-8000	seleucid	1001	time		480	172
+HALA-8000	seleucid	1002	time		480	169
+HALA-8000	seleucid	1003	time		480	178
+HALA-8000	seleucid	1004	lost	unpopular	412	161
+HALA-8000	seleucid	1005	time		480	183
+HALA-8000	seleucid	1006	lost	unpopular	465	184
+HALA-8000	seleucid	1007	time		480	179
+HALA-8000	seleucid	1008	time		480	275
+HALA-8000	seleucid	1009	time		480	205
+HALA-8000	seleucid	1010	time		480	252
+HALA-8000	thracia	1001	lost	unpopular	103	25
+HALA-8000	thracia	1002	lost	debt	72	15
+HALA-8000	thracia	1003	time		480	149
+HALA-8000	thracia	1004	lost	unpopular	392	59
+HALA-8000	thracia	1005	lost	debt	150	18
+HALA-8000	thracia	1006	lost	debt	45	8
+HALA-8000	thracia	1007	time		480	107
+HALA-8000	thracia	1008	time		480	43
+HALA-8000	thracia	1009	lost	unpopular	144	6
+HALA-8000	thracia	1010	time		480	148
+HAHAHAHALA-15000	armenia	1001	lost	debt	42	7
+HAHAHAHALA-15000	armenia	1002	lost	debt	276	28
+HAHAHAHALA-15000	armenia	1003	lost	debt	42	7
+HAHAHAHALA-15000	armenia	1004	lost	debt	73	8
+HAHAHAHALA-15000	armenia	1005	lost	debt	53	11
+HAHAHAHALA-15000	armenia	1006	time		480	75
+HAHAHAHALA-15000	armenia	1007	lost	unpopular	444	56
+HAHAHAHALA-15000	armenia	1008	lost	debt	144	25
+HAHAHAHALA-15000	armenia	1009	lost	debt	36	7
+HAHAHAHALA-15000	armenia	1010	time		480	163
+HAHAHAHALA-15000	bithynia	1001	lost	conquered	19	0
+HAHAHAHALA-15000	bithynia	1002	lost	debt	61	9
+HAHAHAHALA-15000	bithynia	1003	lost	unpopular	164	24
+HAHAHAHALA-15000	bithynia	1004	time		480	60
+HAHAHAHALA-15000	bithynia	1005	lost	debt	62	14
+HAHAHAHALA-15000	bithynia	1006	time		480	100
+HAHAHAHALA-15000	bithynia	1007	time		480	158
+HAHAHAHALA-15000	bithynia	1008	lost	debt	54	8
+HAHAHAHALA-15000	bithynia	1009	lost	debt	30	8
+HAHAHAHALA-15000	bithynia	1010	time		480	168
+HAHAHAHALA-15000	carthage	1001	time		480	198
+HAHAHAHALA-15000	carthage	1002	time		480	211
+HAHAHAHALA-15000	carthage	1003	lost	unpopular	331	77
+HAHAHAHALA-15000	carthage	1004	time		480	176
+HAHAHAHALA-15000	carthage	1005	time		480	263
+HAHAHAHALA-15000	carthage	1006	time		480	178
+HAHAHAHALA-15000	carthage	1007	time		480	274
+HAHAHAHALA-15000	carthage	1008	time		480	263
+HAHAHAHALA-15000	carthage	1009	time		480	195
+HAHAHAHALA-15000	carthage	1010	time		480	228
+HAHAHAHALA-15000	greece	1001	lost	unpopular	452	200
+HAHAHAHALA-15000	greece	1002	time		480	237
+HAHAHAHALA-15000	greece	1003	time		480	227
+HAHAHAHALA-15000	greece	1004	time		480	143
+HAHAHAHALA-15000	greece	1005	time		480	286
+HAHAHAHALA-15000	greece	1006	time		480	142
+HAHAHAHALA-15000	greece	1007	time		480	249
+HAHAHAHALA-15000	greece	1008	time		480	299
+HAHAHAHALA-15000	greece	1009	time		480	255
+HAHAHAHALA-15000	greece	1010	time		480	232
+HAHAHAHALA-15000	macedonia	1001	lost	debt	49	10
+HAHAHAHALA-15000	macedonia	1002	lost	unpopular	196	25
+HAHAHAHALA-15000	macedonia	1003	lost	unpopular	192	36
+HAHAHAHALA-15000	macedonia	1004	time		480	133
+HAHAHAHALA-15000	macedonia	1005	time		480	160
+HAHAHAHALA-15000	macedonia	1006	lost	debt	102	66
+HAHAHAHALA-15000	macedonia	1007	lost	debt	152	29
+HAHAHAHALA-15000	macedonia	1008	time		480	131
+HAHAHAHALA-15000	macedonia	1009	lost	unpopular	371	137
+HAHAHAHALA-15000	macedonia	1010	lost	debt	108	29
+HAHAHAHALA-15000	media	1001	time		480	153
+HAHAHAHALA-15000	media	1002	lost	debt	114	27
+HAHAHAHALA-15000	media	1003	time		480	198
+HAHAHAHALA-15000	media	1004	time		480	228
+HAHAHAHALA-15000	media	1005	time		480	198
+HAHAHAHALA-15000	media	1006	time		480	168
+HAHAHAHALA-15000	media	1007	lost	unpopular	166	79
+HAHAHAHALA-15000	media	1008	lost	debt	273	27
+HAHAHAHALA-15000	media	1009	time		480	187
+HAHAHAHALA-15000	media	1010	lost	debt	47	22
+HAHAHAHALA-15000	numidia	1001	lost	conquered	65	0
+HAHAHAHALA-15000	numidia	1002	lost	debt	62	10
+HAHAHAHALA-15000	numidia	1003	lost	conquered	33	0
+HAHAHAHALA-15000	numidia	1004	lost	unpopular	421	12
+HAHAHAHALA-15000	numidia	1005	lost	debt	217	9
+HAHAHAHALA-15000	numidia	1006	lost	debt	30	7
+HAHAHAHALA-15000	numidia	1007	lost	debt	30	8
+HAHAHAHALA-15000	numidia	1008	lost	conquered	55	0
+HAHAHAHALA-15000	numidia	1009	lost	conquered	90	0
+HAHAHAHALA-15000	numidia	1010	lost	debt	75	7
+HAHAHAHALA-15000	ptolemaic	1001	WON		440	334
+HAHAHAHALA-15000	ptolemaic	1002	time		480	276
+HAHAHAHALA-15000	ptolemaic	1003	WON		392	334
+HAHAHAHALA-15000	ptolemaic	1004	time		480	286
+HAHAHAHALA-15000	ptolemaic	1005	WON		440	334
+HAHAHAHALA-15000	ptolemaic	1006	time		480	288
+HAHAHAHALA-15000	ptolemaic	1007	WON		457	334
+HAHAHAHALA-15000	ptolemaic	1008	time		480	292
+HAHAHAHALA-15000	ptolemaic	1009	time		480	299
+HAHAHAHALA-15000	ptolemaic	1010	WON		419	334
+HAHAHAHALA-15000	rome	1001	time		480	168
+HAHAHAHALA-15000	rome	1002	time		480	289
+HAHAHAHALA-15000	rome	1003	time		480	245
+HAHAHAHALA-15000	rome	1004	time		480	230
+HAHAHAHALA-15000	rome	1005	time		480	206
+HAHAHAHALA-15000	rome	1006	lost	unpopular	421	135
+HAHAHAHALA-15000	rome	1007	lost	unpopular	328	127
+HAHAHAHALA-15000	rome	1008	lost	unpopular	448	131
+HAHAHAHALA-15000	rome	1009	time		480	236
+HAHAHAHALA-15000	rome	1010	lost	unpopular	182	89
+HAHAHAHALA-15000	seleucid	1001	time		480	320
+HAHAHAHALA-15000	seleucid	1002	WON		461	334
+HAHAHAHALA-15000	seleucid	1003	time		480	217
+HAHAHAHALA-15000	seleucid	1004	WON		309	334
+HAHAHAHALA-15000	seleucid	1005	time		480	255
+HAHAHAHALA-15000	seleucid	1006	time		480	277
+HAHAHAHALA-15000	seleucid	1007	time		480	293
+HAHAHAHALA-15000	seleucid	1008	lost	debt	138	154
+HAHAHAHALA-15000	seleucid	1009	time		480	315
+HAHAHAHALA-15000	seleucid	1010	lost	unpopular	438	226
+HAHAHAHALA-15000	thracia	1001	time		480	222
+HAHAHAHALA-15000	thracia	1002	lost	unpopular	267	23
+HAHAHAHALA-15000	thracia	1003	time		480	168
+HAHAHAHALA-15000	thracia	1004	time		480	187
+HAHAHAHALA-15000	thracia	1005	lost	unpopular	375	62
+HAHAHAHALA-15000	thracia	1006	lost	debt	44	9
+HAHAHAHALA-15000	thracia	1007	time		480	146
+HAHAHAHALA-15000	thracia	1008	lost	unpopular	235	45
+HAHAHAHALA-15000	thracia	1009	lost	unpopular	294	23
+HAHAHAHALA-15000	thracia	1010	time		480	144
+HAHAHAHALA-10000	armenia	1001	lost	debt	41	11
+HAHAHAHALA-10000	armenia	1002	time		480	209
+HAHAHAHALA-10000	armenia	1003	time		480	146
+HAHAHAHALA-10000	armenia	1004	lost	debt	73	8
+HAHAHAHALA-10000	armenia	1005	lost	debt	53	11
+HAHAHAHALA-10000	armenia	1006	lost	debt	72	13
+HAHAHAHALA-10000	armenia	1007	time		480	107
+HAHAHAHALA-10000	armenia	1008	time		480	199
+HAHAHAHALA-10000	armenia	1009	lost	debt	33	8
+HAHAHAHALA-10000	armenia	1010	time		480	115
+HAHAHAHALA-10000	bithynia	1001	lost	conquered	19	0
+HAHAHAHALA-10000	bithynia	1002	lost	debt	68	7
+HAHAHAHALA-10000	bithynia	1003	lost	debt	77	12
+HAHAHAHALA-10000	bithynia	1004	lost	conquered	36	0
+HAHAHAHALA-10000	bithynia	1005	time		480	246
+HAHAHAHALA-10000	bithynia	1006	time		480	89
+HAHAHAHALA-10000	bithynia	1007	time		480	116
+HAHAHAHALA-10000	bithynia	1008	lost	debt	87	13
+HAHAHAHALA-10000	bithynia	1009	lost	debt	29	9
+HAHAHAHALA-10000	bithynia	1010	lost	unpopular	195	16
+HAHAHAHALA-10000	carthage	1001	time		480	228
+HAHAHAHALA-10000	carthage	1002	time		480	155
+HAHAHAHALA-10000	carthage	1003	time		480	256
+HAHAHAHALA-10000	carthage	1004	time		480	249
+HAHAHAHALA-10000	carthage	1005	time		480	198
+HAHAHAHALA-10000	carthage	1006	time		480	187
+HAHAHAHALA-10000	carthage	1007	time		480	231
+HAHAHAHALA-10000	carthage	1008	time		480	192
+HAHAHAHALA-10000	carthage	1009	time		480	290
+HAHAHAHALA-10000	carthage	1010	time		480	110
+HAHAHAHALA-10000	greece	1001	time		480	223
+HAHAHAHALA-10000	greece	1002	lost	unpopular	439	140
+HAHAHAHALA-10000	greece	1003	lost	unpopular	193	109
+HAHAHAHALA-10000	greece	1004	time		480	237
+HAHAHAHALA-10000	greece	1005	time		480	218
+HAHAHAHALA-10000	greece	1006	time		480	256
+HAHAHAHALA-10000	greece	1007	time		480	236
+HAHAHAHALA-10000	greece	1008	time		480	239
+HAHAHAHALA-10000	greece	1009	time		480	286
+HAHAHAHALA-10000	greece	1010	time		480	264
+HAHAHAHALA-10000	macedonia	1001	time		480	237
+HAHAHAHALA-10000	macedonia	1002	lost	debt	90	21
+HAHAHAHALA-10000	macedonia	1003	time		480	173
+HAHAHAHALA-10000	macedonia	1004	lost	debt	145	20
+HAHAHAHALA-10000	macedonia	1005	time		480	246
+HAHAHAHALA-10000	macedonia	1006	lost	unpopular	181	55
+HAHAHAHALA-10000	macedonia	1007	lost	conquered	92	0
+HAHAHAHALA-10000	macedonia	1008	time		480	128
+HAHAHAHALA-10000	macedonia	1009	time		480	235
+HAHAHAHALA-10000	macedonia	1010	time		480	225
+HAHAHAHALA-10000	media	1001	time		480	152
+HAHAHAHALA-10000	media	1002	time		480	166
+HAHAHAHALA-10000	media	1003	lost	debt	67	22
+HAHAHAHALA-10000	media	1004	time		480	196
+HAHAHAHALA-10000	media	1005	time		480	163
+HAHAHAHALA-10000	media	1006	time		480	175
+HAHAHAHALA-10000	media	1007	lost	unpopular	263	100
+HAHAHAHALA-10000	media	1008	time		480	170
+HAHAHAHALA-10000	media	1009	lost	debt	42	22
+HAHAHAHALA-10000	media	1010	time		480	112
+HAHAHAHALA-10000	numidia	1001	lost	conquered	72	0
+HAHAHAHALA-10000	numidia	1002	lost	debt	54	9
+HAHAHAHALA-10000	numidia	1003	lost	conquered	30	0
+HAHAHAHALA-10000	numidia	1004	lost	conquered	112	0
+HAHAHAHALA-10000	numidia	1005	lost	debt	210	10
+HAHAHAHALA-10000	numidia	1006	lost	conquered	45	0
+HAHAHAHALA-10000	numidia	1007	lost	conquered	385	0
+HAHAHAHALA-10000	numidia	1008	lost	unpopular	146	6
+HAHAHAHALA-10000	numidia	1009	lost	conquered	288	0
+HAHAHAHALA-10000	numidia	1010	lost	conquered	91	0
+HAHAHAHALA-10000	ptolemaic	1001	time		480	306
+HAHAHAHALA-10000	ptolemaic	1002	time		480	314
+HAHAHAHALA-10000	ptolemaic	1003	time		480	191
+HAHAHAHALA-10000	ptolemaic	1004	lost	unpopular	225	168
+HAHAHAHALA-10000	ptolemaic	1005	time		480	296
+HAHAHAHALA-10000	ptolemaic	1006	time		480	265
+HAHAHAHALA-10000	ptolemaic	1007	time		480	315
+HAHAHAHALA-10000	ptolemaic	1008	time		480	279
+HAHAHAHALA-10000	ptolemaic	1009	time		480	326
+HAHAHAHALA-10000	ptolemaic	1010	WON		423	334
+HAHAHAHALA-10000	rome	1001	time		480	230
+HAHAHAHALA-10000	rome	1002	lost	unpopular	117	54
+HAHAHAHALA-10000	rome	1003	lost	unpopular	345	132
+HAHAHAHALA-10000	rome	1004	lost	unpopular	219	72
+HAHAHAHALA-10000	rome	1005	time		480	188
+HAHAHAHALA-10000	rome	1006	time		480	249
+HAHAHAHALA-10000	rome	1007	lost	unpopular	360	130
+HAHAHAHALA-10000	rome	1008	time		480	214
+HAHAHAHALA-10000	rome	1009	time		480	116
+HAHAHAHALA-10000	rome	1010	time		480	260
+HAHAHAHALA-10000	seleucid	1001	time		480	277
+HAHAHAHALA-10000	seleucid	1002	time		480	224
+HAHAHAHALA-10000	seleucid	1003	time		480	320
+HAHAHAHALA-10000	seleucid	1004	WON		459	334
+HAHAHAHALA-10000	seleucid	1005	time		480	284
+HAHAHAHALA-10000	seleucid	1006	time		480	246
+HAHAHAHALA-10000	seleucid	1007	WON		427	334
+HAHAHAHALA-10000	seleucid	1008	time		480	254
+HAHAHAHALA-10000	seleucid	1009	time		480	283
+HAHAHAHALA-10000	seleucid	1010	WON		398	334
+HAHAHAHALA-10000	thracia	1001	time		480	154
+HAHAHAHALA-10000	thracia	1002	lost	unpopular	432	120
+HAHAHAHALA-10000	thracia	1003	lost	unpopular	150	46
+HAHAHAHALA-10000	thracia	1004	time		480	163
+HAHAHAHALA-10000	thracia	1005	lost	unpopular	133	6
+HAHAHAHALA-10000	thracia	1006	lost	debt	51	7
+HAHAHAHALA-10000	thracia	1007	lost	debt	69	15
+HAHAHAHALA-10000	thracia	1008	lost	unpopular	194	7
+HAHAHAHALA-10000	thracia	1009	lost	debt	64	12
+HAHAHAHALA-10000	thracia	1010	time		480	145
+HAHAHAHALA-8000	armenia	1001	lost	debt	41	10
+HAHAHAHALA-8000	armenia	1002	time		480	282
+HAHAHAHALA-8000	armenia	1003	lost	conquered	40	0
+HAHAHAHALA-8000	armenia	1004	lost	debt	72	7
+HAHAHAHALA-8000	armenia	1005	lost	debt	54	11
+HAHAHAHALA-8000	armenia	1006	lost	debt	101	8
+HAHAHAHALA-8000	armenia	1007	time		480	164
+HAHAHAHALA-8000	armenia	1008	time		480	164
+HAHAHAHALA-8000	armenia	1009	lost	debt	35	9
+HAHAHAHALA-8000	armenia	1010	time		480	159
+HAHAHAHALA-8000	bithynia	1001	lost	conquered	19	0
+HAHAHAHALA-8000	bithynia	1002	lost	debt	332	21
+HAHAHAHALA-8000	bithynia	1003	lost	unpopular	222	18
+HAHAHAHALA-8000	bithynia	1004	lost	conquered	37	0
+HAHAHAHALA-8000	bithynia	1005	time		480	173
+HAHAHAHALA-8000	bithynia	1006	lost	debt	246	29
+HAHAHAHALA-8000	bithynia	1007	time		480	176
+HAHAHAHALA-8000	bithynia	1008	time		480	152
+HAHAHAHALA-8000	bithynia	1009	lost	debt	30	8
+HAHAHAHALA-8000	bithynia	1010	time		480	167
+HAHAHAHALA-8000	carthage	1001	lost	unpopular	349	70
+HAHAHAHALA-8000	carthage	1002	time		480	191
+HAHAHAHALA-8000	carthage	1003	time		480	266
+HAHAHAHALA-8000	carthage	1004	time		480	88
+HAHAHAHALA-8000	carthage	1005	time		480	214
+HAHAHAHALA-8000	carthage	1006	time		480	200
+HAHAHAHALA-8000	carthage	1007	time		480	166
+HAHAHAHALA-8000	carthage	1008	time		480	313
+HAHAHAHALA-8000	carthage	1009	time		480	203
+HAHAHAHALA-8000	carthage	1010	time		480	190
+HAHAHAHALA-8000	greece	1001	time		480	269
+HAHAHAHALA-8000	greece	1002	time		480	205
+HAHAHAHALA-8000	greece	1003	lost	unpopular	197	93
+HAHAHAHALA-8000	greece	1004	time		480	268
+HAHAHAHALA-8000	greece	1005	lost	unpopular	251	69
+HAHAHAHALA-8000	greece	1006	time		480	227
+HAHAHAHALA-8000	greece	1007	time		480	169
+HAHAHAHALA-8000	greece	1008	lost	unpopular	368	125
+HAHAHAHALA-8000	greece	1009	time		480	300
+HAHAHAHALA-8000	greece	1010	time		480	242
+HAHAHAHALA-8000	macedonia	1001	lost	unpopular	285	24
+HAHAHAHALA-8000	macedonia	1002	time		480	89
+HAHAHAHALA-8000	macedonia	1003	lost	unpopular	245	27
+HAHAHAHALA-8000	macedonia	1004	time		480	252
+HAHAHAHALA-8000	macedonia	1005	lost	debt	142	8
+HAHAHAHALA-8000	macedonia	1006	time		480	226
+HAHAHAHALA-8000	macedonia	1007	time		480	216
+HAHAHAHALA-8000	macedonia	1008	time		480	246
+HAHAHAHALA-8000	macedonia	1009	time		480	227
+HAHAHAHALA-8000	macedonia	1010	lost	debt	78	26
+HAHAHAHALA-8000	media	1001	time		480	145
+HAHAHAHALA-8000	media	1002	lost	unpopular	220	89
+HAHAHAHALA-8000	media	1003	time		480	186
+HAHAHAHALA-8000	media	1004	time		480	192
+HAHAHAHALA-8000	media	1005	time		480	181
+HAHAHAHALA-8000	media	1006	time		480	160
+HAHAHAHALA-8000	media	1007	time		480	190
+HAHAHAHALA-8000	media	1008	time		480	167
+HAHAHAHALA-8000	media	1009	time		480	156
+HAHAHAHALA-8000	media	1010	lost	debt	64	28
+HAHAHAHALA-8000	numidia	1001	lost	conquered	144	0
+HAHAHAHALA-8000	numidia	1002	lost	debt	80	7
+HAHAHAHALA-8000	numidia	1003	lost	debt	23	7
+HAHAHAHALA-8000	numidia	1004	lost	conquered	58	0
+HAHAHAHALA-8000	numidia	1005	time		480	15
+HAHAHAHALA-8000	numidia	1006	lost	conquered	96	0
+HAHAHAHALA-8000	numidia	1007	lost	conquered	96	0
+HAHAHAHALA-8000	numidia	1008	lost	conquered	53	0
+HAHAHAHALA-8000	numidia	1009	lost	conquered	188	0
+HAHAHAHALA-8000	numidia	1010	lost	unpopular	300	10
+HAHAHAHALA-8000	ptolemaic	1001	time		480	305
+HAHAHAHALA-8000	ptolemaic	1002	WON		381	334
+HAHAHAHALA-8000	ptolemaic	1003	time		480	327
+HAHAHAHALA-8000	ptolemaic	1004	time		480	296
+HAHAHAHALA-8000	ptolemaic	1005	time		480	217
+HAHAHAHALA-8000	ptolemaic	1006	time		480	300
+HAHAHAHALA-8000	ptolemaic	1007	time		480	316
+HAHAHAHALA-8000	ptolemaic	1008	time		480	183
+HAHAHAHALA-8000	ptolemaic	1009	WON		413	334
+HAHAHAHALA-8000	ptolemaic	1010	time		480	323
+HAHAHAHALA-8000	rome	1001	time		480	285
+HAHAHAHALA-8000	rome	1002	lost	unpopular	181	109
+HAHAHAHALA-8000	rome	1003	time		480	228
+HAHAHAHALA-8000	rome	1004	lost	unpopular	297	38
+HAHAHAHALA-8000	rome	1005	time		480	146
+HAHAHAHALA-8000	rome	1006	lost	unpopular	346	129
+HAHAHAHALA-8000	rome	1007	time		480	154
+HAHAHAHALA-8000	rome	1008	time		480	222
+HAHAHAHALA-8000	rome	1009	time		480	188
+HAHAHAHALA-8000	rome	1010	time		480	195
+HAHAHAHALA-8000	seleucid	1001	time		480	228
+HAHAHAHALA-8000	seleucid	1002	time		480	299
+HAHAHAHALA-8000	seleucid	1003	time		480	324
+HAHAHAHALA-8000	seleucid	1004	time		480	188
+HAHAHAHALA-8000	seleucid	1005	WON		458	334
+HAHAHAHALA-8000	seleucid	1006	time		480	306
+HAHAHAHALA-8000	seleucid	1007	time		480	325
+HAHAHAHALA-8000	seleucid	1008	WON		402	334
+HAHAHAHALA-8000	seleucid	1009	time		480	268
+HAHAHAHALA-8000	seleucid	1010	time		480	323
+HAHAHAHALA-8000	thracia	1001	lost	unpopular	356	49
+HAHAHAHALA-8000	thracia	1002	time		480	232
+HAHAHAHALA-8000	thracia	1003	lost	debt	150	44
+HAHAHAHALA-8000	thracia	1004	time		480	253
+HAHAHAHALA-8000	thracia	1005	lost	debt	159	21
+HAHAHAHALA-8000	thracia	1006	lost	debt	174	23
+HAHAHAHALA-8000	thracia	1007	lost	debt	179	6
+HAHAHAHALA-8000	thracia	1008	time		480	245
+HAHAHAHALA-8000	thracia	1009	lost	unpopular	189	21
+HAHAHAHALA-8000	thracia	1010	time		480	149
+HHAHHL-8000	armenia	1001	lost	conquered	36	0
+HHAHHL-8000	armenia	1002	lost	debt	50	6
+HHAHHL-8000	armenia	1003	lost	debt	129	10
+HHAHHL-8000	armenia	1004	lost	debt	32	9
+HHAHHL-8000	armenia	1005	lost	debt	133	12
+HHAHHL-8000	armenia	1006	lost	debt	50	7
+HHAHHL-8000	armenia	1007	lost	debt	38	7
+HHAHHL-8000	armenia	1008	time		480	195
+HHAHHL-8000	armenia	1009	time		480	105
+HHAHHL-8000	armenia	1010	time		480	117
+HHAHHL-8000	bithynia	1001	lost	unpopular	343	24
+HHAHHL-8000	bithynia	1002	time		480	141
+HHAHHL-8000	bithynia	1003	lost	debt	240	16
+HHAHHL-8000	bithynia	1004	time		480	57
+HHAHHL-8000	bithynia	1005	lost	debt	56	17
+HHAHHL-8000	bithynia	1006	lost	debt	49	11
+HHAHHL-8000	bithynia	1007	lost	debt	92	13
+HHAHHL-8000	bithynia	1008	lost	debt	21	8
+HHAHHL-8000	bithynia	1009	lost	debt	136	20
+HHAHHL-8000	bithynia	1010	lost	debt	46	8
+HHAHHL-8000	carthage	1001	WON		475	334
+HHAHHL-8000	carthage	1002	time		480	198
+HHAHHL-8000	carthage	1003	time		480	325
+HHAHHL-8000	carthage	1004	time		480	324
+HHAHHL-8000	carthage	1005	time		480	268
+HHAHHL-8000	carthage	1006	time		480	327
+HHAHHL-8000	carthage	1007	WON		358	334
+HHAHHL-8000	carthage	1008	WON		422	334
+HHAHHL-8000	carthage	1009	time		480	231
+HHAHHL-8000	carthage	1010	time		480	268
+HHAHHL-8000	greece	1001	lost	unpopular	474	147
+HHAHHL-8000	greece	1002	lost	unpopular	284	128
+HHAHHL-8000	greece	1003	time		480	240
+HHAHHL-8000	greece	1004	time		480	248
+HHAHHL-8000	greece	1005	time		480	145
+HHAHHL-8000	greece	1006	time		480	199
+HHAHHL-8000	greece	1007	lost	unpopular	348	137
+HHAHHL-8000	greece	1008	time		480	227
+HHAHHL-8000	greece	1009	time		480	136
+HHAHHL-8000	greece	1010	time		480	224
+HHAHHL-8000	macedonia	1001	time		480	160
+HHAHHL-8000	macedonia	1002	lost	conquered	136	0
+HHAHHL-8000	macedonia	1003	lost	debt	105	13
+HHAHHL-8000	macedonia	1004	time		480	130
+HHAHHL-8000	macedonia	1005	time		480	26
+HHAHHL-8000	macedonia	1006	time		480	111
+HHAHHL-8000	macedonia	1007	time		480	236
+HHAHHL-8000	macedonia	1008	time		480	132
+HHAHHL-8000	macedonia	1009	lost	debt	48	17
+HHAHHL-8000	macedonia	1010	time		480	184
+HHAHHL-8000	media	1001	time		480	49
+HHAHHL-8000	media	1002	time		480	68
+HHAHHL-8000	media	1003	lost	debt	132	25
+HHAHHL-8000	media	1004	time		480	111
+HHAHHL-8000	media	1005	time		480	234
+HHAHHL-8000	media	1006	time		480	132
+HHAHHL-8000	media	1007	time		480	22
+HHAHHL-8000	media	1008	lost	debt	30	15
+HHAHHL-8000	media	1009	time		480	204
+HHAHHL-8000	media	1010	time		480	208
+HHAHHL-8000	numidia	1001	lost	debt	36	9
+HHAHHL-8000	numidia	1002	lost	debt	66	7
+HHAHHL-8000	numidia	1003	lost	debt	60	9
+HHAHHL-8000	numidia	1004	lost	conquered	73	0
+HHAHHL-8000	numidia	1005	lost	conquered	41	0
+HHAHHL-8000	numidia	1006	lost	conquered	46	0
+HHAHHL-8000	numidia	1007	time		480	14
+HHAHHL-8000	numidia	1008	lost	debt	42	7
+HHAHHL-8000	numidia	1009	lost	conquered	106	0
+HHAHHL-8000	numidia	1010	lost	debt	276	8
+HHAHHL-8000	ptolemaic	1001	WON		477	334
+HHAHHL-8000	ptolemaic	1002	time		480	308
+HHAHHL-8000	ptolemaic	1003	WON		334	334
+HHAHHL-8000	ptolemaic	1004	WON		363	334
+HHAHHL-8000	ptolemaic	1005	time		480	326
+HHAHHL-8000	ptolemaic	1006	WON		449	334
+HHAHHL-8000	ptolemaic	1007	lost	unpopular	226	153
+HHAHHL-8000	ptolemaic	1008	time		480	292
+HHAHHL-8000	ptolemaic	1009	time		480	320
+HHAHHL-8000	ptolemaic	1010	time		480	316
+HHAHHL-8000	rome	1001	time		480	136
+HHAHHL-8000	rome	1002	lost	unpopular	433	204
+HHAHHL-8000	rome	1003	time		480	236
+HHAHHL-8000	rome	1004	time		480	242
+HHAHHL-8000	rome	1005	time		480	240
+HHAHHL-8000	rome	1006	time		480	220
+HHAHHL-8000	rome	1007	lost	unpopular	472	132
+HHAHHL-8000	rome	1008	time		480	240
+HHAHHL-8000	rome	1009	lost	unpopular	281	131
+HHAHHL-8000	rome	1010	time		480	152
+HHAHHL-8000	seleucid	1001	time		480	308
+HHAHHL-8000	seleucid	1002	WON		402	334
+HHAHHL-8000	seleucid	1003	WON		455	334
+HHAHHL-8000	seleucid	1004	time		480	326
+HHAHHL-8000	seleucid	1005	time		480	319
+HHAHHL-8000	seleucid	1006	WON		464	334
+HHAHHL-8000	seleucid	1007	time		480	327
+HHAHHL-8000	seleucid	1008	time		480	312
+HHAHHL-8000	seleucid	1009	time		480	292
+HHAHHL-8000	seleucid	1010	time		480	314
+HHAHHL-8000	thracia	1001	time		480	116
+HHAHHL-8000	thracia	1002	time		480	36
+HHAHHL-8000	thracia	1003	time		480	144
+HHAHHL-8000	thracia	1004	time		480	147
+HHAHHL-8000	thracia	1005	lost	debt	123	8
+HHAHHL-8000	thracia	1006	lost	debt	41	9
+HHAHHL-8000	thracia	1007	time		480	99
+HHAHHL-8000	thracia	1008	lost	debt	246	9
+HHAHHL-8000	thracia	1009	lost	debt	185	14
+HHAHHL-8000	thracia	1010	time		480	145
+HHAL-8000	armenia	1001	lost	debt	275	17
+HHAL-8000	armenia	1002	time		480	145
+HHAL-8000	armenia	1003	time		480	54
+HHAL-8000	armenia	1004	lost	debt	205	13
+HHAL-8000	armenia	1005	time		480	130
+HHAL-8000	armenia	1006	lost	debt	33	11
+HHAL-8000	armenia	1007	time		480	173
+HHAL-8000	armenia	1008	lost	debt	34	11
+HHAL-8000	armenia	1009	time		480	167
+HHAL-8000	armenia	1010	lost	debt	196	21
+HHAL-8000	bithynia	1001	lost	debt	19	6
+HHAL-8000	bithynia	1002	lost	debt	41	13
+HHAL-8000	bithynia	1003	lost	debt	37	10
+HHAL-8000	bithynia	1004	lost	unpopular	238	19
+HHAL-8000	bithynia	1005	time		480	157
+HHAL-8000	bithynia	1006	lost	debt	31	8
+HHAL-8000	bithynia	1007	time		480	39
+HHAL-8000	bithynia	1008	lost	debt	29	8
+HHAL-8000	bithynia	1009	time		480	108
+HHAL-8000	bithynia	1010	lost	debt	82	10
+HHAL-8000	carthage	1001	time		480	124
+HHAL-8000	carthage	1002	time		480	275
+HHAL-8000	carthage	1003	lost	unpopular	178	46
+HHAL-8000	carthage	1004	time		480	218
+HHAL-8000	carthage	1005	time		480	192
+HHAL-8000	carthage	1006	time		480	260
+HHAL-8000	carthage	1007	time		480	179
+HHAL-8000	carthage	1008	time		480	309
+HHAL-8000	carthage	1009	lost	unpopular	358	209
+HHAL-8000	carthage	1010	time		480	180
+HHAL-8000	greece	1001	time		480	190
+HHAL-8000	greece	1002	time		480	161
+HHAL-8000	greece	1003	time		480	149
+HHAL-8000	greece	1004	lost	unpopular	96	28
+HHAL-8000	greece	1005	time		480	136
+HHAL-8000	greece	1006	time		480	272
+HHAL-8000	greece	1007	time		480	266
+HHAL-8000	greece	1008	time		480	247
+HHAL-8000	greece	1009	lost	unpopular	442	218
+HHAL-8000	greece	1010	time		480	247
+HHAL-8000	macedonia	1001	time		480	139
+HHAL-8000	macedonia	1002	lost	debt	58	8
+HHAL-8000	macedonia	1003	time		480	245
+HHAL-8000	macedonia	1004	time		480	249
+HHAL-8000	macedonia	1005	lost	debt	36	14
+HHAL-8000	macedonia	1006	time		480	160
+HHAL-8000	macedonia	1007	time		480	134
+HHAL-8000	macedonia	1008	time		480	230
+HHAL-8000	macedonia	1009	lost	conquered	288	0
+HHAL-8000	macedonia	1010	time		480	160
+HHAL-8000	media	1001	lost	debt	355	27
+HHAL-8000	media	1002	lost	debt	79	23
+HHAL-8000	media	1003	time		480	195
+HHAL-8000	media	1004	time		480	219
+HHAL-8000	media	1005	time		480	115
+HHAL-8000	media	1006	lost	debt	287	11
+HHAL-8000	media	1007	lost	debt	312	23
+HHAL-8000	media	1008	time		480	121
+HHAL-8000	media	1009	time		480	157
+HHAL-8000	media	1010	time		480	112
+HHAL-8000	numidia	1001	lost	debt	35	8
+HHAL-8000	numidia	1002	lost	debt	90	7
+HHAL-8000	numidia	1003	lost	conquered	224	0
+HHAL-8000	numidia	1004	lost	conquered	50	0
+HHAL-8000	numidia	1005	lost	debt	192	6
+HHAL-8000	numidia	1006	time		480	25
+HHAL-8000	numidia	1007	lost	debt	108	8
+HHAL-8000	numidia	1008	lost	debt	259	14
+HHAL-8000	numidia	1009	lost	debt	42	8
+HHAL-8000	numidia	1010	lost	debt	42	7
+HHAL-8000	ptolemaic	1001	WON		373	334
+HHAL-8000	ptolemaic	1002	lost	debt	378	179
+HHAL-8000	ptolemaic	1003	WON		369	334
+HHAL-8000	ptolemaic	1004	WON		452	334
+HHAL-8000	ptolemaic	1005	WON		458	334
+HHAL-8000	ptolemaic	1006	time		480	326
+HHAL-8000	ptolemaic	1007	time		480	231
+HHAL-8000	ptolemaic	1008	time		480	308
+HHAL-8000	ptolemaic	1009	time		480	324
+HHAL-8000	ptolemaic	1010	WON		446	334
+HHAL-8000	rome	1001	lost	unpopular	394	120
+HHAL-8000	rome	1002	time		480	197
+HHAL-8000	rome	1003	time		480	137
+HHAL-8000	rome	1004	time		480	249
+HHAL-8000	rome	1005	time		480	257
+HHAL-8000	rome	1006	time		480	235
+HHAL-8000	rome	1007	time		480	275
+HHAL-8000	rome	1008	time		480	248
+HHAL-8000	rome	1009	time		480	144
+HHAL-8000	rome	1010	time		480	227
+HHAL-8000	seleucid	1001	time		480	251
+HHAL-8000	seleucid	1002	time		480	260
+HHAL-8000	seleucid	1003	time		480	328
+HHAL-8000	seleucid	1004	time		480	325
+HHAL-8000	seleucid	1005	WON		425	334
+HHAL-8000	seleucid	1006	time		480	306
+HHAL-8000	seleucid	1007	time		480	322
+HHAL-8000	seleucid	1008	time		480	311
+HHAL-8000	seleucid	1009	WON		442	334
+HHAL-8000	seleucid	1010	time		480	326
+HHAL-8000	thracia	1001	time		480	141
+HHAL-8000	thracia	1002	time		480	159
+HHAL-8000	thracia	1003	time		480	256
+HHAL-8000	thracia	1004	time		480	129
+HHAL-8000	thracia	1005	lost	unpopular	271	28
+HHAL-8000	thracia	1006	lost	debt	65	6
+HHAL-8000	thracia	1007	time		480	167
+HHAL-8000	thracia	1008	lost	debt	81	8
+HHAL-8000	thracia	1009	lost	unpopular	248	13
+HHAL-8000	thracia	1010	time		480	172
+light-every-4-8000	armenia	1001	time		480	49
+light-every-4-8000	armenia	1002	lost	debt	148	11
+light-every-4-8000	armenia	1003	time		480	102
+light-every-4-8000	armenia	1004	lost	debt	163	23
+light-every-4-8000	armenia	1005	lost	debt	48	10
+light-every-4-8000	armenia	1006	time		480	144
+light-every-4-8000	armenia	1007	time		480	174
+light-every-4-8000	armenia	1008	lost	debt	102	11
+light-every-4-8000	armenia	1009	lost	debt	37	8
+light-every-4-8000	armenia	1010	lost	conquered	50	0
+light-every-4-8000	bithynia	1001	lost	debt	15	8
+light-every-4-8000	bithynia	1002	lost	debt	48	8
+light-every-4-8000	bithynia	1003	time		480	163
+light-every-4-8000	bithynia	1004	lost	debt	15	8
+light-every-4-8000	bithynia	1005	time		480	176
+light-every-4-8000	bithynia	1006	lost	debt	129	6
+light-every-4-8000	bithynia	1007	lost	debt	77	20
+light-every-4-8000	bithynia	1008	lost	unpopular	233	18
+light-every-4-8000	bithynia	1009	time		480	216
+light-every-4-8000	bithynia	1010	lost	debt	51	11
+light-every-4-8000	carthage	1001	time		480	225
+light-every-4-8000	carthage	1002	WON		408	334
+light-every-4-8000	carthage	1003	time		480	176
+light-every-4-8000	carthage	1004	WON		418	334
+light-every-4-8000	carthage	1005	time		480	327
+light-every-4-8000	carthage	1006	time		480	296
+light-every-4-8000	carthage	1007	time		480	203
+light-every-4-8000	carthage	1008	time		480	236
+light-every-4-8000	carthage	1009	time		480	313
+light-every-4-8000	carthage	1010	time		480	211
+light-every-4-8000	greece	1001	time		480	289
+light-every-4-8000	greece	1002	time		480	276
+light-every-4-8000	greece	1003	lost	unpopular	430	134
+light-every-4-8000	greece	1004	time		480	144
+light-every-4-8000	greece	1005	time		480	231
+light-every-4-8000	greece	1006	time		480	222
+light-every-4-8000	greece	1007	lost	unpopular	335	129
+light-every-4-8000	greece	1008	time		480	241
+light-every-4-8000	greece	1009	lost	unpopular	188	95
+light-every-4-8000	greece	1010	time		480	284
+light-every-4-8000	macedonia	1001	time		480	240
+light-every-4-8000	macedonia	1002	time		480	148
+light-every-4-8000	macedonia	1003	lost	debt	76	13
+light-every-4-8000	macedonia	1004	time		480	130
+light-every-4-8000	macedonia	1005	time		480	243
+light-every-4-8000	macedonia	1006	lost	unpopular	199	32
+light-every-4-8000	macedonia	1007	time		480	172
+light-every-4-8000	macedonia	1008	lost	unpopular	417	186
+light-every-4-8000	macedonia	1009	lost	debt	36	24
+light-every-4-8000	macedonia	1010	time		480	222
+light-every-4-8000	media	1001	time		480	183
+light-every-4-8000	media	1002	time		480	97
+light-every-4-8000	media	1003	lost	debt	90	16
+light-every-4-8000	media	1004	time		480	199
+light-every-4-8000	media	1005	time		480	266
+light-every-4-8000	media	1006	time		480	184
+light-every-4-8000	media	1007	lost	unpopular	104	16
+light-every-4-8000	media	1008	lost	unpopular	184	29
+light-every-4-8000	media	1009	lost	unpopular	188	37
+light-every-4-8000	media	1010	time		480	232
+light-every-4-8000	numidia	1001	lost	conquered	37	0
+light-every-4-8000	numidia	1002	time		480	24
+light-every-4-8000	numidia	1003	lost	conquered	73	0
+light-every-4-8000	numidia	1004	lost	debt	42	7
+light-every-4-8000	numidia	1005	lost	debt	68	8
+light-every-4-8000	numidia	1006	lost	debt	36	6
+light-every-4-8000	numidia	1007	lost	debt	44	6
+light-every-4-8000	numidia	1008	lost	debt	57	7
+light-every-4-8000	numidia	1009	lost	debt	37	10
+light-every-4-8000	numidia	1010	lost	conquered	125	0
+light-every-4-8000	ptolemaic	1001	WON		315	334
+light-every-4-8000	ptolemaic	1002	WON		479	334
+light-every-4-8000	ptolemaic	1003	lost	unpopular	474	165
+light-every-4-8000	ptolemaic	1004	WON		474	334
+light-every-4-8000	ptolemaic	1005	time		480	303
+light-every-4-8000	ptolemaic	1006	time		480	316
+light-every-4-8000	ptolemaic	1007	WON		470	334
+light-every-4-8000	ptolemaic	1008	WON		445	334
+light-every-4-8000	ptolemaic	1009	time		480	268
+light-every-4-8000	ptolemaic	1010	time		480	328
+light-every-4-8000	rome	1001	time		480	269
+light-every-4-8000	rome	1002	time		480	144
+light-every-4-8000	rome	1003	time		480	278
+light-every-4-8000	rome	1004	lost	unpopular	122	48
+light-every-4-8000	rome	1005	lost	unpopular	449	186
+light-every-4-8000	rome	1006	time		480	137
+light-every-4-8000	rome	1007	time		480	222
+light-every-4-8000	rome	1008	time		480	212
+light-every-4-8000	rome	1009	time		480	267
+light-every-4-8000	rome	1010	lost	unpopular	449	121
+light-every-4-8000	seleucid	1001	time		480	322
+light-every-4-8000	seleucid	1002	time		480	265
+light-every-4-8000	seleucid	1003	WON		477	334
+light-every-4-8000	seleucid	1004	time		480	319
+light-every-4-8000	seleucid	1005	time		480	328
+light-every-4-8000	seleucid	1006	WON		383	334
+light-every-4-8000	seleucid	1007	time		480	313
+light-every-4-8000	seleucid	1008	WON		326	334
+light-every-4-8000	seleucid	1009	time		480	243
+light-every-4-8000	seleucid	1010	time		480	327
+light-every-4-8000	thracia	1001	time		480	39
+light-every-4-8000	thracia	1002	lost	unpopular	110	32
+light-every-4-8000	thracia	1003	time		480	259
+light-every-4-8000	thracia	1004	lost	debt	124	35
+light-every-4-8000	thracia	1005	lost	debt	150	21
+light-every-4-8000	thracia	1006	lost	unpopular	111	17
+light-every-4-8000	thracia	1007	lost	debt	189	10
+light-every-4-8000	thracia	1008	time		480	174
+light-every-4-8000	thracia	1009	lost	unpopular	159	12
+light-every-4-8000	thracia	1010	time		480	107
+light-every-2-8000	armenia	1001	lost	debt	81	22
+light-every-2-8000	armenia	1002	lost	debt	40	7
+light-every-2-8000	armenia	1003	time		480	140
+light-every-2-8000	armenia	1004	lost	debt	96	12
+light-every-2-8000	armenia	1005	time		480	169
+light-every-2-8000	armenia	1006	time		480	155
+light-every-2-8000	armenia	1007	lost	debt	75	7
+light-every-2-8000	armenia	1008	lost	debt	48	13
+light-every-2-8000	armenia	1009	lost	debt	37	8
+light-every-2-8000	armenia	1010	lost	conquered	50	0
+light-every-2-8000	bithynia	1001	lost	debt	15	8
+light-every-2-8000	bithynia	1002	lost	debt	42	9
+light-every-2-8000	bithynia	1003	lost	debt	41	11
+light-every-2-8000	bithynia	1004	lost	debt	15	8
+light-every-2-8000	bithynia	1005	lost	debt	270	19
+light-every-2-8000	bithynia	1006	lost	unpopular	129	26
+light-every-2-8000	bithynia	1007	time		480	59
+light-every-2-8000	bithynia	1008	time		480	15
+light-every-2-8000	bithynia	1009	lost	debt	85	10
+light-every-2-8000	bithynia	1010	lost	debt	344	21
+light-every-2-8000	carthage	1001	time		480	286
+light-every-2-8000	carthage	1002	time		480	305
+light-every-2-8000	carthage	1003	time		480	232
+light-every-2-8000	carthage	1004	time		480	257
+light-every-2-8000	carthage	1005	time		480	200
+light-every-2-8000	carthage	1006	time		480	225
+light-every-2-8000	carthage	1007	WON		470	334
+light-every-2-8000	carthage	1008	time		480	174
+light-every-2-8000	carthage	1009	time		480	194
+light-every-2-8000	carthage	1010	WON		399	334
+light-every-2-8000	greece	1001	time		480	237
+light-every-2-8000	greece	1002	time		480	235
+light-every-2-8000	greece	1003	time		480	134
+light-every-2-8000	greece	1004	time		480	202
+light-every-2-8000	greece	1005	time		480	172
+light-every-2-8000	greece	1006	lost	unpopular	210	40
+light-every-2-8000	greece	1007	time		480	243
+light-every-2-8000	greece	1008	time		480	174
+light-every-2-8000	greece	1009	time		480	232
+light-every-2-8000	greece	1010	time		480	174
+light-every-2-8000	macedonia	1001	lost	unpopular	227	75
+light-every-2-8000	macedonia	1002	lost	debt	275	37
+light-every-2-8000	macedonia	1003	time		480	221
+light-every-2-8000	macedonia	1004	time		480	248
+light-every-2-8000	macedonia	1005	time		480	195
+light-every-2-8000	macedonia	1006	time		480	244
+light-every-2-8000	macedonia	1007	time		480	141
+light-every-2-8000	macedonia	1008	time		480	20
+light-every-2-8000	macedonia	1009	time		480	154
+light-every-2-8000	macedonia	1010	time		480	216
+light-every-2-8000	media	1001	time		480	303
+light-every-2-8000	media	1002	time		480	226
+light-every-2-8000	media	1003	lost	debt	86	18
+light-every-2-8000	media	1004	time		480	174
+light-every-2-8000	media	1005	time		480	146
+light-every-2-8000	media	1006	time		480	150
+light-every-2-8000	media	1007	time		480	159
+light-every-2-8000	media	1008	lost	debt	113	22
+light-every-2-8000	media	1009	lost	unpopular	461	38
+light-every-2-8000	media	1010	time		480	69
+light-every-2-8000	numidia	1001	lost	conquered	37	0
+light-every-2-8000	numidia	1002	lost	debt	33	11
+light-every-2-8000	numidia	1003	time		480	34
+light-every-2-8000	numidia	1004	lost	conquered	98	0
+light-every-2-8000	numidia	1005	lost	debt	36	10
+light-every-2-8000	numidia	1006	lost	debt	50	6
+light-every-2-8000	numidia	1007	lost	conquered	101	0
+light-every-2-8000	numidia	1008	lost	conquered	126	0
+light-every-2-8000	numidia	1009	lost	conquered	84	0
+light-every-2-8000	numidia	1010	lost	debt	153	6
+light-every-2-8000	ptolemaic	1001	WON		465	334
+light-every-2-8000	ptolemaic	1002	WON		455	334
+light-every-2-8000	ptolemaic	1003	time		480	313
+light-every-2-8000	ptolemaic	1004	WON		401	334
+light-every-2-8000	ptolemaic	1005	WON		337	334
+light-every-2-8000	ptolemaic	1006	time		480	238
+light-every-2-8000	ptolemaic	1007	time		480	326
+light-every-2-8000	ptolemaic	1008	WON		376	334
+light-every-2-8000	ptolemaic	1009	time		480	253
+light-every-2-8000	ptolemaic	1010	WON		467	334
+light-every-2-8000	rome	1001	time		480	239
+light-every-2-8000	rome	1002	time		480	236
+light-every-2-8000	rome	1003	time		480	137
+light-every-2-8000	rome	1004	time		480	137
+light-every-2-8000	rome	1005	lost	unpopular	169	48
+light-every-2-8000	rome	1006	time		480	143
+light-every-2-8000	rome	1007	time		480	230
+light-every-2-8000	rome	1008	time		480	160
+light-every-2-8000	rome	1009	lost	unpopular	469	125
+light-every-2-8000	rome	1010	time		480	220
+light-every-2-8000	seleucid	1001	WON		469	334
+light-every-2-8000	seleucid	1002	time		480	306
+light-every-2-8000	seleucid	1003	time		480	288
+light-every-2-8000	seleucid	1004	time		480	325
+light-every-2-8000	seleucid	1005	time		480	306
+light-every-2-8000	seleucid	1006	time		480	279
+light-every-2-8000	seleucid	1007	time		480	325
+light-every-2-8000	seleucid	1008	time		480	281
+light-every-2-8000	seleucid	1009	lost	unpopular	347	198
+light-every-2-8000	seleucid	1010	WON		383	334
+light-every-2-8000	thracia	1001	time		480	164
+light-every-2-8000	thracia	1002	lost	unpopular	326	39
+light-every-2-8000	thracia	1003	time		480	137
+light-every-2-8000	thracia	1004	lost	debt	36	13
+light-every-2-8000	thracia	1005	lost	unpopular	159	9
+light-every-2-8000	thracia	1006	lost	conquered	64	0
+light-every-2-8000	thracia	1007	lost	unpopular	152	23
+light-every-2-8000	thracia	1008	lost	debt	41	9
+light-every-2-8000	thracia	1009	lost	debt	448	13
+light-every-2-8000	thracia	1010	lost	unpopular	187	22
+regroup-50	armenia	1001	lost	debt	93	13
+regroup-50	armenia	1002	lost	debt	101	9
+regroup-50	armenia	1003	lost	debt	128	21
+regroup-50	armenia	1004	lost	debt	167	16
+regroup-50	armenia	1005	lost	debt	48	10
+regroup-50	armenia	1006	lost	debt	113	13
+regroup-50	armenia	1007	lost	unpopular	115	9
+regroup-50	armenia	1008	lost	unpopular	201	36
+regroup-50	armenia	1009	lost	debt	37	8
+regroup-50	armenia	1010	lost	conquered	50	0
+regroup-50	bithynia	1001	lost	conquered	95	0
+regroup-50	bithynia	1002	lost	debt	180	17
+regroup-50	bithynia	1003	time		480	146
+regroup-50	bithynia	1004	lost	debt	15	8
+regroup-50	bithynia	1005	time		480	131
+regroup-50	bithynia	1006	lost	debt	42	10
+regroup-50	bithynia	1007	lost	debt	79	13
+regroup-50	bithynia	1008	time		480	169
+regroup-50	bithynia	1009	lost	debt	180	27
+regroup-50	bithynia	1010	time		480	166
+regroup-50	carthage	1001	time		480	224
+regroup-50	carthage	1002	WON		366	334
+regroup-50	carthage	1003	time		480	228
+regroup-50	carthage	1004	time		480	318
+regroup-50	carthage	1005	WON		369	334
+regroup-50	carthage	1006	time		480	206
+regroup-50	carthage	1007	time		480	304
+regroup-50	carthage	1008	WON		385	334
+regroup-50	carthage	1009	time		480	219
+regroup-50	carthage	1010	time		480	260
+regroup-50	greece	1001	time		480	218
+regroup-50	greece	1002	time		480	277
+regroup-50	greece	1003	time		480	240
+regroup-50	greece	1004	time		480	234
+regroup-50	greece	1005	time		480	297
+regroup-50	greece	1006	time		480	270
+regroup-50	greece	1007	time		480	305
+regroup-50	greece	1008	time		480	267
+regroup-50	greece	1009	time		480	317
+regroup-50	greece	1010	time		480	321
+regroup-50	macedonia	1001	time		480	154
+regroup-50	macedonia	1002	lost	conquered	162	0
+regroup-50	macedonia	1003	time		480	186
+regroup-50	macedonia	1004	time		480	255
+regroup-50	macedonia	1005	lost	unpopular	321	139
+regroup-50	macedonia	1006	time		480	236
+regroup-50	macedonia	1007	time		480	289
+regroup-50	macedonia	1008	lost	unpopular	389	200
+regroup-50	macedonia	1009	lost	debt	48	23
+regroup-50	macedonia	1010	time		480	238
+regroup-50	media	1001	time		480	201
+regroup-50	media	1002	lost	unpopular	198	91
+regroup-50	media	1003	time		480	192
+regroup-50	media	1004	time		480	184
+regroup-50	media	1005	time		480	250
+regroup-50	media	1006	time		480	180
+regroup-50	media	1007	time		480	176
+regroup-50	media	1008	time		480	191
+regroup-50	media	1009	time		480	215
+regroup-50	media	1010	time		480	219
+regroup-50	numidia	1001	lost	debt	35	9
+regroup-50	numidia	1002	time		480	23
+regroup-50	numidia	1003	time		480	63
+regroup-50	numidia	1004	lost	conquered	70	0
+regroup-50	numidia	1005	lost	conquered	102	0
+regroup-50	numidia	1006	lost	conquered	73	0
+regroup-50	numidia	1007	time		480	32
+regroup-50	numidia	1008	lost	debt	168	8
+regroup-50	numidia	1009	time		480	39
+regroup-50	numidia	1010	lost	debt	107	6
+regroup-50	ptolemaic	1001	WON		436	334
+regroup-50	ptolemaic	1002	WON		399	334
+regroup-50	ptolemaic	1003	lost	unpopular	405	248
+regroup-50	ptolemaic	1004	time		480	288
+regroup-50	ptolemaic	1005	time		480	319
+regroup-50	ptolemaic	1006	time		480	322
+regroup-50	ptolemaic	1007	WON		356	334
+regroup-50	ptolemaic	1008	WON		380	334
+regroup-50	ptolemaic	1009	WON		358	334
+regroup-50	ptolemaic	1010	WON		378	334
+regroup-50	rome	1001	time		480	220
+regroup-50	rome	1002	time		480	248
+regroup-50	rome	1003	time		480	239
+regroup-50	rome	1004	time		480	294
+regroup-50	rome	1005	time		480	290
+regroup-50	rome	1006	time		480	233
+regroup-50	rome	1007	time		480	291
+regroup-50	rome	1008	time		480	253
+regroup-50	rome	1009	time		480	235
+regroup-50	rome	1010	time		480	178
+regroup-50	seleucid	1001	WON		399	334
+regroup-50	seleucid	1002	WON		416	334
+regroup-50	seleucid	1003	time		480	327
+regroup-50	seleucid	1004	WON		360	334
+regroup-50	seleucid	1005	WON		385	334
+regroup-50	seleucid	1006	WON		459	334
+regroup-50	seleucid	1007	WON		376	334
+regroup-50	seleucid	1008	WON		359	334
+regroup-50	seleucid	1009	time		480	327
+regroup-50	seleucid	1010	WON		439	334
+regroup-50	thracia	1001	time		480	219
+regroup-50	thracia	1002	time		480	229
+regroup-50	thracia	1003	lost	unpopular	116	18
+regroup-50	thracia	1004	time		480	145
+regroup-50	thracia	1005	lost	conquered	169	0
+regroup-50	thracia	1006	lost	unpopular	138	7
+regroup-50	thracia	1007	lost	debt	76	20
+regroup-50	thracia	1008	lost	conquered	112	0
+regroup-50	thracia	1009	time		480	143
+regroup-50	thracia	1010	lost	debt	54	30
+regroup-35	armenia	1001	lost	debt	93	13
+regroup-35	armenia	1002	lost	debt	101	9
+regroup-35	armenia	1003	lost	debt	128	21
+regroup-35	armenia	1004	lost	debt	167	16
+regroup-35	armenia	1005	lost	debt	48	10
+regroup-35	armenia	1006	lost	debt	113	13
+regroup-35	armenia	1007	lost	unpopular	115	9
+regroup-35	armenia	1008	time		480	174
+regroup-35	armenia	1009	lost	debt	37	8
+regroup-35	armenia	1010	lost	conquered	50	0
+regroup-35	bithynia	1001	lost	debt	18	7
+regroup-35	bithynia	1002	lost	debt	180	17
+regroup-35	bithynia	1003	time		480	146
+regroup-35	bithynia	1004	lost	debt	16	8
+regroup-35	bithynia	1005	time		480	113
+regroup-35	bithynia	1006	lost	debt	42	10
+regroup-35	bithynia	1007	time		480	185
+regroup-35	bithynia	1008	lost	unpopular	322	57
+regroup-35	bithynia	1009	lost	debt	180	27
+regroup-35	bithynia	1010	time		480	312
+regroup-35	carthage	1001	time		480	242
+regroup-35	carthage	1002	time		480	251
+regroup-35	carthage	1003	time		480	176
+regroup-35	carthage	1004	time		480	327
+regroup-35	carthage	1005	WON		366	334
+regroup-35	carthage	1006	time		480	315
+regroup-35	carthage	1007	lost	unpopular	414	200
+regroup-35	carthage	1008	time		480	315
+regroup-35	carthage	1009	WON		449	334
+regroup-35	carthage	1010	WON		406	334
+regroup-35	greece	1001	time		480	228
+regroup-35	greece	1002	time		480	193
+regroup-35	greece	1003	time		480	271
+regroup-35	greece	1004	lost	unpopular	464	200
+regroup-35	greece	1005	time		480	265
+regroup-35	greece	1006	lost	unpopular	456	135
+regroup-35	greece	1007	time		480	255
+regroup-35	greece	1008	time		480	269
+regroup-35	greece	1009	time		480	305
+regroup-35	greece	1010	time		480	176
+regroup-35	macedonia	1001	time		480	258
+regroup-35	macedonia	1002	lost	conquered	162	0
+regroup-35	macedonia	1003	lost	unpopular	163	13
+regroup-35	macedonia	1004	time		480	208
+regroup-35	macedonia	1005	time		480	301
+regroup-35	macedonia	1006	time		480	237
+regroup-35	macedonia	1007	lost	unpopular	403	197
+regroup-35	macedonia	1008	time		480	254
+regroup-35	macedonia	1009	lost	debt	48	23
+regroup-35	macedonia	1010	time		480	139
+regroup-35	media	1001	time		480	283
+regroup-35	media	1002	time		480	318
+regroup-35	media	1003	time		480	184
+regroup-35	media	1004	time		480	179
+regroup-35	media	1005	time		480	182
+regroup-35	media	1006	time		480	159
+regroup-35	media	1007	time		480	175
+regroup-35	media	1008	time		480	170
+regroup-35	media	1009	time		480	225
+regroup-35	media	1010	time		480	173
+regroup-35	numidia	1001	lost	debt	35	9
+regroup-35	numidia	1002	time		480	23
+regroup-35	numidia	1003	time		480	63
+regroup-35	numidia	1004	lost	conquered	70	0
+regroup-35	numidia	1005	lost	conquered	102	0
+regroup-35	numidia	1006	lost	conquered	73	0
+regroup-35	numidia	1007	time		480	168
+regroup-35	numidia	1008	time		480	83
+regroup-35	numidia	1009	time		480	39
+regroup-35	numidia	1010	lost	debt	107	6
+regroup-35	ptolemaic	1001	time		480	326
+regroup-35	ptolemaic	1002	WON		339	334
+regroup-35	ptolemaic	1003	WON		348	334
+regroup-35	ptolemaic	1004	time		480	289
+regroup-35	ptolemaic	1005	time		480	326
+regroup-35	ptolemaic	1006	WON		450	334
+regroup-35	ptolemaic	1007	WON		456	334
+regroup-35	ptolemaic	1008	time		480	279
+regroup-35	ptolemaic	1009	lost	unpopular	257	222
+regroup-35	ptolemaic	1010	WON		416	334
+regroup-35	rome	1001	time		480	219
+regroup-35	rome	1002	time		480	253
+regroup-35	rome	1003	lost	unpopular	164	50
+regroup-35	rome	1004	time		480	255
+regroup-35	rome	1005	time		480	293
+regroup-35	rome	1006	time		480	275
+regroup-35	rome	1007	time		480	290
+regroup-35	rome	1008	time		480	273
+regroup-35	rome	1009	time		480	213
+regroup-35	rome	1010	time		480	233
+regroup-35	seleucid	1001	WON		330	334
+regroup-35	seleucid	1002	time		480	325
+regroup-35	seleucid	1003	WON		462	334
+regroup-35	seleucid	1004	WON		467	334
+regroup-35	seleucid	1005	lost	unpopular	341	184
+regroup-35	seleucid	1006	time		480	304
+regroup-35	seleucid	1007	WON		442	334
+regroup-35	seleucid	1008	WON		399	334
+regroup-35	seleucid	1009	WON		463	334
+regroup-35	seleucid	1010	WON		356	334
+regroup-35	thracia	1001	time		480	237
+regroup-35	thracia	1002	time		480	167
+regroup-35	thracia	1003	lost	debt	121	22
+regroup-35	thracia	1004	time		480	161
+regroup-35	thracia	1005	lost	conquered	169	0
+regroup-35	thracia	1006	lost	unpopular	138	7
+regroup-35	thracia	1007	lost	debt	76	20
+regroup-35	thracia	1008	lost	conquered	112	0
+regroup-35	thracia	1009	time		480	242
+regroup-35	thracia	1010	lost	debt	54	30
+HHA	armenia	1011	time		480	158
+HHA	armenia	1012	lost	debt	39	7
+HHA	armenia	1013	lost	debt	31	8
+HHA	armenia	1014	lost	debt	39	8
+HHA	armenia	1015	lost	debt	32	9
+HHA	armenia	1016	lost	debt	52	7
+HHA	armenia	1017	lost	conquered	66	0
+HHA	armenia	1018	lost	debt	34	8
+HHA	armenia	1019	lost	unpopular	357	24
+HHA	armenia	1020	lost	debt	32	11
+HHA	armenia	1021	lost	debt	33	8
+HHA	armenia	1022	lost	debt	29	6
+HHA	armenia	1023	lost	debt	28	7
+HHA	armenia	1024	lost	debt	42	7
+HHA	armenia	1025	time		480	88
+HHA	armenia	1026	time		480	148
+HHA	armenia	1027	lost	conquered	51	0
+HHA	armenia	1028	lost	debt	54	7
+HHA	armenia	1029	time		480	155
+HHA	armenia	1030	lost	debt	36	8
+HHA	bithynia	1011	lost	debt	339	9
+HHA	bithynia	1012	lost	debt	373	23
+HHA	bithynia	1013	lost	debt	306	31
+HHA	bithynia	1014	time		480	117
+HHA	bithynia	1015	lost	debt	106	15
+HHA	bithynia	1016	time		480	111
+HHA	bithynia	1017	lost	debt	202	17
+HHA	bithynia	1018	lost	conquered	30	0
+HHA	bithynia	1019	lost	debt	42	7
+HHA	bithynia	1020	lost	debt	318	33
+HHA	bithynia	1021	lost	debt	30	16
+HHA	bithynia	1022	lost	debt	107	9
+HHA	bithynia	1023	time		480	142
+HHA	bithynia	1024	lost	debt	18	8
+HHA	bithynia	1025	lost	debt	338	9
+HHA	bithynia	1026	lost	debt	30	14
+HHA	bithynia	1027	time		480	92
+HHA	bithynia	1028	lost	unpopular	292	12
+HHA	bithynia	1029	time		480	188
+HHA	bithynia	1030	time		480	113
+HHA	carthage	1011	time		480	200
+HHA	carthage	1012	WON		468	334
+HHA	carthage	1013	WON		402	334
+HHA	carthage	1014	time		480	328
+HHA	carthage	1015	time		480	262
+HHA	carthage	1016	time		480	278
+HHA	carthage	1017	lost	unpopular	439	262
+HHA	carthage	1018	time		480	175
+HHA	carthage	1019	lost	unpopular	156	65
+HHA	carthage	1020	time		480	326
+HHA	carthage	1021	WON		443	334
+HHA	carthage	1022	time		480	214
+HHA	carthage	1023	WON		443	334
+HHA	carthage	1024	time		480	271
+HHA	carthage	1025	WON		422	334
+HHA	carthage	1026	WON		475	334
+HHA	carthage	1027	WON		435	334
+HHA	carthage	1028	WON		372	334
+HHA	carthage	1029	WON		427	334
+HHA	carthage	1030	lost	unpopular	350	155
+HHA	greece	1011	time		480	230
+HHA	greece	1012	time		480	256
+HHA	greece	1013	time		480	302
+HHA	greece	1014	time		480	300
+HHA	greece	1015	lost	unpopular	438	128
+HHA	greece	1016	time		480	277
+HHA	greece	1017	time		480	138
+HHA	greece	1018	lost	unpopular	412	133
+HHA	greece	1019	time		480	136
+HHA	greece	1020	time		480	295
+HHA	greece	1021	time		480	275
+HHA	greece	1022	time		480	219
+HHA	greece	1023	time		480	148
+HHA	greece	1024	time		480	298
+HHA	greece	1025	time		480	294
+HHA	greece	1026	time		480	266
+HHA	greece	1027	time		480	213
+HHA	greece	1028	time		480	161
+HHA	greece	1029	time		480	161
+HHA	greece	1030	time		480	241
+HHA	macedonia	1011	time		480	259
+HHA	macedonia	1012	lost	unpopular	336	112
+HHA	macedonia	1013	time		480	176
+HHA	macedonia	1014	time		480	308
+HHA	macedonia	1015	time		480	290
+HHA	macedonia	1016	time		480	245
+HHA	macedonia	1017	lost	debt	76	29
+HHA	macedonia	1018	time		480	323
+HHA	macedonia	1019	time		480	280
+HHA	macedonia	1020	time		480	223
+HHA	macedonia	1021	time		480	139
+HHA	macedonia	1022	lost	debt	33	17
+HHA	macedonia	1023	time		480	175
+HHA	macedonia	1024	time		480	226
+HHA	macedonia	1025	time		480	262
+HHA	macedonia	1026	lost	unpopular	394	120
+HHA	macedonia	1027	lost	conquered	200	0
+HHA	macedonia	1028	lost	debt	34	10
+HHA	macedonia	1029	lost	debt	144	80
+HHA	macedonia	1030	time		480	149
+HHA	media	1011	time		480	106
+HHA	media	1012	time		480	277
+HHA	media	1013	time		480	24
+HHA	media	1014	time		480	242
+HHA	media	1015	lost	debt	468	161
+HHA	media	1016	time		480	165
+HHA	media	1017	time		480	226
+HHA	media	1018	time		480	266
+HHA	media	1019	time		480	111
+HHA	media	1020	time		480	71
+HHA	media	1021	time		480	18
+HHA	media	1022	lost	debt	68	20
+HHA	media	1023	time		480	98
+HHA	media	1024	lost	debt	25	13
+HHA	media	1025	time		480	12
+HHA	media	1026	time		480	180
+HHA	media	1027	time		480	193
+HHA	media	1028	time		480	188
+HHA	media	1029	lost	debt	166	9
+HHA	media	1030	time		480	272
+HHA	numidia	1011	lost	debt	31	8
+HHA	numidia	1012	time		480	41
+HHA	numidia	1013	time		480	22
+HHA	numidia	1014	lost	debt	45	10
+HHA	numidia	1015	lost	debt	38	9
+HHA	numidia	1016	lost	conquered	64	0
+HHA	numidia	1017	lost	debt	36	10
+HHA	numidia	1018	lost	debt	430	7
+HHA	numidia	1019	lost	debt	33	7
+HHA	numidia	1020	time		480	31
+HHA	numidia	1021	lost	debt	30	9
+HHA	numidia	1022	lost	debt	38	7
+HHA	numidia	1023	lost	conquered	58	0
+HHA	numidia	1024	time		480	28
+HHA	numidia	1025	lost	debt	288	36
+HHA	numidia	1026	lost	debt	48	7
+HHA	numidia	1027	lost	debt	140	15
+HHA	numidia	1028	time		480	66
+HHA	numidia	1029	lost	debt	37	9
+HHA	numidia	1030	lost	conquered	40	0
+HHA	ptolemaic	1011	WON		380	334
+HHA	ptolemaic	1012	WON		422	334
+HHA	ptolemaic	1013	time		480	328
+HHA	ptolemaic	1014	time		480	326
+HHA	ptolemaic	1015	WON		421	334
+HHA	ptolemaic	1016	lost	unpopular	461	185
+HHA	ptolemaic	1017	WON		435	334
+HHA	ptolemaic	1018	WON		469	334
+HHA	ptolemaic	1019	lost	debt	258	179
+HHA	ptolemaic	1020	WON		436	334
+HHA	ptolemaic	1021	WON		395	334
+HHA	ptolemaic	1022	WON		384	334
+HHA	ptolemaic	1023	WON		389	334
+HHA	ptolemaic	1024	WON		399	334
+HHA	ptolemaic	1025	WON		426	334
+HHA	ptolemaic	1026	WON		408	334
+HHA	ptolemaic	1027	WON		441	334
+HHA	ptolemaic	1028	WON		377	334
+HHA	ptolemaic	1029	WON		461	334
+HHA	ptolemaic	1030	lost	unpopular	349	167
+HHA	rome	1011	time		480	214
+HHA	rome	1012	time		480	322
+HHA	rome	1013	time		480	150
+HHA	rome	1014	time		480	222
+HHA	rome	1015	time		480	213
+HHA	rome	1016	time		480	137
+HHA	rome	1017	lost	unpopular	410	138
+HHA	rome	1018	time		480	224
+HHA	rome	1019	time		480	252
+HHA	rome	1020	time		480	238
+HHA	rome	1021	time		480	311
+HHA	rome	1022	time		480	262
+HHA	rome	1023	time		480	306
+HHA	rome	1024	time		480	171
+HHA	rome	1025	time		480	272
+HHA	rome	1026	time		480	227
+HHA	rome	1027	time		480	296
+HHA	rome	1028	time		480	252
+HHA	rome	1029	time		480	145
+HHA	rome	1030	time		480	139
+HHA	seleucid	1011	WON		427	334
+HHA	seleucid	1012	WON		404	334
+HHA	seleucid	1013	WON		397	334
+HHA	seleucid	1014	WON		400	334
+HHA	seleucid	1015	lost	unpopular	444	171
+HHA	seleucid	1016	WON		433	334
+HHA	seleucid	1017	time		480	292
+HHA	seleucid	1018	WON		333	334
+HHA	seleucid	1019	time		480	313
+HHA	seleucid	1020	WON		372	334
+HHA	seleucid	1021	time		480	309
+HHA	seleucid	1022	WON		399	334
+HHA	seleucid	1023	lost	unpopular	461	172
+HHA	seleucid	1024	time		480	327
+HHA	seleucid	1025	WON		398	334
+HHA	seleucid	1026	WON		436	334
+HHA	seleucid	1027	WON		402	334
+HHA	seleucid	1028	WON		450	334
+HHA	seleucid	1029	WON		399	334
+HHA	seleucid	1030	time		480	276
+HHA	thracia	1011	lost	unpopular	278	17
+HHA	thracia	1012	time		480	228
+HHA	thracia	1013	time		480	209
+HHA	thracia	1014	lost	conquered	146	0
+HHA	thracia	1015	time		480	246
+HHA	thracia	1016	lost	debt	161	28
+HHA	thracia	1017	time		480	136
+HHA	thracia	1018	time		480	265
+HHA	thracia	1019	time		480	291
+HHA	thracia	1020	time		480	133
+HHA	thracia	1021	lost	debt	288	66
+HHA	thracia	1022	lost	debt	192	23
+HHA	thracia	1023	lost	unpopular	118	21
+HHA	thracia	1024	time		480	315
+HHA	thracia	1025	lost	debt	60	12
+HHA	thracia	1026	time		480	323
+HHA	thracia	1027	time		480	173
+HHA	thracia	1028	lost	unpopular	451	247
+HHA	thracia	1029	time		480	292
+HHA	thracia	1030	time		480	170
+defend-12	armenia	1001	lost	debt	168	12
+defend-12	armenia	1002	lost	debt	101	9
+defend-12	armenia	1003	time		480	139
+defend-12	armenia	1004	lost	debt	167	16
+defend-12	armenia	1005	lost	debt	48	10
+defend-12	armenia	1006	lost	debt	113	13
+defend-12	armenia	1007	lost	unpopular	115	9
+defend-12	armenia	1008	lost	unpopular	209	67
+defend-12	armenia	1009	lost	debt	37	8
+defend-12	armenia	1010	lost	conquered	50	0
+defend-12	armenia	1011	time		480	96
+defend-12	armenia	1012	lost	debt	144	10
+defend-12	armenia	1013	lost	debt	42	7
+defend-12	armenia	1014	lost	debt	35	8
+defend-12	armenia	1015	lost	debt	39	6
+defend-12	armenia	1016	lost	debt	149	13
+defend-12	armenia	1017	lost	debt	31	8
+defend-12	armenia	1018	lost	debt	26	7
+defend-12	armenia	1019	lost	unpopular	249	43
+defend-12	armenia	1020	lost	debt	114	17
+defend-12	armenia	1021	lost	conquered	58	0
+defend-12	armenia	1022	lost	debt	23	7
+defend-12	armenia	1023	lost	debt	40	6
+defend-12	armenia	1024	lost	debt	59	6
+defend-12	armenia	1025	lost	debt	38	6
+defend-12	armenia	1026	time		480	176
+defend-12	armenia	1027	lost	debt	35	8
+defend-12	armenia	1028	lost	debt	66	7
+defend-12	armenia	1029	time		480	231
+defend-12	armenia	1030	lost	debt	36	9
+defend-12	bithynia	1001	lost	debt	18	7
+defend-12	bithynia	1002	lost	debt	38	10
+defend-12	bithynia	1003	time		480	177
+defend-12	bithynia	1004	lost	debt	15	8
+defend-12	bithynia	1005	time		480	38
+defend-12	bithynia	1006	lost	debt	42	10
+defend-12	bithynia	1007	time		480	152
+defend-12	bithynia	1008	time		480	113
+defend-12	bithynia	1009	time		480	118
+defend-12	bithynia	1010	time		480	317
+defend-12	bithynia	1011	lost	debt	113	11
+defend-12	bithynia	1012	lost	conquered	32	0
+defend-12	bithynia	1013	lost	debt	58	12
+defend-12	bithynia	1014	lost	debt	17	7
+defend-12	bithynia	1015	lost	debt	136	17
+defend-12	bithynia	1016	time		480	170
+defend-12	bithynia	1017	time		480	161
+defend-12	bithynia	1018	time		480	150
+defend-12	bithynia	1019	lost	debt	36	10
+defend-12	bithynia	1020	lost	unpopular	67	21
+defend-12	bithynia	1021	time		480	116
+defend-12	bithynia	1022	time		480	194
+defend-12	bithynia	1023	lost	unpopular	407	25
+defend-12	bithynia	1024	lost	debt	15	8
+defend-12	bithynia	1025	time		480	141
+defend-12	bithynia	1026	lost	debt	238	21
+defend-12	bithynia	1027	lost	debt	65	6
+defend-12	bithynia	1028	lost	debt	15	8
+defend-12	bithynia	1029	lost	unpopular	321	26
+defend-12	bithynia	1030	time		480	211
+defend-12	carthage	1001	WON		422	334
+defend-12	carthage	1002	time		480	188
+defend-12	carthage	1003	WON		438	334
+defend-12	carthage	1004	time		480	281
+defend-12	carthage	1005	time		480	244
+defend-12	carthage	1006	time		480	313
+defend-12	carthage	1007	WON		443	334
+defend-12	carthage	1008	WON		477	334
+defend-12	carthage	1009	time		480	219
+defend-12	carthage	1010	time		480	265
+defend-12	carthage	1011	time		480	206
+defend-12	carthage	1012	WON		429	334
+defend-12	carthage	1013	time		480	191
+defend-12	carthage	1014	WON		452	334
+defend-12	carthage	1015	time		480	319
+defend-12	carthage	1016	time		480	246
+defend-12	carthage	1017	time		480	220
+defend-12	carthage	1018	time		480	291
+defend-12	carthage	1019	WON		473	334
+defend-12	carthage	1020	WON		462	334
+defend-12	carthage	1021	time		480	318
+defend-12	carthage	1022	time		480	288
+defend-12	carthage	1023	time		480	185
+defend-12	carthage	1024	time		480	229
+defend-12	carthage	1025	time		480	201
+defend-12	carthage	1026	time		480	209
+defend-12	carthage	1027	lost	unpopular	354	117
+defend-12	carthage	1028	WON		391	334
+defend-12	carthage	1029	time		480	314
+defend-12	carthage	1030	WON		452	334
+defend-12	greece	1001	time		480	266
+defend-12	greece	1002	time		480	276
+defend-12	greece	1003	time		480	263
+defend-12	greece	1004	time		480	244
+defend-12	greece	1005	lost	unpopular	102	46
+defend-12	greece	1006	time		480	306
+defend-12	greece	1007	time		480	266
+defend-12	greece	1008	time		480	267
+defend-12	greece	1009	time		480	295
+defend-12	greece	1010	time		480	213
+defend-12	greece	1011	time		480	225
+defend-12	greece	1012	time		480	254
+defend-12	greece	1013	time		480	234
+defend-12	greece	1014	lost	unpopular	472	251
+defend-12	greece	1015	time		480	245
+defend-12	greece	1016	time		480	300
+defend-12	greece	1017	time		480	142
+defend-12	greece	1018	time		480	201
+defend-12	greece	1019	time		480	324
+defend-12	greece	1020	time		480	264
+defend-12	greece	1021	lost	unpopular	152	69
+defend-12	greece	1022	lost	unpopular	436	142
+defend-12	greece	1023	time		480	247
+defend-12	greece	1024	time		480	303
+defend-12	greece	1025	time		480	247
+defend-12	greece	1026	time		480	231
+defend-12	greece	1027	time		480	290
+defend-12	greece	1028	time		480	302
+defend-12	greece	1029	time		480	242
+defend-12	greece	1030	time		480	188
+defend-12	macedonia	1001	time		480	154
+defend-12	macedonia	1002	time		480	146
+defend-12	macedonia	1003	time		480	199
+defend-12	macedonia	1004	time		480	223
+defend-12	macedonia	1005	time		480	200
+defend-12	macedonia	1006	time		480	251
+defend-12	macedonia	1007	time		480	262
+defend-12	macedonia	1008	time		480	243
+defend-12	macedonia	1009	lost	debt	48	23
+defend-12	macedonia	1010	time		480	297
+defend-12	macedonia	1011	time		480	282
+defend-12	macedonia	1012	time		480	291
+defend-12	macedonia	1013	time		480	35
+defend-12	macedonia	1014	lost	unpopular	200	11
+defend-12	macedonia	1015	time		480	242
+defend-12	macedonia	1016	lost	debt	199	20
+defend-12	macedonia	1017	time		480	232
+defend-12	macedonia	1018	lost	debt	64	16
+defend-12	macedonia	1019	time		480	239
+defend-12	macedonia	1020	time		480	270
+defend-12	macedonia	1021	time		480	228
+defend-12	macedonia	1022	time		480	239
+defend-12	macedonia	1023	time		480	305
+defend-12	macedonia	1024	time		480	241
+defend-12	macedonia	1025	time		480	227
+defend-12	macedonia	1026	time		480	204
+defend-12	macedonia	1027	lost	conquered	258	0
+defend-12	macedonia	1028	lost	debt	33	9
+defend-12	macedonia	1029	lost	unpopular	199	57
+defend-12	macedonia	1030	time		480	226
+defend-12	media	1001	time		480	186
+defend-12	media	1002	time		480	231
+defend-12	media	1003	time		480	150
+defend-12	media	1004	time		480	216
+defend-12	media	1005	time		480	194
+defend-12	media	1006	time		480	195
+defend-12	media	1007	lost	debt	35	17
+defend-12	media	1008	time		480	165
+defend-12	media	1009	time		480	255
+defend-12	media	1010	time		480	193
+defend-12	media	1011	time		480	111
+defend-12	media	1012	time		480	187
+defend-12	media	1013	time		480	291
+defend-12	media	1014	lost	debt	82	18
+defend-12	media	1015	time		480	191
+defend-12	media	1016	time		480	124
+defend-12	media	1017	lost	debt	118	19
+defend-12	media	1018	time		480	147
+defend-12	media	1019	time		480	234
+defend-12	media	1020	time		480	189
+defend-12	media	1021	time		480	189
+defend-12	media	1022	time		480	231
+defend-12	media	1023	time		480	146
+defend-12	media	1024	time		480	72
+defend-12	media	1025	time		480	255
+defend-12	media	1026	time		480	166
+defend-12	media	1027	time		480	178
+defend-12	media	1028	time		480	211
+defend-12	media	1029	time		480	176
+defend-12	media	1030	time		480	170
+defend-12	numidia	1001	lost	debt	36	8
+defend-12	numidia	1002	time		480	22
+defend-12	numidia	1003	lost	debt	56	8
+defend-12	numidia	1004	lost	conquered	70	0
+defend-12	numidia	1005	lost	conquered	102	0
+defend-12	numidia	1006	lost	conquered	73	0
+defend-12	numidia	1007	time		480	189
+defend-12	numidia	1008	time		480	20
+defend-12	numidia	1009	lost	conquered	361	0
+defend-12	numidia	1010	lost	debt	107	6
+defend-12	numidia	1011	lost	debt	44	6
+defend-12	numidia	1012	lost	unpopular	203	9
+defend-12	numidia	1013	lost	debt	39	12
+defend-12	numidia	1014	lost	conquered	86	0
+defend-12	numidia	1015	lost	conquered	63	0
+defend-12	numidia	1016	lost	conquered	45	0
+defend-12	numidia	1017	lost	conquered	76	0
+defend-12	numidia	1018	lost	debt	36	7
+defend-12	numidia	1019	lost	conquered	52	0
+defend-12	numidia	1020	lost	unpopular	106	7
+defend-12	numidia	1021	lost	debt	52	10
+defend-12	numidia	1022	lost	conquered	102	0
+defend-12	numidia	1023	lost	debt	103	6
+defend-12	numidia	1024	time		480	19
+defend-12	numidia	1025	time		480	174
+defend-12	numidia	1026	lost	conquered	176	0
+defend-12	numidia	1027	lost	debt	71	10
+defend-12	numidia	1028	lost	debt	42	10
+defend-12	numidia	1029	lost	debt	50	8
+defend-12	numidia	1030	lost	debt	41	12
+defend-12	ptolemaic	1001	time		480	326
+defend-12	ptolemaic	1002	WON		410	334
+defend-12	ptolemaic	1003	time		480	302
+defend-12	ptolemaic	1004	WON		309	334
+defend-12	ptolemaic	1005	WON		470	334
+defend-12	ptolemaic	1006	WON		438	334
+defend-12	ptolemaic	1007	WON		470	334
+defend-12	ptolemaic	1008	WON		404	334
+defend-12	ptolemaic	1009	WON		464	334
+defend-12	ptolemaic	1010	WON		401	334
+defend-12	ptolemaic	1011	WON		400	334
+defend-12	ptolemaic	1012	WON		395	334
+defend-12	ptolemaic	1013	time		480	328
+defend-12	ptolemaic	1014	WON		423	334
+defend-12	ptolemaic	1015	time		480	273
+defend-12	ptolemaic	1016	WON		459	334
+defend-12	ptolemaic	1017	WON		379	334
+defend-12	ptolemaic	1018	time		480	328
+defend-12	ptolemaic	1019	WON		344	334
+defend-12	ptolemaic	1020	time		480	327
+defend-12	ptolemaic	1021	time		480	319
+defend-12	ptolemaic	1022	WON		455	334
+defend-12	ptolemaic	1023	time		480	316
+defend-12	ptolemaic	1024	time		480	301
+defend-12	ptolemaic	1025	WON		409	334
+defend-12	ptolemaic	1026	WON		327	334
+defend-12	ptolemaic	1027	WON		421	334
+defend-12	ptolemaic	1028	WON		476	334
+defend-12	ptolemaic	1029	WON		417	334
+defend-12	ptolemaic	1030	WON		473	334
+defend-12	rome	1001	time		480	298
+defend-12	rome	1002	time		480	257
+defend-12	rome	1003	time		480	223
+defend-12	rome	1004	WON		465	334
+defend-12	rome	1005	time		480	236
+defend-12	rome	1006	time		480	226
+defend-12	rome	1007	lost	unpopular	212	101
+defend-12	rome	1008	time		480	253
+defend-12	rome	1009	time		480	227
+defend-12	rome	1010	time		480	318
+defend-12	rome	1011	time		480	311
+defend-12	rome	1012	time		480	259
+defend-12	rome	1013	time		480	306
+defend-12	rome	1014	time		480	234
+defend-12	rome	1015	time		480	151
+defend-12	rome	1016	time		480	271
+defend-12	rome	1017	time		480	246
+defend-12	rome	1018	time		480	260
+defend-12	rome	1019	time		480	303
+defend-12	rome	1020	time		480	266
+defend-12	rome	1021	time		480	276
+defend-12	rome	1022	lost	unpopular	279	118
+defend-12	rome	1023	time		480	233
+defend-12	rome	1024	time		480	242
+defend-12	rome	1025	time		480	307
+defend-12	rome	1026	time		480	254
+defend-12	rome	1027	time		480	284
+defend-12	rome	1028	time		480	137
+defend-12	rome	1029	lost	unpopular	421	184
+defend-12	rome	1030	time		480	139
+defend-12	seleucid	1001	WON		414	334
+defend-12	seleucid	1002	time		480	319
+defend-12	seleucid	1003	WON		373	334
+defend-12	seleucid	1004	WON		412	334
+defend-12	seleucid	1005	time		480	308
+defend-12	seleucid	1006	WON		479	334
+defend-12	seleucid	1007	WON		359	334
+defend-12	seleucid	1008	WON		396	334
+defend-12	seleucid	1009	time		480	310
+defend-12	seleucid	1010	WON		410	334
+defend-12	seleucid	1011	WON		413	334
+defend-12	seleucid	1012	time		480	318
+defend-12	seleucid	1013	time		480	264
+defend-12	seleucid	1014	WON		429	334
+defend-12	seleucid	1015	WON		445	334
+defend-12	seleucid	1016	time		480	309
+defend-12	seleucid	1017	time		480	314
+defend-12	seleucid	1018	WON		378	334
+defend-12	seleucid	1019	WON		392	334
+defend-12	seleucid	1020	lost	unpopular	254	152
+defend-12	seleucid	1021	WON		359	334
+defend-12	seleucid	1022	WON		350	334
+defend-12	seleucid	1023	WON		418	334
+defend-12	seleucid	1024	lost	unpopular	474	197
+defend-12	seleucid	1025	WON		376	334
+defend-12	seleucid	1026	WON		367	334
+defend-12	seleucid	1027	WON		423	334
+defend-12	seleucid	1028	time		480	326
+defend-12	seleucid	1029	WON		459	334
+defend-12	seleucid	1030	time		480	319
+defend-12	thracia	1001	lost	unpopular	168	20
+defend-12	thracia	1002	time		480	173
+defend-12	thracia	1003	time		480	199
+defend-12	thracia	1004	time		480	138
+defend-12	thracia	1005	time		480	197
+defend-12	thracia	1006	lost	unpopular	94	6
+defend-12	thracia	1007	lost	debt	30	12
+defend-12	thracia	1008	time		480	129
+defend-12	thracia	1009	lost	debt	292	28
+defend-12	thracia	1010	time		480	235
+defend-12	thracia	1011	lost	unpopular	327	127
+defend-12	thracia	1012	lost	debt	113	13
+defend-12	thracia	1013	time		480	127
+defend-12	thracia	1014	lost	debt	35	8
+defend-12	thracia	1015	time		480	236
+defend-12	thracia	1016	time		480	241
+defend-12	thracia	1017	lost	debt	180	40
+defend-12	thracia	1018	time		480	256
+defend-12	thracia	1019	lost	unpopular	338	136
+defend-12	thracia	1020	time		480	213
+defend-12	thracia	1021	lost	unpopular	170	49
+defend-12	thracia	1022	time		480	147
+defend-12	thracia	1023	time		480	236
+defend-12	thracia	1024	time		480	164
+defend-12	thracia	1025	time		480	240
+defend-12	thracia	1026	lost	unpopular	362	25
+defend-12	thracia	1027	lost	debt	32	9
+defend-12	thracia	1028	lost	debt	149	12
+defend-12	thracia	1029	time		480	296
+defend-12	thracia	1030	time		480	166
+defend-25	armenia	1001	lost	debt	168	12
+defend-25	armenia	1002	lost	debt	101	9
+defend-25	armenia	1003	time		480	139
+defend-25	armenia	1004	lost	debt	167	16
+defend-25	armenia	1005	lost	debt	48	10
+defend-25	armenia	1006	lost	debt	113	13
+defend-25	armenia	1007	lost	unpopular	115	9
+defend-25	armenia	1008	lost	unpopular	234	64
+defend-25	armenia	1009	lost	debt	37	8
+defend-25	armenia	1010	lost	conquered	50	0
+defend-25	bithynia	1001	lost	debt	18	7
+defend-25	bithynia	1002	lost	debt	38	10
+defend-25	bithynia	1003	time		480	177
+defend-25	bithynia	1004	lost	debt	15	8
+defend-25	bithynia	1005	lost	unpopular	346	40
+defend-25	bithynia	1006	lost	debt	42	10
+defend-25	bithynia	1007	lost	debt	39	10
+defend-25	bithynia	1008	lost	debt	234	11
+defend-25	bithynia	1009	time		480	118
+defend-25	bithynia	1010	time		480	317
+defend-25	carthage	1001	WON		422	334
+defend-25	carthage	1002	time		480	188
+defend-25	carthage	1003	WON		438	334
+defend-25	carthage	1004	time		480	281
+defend-25	carthage	1005	time		480	244
+defend-25	carthage	1006	time		480	313
+defend-25	carthage	1007	WON		437	334
+defend-25	carthage	1008	WON		477	334
+defend-25	carthage	1009	time		480	219
+defend-25	carthage	1010	time		480	265
+defend-25	greece	1001	time		480	266
+defend-25	greece	1002	time		480	276
+defend-25	greece	1003	time		480	263
+defend-25	greece	1004	time		480	244
+defend-25	greece	1005	lost	unpopular	102	46
+defend-25	greece	1006	time		480	285
+defend-25	greece	1007	time		480	278
+defend-25	greece	1008	time		480	267
+defend-25	greece	1009	time		480	295
+defend-25	greece	1010	time		480	213
+defend-25	macedonia	1001	time		480	154
+defend-25	macedonia	1002	lost	unpopular	318	12
+defend-25	macedonia	1003	lost	debt	161	25
+defend-25	macedonia	1004	time		480	235
+defend-25	macedonia	1005	time		480	200
+defend-25	macedonia	1006	time		480	251
+defend-25	macedonia	1007	time		480	234
+defend-25	macedonia	1008	time		480	243
+defend-25	macedonia	1009	lost	debt	48	23
+defend-25	macedonia	1010	time		480	297
+defend-25	media	1001	time		480	179
+defend-25	media	1002	time		480	208
+defend-25	media	1003	time		480	150
+defend-25	media	1004	time		480	202
+defend-25	media	1005	time		480	242
+defend-25	media	1006	time		480	184
+defend-25	media	1007	lost	debt	35	17
+defend-25	media	1008	lost	unpopular	478	161
+defend-25	media	1009	time		480	255
+defend-25	media	1010	time		480	193
+defend-25	numidia	1001	lost	debt	36	8
+defend-25	numidia	1002	time		480	22
+defend-25	numidia	1003	lost	debt	56	8
+defend-25	numidia	1004	lost	conquered	70	0
+defend-25	numidia	1005	lost	conquered	102	0
+defend-25	numidia	1006	lost	conquered	73	0
+defend-25	numidia	1007	time		480	189
+defend-25	numidia	1008	time		480	19
+defend-25	numidia	1009	lost	conquered	361	0
+defend-25	numidia	1010	lost	debt	107	6
+defend-25	ptolemaic	1001	time		480	326
+defend-25	ptolemaic	1002	time		480	303
+defend-25	ptolemaic	1003	time		480	301
+defend-25	ptolemaic	1004	WON		309	334
+defend-25	ptolemaic	1005	WON		470	334
+defend-25	ptolemaic	1006	WON		438	334
+defend-25	ptolemaic	1007	WON		470	334
+defend-25	ptolemaic	1008	WON		404	334
+defend-25	ptolemaic	1009	WON		464	334
+defend-25	ptolemaic	1010	WON		401	334
+defend-25	rome	1001	time		480	298
+defend-25	rome	1002	time		480	251
+defend-25	rome	1003	time		480	223
+defend-25	rome	1004	time		480	261
+defend-25	rome	1005	time		480	235
+defend-25	rome	1006	time		480	185
+defend-25	rome	1007	time		480	308
+defend-25	rome	1008	time		480	253
+defend-25	rome	1009	time		480	225
+defend-25	rome	1010	time		480	266
+defend-25	seleucid	1001	WON		414	334
+defend-25	seleucid	1002	time		480	319
+defend-25	seleucid	1003	WON		373	334
+defend-25	seleucid	1004	WON		412	334
+defend-25	seleucid	1005	time		480	308
+defend-25	seleucid	1006	WON		479	334
+defend-25	seleucid	1007	WON		359	334
+defend-25	seleucid	1008	WON		396	334
+defend-25	seleucid	1009	time		480	310
+defend-25	seleucid	1010	WON		410	334
+defend-25	thracia	1001	lost	unpopular	168	20
+defend-25	thracia	1002	time		480	173
+defend-25	thracia	1003	time		480	199
+defend-25	thracia	1004	time		480	138
+defend-25	thracia	1005	time		480	197
+defend-25	thracia	1006	lost	unpopular	94	6
+defend-25	thracia	1007	lost	debt	30	12
+defend-25	thracia	1008	time		480	139
+defend-25	thracia	1009	lost	debt	54	12
+defend-25	thracia	1010	time		480	235
+defend-12-one-town	armenia	1001	lost	debt	227	10
+defend-12-one-town	armenia	1002	lost	debt	101	9
+defend-12-one-town	armenia	1003	time		480	102
+defend-12-one-town	armenia	1004	lost	debt	167	16
+defend-12-one-town	armenia	1005	lost	debt	48	10
+defend-12-one-town	armenia	1006	time		480	186
+defend-12-one-town	armenia	1007	lost	debt	112	7
+defend-12-one-town	armenia	1008	time		480	174
+defend-12-one-town	armenia	1009	lost	debt	37	8
+defend-12-one-town	armenia	1010	lost	conquered	50	0
+defend-12-one-town	bithynia	1001	lost	debt	72	8
+defend-12-one-town	bithynia	1002	lost	debt	38	10
+defend-12-one-town	bithynia	1003	time		480	175
+defend-12-one-town	bithynia	1004	lost	debt	353	11
+defend-12-one-town	bithynia	1005	time		480	108
+defend-12-one-town	bithynia	1006	lost	debt	69	20
+defend-12-one-town	bithynia	1007	lost	unpopular	295	20
+defend-12-one-town	bithynia	1008	time		480	141
+defend-12-one-town	bithynia	1009	lost	unpopular	285	24
+defend-12-one-town	bithynia	1010	lost	unpopular	92	14
+defend-12-one-town	carthage	1001	time		480	277
+defend-12-one-town	carthage	1002	WON		384	334
+defend-12-one-town	carthage	1003	time		480	326
+defend-12-one-town	carthage	1004	time		480	216
+defend-12-one-town	carthage	1005	time		480	288
+defend-12-one-town	carthage	1006	time		480	247
+defend-12-one-town	carthage	1007	WON		449	334
+defend-12-one-town	carthage	1008	time		480	327
+defend-12-one-town	carthage	1009	lost	unpopular	465	207
+defend-12-one-town	carthage	1010	WON		430	334
+defend-12-one-town	greece	1001	time		480	293
+defend-12-one-town	greece	1002	time		480	283
+defend-12-one-town	greece	1003	time		480	290
+defend-12-one-town	greece	1004	time		480	281
+defend-12-one-town	greece	1005	lost	unpopular	102	46
+defend-12-one-town	greece	1006	time		480	196
+defend-12-one-town	greece	1007	time		480	293
+defend-12-one-town	greece	1008	time		480	306
+defend-12-one-town	greece	1009	time		480	249
+defend-12-one-town	greece	1010	time		480	281
+defend-12-one-town	macedonia	1001	time		480	141
+defend-12-one-town	macedonia	1002	lost	debt	34	10
+defend-12-one-town	macedonia	1003	lost	debt	108	40
+defend-12-one-town	macedonia	1004	lost	unpopular	271	126
+defend-12-one-town	macedonia	1005	time		480	256
+defend-12-one-town	macedonia	1006	time		480	293
+defend-12-one-town	macedonia	1007	lost	conquered	191	0
+defend-12-one-town	macedonia	1008	lost	debt	228	11
+defend-12-one-town	macedonia	1009	lost	debt	48	23
+defend-12-one-town	macedonia	1010	time		480	254
+defend-12-one-town	media	1001	time		480	181
+defend-12-one-town	media	1002	time		480	166
+defend-12-one-town	media	1003	time		480	19
+defend-12-one-town	media	1004	time		480	206
+defend-12-one-town	media	1005	time		480	171
+defend-12-one-town	media	1006	lost	unpopular	225	92
+defend-12-one-town	media	1007	lost	debt	35	17
+defend-12-one-town	media	1008	lost	debt	132	16
+defend-12-one-town	media	1009	time		480	188
+defend-12-one-town	media	1010	time		480	179
+defend-12-one-town	numidia	1001	lost	debt	36	8
+defend-12-one-town	numidia	1002	time		480	46
+defend-12-one-town	numidia	1003	lost	debt	56	8
+defend-12-one-town	numidia	1004	lost	conquered	70	0
+defend-12-one-town	numidia	1005	lost	conquered	102	0
+defend-12-one-town	numidia	1006	lost	conquered	73	0
+defend-12-one-town	numidia	1007	time		480	190
+defend-12-one-town	numidia	1008	time		480	40
+defend-12-one-town	numidia	1009	lost	debt	94	14
+defend-12-one-town	numidia	1010	lost	debt	107	6
+defend-12-one-town	ptolemaic	1001	time		480	218
+defend-12-one-town	ptolemaic	1002	WON		400	334
+defend-12-one-town	ptolemaic	1003	time		480	232
+defend-12-one-town	ptolemaic	1004	time		480	322
+defend-12-one-town	ptolemaic	1005	WON		440	334
+defend-12-one-town	ptolemaic	1006	WON		430	334
+defend-12-one-town	ptolemaic	1007	WON		381	334
+defend-12-one-town	ptolemaic	1008	time		480	317
+defend-12-one-town	ptolemaic	1009	WON		434	334
+defend-12-one-town	ptolemaic	1010	time		480	304
+defend-12-one-town	rome	1001	time		480	181
+defend-12-one-town	rome	1002	time		480	247
+defend-12-one-town	rome	1003	time		480	236
+defend-12-one-town	rome	1004	time		480	223
+defend-12-one-town	rome	1005	time		480	277
+defend-12-one-town	rome	1006	time		480	231
+defend-12-one-town	rome	1007	time		480	216
+defend-12-one-town	rome	1008	time		480	237
+defend-12-one-town	rome	1009	time		480	252
+defend-12-one-town	rome	1010	time		480	275
+defend-12-one-town	seleucid	1001	WON		443	334
+defend-12-one-town	seleucid	1002	WON		443	334
+defend-12-one-town	seleucid	1003	WON		439	334
+defend-12-one-town	seleucid	1004	WON		473	334
+defend-12-one-town	seleucid	1005	WON		411	334
+defend-12-one-town	seleucid	1006	time		480	288
+defend-12-one-town	seleucid	1007	WON		324	334
+defend-12-one-town	seleucid	1008	WON		370	334
+defend-12-one-town	seleucid	1009	time		480	304
+defend-12-one-town	seleucid	1010	WON		400	334
+defend-12-one-town	thracia	1001	time		480	236
+defend-12-one-town	thracia	1002	time		480	136
+defend-12-one-town	thracia	1003	time		480	186
+defend-12-one-town	thracia	1004	lost	unpopular	372	25
+defend-12-one-town	thracia	1005	time		480	199
+defend-12-one-town	thracia	1006	lost	unpopular	94	6
+defend-12-one-town	thracia	1007	lost	debt	30	12
+defend-12-one-town	thracia	1008	time		480	90
+defend-12-one-town	thracia	1009	lost	unpopular	363	47
+defend-12-one-town	thracia	1010	lost	debt	324	37
+scarce	armenia	1001	lost	debt	71	21
+scarce	armenia	1002	lost	debt	35	8
+scarce	armenia	1003	lost	debt	47	12
+scarce	armenia	1004	lost	debt	32	9
+scarce	armenia	1005	time		480	250
+scarce	armenia	1006	time		480	147
+scarce	armenia	1007	time		480	93
+scarce	armenia	1008	time		480	184
+scarce	armenia	1009	time		480	209
+scarce	armenia	1010	lost	debt	64	11
+scarce	bithynia	1001	lost	debt	18	7
+scarce	bithynia	1002	lost	debt	99	20
+scarce	bithynia	1003	time		480	157
+scarce	bithynia	1004	lost	debt	15	8
+scarce	bithynia	1005	lost	debt	44	10
+scarce	bithynia	1006	lost	debt	45	14
+scarce	bithynia	1007	time		480	175
+scarce	bithynia	1008	time		480	130
+scarce	bithynia	1009	lost	unpopular	215	19
+scarce	bithynia	1010	time		480	154
+scarce	carthage	1001	lost	unpopular	419	204
+scarce	carthage	1002	WON		426	334
+scarce	carthage	1003	WON		295	334
+scarce	carthage	1004	time		480	323
+scarce	carthage	1005	WON		474	334
+scarce	carthage	1006	WON		432	334
+scarce	carthage	1007	WON		471	334
+scarce	carthage	1008	time		480	328
+scarce	carthage	1009	time		480	277
+scarce	carthage	1010	WON		358	334
+scarce	greece	1001	time		480	322
+scarce	greece	1002	lost	unpopular	411	143
+scarce	greece	1003	time		480	248
+scarce	greece	1004	time		480	227
+scarce	greece	1005	time		480	145
+scarce	greece	1006	lost	unpopular	360	132
+scarce	greece	1007	time		480	313
+scarce	greece	1008	time		480	316
+scarce	greece	1009	time		480	262
+scarce	greece	1010	lost	unpopular	458	140
+scarce	macedonia	1001	lost	unpopular	401	143
+scarce	macedonia	1002	time		480	243
+scarce	macedonia	1003	time		480	268
+scarce	macedonia	1004	time		480	292
+scarce	macedonia	1005	time		480	235
+scarce	macedonia	1006	time		480	249
+scarce	macedonia	1007	lost	unpopular	143	33
+scarce	macedonia	1008	lost	unpopular	426	135
+scarce	macedonia	1009	time		480	146
+scarce	macedonia	1010	time		480	302
+scarce	media	1001	time		480	226
+scarce	media	1002	lost	debt	57	21
+scarce	media	1003	time		480	266
+scarce	media	1004	time		480	161
+scarce	media	1005	time		480	178
+scarce	media	1006	time		480	152
+scarce	media	1007	time		480	258
+scarce	media	1008	time		480	242
+scarce	media	1009	time		480	189
+scarce	media	1010	time		480	246
+scarce	numidia	1001	lost	conquered	69	0
+scarce	numidia	1002	lost	debt	53	12
+scarce	numidia	1003	time		480	150
+scarce	numidia	1004	lost	conquered	117	0
+scarce	numidia	1005	lost	debt	29	7
+scarce	numidia	1006	lost	conquered	30	0
+scarce	numidia	1007	lost	debt	258	19
+scarce	numidia	1008	lost	debt	81	10
+scarce	numidia	1009	lost	debt	54	11
+scarce	numidia	1010	lost	debt	43	11
+scarce	ptolemaic	1001	WON		472	334
+scarce	ptolemaic	1002	time		480	231
+scarce	ptolemaic	1003	time		480	308
+scarce	ptolemaic	1004	WON		414	334
+scarce	ptolemaic	1005	WON		331	334
+scarce	ptolemaic	1006	time		480	211
+scarce	ptolemaic	1007	time		480	320
+scarce	ptolemaic	1008	lost	debt	348	183
+scarce	ptolemaic	1009	time		480	328
+scarce	ptolemaic	1010	time		480	327
+scarce	rome	1001	time		480	258
+scarce	rome	1002	lost	unpopular	453	139
+scarce	rome	1003	time		480	298
+scarce	rome	1004	time		480	292
+scarce	rome	1005	time		480	145
+scarce	rome	1006	lost	unpopular	427	135
+scarce	rome	1007	time		480	321
+scarce	rome	1008	lost	unpopular	250	32
+scarce	rome	1009	time		480	173
+scarce	rome	1010	time		480	326
+scarce	seleucid	1001	WON		320	334
+scarce	seleucid	1002	WON		455	334
+scarce	seleucid	1003	WON		451	334
+scarce	seleucid	1004	WON		420	334
+scarce	seleucid	1005	WON		362	334
+scarce	seleucid	1006	WON		474	334
+scarce	seleucid	1007	WON		441	334
+scarce	seleucid	1008	WON		402	334
+scarce	seleucid	1009	time		480	328
+scarce	seleucid	1010	WON		382	334
+scarce	thracia	1001	time		480	147
+scarce	thracia	1002	time		480	146
+scarce	thracia	1003	lost	debt	48	17
+scarce	thracia	1004	lost	unpopular	222	34
+scarce	thracia	1005	lost	unpopular	97	16
+scarce	thracia	1006	lost	conquered	68	0
+scarce	thracia	1007	lost	debt	81	18
+scarce	thracia	1008	lost	unpopular	109	9
+scarce	thracia	1009	time		480	231
+scarce	thracia	1010	time		480	159
