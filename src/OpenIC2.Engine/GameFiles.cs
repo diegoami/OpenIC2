@@ -56,6 +56,7 @@ public static class GameFiles
     public static WindowPlacement LoadGame(GameMemory m, Stream file)
     {
         TransferGame(new Transfer(m, file, writing: false));
+        m.JointAlliance = ReadJointAlliance(file);
         m.SetI16(SelectedArmy, -1);
         m.SetI16(SelectedFleet, -1);
         return new(m.I16(WindowLeft), m.I16(WindowTop), m.I16(WindowHeight), m.I16(WindowWidth));
@@ -69,8 +70,25 @@ public static class GameFiles
         m.SetI16(WindowHeight, window.Height);
         m.SetI16(WindowWidth, window.Width);
         TransferGame(new Transfer(m, file, writing: true));
+        if (m.JointAlliance is { } pair)
+        {
+            file.Write(JointAllianceTrailer);
+            file.WriteByte((byte)pair.First);
+            file.WriteByte((byte)pair.Second);
+        }
         m.SetI16(SelectedArmy, -1);
         m.SetI16(SelectedFleet, -1);
+    }
+
+    private static ReadOnlySpan<byte> JointAllianceTrailer => "OpenIC2-JointAlliance-1"u8;
+
+    private static PairScenario? ReadJointAlliance(Stream file)
+    {
+        Span<byte> trailer = stackalloc byte[JointAllianceTrailer.Length];
+        if (file.ReadAtLeast(trailer, trailer.Length, throwOnEndOfStream: false) != trailer.Length
+            || !trailer.SequenceEqual(JointAllianceTrailer)) return null;
+        int first = file.ReadByte(), second = file.ReadByte();
+        return PairScenario.All.FirstOrDefault(pair => pair.First == first && pair.Second == second);
     }
 
     /// <summary>The original's loader and saver visit the same blocks in the same order.</summary>

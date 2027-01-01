@@ -2,7 +2,7 @@
 //
 //   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--saves FOLDER] [--pictures FOLDER]
 //   OpenIC2.AppCheck ORIGINAL --endings [--games N] [--first N] [--keep FOLDER] [--pictures FOLDER]
-//   OpenIC2.AppCheck ORIGINAL --pairs
+//   OpenIC2.AppCheck ORIGINAL --pairs [--joint-alliance]
 //   OpenIC2.AppCheck ORIGINAL --watch [--games N] [--first N] [--pictures FOLDER]
 //
 // With --watch the strategist plays the listed games in the window without pauses and checks their end turns and city counts.
@@ -37,7 +37,7 @@ if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0),
 if (args.Contains("--pairs"))
 {
     foreach (PairScenario scenario in PairScenario.All)
-        new RandomPlayer(files, 0, null, []).CheckPair(scenario);
+        new RandomPlayer(files, 0, null, []).CheckPair(scenario, args.Contains("--joint-alliance"));
     return 0;
 }
 string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s
@@ -132,12 +132,17 @@ sealed class RandomPlayer
         Directory.Delete(folder, true);
     }
 
-    public void CheckPair(PairScenario scenario)
+    public void CheckPair(PairScenario scenario, bool jointAlliance)
     {
         Doing = scenario.Title;
         decided = true;
         Menu menu = view.GetVisualDescendants().OfType<Menu>().Single();
         MenuItem choices = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Two seats"));
+        if (jointAlliance)
+        {
+            MenuItem toggle = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Keep alliance and share war declarations"));
+            toggle.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+        }
         MenuItem entry = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, scenario.Title));
         entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
         After();
@@ -146,6 +151,8 @@ sealed class RandomPlayer
         int[] humans = [.. Enumerable.Range(0, Addresses.NationCount).Where(n => M.U8(Nation.At(n) + Nation.Human) != 0)];
         if (!humans.SequenceEqual(pair.Order()) || scenario.StartingRelation(M) != Relation.Alliance)
             throw new InvalidOperationException("The selected campaign did not start with the expected allied seats.");
+        if (M.JointAlliance != (jointAlliance ? scenario : null))
+            throw new InvalidOperationException("The selected alliance rule was not applied.");
         int first = M.I16(Addresses.CurrentNation);
         Do("sb_Endturn");
         int second = M.I16(Addresses.CurrentNation);

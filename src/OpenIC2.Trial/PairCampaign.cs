@@ -15,13 +15,13 @@ internal sealed class PairCampaign : IGameEvents, IStage
     private Game.Battle? battle;
     private bool battleOver;
 
-    private PairCampaign(byte[] data, PairScenario scenario, uint seed, Manner manner, Fixes fixes)
+    private PairCampaign(byte[] data, PairScenario scenario, uint seed, Manner manner, Fixes fixes, bool jointAlliance)
     {
         game = new Game(memory, this) { Fixes = fixes };
         GameFiles.LoadData(memory, new MemoryStream(data));
         memory.SetU32(Addresses.RandomSeed, seed);
         game.InitialiseNewGame(600, 0);
-        scenario.Prepare(memory, game);
+        scenario.Prepare(memory, game, jointAlliance);
         pilots = new[] { scenario.First, scenario.Second }.ToDictionary(n => n,
             n => new Autopilot(memory, game, n, new MapSelection(), this, manner));
         peaks = pilots.ToDictionary(pair => pair.Key, pair => pair.Value.Seat.Holds(pair.Key));
@@ -62,10 +62,10 @@ internal sealed class PairCampaign : IGameEvents, IStage
         };
     }
 
-    public static void Run(byte[] data, PairScenario scenario, uint seed, Manner manner, Fixes fixes, int rounds, bool verify)
+    public static void Run(byte[] data, PairScenario scenario, uint seed, Manner manner, Fixes fixes, int rounds, bool verify, bool jointAlliance)
     {
         if (verify && manner.General == 0) throw new ArgumentException("Pair replay requires a Focus general.");
-        var campaign = new PairCampaign(data, scenario, seed, manner, fixes);
+        var campaign = new PairCampaign(data, scenario, seed, manner, fixes, jointAlliance);
         Replay? record = verify ? new() : null;
         if (record is not null)
         {
@@ -75,11 +75,11 @@ internal sealed class PairCampaign : IGameEvents, IStage
         Outcome[] outcomes = campaign.Play(rounds, record);
         if (record is not null)
         {
-            var replay = new PairCampaign(data, scenario, seed, manner, fixes) { script = record };
+            var replay = new PairCampaign(data, scenario, seed, manner, fixes, jointAlliance) { script = record };
             if (!outcomes.SequenceEqual(replay.Play(rounds, null)) || record.HasMore)
                 throw new InvalidDataException("Campaign replay did not reach the same ending.");
         }
-        Console.WriteLine($"{scenario.Id} {seed} {manner.Arm} {(manner.Careful ? "careful" : "standard")}");
+        Console.WriteLine($"{scenario.Id} {seed} {manner.Arm} {(manner.Careful ? "careful" : "standard")}{(jointAlliance ? " joint-alliance" : "")}");
         foreach (Outcome outcome in outcomes) Console.WriteLine($"    {outcome}");
         if (record is not null) Console.WriteLine($"    replay matched {record.Turns - 1} seat turns and the opening");
     }
@@ -121,6 +121,9 @@ internal sealed class PairCampaign : IGameEvents, IStage
 
         void Mark()
         {
+            if (memory.JointAlliance is { } pair && seats.All(pilot => !pilot.Seat.Over)
+                && pair.StartingRelation(memory) != Relation.Alliance)
+                throw new InvalidDataException("The joint alliance ended while both players still held their seats.");
             foreach (Autopilot pilot in seats)
             {
                 PlayerSeat seat = pilot.Seat;

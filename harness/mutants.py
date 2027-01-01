@@ -317,6 +317,15 @@ WINDOWS = [
 
 
 UNIT_TESTS = {
+    ("joint alliance: a declaration fails to include the partner", "Game.Nations.cs",
+     "            ShareWar(nation, other);\n            ShareWar(other, nation);", ""):
+        ("OpenIC2.Engine", "JointAllianceTests.New_wars_are_shared_even_when_the_enemy_declares_them"),
+    ("joint alliance: an outside alliance takes precedence", "Game.Nations.cs",
+     " || JointAllies(nation, third)", ""):
+        ("OpenIC2.Engine", "JointAllianceTests.A_third_party_alliance_cannot_turn_the_pair_against_each_other"),
+    ("joint alliance: a peace settlement can dissolve the pact", "Game.Nations.cs",
+     "        if (!conquest && JointAllies(nation, other)) return;\n", ""):
+        ("OpenIC2.Engine", "JointAllianceTests.A_separate_peace_keeps_the_pact_but_does_not_end_the_partners_war"),
     ("cargo: clear the fleet on the army's square", "Game.Units.cs", "else if (Fixed(Fixes.Cargo))", "else if (Fixed(Fixes.None))"):
         ("OpenIC2.Engine", "FixesTests.AnArmyLostAtSeaLeavesItsOwnFleet"),
     ("cargo: keep removing units after cargo is gone", "Game.Units.cs", "i <= lost && (Aboard() > -1 || !Fixed(Fixes.Cargo))", "i <= lost"):

@@ -4,12 +4,45 @@ namespace OpenIC2.Engine;
 
 public sealed partial class Game
 {
+    // An optional scenario rule. The original diplomatic paths apply outside the two player seats.
+    private int JointPartner(int nation)
+    {
+        if (m.JointAlliance is not { } pair || (nation != pair.First && nation != pair.Second))
+            return -1;
+        if (m.U8(Nation.At(pair.First) + Nation.Human) == 0 || m.U8(Nation.At(pair.Second) + Nation.Human) == 0
+            || pair.StartingRelation(m) != Relation.Alliance)
+            return -1;
+        return nation == pair.First ? pair.Second : pair.First;
+    }
+
+    private bool JointAllies(int nation, int other) => other >= 0 && JointPartner(nation) == other;
+
+    internal void ShareStartingWars(int first, int second)
+    {
+        for (int enemy = 0; enemy < NationCount; enemy++)
+        {
+            if (m.I16(Nation.At(first) + Nation.Relations + enemy * 2) == Relation.War) ShareWar(first, enemy);
+            if (m.I16(Nation.At(second) + Nation.Relations + enemy * 2) == Relation.War) ShareWar(second, enemy);
+        }
+    }
+
+    private void ShareWar(int nation, int enemy)
+    {
+        int partner = JointPartner(nation);
+        if (partner >= 0 && enemy != nation && enemy != partner
+            && m.I16(Nation.At(partner) + Nation.Relations + enemy * 2) != Relation.War)
+            SetRelation(partner, enemy, Relation.War);
+    }
+
     /// <summary>
     /// Sets the relation between two nations, original 0x449B40. Peace after anything else first means a pause.
     /// An alliance brings the ally's wars, and a war brings war with the enemy's allies.
     /// </summary>
-    public void SetRelation(int nation, int other, short relation)
+    public void SetRelation(int nation, int other, short relation) => SetRelation(nation, other, relation, conquest: false);
+
+    private void SetRelation(int nation, int other, short relation, bool conquest)
     {
+        if (!conquest && JointAllies(nation, other)) return;
         int RelationAt(int a, int b) => Nation.At(a) + Nation.Relations + b * 2;
 
         if (relation == Relation.Peace)
@@ -28,10 +61,18 @@ public sealed partial class Game
         int drawnIn = relation == Relation.Alliance ? Relation.War : Relation.Alliance;
         for (int third = 0; third < NationCount; third++)
         {
-            if (m.I16(RelationAt(other, third)) != drawnIn || m.I16(RelationAt(nation, third)) == Relation.War) continue;
+            if (m.I16(RelationAt(other, third)) != drawnIn || m.I16(RelationAt(nation, third)) == Relation.War
+                || JointAllies(nation, third)) continue;
             m.SetI16(RelationAt(nation, third), Relation.War);
             m.SetI16(RelationAt(third, nation), Relation.War);
             AnnounceRelation(nation, third, Relation.War);
+            ShareWar(nation, third);
+            ShareWar(third, nation);
+        }
+        if (relation == Relation.War)
+        {
+            ShareWar(nation, other);
+            ShareWar(other, nation);
         }
     }
 

@@ -45,7 +45,7 @@ if (Option("--scenario", "") is { Length: > 0 } scenarioId)
         throw new ArgumentException("Two-seat scenarios use battle maps for player battles and strength for computer battles.");
     Fixes fixes = Option("--fixes", "none") == "all" ? Fixes.All : Fixes.None;
     for (int seed = range[0]; seed <= range[^1]; seed++)
-        PairCampaign.Run(data, scenario, (uint)seed, manner, fixes, turns, verify);
+        PairCampaign.Run(data, scenario, (uint)seed, manner, fixes, turns, verify, args.Contains("--joint-alliance"));
     return;
 }
 

@@ -193,6 +193,17 @@ public sealed partial class MainView : UserControl, IGameEvents
             item.Click += (_, _) => Look.Later(() => Run(() => NewGame(scenario)));
             scenarios.Items.Add(item);
         }
+        scenarios.Items.Add(new Separator());
+        var jointAlliance = new MenuItem { Header = "Keep alliance and share war declarations" };
+        jointAlliance.Icon = settings.JointAlliance ? new TextBlock { Text = "✓" } : null;
+        jointAlliance.Click += (_, _) =>
+        {
+            settings = settings with { Folder = files.Folder, JointAlliance = !settings.JointAlliance };
+            settings.Save(settingsFile);
+            jointAlliance.Icon = settings.JointAlliance ? new TextBlock { Text = "✓" } : null;
+        };
+        dropDown.Add(jointAlliance);
+        scenarios.Items.Add(jointAlliance);
         bar.Items.Insert(bar.Items.Count - 1, scenarios);
         return bar;
 
@@ -382,6 +393,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         if (running > 0 && !(harmless && Inspecting)) return;
         running++;
         byte[] before = m.Image.ToArray();
+        PairScenario? previousAlliance = m.JointAlliance;
         try
         {
             order();
@@ -393,6 +405,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
         catch (Exception e) when (e is DivideByZeroException or ArgumentOutOfRangeException or IndexOutOfRangeException or InvalidDataException)
         {
+            m.JointAlliance = previousAlliance;
             Recover(before, e);
         }
         finally
@@ -576,7 +589,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         savedAs = null;
         if (scenario is null) PickLeaders();
-        else scenario.Prepare(m, game);
+        else scenario.Prepare(m, game, settings.JointAlliance);
         UpdateMenus();
         if (!Playing) return;
         if (m.U8(Record + Nation.Human) == 0) game.Play();
