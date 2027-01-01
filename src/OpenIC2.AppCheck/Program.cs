@@ -2,6 +2,7 @@
 //
 //   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--saves FOLDER] [--pictures FOLDER]
 //   OpenIC2.AppCheck ORIGINAL --endings [--games N] [--first N] [--keep FOLDER] [--pictures FOLDER]
+//   OpenIC2.AppCheck ORIGINAL --pairs
 //   OpenIC2.AppCheck ORIGINAL --watch [--games N] [--first N] [--pictures FOLDER]
 //
 // With --watch the strategist plays the listed games in the window without pauses and checks their end turns and city counts.
@@ -33,6 +34,12 @@ AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatfo
     }).SetupWithoutStarting();
 OriginalFiles files = OriginalFiles.Open(args[0]);
 if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", WatchedGame.All.Length), pictures);
+if (args.Contains("--pairs"))
+{
+    foreach (PairScenario scenario in PairScenario.All)
+        new RandomPlayer(files, 0, null, []).CheckPair(scenario);
+    return 0;
+}
 string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s
     ? [.. Directory.EnumerateFiles(args[s + 1], "*", SearchOption.AllDirectories).Where(f => f.EndsWith(".sav", StringComparison.OrdinalIgnoreCase)).Order(StringComparer.Ordinal)] : [];
 int first = Option("--first", 0), games = Option("--games", 4), failures = 0;
@@ -120,6 +127,35 @@ sealed class RandomPlayer
         }
         Fight();
         ReadHelp();
+        timer.Stop();
+        window.Close();
+        Directory.Delete(folder, true);
+    }
+
+    public void CheckPair(PairScenario scenario)
+    {
+        Doing = scenario.Title;
+        decided = true;
+        Menu menu = view.GetVisualDescendants().OfType<Menu>().Single();
+        MenuItem choices = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Two seats"));
+        MenuItem entry = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, scenario.Title));
+        entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+        After();
+
+        int[] pair = [scenario.First, scenario.Second];
+        int[] humans = [.. Enumerable.Range(0, Addresses.NationCount).Where(n => M.U8(Nation.At(n) + Nation.Human) != 0)];
+        if (!humans.SequenceEqual(pair.Order()) || scenario.StartingRelation(M) != Relation.Alliance)
+            throw new InvalidOperationException("The selected campaign did not start with the expected allied seats.");
+        int first = M.I16(Addresses.CurrentNation);
+        Do("sb_Endturn");
+        int second = M.I16(Addresses.CurrentNation);
+        if (!pair.Contains(first) || !pair.Contains(second) || first == second)
+            throw new InvalidOperationException("The other player did not get their turn.");
+        M.SetI16(Nation.At(first) + Nation.Unity, 399);
+        Do("sb_Endturn");
+        if (M.U8(Nation.At(first) + Nation.Human) != 0 || !view.Game.AnyHuman || M.I16(Addresses.CurrentNation) != second)
+            throw new InvalidOperationException("The remaining player did not retain their seat.");
+        Console.WriteLine($"ok   {scenario.Id}: allied seats, turn handoff and continuation after losing a seat");
         timer.Stop();
         window.Close();
         Directory.Delete(folder, true);

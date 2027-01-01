@@ -104,7 +104,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         SetFastBattles(settings.FastBattles);
         SetComputerBattles(settings.ComputerBattlesOnMap);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
-        m.SetU32(Addresses.RandomSeed, scenario?.Seed ?? NewSeed());
+        m.SetU32(Addresses.RandomSeed, NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         UpdateMenus();
     }
