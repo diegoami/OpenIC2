@@ -55,16 +55,20 @@ public sealed partial class Game
         short attacker = m.I16(army + Army.Owner);
         DamageArmy(a, losses);
         m.SetI16(army + Army.Moves, 0);
-        byte[] owner = NationName(m.I16(city + City.Owner));
+        int defender = m.I16(city + City.Owner);
+        bool computer = !CurrentIsHuman;
+        byte[] owner = NationName(defender);
         if (attack <= defence)
         {
             events.PlaySound(6);
             AddNews(NationName(attacker), Text(" fails to capture "), CityName(c), Text("   ("), owner, Text(")."));
+            if (computer) events.ComputerAttackedTown(c, defender);
             return;
         }
         events.PlaySound(7);
         AddNews(CityName(c), Text("   ("), owner, Text(")  falls to "), NationName(attacker), Text("."));
         CaptureCity(c, a);
+        if (computer) events.ComputerAttackedTown(c, defender);
     }
 
     /// <summary>An attack lowers one of a city's figures, to three quarters at worst, original 0x44B230.</summary>

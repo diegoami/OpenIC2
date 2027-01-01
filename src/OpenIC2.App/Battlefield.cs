@@ -189,12 +189,7 @@ public sealed partial class MainView
                 };
             });
         UpdateMenus();
-        if (m.U8(Record + Nation.Human) == 0) game.Play();
-        else
-        {
-            OpenWindows();
-            ShowNews();
-        }
+        ContinueAfterBattle();
     }
 
     private void ShowResult(Game.BattleOverDialog result) => Open(result, "TBattleOver", (view, d) =>

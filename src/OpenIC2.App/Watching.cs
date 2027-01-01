@@ -411,8 +411,7 @@ public sealed partial class MainView : IStage
     {
         BeforeOrder();
         owners = null;
-        CloseWindows();
-        game.EndTurn();
+        AdvanceFromPlayerTurn();
         Fight();
     }
 
@@ -449,12 +448,7 @@ public sealed partial class MainView : IStage
             }
             UpdateMenus();
             if (!Playing) return;
-            if (m.U8(Record + Nation.Human) == 0) game.Play();
-            else
-            {
-                OpenWindows();
-                ShowNews();
-            }
+            ContinueAfterBattle();
         }
     }
 

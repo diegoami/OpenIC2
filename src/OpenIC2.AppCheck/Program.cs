@@ -3,6 +3,7 @@
 //   OpenIC2.AppCheck ORIGINAL [--games N] [--first N] [--turns N] [--saves FOLDER] [--pictures FOLDER]
 //   OpenIC2.AppCheck ORIGINAL --endings [--games N] [--first N] [--keep FOLDER] [--pictures FOLDER]
 //   OpenIC2.AppCheck ORIGINAL --pairs [--joint-alliance]
+//   OpenIC2.AppCheck ORIGINAL --opponent-activity
 //   OpenIC2.AppCheck ORIGINAL --watch [--games N] [--first N] [--pictures FOLDER]
 //
 // With --watch the strategist plays the listed games in the window without pauses and checks their end turns and city counts.
@@ -34,6 +35,11 @@ AppBuilder.Configure<OpenApp>().UseSkia().UseHeadless(new AvaloniaHeadlessPlatfo
     }).SetupWithoutStarting();
 OriginalFiles files = OriginalFiles.Open(args[0]);
 if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", WatchedGame.All.Length), pictures);
+if (args.Contains("--opponent-activity"))
+{
+    new RandomPlayer(files, 0, null, [], hurry: false).CheckOpponentActivity();
+    return 0;
+}
 if (args.Contains("--pairs"))
 {
     if (args.Contains("--joint-alliance"))
@@ -98,10 +104,10 @@ sealed class RandomPlayer
 
     public string Doing { get; private set; } = "start";
 
-    public RandomPlayer(OriginalFiles files, int game, string? pictures, SortedDictionary<string, int> seen)
+    public RandomPlayer(OriginalFiles files, int game, string? pictures, SortedDictionary<string, int> seen, bool hurry = true)
     {
         (random, this.seen, this.pictures) = (new Random(game), seen, pictures);
-        view = new MainView(files, new Settings(Speed: game % 3 * 2, FastBattles: game % 4 >= 2, ComputerBattlesOnMap: game % 8 >= 4, Fixes: (Fixes)(game % 2 == 0 ? 0 : new Random(game).Next(2048))), Path.Combine(folder, "settings.json")) { Seed = (uint)game, Hurry = true };
+        view = new MainView(files, new Settings(Speed: game % 3 * 2, FastBattles: game % 4 >= 2, ComputerBattlesOnMap: game % 8 >= 4, Fixes: (Fixes)(game % 2 == 0 ? 0 : new Random(game).Next(2048))), Path.Combine(folder, "settings.json")) { Seed = (uint)game, Hurry = hurry };
         window = new Window { Width = 1100, Height = 760, Content = view };
         window.Show();
         Dispatcher.UIThread.RunJobs();
@@ -146,19 +152,7 @@ sealed class RandomPlayer
 
     public void CheckPair(OriginalFiles files, PairScenario scenario, uint? jointSeed = null)
     {
-        Doing = scenario.Title;
-        decided = true;
-        Menu menu = view.GetVisualDescendants().OfType<Menu>().Single();
-        MenuItem choices = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Two seats"));
-        string title = scenario.Title;
-        if (jointSeed is uint seed)
-        {
-            choices = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Joint alliance"));
-            title = $"{title} · Seed {seed}";
-        }
-        MenuItem entry = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, title));
-        entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
-        After();
+        StartPair(scenario, jointSeed);
 
         int[] pair = [scenario.First, scenario.Second];
         int[] humans = [.. Enumerable.Range(0, Addresses.NationCount).Where(n => M.U8(Nation.At(n) + Nation.Human) != 0)];
@@ -184,6 +178,58 @@ sealed class RandomPlayer
         if (M.U8(Nation.At(first) + Nation.Human) != 0 || !view.Game.AnyHuman || M.I16(Addresses.CurrentNation) != second)
             throw new InvalidOperationException("The remaining player did not retain their seat.");
         Console.WriteLine($"ok   {scenario.Id} seed {openingSeed}: allied seats, turn handoff and continuation after losing a seat");
+        timer.Stop();
+        window.Close();
+        Directory.Delete(folder, true);
+    }
+
+    private void StartPair(PairScenario scenario, uint? jointSeed = null)
+    {
+        Doing = scenario.Title;
+        decided = true;
+        Menu menu = view.GetVisualDescendants().OfType<Menu>().Single();
+        MenuItem choices = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Two seats"));
+        string title = scenario.Title;
+        if (jointSeed is uint seed)
+        {
+            choices = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Joint alliance"));
+            title = $"{title} · Seed {seed}";
+        }
+        MenuItem entry = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, title));
+        entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+        After();
+
+    }
+
+    public void CheckOpponentActivity()
+    {
+        StartPair(PairScenario.All.Single(pair => pair.Id == "dacia-thracia"), 165);
+        view.SetSpeed(4);
+        int paints = 0;
+        view.UnitMap.Painted += () =>
+        {
+            if (M.U8(Nation0 + Nation.Human) != 0 || !view.UnitMap.IsEffectivelyVisible || view.UnitMap.Framed.Count == 0) return;
+            if (view.UnitMap.IsHitTestVisible) throw new InvalidOperationException("The opponent map accepted player input.");
+            paints++;
+        };
+
+        // Look where a computer army is already positioned, then let its turn play.
+        for (int turn = 0; turn < 4 && paints == 0; turn++)
+        {
+            int army = Enumerable.Range(0, M.I16(Addresses.ArmyCount)).Select(Army.At)
+                .First(a => M.I16(a + Army.Owner) is >= 0 and var owner && M.U8(Nation.At(owner) + Nation.Human) == 0);
+            view.Game.CentreOn(M.I16(army + Army.X), M.I16(army + Army.Y), (int)view.UnitMap.Width, (int)view.UnitMap.Height);
+            view.UnitMap.Restore();
+            int viewer = Nation0;
+            (short x, short y) = (M.I16(viewer + Nation.MapX), M.I16(viewer + Nation.MapY));
+            Do("sb_Endturn");
+            if ((M.I16(viewer + Nation.MapX), M.I16(viewer + Nation.MapY)) != (x, y))
+                throw new InvalidOperationException("Opponent playback changed the player's map position.");
+            if (!view.UnitMap.IsHitTestVisible || M.U8(Nation0 + Nation.Human) == 0)
+                throw new InvalidOperationException("The next player did not regain the map.");
+        }
+        if (paints == 0) throw new InvalidOperationException("No computer activity was shown on the map.");
+        Console.WriteLine($"ok   opponent activity was highlighted on {paints} map updates and player input returned");
         timer.Stop();
         window.Close();
         Directory.Delete(folder, true);

@@ -161,6 +161,15 @@ public sealed partial class MainView : UserControl, IGameEvents
         dropDown.Add(fastItem);
         speed.Items.Add(new Separator());
         speed.Items.Add(fastItem);
+        var opponentActivity = new MenuItem { Header = "Show opponent activity", Icon = settings.ShowOpponentActivity ? new TextBlock { Text = "✓" } : null };
+        opponentActivity.Click += (_, _) =>
+        {
+            settings = settings with { Folder = files.Folder, ShowOpponentActivity = !settings.ShowOpponentActivity };
+            settings.Save(settingsFile);
+            opponentActivity.Icon = settings.ShowOpponentActivity ? new TextBlock { Text = "✓" } : null;
+        };
+        dropDown.Add(opponentActivity);
+        speed.Items.Add(opponentActivity);
         bar.Items.Insert(bar.Items.Count - 1, speed);
         var rules = new MenuItem { Header = "Rules" };
         foreach (var (onMap, text) in (ReadOnlySpan<(bool, string)>)[(false, "Computer nations settle battles by strength, as in 1996"), (true, "Computer nations fight on the battle map, unseen")])
@@ -327,7 +336,7 @@ public sealed partial class MainView : UserControl, IGameEvents
             ShowHelp(HelpNumber());
             e.Handled = true;
         }
-        if (e.Handled || Modal is not null || !Playing || battle is not null) return;
+        if (e.Handled || Modal is not null || !Playing || battle is not null || UnitMap.OpponentView is not null) return;
         string? command = keys.GetValueOrDefault((e.Key, e.KeyModifiers));
         if (e.KeyModifiers == KeyModifiers.Control)         // original 0x45B950
             command = e.Key switch { Key.A => "mn_Showarmies", Key.C => "mn_Showcities", Key.F => "mn_Showfleets", Key.L => "mn_Showall", Key.Q => "mn_Showcapital", _ => null };
@@ -403,7 +412,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     /// <param name="harmless">It changes nothing in the game, so the player can do it while the strategist has been told to wait.</param>
     private void Run(Action order, bool harmless = false)
     {
-        if (running > 0 && !(harmless && Inspecting)) return;
+        if (running > 0 && !(harmless && Inspecting && UnitMap.OpponentView is null)) return;
         running++;
         byte[] before = m.Image.ToArray();
         PairScenario? previousAlliance = m.JointAlliance;
@@ -438,6 +447,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         Fault = fault;
         before.CopyTo(m.Image);
+        EndOpponentView();
         m.SetU32(Addresses.RandomSeed, NewSeed() + 1);
         CloseBattle();
         UpdateMenus();
@@ -492,7 +502,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     /// <summary>Original 0x45BB1C.</summary>
     private void StorePlaces()
     {
-        if (battle is not null) return;
+        if (battle is not null || UnitMap.OpponentView is not null) return;
         Store(areaWindow, Nation.AreaMapPlace);
         Store(mapWindow, Nation.UnitMapPlace);
         Store(infoWindow, Nation.InformationPlace);
@@ -508,6 +518,11 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         StorePlaces();
         areaWindow.IsVisible = mapWindow.IsVisible = infoWindow.IsVisible = false;
+        ClearTurnSelection();
+    }
+
+    private void ClearTurnSelection()
+    {
         UnitMap.ShowTools(false, false, false);
         marks.Clear();
         (selection.X, selection.Y, selection.City, selection.Army, selection.Fleet) = (-1, -1, -1, -1, -1);
@@ -716,8 +731,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     private void EndTurn()
     {
         if (game.EndTurnWarnings() is { Count: > 0 } warnings && !AskToEndTurn(warnings)) return;
-        CloseWindows();
-        game.EndTurn();
+        AdvanceFromPlayerTurn();
     }
 
     private bool AskToEndTurn(IReadOnlyList<string> warnings)
@@ -848,15 +862,22 @@ public sealed partial class MainView : UserControl, IGameEvents
     public void RefreshWindows()
     {
         if (!mapWindow.IsVisible || !Playing) return;
+        if (UnitMap.OpponentView is not null && Hidden) return;
         UnitMap.Paint();
-        ShowNation(Current);
+        if (UnitMap.OpponentView is not null) ShowNews();
+        else ShowNation(Current);
     }
 
     /// <summary>A turn begins. For a human player the windows open, original 0x45AC5C; for the computer only the title tells.</summary>
     public void TurnStarts()
     {
         TitleChanged?.Invoke(game.TurnTitle);
-        if (m.U8(Record + Nation.Human) == 0) return;
+        if (m.U8(Record + Nation.Human) == 0)
+        {
+            if (UnitMap.OpponentView is not null && infoWindow.IsVisible && !Hidden) ShowNews();
+            return;
+        }
+        EndOpponentView();
         UpdateMenus();
         (selection.X, selection.Y, selection.City, selection.Army, selection.Fleet) = (-1, -1, -1, -1, -1);
         OpenWindows();
@@ -893,6 +914,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         game.LeaveToComputer();
         if (Playing) return;
         CloseWindows();
+        EndOpponentView();
         UpdateMenus();
     }
 }
