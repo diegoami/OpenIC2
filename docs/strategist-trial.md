@@ -5,6 +5,34 @@ with six of the larger nations, and in 1 of 200 with the ten others. It had the 
 In a larger search it won 50 of 960 games, with six of the 16 nations. All this is without the fixes and before version 0.1.4; what the program does now is in
 [the trial of version 5](strategist-v5.md#in-the-program-ptolemaic-seleucid-and-carthage-pay-at-every-visit). Version 2 never won that way; [that first trial](#the-first-trial-version-2) is below.
 
+## Configuring a trial and saving its wins
+
+Pass a YAML profile to `OpenIC2.Trial` with `--config`. Start with [strategist-profile.yaml](strategist-profile.yaml).
+The `settings` mapping accepts the property names in [StrategistSettings](../src/OpenIC2.Strategist/Strategist.cs),
+including `SiegeMargin`, `AttackRatio`, `MarchUnits`, `Credit`, `HoldUnity`, `Recruiters` and `PayQuarters`.
+Setting names are case-sensitive. Omitted settings inherit the selected planning style. The conservative style starts
+with `Credit: 0.55` and `HoldUnity: 790`. An explicit command-line option overrides the corresponding YAML option.
+
+```sh
+dotnet run --project src/OpenIC2.Trial -c Release -- "$data" \
+  --config docs/strategist-profile.yaml --nations macedonia --seeds 116 --catalog winners.db
+```
+
+`--catalog` records each victory that passes an order replay using Focus 2 or Focus 3. Each row stores the nation, seed,
+build revision, fully resolved profile, victory turn, town count and order fingerprint. You can compare several profiles
+on the same seed. Repeating an identical verified win on the same revision keeps one row. The database is a SQLite file.
+
+```sh
+# Look up winners and their profiles.
+dotnet run --project src/OpenIC2.Trial -c Release -- --list-winners winners.db --nations macedonia --profiles
+
+# Rerun a winning profile by its listed ID. Use the same game data and build revision.
+dotnet run --project src/OpenIC2.Trial -c Release -- "$data" --catalog winners.db --winner 1
+```
+
+The catalog contains run summaries. Raw traces and saves can be kept separately. A listed win applies to the recorded
+nation, seed, profile and revision. The catalog belongs to the trial runner. The desktop Watch menu uses its built-in list.
+
 ## Version 3
 
 `src/OpenIC2.Trial` lets the strategist play OpenIC2 for one nation against fifteen nations led by the original's computer. It gives orders only through what a player has, clicks on the

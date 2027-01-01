@@ -35,6 +35,8 @@ internal sealed class Stack(ArmyRow row, int tile)
 /// <summary>What was tuned. A run records these, so a result belongs to one set of numbers.</summary>
 public sealed record StrategistSettings
 {
+    public static StrategistSettings ForPlanning(bool careful) => careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
+
     public double SiegeMargin { get; init; } = 1.1;
 
     public double AttackRatio { get; init; } = 1.25;
@@ -99,13 +101,20 @@ public sealed record StrategistSettings
     public int StackMen { get; init; } = 100_000;
 
     /// <summary>The settings with some of them changed: "Name=value,Name=value".</summary>
-    public StrategistSettings With(string changes)
+    public StrategistSettings With(string changes) => With(changes.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(change =>
+    {
+        string[] pair = change.Split('=', 2);
+        if (pair.Length != 2) throw new ArgumentException($"Expected Name=value, found '{change}'.");
+        return new KeyValuePair<string, string>(pair[0], pair[1]);
+    }));
+
+    public StrategistSettings With(IEnumerable<KeyValuePair<string, string>> changes)
     {
         var json = System.Text.Json.JsonSerializer.SerializeToNode(this)!.AsObject();
-        foreach (var change in changes.Split(',', StringSplitOptions.RemoveEmptyEntries))
+        foreach (var (name, value) in changes)
         {
-            var (name, value) = (change.Split('=')[0], change.Split('=')[1]);
-            json[name] = json.ContainsKey(name) ? JsonNode.Parse(value) : throw new ArgumentException($"There is no setting '{name}'.");
+            if (!json.ContainsKey(name)) throw new ArgumentException($"There is no setting '{name}'.");
+            json[name] = JsonNode.Parse(value) ?? throw new ArgumentException($"Setting '{name}' requires a number or boolean.");
         }
 
         return System.Text.Json.JsonSerializer.Deserialize<StrategistSettings>(json)!;
