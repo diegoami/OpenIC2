@@ -123,7 +123,7 @@ public sealed partial class Game
             int defence = CityStrength(c);
             if (m.I16(city + City.Allegiance) == to) defence /= 3;
             if (m.I16(Nation.At(owner) + Nation.Unity) < 650 && defence < attack && m.I16(city + City.Loyalty) < 65)
-                ChangeAllegiance(c, to);
+                ChangeAllegiance(c, to, duringCapture: true);
         }
     }
 
@@ -184,7 +184,8 @@ public sealed partial class Game
 
         byte[] rule = Text(new string('-', 59));
         AddNews(rule);
-        AddNews(NationName(conqueror), Text(" conquers "), NationName(nation), Text("."));
+        if (Fixed(Fixes.ConquestNews)) AnnounceConqueredNation(nation, conqueror);
+        else AddNews(NationName(conqueror), Text(" conquers "), NationName(nation), Text("."));
         AddNews(rule);
         events.NationDisabled(nation);
         m.SetI16(loser + Nation.Conqueror, conqueror);
@@ -202,6 +203,9 @@ public sealed partial class Game
             events.HumanLeaderFalls(conqueror);
         }
     }
+
+    private void AnnounceConqueredNation(int nation, int conqueror) =>
+        AddNews(NationName(nation), Text(" is conquered by "), NationName(conqueror), Text("."));
 
     private bool AreNeighbours(int nation, int other) =>
         (uint)other < 16 && (m.U16(Nation.At(nation) + Nation.Neighbours) >> other & 1) != 0;

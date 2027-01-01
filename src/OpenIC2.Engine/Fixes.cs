@@ -47,7 +47,10 @@ public enum Fixes
     /// <summary>An army lost at sea is struck from the fleet that carried it, not from the first fleet on the same square.</summary>
     Cargo = 4096,
 
-    All = 8191,
+    /// <summary>The news names the conquered nation, including when its last town defects.</summary>
+    ConquestNews = 8192,
+
+    All = 16383,
 }
 
 public sealed partial class Game
