@@ -104,7 +104,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         SetFastBattles(settings.FastBattles);
         SetComputerBattles(settings.ComputerBattlesOnMap);
         GameFiles.LoadData(m, new MemoryStream(files.Data));
-        m.SetU32(Addresses.RandomSeed, NewSeed());
+        m.SetU32(Addresses.RandomSeed, scenario?.Seed ?? NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         UpdateMenus();
     }
@@ -185,6 +185,15 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
         if (debug) bar.Items.Insert(bar.Items.Count - 1, fixes);
         bar.Items.Insert(bar.Items.Count - 1, MakeWatchMenu());
+        var scenarios = new MenuItem { Header = "Two seats" };
+        foreach (PairScenario scenario in PairScenario.All)
+        {
+            var item = new MenuItem { Header = scenario.Title };
+            dropDown.Add(item);
+            item.Click += (_, _) => Look.Later(() => Run(() => NewGame(scenario)));
+            scenarios.Items.Add(item);
+        }
+        bar.Items.Insert(bar.Items.Count - 1, scenarios);
         return bar;
 
         object Item(FormObject o)
@@ -557,16 +566,17 @@ public sealed partial class MainView : UserControl, IGameEvents
     // ---- Games and turns
 
     /// <summary>Original 0x45A9E0.</summary>
-    private void NewGame()
+    private void NewGame(PairScenario? scenario = null)
     {
         if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
         if (Playing) CloseWindows();
         CloseBattle();
         GameFiles.LoadData(m, new MemoryStream(files.Data));
-        m.SetU32(Addresses.RandomSeed, NewSeed());
+        m.SetU32(Addresses.RandomSeed, scenario?.Seed ?? NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         savedAs = null;
-        PickLeaders();
+        if (scenario is null) PickLeaders();
+        else scenario.Prepare(m, game);
         UpdateMenus();
         if (!Playing) return;
         if (m.U8(Record + Nation.Human) == 0) game.Play();

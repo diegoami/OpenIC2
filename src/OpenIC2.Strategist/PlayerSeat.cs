@@ -89,6 +89,9 @@ public sealed class PlayerSeat : IStrategistReads
         ? new(id, F(f, Fleet.Owner), -1, F(f, Fleet.Condition), true, F(f, Fleet.Ships).ToString())
         : new(id, F(f, Fleet.Owner), F(f, Fleet.X), F(f, Fleet.Y), false, F(f, Fleet.Ships).ToString());
 
+    /// <summary>Keeps this seat's unit names in step while another seat acts.</summary>
+    public void TrackForeignTurn(Action turn) => Renumber(turn);
+
     private void Renumber(Action turn)
     {
         List<Mark> armies = [.. armyIds.Select((id, a) => ArmyMark(a, id)).Where(k => k.Owner >= 0)], fleets = [.. fleetIds.Select((id, f) => FleetMark(f, id)).Where(k => k.Owner >= 0)];

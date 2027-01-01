@@ -7,6 +7,7 @@
 //   OpenIC2.Trial DATA --arena FILE [--times N]    what a unit of each type adds to a small army on the battle map
 //   OpenIC2.Trial DATA --exchanges FILE --traces FOLDER    the same soldiers before and after the exchanges in these traces
 using System.Diagnostics;
+using OpenIC2.Engine;
 using OpenIC2.Strategy;
 using OpenIC2.Trial;
 
@@ -23,6 +24,11 @@ if (Option("--exchanges", "") is { Length: > 0 } fought)
     Arena.Exchanges(data, Directory.EnumerateFiles(Option("--traces", "."), "*.trace", SearchOption.AllDirectories).Order(StringComparer.Ordinal), fought);
     return;
 }
+if (args.Contains("--scenario-openings"))
+{
+    PairCampaign.Openings(data);
+    return;
+}
 int[] range = [.. Option("--seeds", "1").Split('-').Select(int.Parse)];
 int turns = int.Parse(Option("--turns", "480"));
 bool map = Option("--battles", "map") == "map";
@@ -30,6 +36,18 @@ string general = Option("--general", "focus3");
 var manner = new Manner(Option("--planning", "standard") == "conservative", general switch { "focus3" => 3, "focus2" => 2, "computer" => 0, _ => throw new ArgumentException(general) },
     Option("--sight", "player") == "exact", Option("--arm", "baseline"), Council: !args.Contains("--no-council"));
 bool verify = args.Contains("--verify");
+if (Option("--scenario", "") is { Length: > 0 } scenarioId)
+{
+    PairScenario scenario = PairScenario.All.FirstOrDefault(pair => pair.Id == scenarioId)
+        ?? throw new ArgumentException($"Unknown two-seat scenario: {scenarioId}");
+    if (!args.Contains("--seeds")) range = [(int)scenario.Seed];
+    if (!map || Option("--others", "formula") != "formula")
+        throw new ArgumentException("Two-seat scenarios use battle maps for player battles and strength for computer battles.");
+    Fixes fixes = Option("--fixes", "none") == "all" ? Fixes.All : Fixes.None;
+    for (int seed = range[0]; seed <= range[^1]; seed++)
+        PairCampaign.Run(data, scenario, (uint)seed, manner, fixes, turns, verify);
+    return;
+}
 
 foreach (string nation in Option("--nations", "ptolemaic").Split(','))
     for (int seed = range[0]; seed <= range[^1]; seed++)
