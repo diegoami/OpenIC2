@@ -35,6 +35,8 @@ internal sealed class Stack(ArmyRow row, int tile)
 /// <summary>What was tuned. A run records these, so a result belongs to one set of numbers.</summary>
 public sealed record StrategistSettings
 {
+    public static StrategistSettings ForPlanning(bool careful) => careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
+
     public double SiegeMargin { get; init; } = 1.1;
 
     public double AttackRatio { get; init; } = 1.25;

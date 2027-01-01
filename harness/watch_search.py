@@ -6,7 +6,8 @@ because the same number then gives another game. Use a new work folder for a new
     dotnet build src/OpenIC2.Trial -c Release -o local/trial
     python3 harness/watch_search.py --data "/path/to/Imperial Conquest 2.dat" --out docs/strategist-search-VERSION.tsv --work local/watch-search-VERSION
 
-Then build src/OpenIC2.AppCheck and play the list in the window: OpenIC2.AppCheck ORIGINAL --watch --first N --games 1, for N from 0 to 31.
+Then build src/OpenIC2.AppCheck and play the generated entries in the window: OpenIC2.AppCheck ORIGINAL --watch --first N --games 1, for N from 0 to 31.
+Additional profiles in WatchedGames.cs are kept when the search list is regenerated. Verify their outcomes on the current build as well.
 """
 import argparse, collections, concurrent.futures, csv, os, re, subprocess
 from pathlib import Path

@@ -1,3 +1,6 @@
+using OpenIC2.Engine;
+using OpenIC2.Strategy;
+
 namespace OpenIC2.App;
 
 public sealed partial record WatchedGame
@@ -5,7 +8,7 @@ public sealed partial record WatchedGame
     /// <summary>
     /// The two best games with each nation out of 60, with all fixes and random numbers 101 to 130 in Standard and Careful. Earlier victories rank first.
     /// </summary>
-    public static readonly WatchedGame[] All =
+    private static readonly WatchedGame[] Search =
     [
         new(0, 128, Style.Standard, 444, 334, 334),
         new(0, 111, Style.Standard, 478, 334, 334),
@@ -62,5 +65,46 @@ public sealed partial record WatchedGame
         Style.Standard,    // Armenia
         Style.Careful,    // Media
         Style.Standard,    // Thracia
+    ];
+
+    public static readonly WatchedGame[] All =
+    [
+        .. Search,
+        new(4, 116, Style.Standard, 475, 334, 334) { Fixes = Fixes.None },
+        new(3, 116, Style.Careful, 459, 334, 334)
+        {
+            Profile = new(Careful: true) { Settings = new StrategistSettings { Credit = 0.55, HoldUnity = 790 } },
+        },
+        new(3, 116, Style.Standard, 370, 334, 334)
+        {
+            ProfileName = "Expansion",
+            Profile = new() { Settings = new StrategistSettings { Credit = 0.92, HoldUnity = 700, MarchUnits = 14 } },
+        },
+        new(3, 116, Style.Standard, 352, 334, 334)
+        {
+            ProfileName = "Mercenary recruiters",
+            Profile = new() { Settings = new StrategistSettings { Recruiters = 2, PayQuarters = 12 } },
+        },
+        new(11, 108, Style.Standard, 474, 334, 334)
+        {
+            ProfileName = "Capital strikes",
+            Profile = new() { Settings = new StrategistSettings { PrizeTowns = 4, Strikes = 3 } },
+        },
+        new(13, 109, Style.Standard, 480, 321, 321)
+        {
+            ProfileName = "Small shores",
+            Profile = new() { Settings = new StrategistSettings { SmallShore = 1 } },
+        },
+        new(15, 135, Style.Standard, 480, 325, 325)
+        {
+            ProfileName = "Capital strikes",
+            Profile = new() { Settings = new StrategistSettings { PrizeTowns = 4, Strikes = 3 } },
+        },
+        new(5, 128, Style.Careful, 480, 248, 248)
+        {
+            ProfileName = "Careful, combined",
+            Profile = new(Careful: true, Arm: "combined"),
+            Fixes = Fixes.None,
+        },
     ];
 }

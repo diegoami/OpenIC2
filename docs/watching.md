@@ -7,12 +7,31 @@ what the original shows a player, see [the trial](strategist-trial.md#what-the-s
 
 The menu **Watch** has two entries:
 
-- **Watch the strategist play a new game** asks for a nation and a random number. The same number gives the same game, as long as computer nations compare
-  strengths (menu *Rules*). The two best games of 60 with each nation are listed, also with those nations that the strategist never leads to victory.
+- **Watch the strategist play a new game** lets you choose a nation and shows its best recorded result first. Earlier wins come first,
+  followed by deadline finishes by final town count and lost games by peak town count. Choose an entry and press **OK** to start a new
+  campaign with its seed, strategist settings and rules. The same seed can appear more than once with different profiles.
+  Choose **Custom game**, or edit the seed, to use your current Rules and Fixes.
+  The program restores your own rules when it finishes watching or when you take over.
 - **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
   It can lose: only a listed game, played from its start, is known to end as the list says.
 
 The strategist waits until you press **Go on**, so that you can look around and choose a speed first. A new game opens with a large unit map.
+
+For example, Ptolemaic seed 116 has four winning entries. Standard won on turn 300, Mercenary recruiters on turn 352, Expansion on turn 370
+and Careful on turn 459. Mercenary recruiters uses two recruiters and sets the cash runway to 12 quarters. Expansion uses a credit share
+of 0.92, a unity threshold of 700 and a 14-unit marching stack. Macedonia seed 116 has a Standard win on turn 475 with fixes off. Its
+original all-fixes entry reached 325 towns. Bithynia seed 108 won on turn 474 with Capital strikes, which permits three concurrent
+strikes and considers a capital a prize from four towns.
+
+These games reached the 20-year limit with the highest town counts recorded for their nations on the 0.1.7 rules:
+
+| Nation | Seed | Profile | Fixes | Towns |
+|---|---:|---|---|---:|
+| Armenia | 109 | Small shores | All | 321 |
+| Thracia | 135 | Capital strikes | All | 325 |
+| Gaul | 114 | Standard | All | 267 |
+| Celtiberia | 118 | Standard | All | 264 |
+| Numidia | 128 | Careful, combined | Off | 248 |
 
 While it plays, a bar at the bottom says what it does and why:
 
@@ -27,7 +46,7 @@ the campaign, and without pauses it is over in about a minute.
 
 ## The record
 
-If you leave the box ticked, the game is kept in *OpenIC2/Watched games* in your documents:
+If you tick **Keep every turn as a saved game**, the game is kept in *OpenIC2/Watched games* in your documents:
 
 - `turn 000.sav` and so on: the game at the start of every turn, 134 KB each. They open in OpenIC2 and in the original. You can go on from any of them, or let the strategist do so.
   The game then takes another course, because the original's saved games do not contain the random numbers.
