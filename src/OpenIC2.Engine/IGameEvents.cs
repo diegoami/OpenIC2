@@ -6,6 +6,9 @@ public interface IGameEvents
     /// <summary>Plays one of the original's numbered sounds, original 0x45BF28.</summary>
     void PlaySound(int number);
 
+    /// <summary>The battle action that requested a sound is ready to be shown.</summary>
+    void BattleActionCompleted() { }
+
     /// <summary>A nation comes back to life, original 0x45BE94.</summary>
     void NationEnabled(int nation);
 

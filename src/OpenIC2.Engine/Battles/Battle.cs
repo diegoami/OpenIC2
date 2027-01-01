@@ -289,6 +289,7 @@ public sealed partial class Game
                 Set(selected, BattleUnit.Target, u);
                 ClearSelection();
                 ShowUnit(selected);
+                Events.BattleActionCompleted();
             }
         }
 
@@ -317,6 +318,7 @@ public sealed partial class Game
             this[at] = sign;
             m.SetI16(BattleCursor, -1);
             m.SetI16(BattleSelected, -1);
+            Events.BattleActionCompleted();
         }
 
         /// <summary>Original 0x437A94.</summary>
@@ -438,6 +440,7 @@ public sealed partial class Game
                 Set(u, BattleUnit.Y, next.Y);
                 this[next] = sign;
                 game.Add16(BattleUnit.At(u) + BattleUnit.Moves, -1);
+                Events.BattleActionCompleted();
                 Events.Pause(1);
             }
 
@@ -497,6 +500,7 @@ public sealed partial class Game
             Info(10, Alive(target) ? $"TROOP LOSSES  {Money(losses)}" : "Unit destroyed !");
             m.SetI16(LastInfoLine, 10);
             Fighting = [Place(u), Place(target)];
+            Events.BattleActionCompleted();
             if (ComputerMoves) Events.Pause(m.I16(Nation.At(m.I16(BattleNation)) + Nation.ShotPause));
             Fighting = [];
             if (Alive(target)) Draw(target);
@@ -541,6 +545,7 @@ public sealed partial class Game
                 Info(12, "Defender  " + (Get(target, BattleUnit.Troops) == 0 ? "routed" : Money(targetLosses)));
                 m.SetI16(LastInfoLine, 12);
                 Fighting = [Place(u), Place(target)];
+                Events.BattleActionCompleted();
                 Events.Pause(m.I16(Nation.At(m.I16(BattleNation)) + Nation.AttackPause));
                 Fighting = [];
                 if (Alive(u)) Draw(u);
