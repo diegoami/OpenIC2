@@ -36,8 +36,20 @@ OriginalFiles files = OriginalFiles.Open(args[0]);
 if (args.Contains("--watch")) return WatchCheck.Run(files, Option("--first", 0), Option("--games", WatchedGame.All.Length), pictures);
 if (args.Contains("--pairs"))
 {
-    foreach (PairScenario scenario in PairScenario.All)
-        new RandomPlayer(files, 0, null, []).CheckPair(scenario, args.Contains("--joint-alliance"));
+    if (args.Contains("--joint-alliance"))
+    {
+        foreach (var (id, seed) in (ReadOnlySpan<(string, uint)>)
+            [("galatia-bithynia", 171), ("illyria-greece", 157), ("dacia-thracia", 165), ("dacia-thracia", 171)])
+        {
+            PairScenario scenario = PairScenario.All.Single(pair => pair.Id == id);
+            new RandomPlayer(files, 0, null, []).CheckPair(files, scenario, seed);
+        }
+    }
+    else
+    {
+        foreach (PairScenario scenario in PairScenario.All)
+            new RandomPlayer(files, 0, null, []).CheckPair(files, scenario);
+    }
     return 0;
 }
 string[] saves = Array.IndexOf(args, "--saves") is >= 0 and var s
@@ -132,18 +144,19 @@ sealed class RandomPlayer
         Directory.Delete(folder, true);
     }
 
-    public void CheckPair(PairScenario scenario, bool jointAlliance)
+    public void CheckPair(OriginalFiles files, PairScenario scenario, uint? jointSeed = null)
     {
         Doing = scenario.Title;
         decided = true;
         Menu menu = view.GetVisualDescendants().OfType<Menu>().Single();
         MenuItem choices = menu.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Two seats"));
-        if (jointAlliance)
+        string title = scenario.Title;
+        if (jointSeed is uint seed)
         {
-            MenuItem toggle = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Keep alliance and share war declarations"));
-            toggle.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
+            choices = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, "Joint alliance"));
+            title = $"{title} · Seed {seed}";
         }
-        MenuItem entry = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, scenario.Title));
+        MenuItem entry = choices.Items.OfType<MenuItem>().Single(item => Equals(item.Header, title));
         entry.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
         After();
 
@@ -151,8 +164,16 @@ sealed class RandomPlayer
         int[] humans = [.. Enumerable.Range(0, Addresses.NationCount).Where(n => M.U8(Nation.At(n) + Nation.Human) != 0)];
         if (!humans.SequenceEqual(pair.Order()) || scenario.StartingRelation(M) != Relation.Alliance)
             throw new InvalidOperationException("The selected campaign did not start with the expected allied seats.");
-        if (M.JointAlliance != (jointAlliance ? scenario : null))
+        if (M.JointAlliance != (jointSeed.HasValue ? scenario : null))
             throw new InvalidOperationException("The selected alliance rule was not applied.");
+        var expected = new GameMemory();
+        GameFiles.LoadData(expected, new MemoryStream(files.Data));
+        uint openingSeed = jointSeed ?? scenario.Seed;
+        expected.SetU32(Addresses.RandomSeed, openingSeed);
+        new Game(expected, new NoGameEvents()).InitialiseNewGame(600, 0);
+        const int seatsBytes = Addresses.NationCount * sizeof(short);
+        if (!expected.At(Addresses.SeatOrder, seatsBytes).SequenceEqual(M.At(Addresses.SeatOrder, seatsBytes)))
+            throw new InvalidOperationException($"The opening seat order differs from seed {openingSeed}.");
         int first = M.I16(Addresses.CurrentNation);
         Do("sb_Endturn");
         int second = M.I16(Addresses.CurrentNation);
@@ -162,7 +183,7 @@ sealed class RandomPlayer
         Do("sb_Endturn");
         if (M.U8(Nation.At(first) + Nation.Human) != 0 || !view.Game.AnyHuman || M.I16(Addresses.CurrentNation) != second)
             throw new InvalidOperationException("The remaining player did not retain their seat.");
-        Console.WriteLine($"ok   {scenario.Id}: allied seats, turn handoff and continuation after losing a seat");
+        Console.WriteLine($"ok   {scenario.Id} seed {openingSeed}: allied seats, turn handoff and continuation after losing a seat");
         timer.Stop();
         window.Close();
         Directory.Delete(folder, true);

@@ -4,9 +4,15 @@ Open **Two seats** in the game and choose **Dacia and Thracia**, **Galatia and B
 
 Dacia and Thracia, and Galatia and Bithynia, already share alliances in the standard campaign data. Illyria and Greece start the preset with a prepared alliance. Illyria normally starts at peace with Greece and can propose an alliance through Politics. In the solo Illyria Watch campaign, the Survival strategist forms that alliance on its first turn.
 
-Before selecting a preset, enable **Two seats → Keep alliance and share war declarations** to bind the two seats while both players still lead them. The pair shares opening wars and any new declarations of war, including wars brought in by other alliances. Either seat may still accept a separate peace with a third nation. That peace ends its own war and leaves the pact with the other seat in force. A saved OpenIC2 campaign remembers the chosen rule.
+**Two seats → Joint alliance** starts these campaigns with the joint rule enabled:
 
-The presets use fixed opening seeds. Dacia and Galatia use seed 165, and Illyria uses seed 157. Each seat has its own army, treasury, and victory condition.
+- Galatia and Bithynia, seed 171
+- Illyria and Greece, seed 157
+- Dacia and Thracia, seed 165 or 171
+
+For the standard presets, **Two seats → Keep alliance and share war declarations** enables the same rule for future starts. The rule binds the two seats while both players still lead them. The pair shares opening wars and any new declarations of war, including wars brought in by other alliances. Either seat may still accept a separate peace with a third nation. That peace ends its own war and leaves the pact with the other seat in force. A saved OpenIC2 campaign remembers the chosen rule.
+
+The standard presets use fixed opening seeds. Dacia and Galatia use seed 165, and Illyria uses seed 157. Each seat has its own army, treasury, and victory condition.
 
 ## Lab trials
 

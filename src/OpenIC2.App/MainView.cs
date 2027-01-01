@@ -193,7 +193,19 @@ public sealed partial class MainView : UserControl, IGameEvents
             item.Click += (_, _) => Look.Later(() => Run(() => NewGame(scenario)));
             scenarios.Items.Add(item);
         }
+        var jointStarts = new MenuItem { Header = "Joint alliance" };
+        foreach (var (id, seed) in (ReadOnlySpan<(string, uint)>)
+            [("galatia-bithynia", 171), ("illyria-greece", 157), ("dacia-thracia", 165), ("dacia-thracia", 171)])
+        {
+            PairScenario scenario = PairScenario.All.Single(pair => pair.Id == id);
+            uint openingSeed = seed;
+            var item = new MenuItem { Header = $"{scenario.Title} · Seed {openingSeed}" };
+            dropDown.Add(item);
+            item.Click += (_, _) => Look.Later(() => Run(() => NewGame(scenario, openingSeed, jointAlliance: true)));
+            jointStarts.Items.Add(item);
+        }
         scenarios.Items.Add(new Separator());
+        scenarios.Items.Add(jointStarts);
         var jointAlliance = new MenuItem { Header = "Keep alliance and share war declarations" };
         jointAlliance.Icon = settings.JointAlliance ? new TextBlock { Text = "✓" } : null;
         jointAlliance.Click += (_, _) =>
@@ -579,17 +591,17 @@ public sealed partial class MainView : UserControl, IGameEvents
     // ---- Games and turns
 
     /// <summary>Original 0x45A9E0.</summary>
-    private void NewGame(PairScenario? scenario = null)
+    private void NewGame(PairScenario? scenario = null, uint? seed = null, bool? jointAlliance = null)
     {
         if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
         if (Playing) CloseWindows();
         CloseBattle();
         GameFiles.LoadData(m, new MemoryStream(files.Data));
-        m.SetU32(Addresses.RandomSeed, scenario?.Seed ?? NewSeed());
+        m.SetU32(Addresses.RandomSeed, seed ?? scenario?.Seed ?? NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         savedAs = null;
         if (scenario is null) PickLeaders();
-        else scenario.Prepare(m, game, settings.JointAlliance);
+        else scenario.Prepare(m, game, jointAlliance ?? settings.JointAlliance);
         UpdateMenus();
         if (!Playing) return;
         if (m.U8(Record + Nation.Human) == 0) game.Play();
