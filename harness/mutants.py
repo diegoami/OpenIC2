@@ -317,6 +317,9 @@ WINDOWS = [
 
 
 UNIT_TESTS = {
+    ("conquest news: a last town's defection is silent", "Game.Cities.cs",
+     "            if (!duringCapture && Fixed(Fixes.ConquestNews)) AnnounceConqueredNation(from, to);\n", ""):
+        ("OpenIC2.Engine", "WeekTests.The_news_reports_a_conquest_when_the_last_town_falls"),
     ("joint alliance: a declaration fails to include the partner", "Game.Nations.cs",
      "            ShareWar(nation, other);\n            ShareWar(other, nation);", ""):
         ("OpenIC2.Engine", "JointAllianceTests.New_wars_are_shared_even_when_the_enemy_declares_them"),

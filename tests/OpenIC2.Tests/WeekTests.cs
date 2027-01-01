@@ -93,4 +93,51 @@ public class WeekTests
         Assert.Equal(7, m.I16(Nation.At(4) + Nation.CityList));
         Assert.Equal(8, m.I16(Nation.At(0) + Nation.CityList + 7 * 2));
     }
+
+    [Theory]
+    [InlineData(true, false, 1, "Dacia is conquered by A.")]
+    [InlineData(true, true, 1, "Dacia is conquered by A.")]
+    [InlineData(true, true, 2, "Dacia is conquered by A.")]
+    [InlineData(false, false, 1, null)]
+    [InlineData(false, true, 1, "A conquers Dacia.")]
+    public void The_news_reports_a_conquest_when_the_last_town_falls(bool fix, bool capture, int towns, string? notice)
+    {
+        const int firstTown = 7, dacia = 10;
+        int loser = Nation.At(dacia), winner = Nation.At(0);
+        "Dacia"u8.CopyTo(m.At(loser + Nation.Name, 5));
+        m.SetI16(loser + Nation.Unity, 500);
+        m.SetI16(loser + Nation.Cities, towns);
+        m.SetI16(winner + Nation.Cities, City.Count - towns);
+        for (int c = firstTown + towns; c < City.Count; c++)
+            m.SetI16(winner + Nation.CityList + (c - towns) * 2, c);
+        for (int i = 0; i < towns; i++)
+        {
+            int c = firstTown + i;
+            m.SetI16(loser + Nation.CityList + i * 2, c);
+            m.SetI16(City.At(c) + City.Owner, dacia);
+            m.SetI16(City.At(c) + City.Loyalty, 0);
+        }
+        game.Fixes = fix ? Fixes.ConquestNews : Fixes.None;
+
+        if (capture)
+        {
+            m.SetI16(loser + Nation.Capital, firstTown);
+            m.SetI16(Addresses.ArmyCount, 1);
+            m.SetI16(Army.At(0) + Army.X, 99);
+            m.SetI16(Army.At(0) + Army.Y, 107);
+            m.SetI16(Army.At(0) + Army.Morale, 99);
+            m.SetI16(Army.UnitAt(0, 0) + Unit.Troops, 5000);
+            game.AttackCity(0, firstTown);
+        }
+        else
+        {
+            m.SetI16(Addresses.Week, 11);
+            game.AdvanceCalendar();
+        }
+
+        Assert.Equal(0, m.I16(City.At(firstTown) + City.Owner));
+        Assert.Equal(0, m.I16(loser + Nation.Unity));
+        string[] reports = [.. game.NewsLines.Where(line => line.Contains("conquer", StringComparison.Ordinal))];
+        Assert.Equal(notice is null ? [] : new[] { notice }, reports);
+    }
 }

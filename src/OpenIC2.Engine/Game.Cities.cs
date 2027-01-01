@@ -104,7 +104,7 @@ public sealed partial class Game
     }
 
     /// <summary>A city goes over to another nation, original 0x44BED8.</summary>
-    private void ChangeAllegiance(int c, int to)
+    private void ChangeAllegiance(int c, int to, bool duringCapture = false)
     {
         MoveCityBetweenLists(c, to);
         int city = City.At(c), from = m.I16(city + City.Owner);
@@ -130,7 +130,12 @@ public sealed partial class Game
         DrawCity(c);
         AddNews(CityName(c), Text(" defects from "), NationName(from), Text(" to "), NationName(to), Text("."));
 
-        if (m.I16(loser + Nation.Cities) == 0) EndNation(from, to);
+        if (m.I16(loser + Nation.Cities) == 0)
+        {
+            // A capture already announces the conquest after processing nearby defections.
+            if (!duringCapture && Fixed(Fixes.ConquestNews)) AnnounceConqueredNation(from, to);
+            EndNation(from, to);
+        }
         if (m.U8(winner + Nation.Human) != 0) events.RefreshWindows();
     }
 
