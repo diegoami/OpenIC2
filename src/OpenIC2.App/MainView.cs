@@ -826,7 +826,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         if (Hurry || fighting) return;
         string? file = files.Sound(number);
-        if (file is not null && battle is not null && settings.Speed == 1 && OperatingSystem.IsWindows())
+        if (file is not null && battle is not null && settings.Speed > 0 && OperatingSystem.IsWindows())
         {
             // Let the window respond while Windows plays the entire cue before the next battle action.
             WaitFor(Task.Run(() => Sounds.PlayWindowsToEnd(file)));
