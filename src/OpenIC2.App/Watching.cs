@@ -3,7 +3,6 @@ using System.Text;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using OpenIC2.Engine;
@@ -21,6 +20,11 @@ public sealed partial class MainView : IStage
     private WatchRecord? record;
     private bool waits, oneTurn, stop, listedRules;
     private readonly WatchBar watchBar = new() { IsVisible = false };
+    private readonly WatchLogs watchLogs = new() { IsVisible = false };
+    private readonly RowDefinition watchDeskRow = new(4, GridUnitType.Star);
+    private readonly RowDefinition watchLogRow = new(0, GridUnitType.Pixel);
+    private readonly GridSplitter watchLogDivider = WatchLogs.Divider(vertical: false);
+    private GridLength watchLogHeight = new(1, GridUnitType.Star);
     private MenuItem? leadItem, watchItem;
 
     /// <summary>The strategist is leading the player's nation.</summary>
@@ -31,6 +35,7 @@ public sealed partial class MainView : IStage
 
     /// <summary>The bar with the buttons for watching.</summary>
     public WatchBar WatchBar => watchBar;
+    public WatchLogs WatchLogPane => watchLogs;
 
     private bool Inspecting => Waits && battle is null && Modal is null;
 
@@ -74,7 +79,7 @@ public sealed partial class MainView : IStage
     public void Pause(bool wait)
     {
         waits = wait;
-        watchBar.Wait.Content = wait ? "Go on" : "Wait";
+        watchBar.ShowPause(wait);
     }
 
     /// <summary>The player leads the nation again, also in the middle of a battle.</summary>
@@ -204,7 +209,7 @@ public sealed partial class MainView : IStage
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         savedAs = null;
         m.SetU8(Nation.At(nation) + Nation.Human, 1);
-        ShowBar();
+        OpenWatchLogs();
         EnlargeUnitMap(nation);
         Watching = true;            // the first offers of peace and trade come before the strategist's first turn
         UpdateMenus();
@@ -230,12 +235,32 @@ public sealed partial class MainView : IStage
         Lead(players[0], WatchedGame.MannerFor(players[0], null), null, "");
     });
 
-    private void ShowBar()
+    private void OpenWatchLogs()
     {
-        watchBar.Clear();
-        watchBar.Say("Go on starts the strategist. The speed can be changed at any time.");
-        watchBar.IsVisible = true;
-        UpdateLayout();             // the windows above it have less room now
+        if (watchLogs.IsVisible) return;
+        watchLogs.Clear();
+        watchLogs.ShowNews(game.NewsLines);
+        watchBar.Title = "Waiting to start";
+        watchDeskRow.MinHeight = 64;
+        watchLogRow.MinHeight = 52;
+        watchLogRow.Height = watchLogHeight;
+        watchBar.IsVisible = watchBar.Status.IsVisible = watchLogDivider.IsVisible = watchLogs.IsVisible = true;
+        UpdateLayout();             // the windows above the logs have less room now
+    }
+
+    private void CloseWatchLogs()
+    {
+        if (!watchLogs.IsVisible) return;
+        watchLogHeight = watchLogRow.Height;
+        watchDeskRow.MinHeight = watchLogRow.MinHeight = 0;
+        watchLogRow.Height = new GridLength(0);
+        watchBar.IsVisible = watchBar.Status.IsVisible = watchLogDivider.IsVisible = watchLogs.IsVisible = false;
+        watchBar.Title = "";
+    }
+
+    public void NewsChanged()
+    {
+        if (watchLogs.IsVisible) watchLogs.ShowNews(game.NewsLines);
     }
 
     /// <summary>The unit map gets all the room beside the other two windows. The places are kept in the game, as if the player had moved them.</summary>
@@ -263,7 +288,7 @@ public sealed partial class MainView : IStage
     {
         byte[] turn = m.Image.ToArray();
         (Watching, stop, oneTurn) = (true, false, false);
-        ShowBar();
+        OpenWatchLogs();
         Pause(true);                // the player looks around first, chooses the speed, and lets it begin
         try
         {
@@ -272,14 +297,14 @@ public sealed partial class MainView : IStage
             pilot.Reasons = new Lines(line =>
             {
                 record?.Write(line);
-                if (Tells(line)) watchBar.Say(line.Split(" | ")[0]);
+                if (Tells(line)) watchLogs.Say(line);
             });
             UpdateMenus();
             Fight();
             while (!pilot.Seat.Over)
             {
                 turn = m.Image.ToArray();
-                watchBar.Title = $"The strategist leads {game.NationNameOf(pilot.Seat.Me)}.   Turn {pilot.Seat.Turn} of 480, {pilot.Seat.Holds(pilot.Seat.Me)} of {City.Count} cities";
+                watchBar.Title = $"{game.NationNameOf(pilot.Seat.Me)} · Turn {pilot.Seat.Turn}/480 · {pilot.Seat.Holds(pilot.Seat.Me)}/{City.Count} cities";
                 record?.Turn(pilot.Seat.Turn, WriteSave);
                 if (oneTurn) Pause(true);
                 oneTurn = false;
@@ -314,7 +339,7 @@ public sealed partial class MainView : IStage
             UnitMap.Framed = [];
             record?.Dispose();
             record = null;
-            watchBar.IsVisible = false;
+            CloseWatchLogs();
             UpdateMenus();
         }
     }
@@ -359,7 +384,7 @@ public sealed partial class MainView : IStage
         owners = now;
         if (won.Length == 0 || !mapWindow.IsVisible) return;
         ConquestsShown++;
-        watchBar.Say($"Conquered: {game.CityNameOf(won[0])}, from {game.NationNameOf(before[won[0]])}" + (won.Length switch
+        watchLogs.Say($"Conquered: {game.CityNameOf(won[0])}, from {game.NationNameOf(before[won[0]])}" + (won.Length switch
         {
             1 => "",
             <= 6 => ". It brings " + string.Join(", ", won.Skip(1).Select(game.CityNameOf)),
@@ -419,6 +444,7 @@ public sealed partial class MainView : IStage
     public void WentBack()
     {
         CloseBattle();
+        NewsChanged();
         if (Playing && m.U8(Record + Nation.Human) != 0) TurnStarts();
     }
 
@@ -453,7 +479,7 @@ public sealed partial class MainView : IStage
             else
             {
                 OpenWindows();
-                ShowNews();
+                ShowNation(Current);
             }
         }
     }
@@ -515,59 +541,6 @@ public sealed partial record WatchedGame(int Nation, uint Seed, WatchedGame.Styl
     {
         Style way = Search.FirstOrDefault(g => g.Nation == nation && g.Seed == seed)?.Way ?? Usual[nation];
         return new(Careful: way == Style.Careful);
-    }
-}
-
-/// <summary>The bar below the windows while the strategist plays: what it does and why, and the player's buttons.</summary>
-public sealed class WatchBar : DockPanel
-{
-    private const int Lines = 6;
-    private readonly TextBlock title = new() { FontWeight = FontWeight.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0) };
-    private readonly TextBlock text = new() { Height = Lines * 16, FontSize = Look.SmallLetterSize, LineHeight = 16, Background = Brushes.White, Padding = new Thickness(4, 0), TextWrapping = TextWrapping.NoWrap };
-    private readonly Queue<string> last = new();
-
-    public WatchBar()
-    {
-        Background = Look.Face;
-        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6, Margin = new Thickness(4), Children = { Wait, OneTurn, TakeOver } };
-        buttons.Children.Add(new TextBlock { Text = "Speed", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) });
-        buttons.Children.AddRange(Speeds.Select(s => s.Button));
-        buttons.Children.AddRange([FastBattles, title]);
-        SetDock(buttons, Dock.Top);
-        Children.AddRange([buttons, text]);
-    }
-
-    public Button Wait { get; } = new() { Content = "Wait", Width = 80, Height = 24, Focusable = false };
-    public Button OneTurn { get; } = new() { Content = "One turn", Width = 80, Height = 24, Focusable = false };
-    public Button TakeOver { get; } = new() { Content = "I take over", Width = 100, Height = 24, Focusable = false };
-
-    /// <summary>The speeds of the menu, 0 for no pauses.</summary>
-    public IReadOnlyList<(int Factor, Button Button)> Speeds { get; } =
-        [.. new[] { (1, "1996"), (2, "2 x"), (4, "4 x"), (0, "No pauses") }.Select(s => (s.Item1, new Button { Content = s.Item2, Width = s.Item1 == 0 ? 76 : 44, Height = 24, Focusable = false }))];
-
-    public Button FastBattles { get; } = new() { Content = "Fast battles", Width = 90, Height = 24, Focusable = false };
-
-    /// <summary>Shows which speed is chosen.</summary>
-    public void ShowSpeed(int speed, bool fastBattles)
-    {
-        foreach (var (factor, button) in Speeds) button.Classes.Set("chosen", factor == speed);
-        FastBattles.Classes.Set("chosen", fastBattles);
-    }
-
-    public string Title { get => title.Text ?? ""; set => title.Text = value; }
-    public string Text => text.Text ?? "";
-
-    public void Clear()
-    {
-        last.Clear();
-        text.Text = "";
-    }
-
-    public void Say(string line)
-    {
-        last.Enqueue(line.Trim());
-        while (last.Count > Lines) last.Dequeue();
-        text.Text = string.Join('\n', last);
     }
 }
 

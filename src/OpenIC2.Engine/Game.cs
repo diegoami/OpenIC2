@@ -38,6 +38,7 @@ public sealed partial class Game(GameMemory memory, IGameEvents gameEvents)
             at += part.Length;
         }
         m.SetU8(at, 0);
+        events.NewsChanged();
     }
 
     private static byte[] Text(string text) => Encoding.ASCII.GetBytes(text);

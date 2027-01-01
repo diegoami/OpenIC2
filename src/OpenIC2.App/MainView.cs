@@ -92,11 +92,18 @@ public sealed partial class MainView : UserControl, IGameEvents
         desk.Children.AddRange([mapWindow, areaWindow, infoWindow]);
 
         Menu bar = MakeMenu(main, debug);
-        var toolbar = new Border { Background = Look.Face, Child = tools, Height = ButtonsHeight };
+        var toolbar = new DockPanel { Background = Look.Face, Height = ButtonsHeight, ClipToBounds = true };
+        DockPanel.SetDock(watchBar, Dock.Left);
+        DockPanel.SetDock(tools, Dock.Left);
+        toolbar.Children.AddRange([watchBar, tools, watchBar.Status]);
+        var workspace = new Grid { RowDefinitions = { watchDeskRow, new RowDefinition(GridLength.Auto), watchLogRow } };
+        watchLogDivider.IsVisible = false;
+        Grid.SetRow(watchLogDivider, 1);
+        Grid.SetRow(watchLogs, 2);
+        workspace.Children.AddRange([desk, watchLogDivider, watchLogs]);
         DockPanel.SetDock(bar, Dock.Top);
         DockPanel.SetDock(toolbar, Dock.Top);
-        DockPanel.SetDock(watchBar, Dock.Bottom);
-        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, watchBar, desk } }, modals, helpLayer } };
+        zoom.Child = new Panel { Children = { new DockPanel { Children = { bar, toolbar, workspace } }, modals, helpLayer } };
         Content = zoom;
         SetScale(settings.Scale);
         SetFixes(settings.Fixes);
@@ -450,7 +457,14 @@ public sealed partial class MainView : UserControl, IGameEvents
     {
         UpdateWatchMenu();
         foreach (var (name, item) in menu) item.IsEnabled = Watching ? IsHarmless(name) || name is "mn_Exit" or "mn_Helptopics" || name.StartsWith("mt_", StringComparison.Ordinal) : (Playing && battle is null) || (battle is not null && name is "mn_Save" or "mn_SaveAs") || AlwaysOn.Contains(name) || name.StartsWith("mt_", StringComparison.Ordinal) || name is "mn_Helptopics" or "mn_About" or "mn_Showhints";
-        foreach (FormObject button in tools.Form.Parts) tools.Part<Button>(button.Name).IsVisible = Watching ? battle is null && IsHarmless(button.Name) : (Playing && battle is null) || button.Name == "sb_Open" || (battle is not null && button.Name == "sb_Save");
+        double width = 0;
+        foreach (FormObject button in tools.Form.Parts)
+        {
+            Button control = tools.Part<Button>(button.Name);
+            control.IsVisible = Watching ? battle is null && IsHarmless(button.Name) : (Playing && battle is null) || button.Name == "sb_Open" || (battle is not null && button.Name == "sb_Save");
+            if (control.IsVisible) width = Math.Max(width, Canvas.GetLeft(control) + control.Width);
+        }
+        tools.Width = width;
         for (int n = 0; n < Addresses.NationCount && Playing; n++) SetNation(n, m.I16(Nation.At(n) + Nation.Unity) != 0);
     }
 
@@ -513,7 +527,11 @@ public sealed partial class MainView : UserControl, IGameEvents
         (selection.X, selection.Y, selection.City, selection.Army, selection.Fleet) = (-1, -1, -1, -1, -1);
     }
 
-    private void ShowNews() => Information.Show(game.NewsLines, news: true);
+    private void ShowNews()
+    {
+        if (Watching) NewsChanged();
+        else Information.Show(game.NewsLines, news: true);
+    }
 
     private void ShowLines() => Information.Show(game.InformationLines, news: false);
 

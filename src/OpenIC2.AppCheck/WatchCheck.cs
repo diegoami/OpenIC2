@@ -1,6 +1,8 @@
 using System.Diagnostics;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
@@ -187,11 +189,21 @@ static class WatchCheck
                 case -1 when view.Waits:
                     if (++waited < 4) break;
                     expect(Turn(m) == 0 && view.UnitMap.Width > 700 && view.UnitMap.Height > 500, $"it begins by waiting, with a large unit map of {view.UnitMap.Width} by {view.UnitMap.Height}");
+                    expect(view.WatchLogPane.IsVisible && view.WatchLogPane.NewsLines.SequenceEqual(view.Game.NewsLines),
+                        "the news pane is available before the strategist starts");
+                    expect(view.GetVisualDescendants().OfType<TextBlock>().Any(t => t.Text?.Contains("Turn 0/480", StringComparison.Ordinal) == true && t.Bounds.Width >= 170),
+                        "the nation and turn fit in the main toolbar");
+                    double logHeight = view.WatchLogPane.Bounds.Height;
+                    ResizeLogs(-32);
+                    expect(view.WatchLogPane.Bounds.Height >= logHeight + 30, "the bottom divider resizes both logs");
+                    ResizeLogs(32);
                     waited = 0;
                     step++;
                     Press(view.WatchBar.Wait);
                     break;
                 case 0 when view.Watching && Turn(m) >= 1 && m.I16(Addresses.CurrentNation) == Seleucid && view.Battlefield is null && view.Modal is null:
+                    expect(view.WatchLogPane.IsVisible && view.WatchLogPane.BotLines.Count > 0 && view.WatchLogPane.NewsLines.SequenceEqual(view.Game.NewsLines),
+                        "both logs are available and the news is current during play");
                     Press(view.WatchBar.Wait);
                     step++;
                     break;
@@ -232,8 +244,21 @@ static class WatchCheck
                     break;
             }
         }
+
+        void ResizeLogs(int deltaY)
+        {
+            GridSplitter split = view.GetVisualDescendants().OfType<GridSplitter>().Single(s => s.ResizeDirection == GridResizeDirection.Rows);
+            var from = split.TranslatePoint(new Point(split.Bounds.Width / 2, split.Bounds.Height / 2), window)!.Value;
+            var to = from + new Vector(0, deltaY);
+            window.MouseDown(from, MouseButton.Left, RawInputModifiers.None);
+            window.MouseMove(to, RawInputModifiers.LeftMouseButton);
+            window.MouseUp(to, MouseButton.Left, RawInputModifiers.None);
+            window.UpdateLayout();
+        }
+
         view.Watch(Seleucid, 105, new Manner(), null);
         expect(step == 5 && !view.Watching && view.Battlefield is not null && m.U8(Addresses.InBattle) != 0, "the player takes over in the middle of a battle");
+        expect(!view.WatchLogPane.IsVisible && !view.WatchBar.IsVisible, "taking over closes the Watch logs and toolbar controls");
         // The player finishes it, and answers what follows.
         using var __ = DispatcherTimer.Run(() =>
         {
@@ -298,7 +323,7 @@ static class WatchCheck
             if (since > 0) return true;
             since = clock.Elapsed.TotalSeconds;
             int nation = Nation.At(m.I16(Addresses.CurrentNation)), x = town.X - m.I16(nation + Nation.MapX), y = town.Y - m.I16(nation + Nation.MapY);
-            right &= x >= 0 && y >= 0 && x < view.UnitMap.Width / 32 - 1 && y < view.UnitMap.Height / 32 - 2 && view.WatchBar.Text.Contains("Conquered: ")
+            right &= x >= 0 && y >= 0 && x < view.UnitMap.Width / 32 - 1 && y < view.UnitMap.Height / 32 - 2 && view.WatchLogPane.BotLines.Any(line => line.StartsWith("Conquered: ", StringComparison.Ordinal))
                 && Enumerable.Range(0, City.Count).Any(c => m.I16(City.At(c) + City.X) == town.X && m.I16(City.At(c) + City.Y) == town.Y && m.I16(City.At(c) + City.Owner) == 2);
             if (pictures is not null)
             {

@@ -15,6 +15,9 @@ public interface IGameEvents
     /// <summary>The open windows are out of date, original 0x45BA6C.</summary>
     void RefreshWindows();
 
+    /// <summary>A line was added to the news.</summary>
+    void NewsChanged() { }
+
     /// <summary>
     /// A human player's leader is overthrown, original 0x45C238. The original tells the player and then goes on from within, as
     /// <see cref="Game.LeaveToComputer"/> does.
