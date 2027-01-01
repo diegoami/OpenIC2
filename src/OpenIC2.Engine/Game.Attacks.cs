@@ -175,7 +175,7 @@ public sealed partial class Game
 
         for (int n = 0; n < NationCount; n++)
         {
-            SetRelation(nation, n, Relation.Peace);
+            SetRelation(nation, n, Relation.Peace, conquest: true);
             if (!AreNeighbours(nation, n) || n == conqueror) continue;
             if (n < 16) SetNeighbour(conqueror, n);
             SetNeighbour(n, conqueror);
@@ -315,7 +315,7 @@ public sealed partial class Game
         {
             AddNews(NationName(loser), Text(" sues "), NationName(winner), Text(" for peace and;"));
             AddNews(Text("    "), NationName(loser), Text(" ends all current trading agreements."));
-            AddNews(Text("    "), NationName(loser), Text("  ends all current alliances."));
+            AddNews(Text("    "), NationName(loser), Text(JointPartner(loser) >= 0 ? "  ends all other alliances." : "  ends all current alliances."));
             if (reparations > 0 || !Fixed(Fixes.Settlement)) AddNews(Text("    "), NationName(loser), Text(" pays reparations of "), Amount(reparations), Text(" talents."));
             for (int n = 0; n < NationCount; n++)
                 if (RelationOf(loser, n) is Relation.Trade or Relation.Alliance) SetRelation(loser, n, -10);
@@ -332,7 +332,7 @@ public sealed partial class Game
         // An ally still at war with the other side is let go; a computer ally far from that side makes peace as well.
         void LeaveAlliesWar(int nation, int enemy, int ally)
         {
-            if (RelationOf(nation, ally) != Relation.Alliance || RelationOf(enemy, ally) != Relation.War) return;
+            if (RelationOf(nation, ally) != Relation.Alliance || RelationOf(enemy, ally) != Relation.War || JointAllies(nation, ally)) return;
             SetRelation(nation, ally, -8);
             if (AreNeighbours(ally, enemy) || m.U8(Nation.At(ally) + Nation.Human) != 0) return;
             SetRelation(enemy, ally, -8);

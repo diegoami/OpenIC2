@@ -228,6 +228,11 @@ public sealed partial class Game
     /// <summary>An attack needs a war; without one the player is asked and the war begins.</summary>
     private bool DeclareWar(int nation, string question)
     {
+        if (JointAllies(m.I16(CurrentNation), nation))
+        {
+            events.Refuse("You cannot attack your joint ally.");
+            return false;
+        }
         if (AtWarWithCurrent(nation)) return true;
         if (!events.Confirm(question)) return false;
         SetRelation(m.I16(CurrentNation), nation, Relation.War);

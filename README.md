@@ -19,7 +19,7 @@ data, campaigns and interface. OpenIC2 follows the original program instead of a
 1. Download the package for Windows or Linux from the [releases](https://github.com/diegoami/OpenIC2/releases) and unpack it.
 2. Have the original game in a folder of its own. Its version 1.01 calls itself freeware that may be copied; [where to look for it](docs/playing.md#getting-the-original), without
    any guarantee.
-3. Start OpenIC2 and choose that folder. *File, New* begins a game, and *Watch* shows one played by a program.
+3. Start OpenIC2 and choose that folder. *File, New* begins a game, *Watch* shows one played by a program, and [*Two seats*](docs/two-seats.md) opens a campaign with two human players.
 
 [Playing OpenIC2](docs/playing.md) has the details.
 

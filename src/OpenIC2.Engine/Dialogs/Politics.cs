@@ -34,7 +34,13 @@ public sealed partial class Game
         /// <summary>Original 0x452C9C.</summary>
         public void Propose(int nation, int relation)
         {
-            if (nation == m.I16(CurrentNation) || relation == wanted[nation] || m.I16(Nation.At(nation) + Nation.Unity) <= 0) return;
+            int self = m.I16(CurrentNation);
+            if (nation == self || relation == wanted[nation] || m.I16(Nation.At(nation) + Nation.Unity) <= 0) return;
+            if (game.JointAllies(self, nation))
+            {
+                game.events.Refuse("The joint alliance lasts while both seats are led by players.");
+                return;
+            }
             switch (relation)
             {
                 case Relation.Peace: ProposePeace(nation); break;

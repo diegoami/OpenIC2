@@ -23,6 +23,7 @@ public sealed partial class Game
     /// <param name="clientOriginY">Screen y of the top of the main window's client area.</param>
     public void InitialiseNewGame(short screenHeight, short clientOriginY)
     {
+        m.JointAlliance = null;
         m.SetU8(GameSaved, 0);
         m.SetU8(InBattle, 0);
         m.SetU8(BattleFlag, 0);

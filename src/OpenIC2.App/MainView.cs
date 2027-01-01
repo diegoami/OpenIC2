@@ -185,6 +185,38 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
         if (debug) bar.Items.Insert(bar.Items.Count - 1, fixes);
         bar.Items.Insert(bar.Items.Count - 1, MakeWatchMenu());
+        var scenarios = new MenuItem { Header = "Two seats" };
+        foreach (PairScenario scenario in PairScenario.All)
+        {
+            var item = new MenuItem { Header = scenario.Title };
+            dropDown.Add(item);
+            item.Click += (_, _) => Look.Later(() => Run(() => NewGame(scenario)));
+            scenarios.Items.Add(item);
+        }
+        var jointStarts = new MenuItem { Header = "Joint alliance" };
+        foreach (var (id, seed) in (ReadOnlySpan<(string, uint)>)
+            [("galatia-bithynia", 171), ("illyria-greece", 157), ("dacia-thracia", 165), ("dacia-thracia", 171)])
+        {
+            PairScenario scenario = PairScenario.All.Single(pair => pair.Id == id);
+            uint openingSeed = seed;
+            var item = new MenuItem { Header = $"{scenario.Title} · Seed {openingSeed}" };
+            dropDown.Add(item);
+            item.Click += (_, _) => Look.Later(() => Run(() => NewGame(scenario, openingSeed, jointAlliance: true)));
+            jointStarts.Items.Add(item);
+        }
+        scenarios.Items.Add(new Separator());
+        scenarios.Items.Add(jointStarts);
+        var jointAlliance = new MenuItem { Header = "Keep alliance and share war declarations" };
+        jointAlliance.Icon = settings.JointAlliance ? new TextBlock { Text = "✓" } : null;
+        jointAlliance.Click += (_, _) =>
+        {
+            settings = settings with { Folder = files.Folder, JointAlliance = !settings.JointAlliance };
+            settings.Save(settingsFile);
+            jointAlliance.Icon = settings.JointAlliance ? new TextBlock { Text = "✓" } : null;
+        };
+        dropDown.Add(jointAlliance);
+        scenarios.Items.Add(jointAlliance);
+        bar.Items.Insert(bar.Items.Count - 1, scenarios);
         return bar;
 
         object Item(FormObject o)
@@ -373,6 +405,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         if (running > 0 && !(harmless && Inspecting)) return;
         running++;
         byte[] before = m.Image.ToArray();
+        PairScenario? previousAlliance = m.JointAlliance;
         try
         {
             order();
@@ -384,6 +417,7 @@ public sealed partial class MainView : UserControl, IGameEvents
         }
         catch (Exception e) when (e is DivideByZeroException or ArgumentOutOfRangeException or IndexOutOfRangeException or InvalidDataException)
         {
+            m.JointAlliance = previousAlliance;
             Recover(before, e);
         }
         finally
@@ -557,16 +591,17 @@ public sealed partial class MainView : UserControl, IGameEvents
     // ---- Games and turns
 
     /// <summary>Original 0x45A9E0.</summary>
-    private void NewGame()
+    private void NewGame(PairScenario? scenario = null, uint? seed = null, bool? jointAlliance = null)
     {
         if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
         if (Playing) CloseWindows();
         CloseBattle();
         GameFiles.LoadData(m, new MemoryStream(files.Data));
-        m.SetU32(Addresses.RandomSeed, NewSeed());
+        m.SetU32(Addresses.RandomSeed, seed ?? scenario?.Seed ?? NewSeed());
         game.InitialiseNewGame(ScreenHeight, DeskTop - ButtonsHeight);
         savedAs = null;
-        PickLeaders();
+        if (scenario is null) PickLeaders();
+        else scenario.Prepare(m, game, jointAlliance ?? settings.JointAlliance);
         UpdateMenus();
         if (!Playing) return;
         if (m.U8(Record + Nation.Human) == 0) game.Play();

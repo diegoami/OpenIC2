@@ -17,12 +17,17 @@ public sealed class Replay
     /// <summary>Writes down what the strategist does from now on.</summary>
     public void Record(Table table)
     {
-        table.Pilot.Seat.Ordered = (verb, arguments) => lines.Add($"o {verb} {arguments?.ToJsonString() ?? "{}"}");
-        table.Answered = yes => lines.Add(yes ? "p 1" : "p 0");
-        if (table.Pilot.General is not { } general) throw new NotSupportedException("Only games with Focus can be recorded.");
+        RecordPilot(table.Pilot);
+        table.Answered = Answer;
+    }
+
+    internal void RecordPilot(Autopilot pilot)
+    {
+        pilot.Seat.Ordered = (verb, arguments) => lines.Add($"o {verb} {arguments?.ToJsonString() ?? "{}"}");
+        if (pilot.General is not { } general) throw new NotSupportedException("Only games with Focus can be recorded.");
         general.Clicked = (x, y, right) => lines.Add($"c {x} {y} {(right ? 1 : 0)}");
         general.TurnEnds = () => lines.Add("t");
-        table.Pilot.Relieved = () => lines.Add("g");
+        pilot.Relieved = () => lines.Add("g");
     }
 
     public void TurnOver(GameMemory m) => lines.Add("h " + Sum(m));
@@ -57,6 +62,31 @@ public sealed class Replay
         return null;
     }
 
+    internal void Answer(bool yes) => lines.Add(yes ? "p 1" : "p 0");
+
+    internal bool HasMore => next < lines.Count;
+
+    internal void PlaySeatTurn(PlayerSeat seat)
+    {
+        while (HasMore && lines[next].StartsWith("o ", StringComparison.Ordinal))
+        {
+            string[] line = lines[next++].Split(' ', 3);
+            if (line[1] == "end")
+            {
+                seat.EndTurn();
+                break;
+            }
+            seat.Order(line[1], (JsonObject)JsonNode.Parse(line[2])!);
+        }
+    }
+
+    internal void Checkpoint(GameMemory memory)
+    {
+        if (!HasMore || lines[next++] != "h " + Sum(memory))
+            throw new InvalidDataException($"Campaign replay differed at checkpoint {Turns}.");
+        Turns++;
+    }
+
     internal void Lead(Game.Battle battle, Func<bool> over)
     {
         while (!over() && next < lines.Count)
@@ -68,7 +98,13 @@ public sealed class Replay
             else if (line[0] == "g") battle.LetComputerLead();
             else battle.Click(int.Parse(line[1], CultureInfo.InvariantCulture), int.Parse(line[2], CultureInfo.InvariantCulture), line[3] == "1");
         }
+        if (!over()) throw new InvalidDataException("The record ended during a battle.");
     }
 
-    internal bool Accepts() => lines[next++] == "p 1";
+    internal bool Accepts()
+    {
+        if (!HasMore || lines[next] is not ("p 0" or "p 1"))
+            throw new InvalidDataException($"No answer to a peace offer at line {next + 1}.");
+        return lines[next++] == "p 1";
+    }
 }

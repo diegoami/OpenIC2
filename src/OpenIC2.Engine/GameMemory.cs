@@ -19,6 +19,10 @@ public sealed class GameMemory
 
     public Span<byte> Image => bytes;
 
+    /// <summary>The optional scenario rule, stored separately from the original's memory image.</summary>
+    public PairScenario? JointAlliance { get; set; }
+
+
     /// <summary>A view of the state at an original address. Throws if any of it is outside the image.</summary>
     public Span<byte> At(int address, int length) => bytes.AsSpan(address - Start, length);
 
