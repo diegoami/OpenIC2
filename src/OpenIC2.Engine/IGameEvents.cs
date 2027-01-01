@@ -6,6 +6,9 @@ public interface IGameEvents
     /// <summary>Plays one of the original's numbered sounds, original 0x45BF28.</summary>
     void PlaySound(int number);
 
+    /// <summary>The battle action that requested a sound is ready to be shown.</summary>
+    void BattleActionCompleted() { }
+
     /// <summary>A nation comes back to life, original 0x45BE94.</summary>
     void NationEnabled(int nation);
 
@@ -26,6 +29,12 @@ public interface IGameEvents
 
     /// <summary>A nation's turn starts, or the computer's turn for it. <see cref="Game.TurnTitle"/> says whose. Original 0x45C084.</summary>
     void TurnStarts();
+
+    /// <summary>A computer army or fleet stepped between two points on the campaign map.</summary>
+    void ComputerMoved((int X, int Y) from, (int X, int Y) to) { }
+
+    /// <summary>A computer army's attack on a town has been resolved.</summary>
+    void ComputerAttackedTown(int city, int defender) { }
 
     /// <summary>
     /// A battle with a human player on one side begins, original 0x45C178. The two armies are in

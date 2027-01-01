@@ -60,6 +60,16 @@ public sealed class UnitMapView : DockPanel
     /// <summary>The picture last painted.</summary>
     public Picture? Shown { get; private set; }
     private int Nation0 => Nation.At(m!.I16(Addresses.CurrentNation));
+    internal (int Nation, int X, int Y)? OpponentView { get; set; }
+    internal (int X, int Y) Origin => OpponentView is { } view ? (view.X, view.Y) : (m!.I16(Nation0 + Nation.MapX), m.I16(Nation0 + Nation.MapY));
+    internal int Columns => ((int)Width - Bar) / Square;
+    internal int Rows => ((int)Height - Bar - Buttons) / Square;
+
+    internal bool ContainsSquare((int X, int Y) point)
+    {
+        (int left, int top) = Origin;
+        return point.X >= left && point.X < left + Columns && point.Y >= top && point.Y < top + Rows;
+    }
 
     private static ScrollBar NewBar(Orientation orientation, int squares) => new()
     {
@@ -87,10 +97,13 @@ public sealed class UnitMapView : DockPanel
     {
         if (Game is null || m is null || painting) return;
         painting = true;
-        Game.ScrollMap((int)across.Value, (int)down.Value, (int)Width, (int)Height);
-        int left = m.I16(Nation0 + Nation.MapX), top = m.I16(Nation0 + Nation.MapY);
-        (across.Value, down.Value) = (left, top);
-        int columns = ((int)Width - Bar) / Square, rows = ((int)Height - Bar - Buttons) / Square;
+        if (OpponentView is null)
+        {
+            Game.ScrollMap((int)across.Value, (int)down.Value, (int)Width, (int)Height);
+            (across.Value, down.Value) = Origin;
+        }
+        (int left, int top) = Origin;
+        int columns = Columns, rows = Rows;
         var surface = new Surface(columns * Square, rows * Square);
         for (int x = 0; x < columns; x++)
             for (int y = 0; y < rows; y++)
@@ -204,7 +217,8 @@ public sealed class AreaMapView : DockPanel
         if (Memory is null || Marks is null) return;
         surface = new Surface((int)Width, (int)Height - Buttons);
         frame = null;
-        bool coloured = Memory.U8(Nation.At(Memory.I16(Addresses.CurrentNation)) + Nation.ColouredAreaMap) != 0;
+        int viewer = UnitMap?.OpponentView?.Nation ?? Memory.I16(Addresses.CurrentNation);
+        bool coloured = Memory.U8(Nation.At(viewer) + Nation.ColouredAreaMap) != 0;
         surface.Draw(maps[coloured ? 0 : 1], 0, 0, surface.Picture.Width, surface.Picture.Height);
         PaintFrame();
         Add(Marks.Repaint());
@@ -231,9 +245,9 @@ public sealed class AreaMapView : DockPanel
     {
         if (surface is null || Memory is null || UnitMap is null) return;
         (int w, int h) = (surface.Picture.Width, surface.Picture.Height);
-        int nation = Nation.At(Memory.I16(Addresses.CurrentNation));
+        (int left, int top) = UnitMap.Origin;
         Invert();
-        frame = (w * Memory.I16(nation + Nation.MapX) / Addresses.MapWidth, h * Memory.I16(nation + Nation.MapY) / Addresses.MapHeight,
+        frame = (w * left / Addresses.MapWidth, h * top / Addresses.MapHeight,
             (int)UnitMap.Width / 32 * w / Addresses.MapWidth + 1, (int)UnitMap.Height / 32 * h / Addresses.MapHeight);
         Invert();
         Show();

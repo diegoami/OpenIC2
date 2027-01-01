@@ -37,6 +37,7 @@ public sealed partial class Game
                         Set(u, BattleUnit.X, at.X);
                         Set(u, BattleUnit.Y, at.Y);
                         Draw(u);
+                        Events.BattleActionCompleted();
                         if (++x != group * 3 + 4) continue;
                         x = group * 3 + 1;
                         if (y + back != front + back * 3) y += back;

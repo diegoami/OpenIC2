@@ -36,6 +36,8 @@ F1 opens the original's help for the window in front.
 - **Size** enlarges everything, up to four times.
 - **Speed** makes walks on the map and battles faster. The pauses of the original's own window, *Change pauses*, still count and are divided.
   **Fast battles**, in the same menu, lets the computer lead both sides at once, and you see only the result.
+- **Show opponent activity**, in **Speed**, keeps your campaign map and the news visible while the computer plays. It highlights army and fleet moves in view
+  and briefly centres attacks on your towns, then restores your map position. **Without pauses** skips the animation.
 - **Rules** decides how computer nations settle battles among themselves: by comparing strengths, as in 1996, or on the battle map, by the same rules as
   yours. You do not see those battles. The map costs them more men.
 - **Watch** lets a program, the *strategist*, lead a nation while you look on, see <https://github.com/diegoami/OpenIC2/blob/main/docs/watching.md>.
