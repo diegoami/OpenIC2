@@ -14,6 +14,9 @@ public static partial class Sounds
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool PlaySound(string file, nint module, uint flags);
 
+    /// <summary>Waits for Windows to finish playing the file, as the original does at 0x45BF28.</summary>
+    internal static bool PlayWindowsToEnd(string file) => PlaySound(file, 0, FromFile | NoDefault);
+
     public static void Play(string? file)
     {
         if (file is null) return;
