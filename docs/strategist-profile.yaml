@@ -1,0 +1,13 @@
+# A profile for OpenIC2.Trial. Omitted values come from the selected planning style.
+planning: standard
+general: focus3
+sight: player
+arm: baseline
+council: true
+battles: map
+others: formula
+fixes: none
+turns: 480
+settings:
+  Credit: 0.8
+  HoldUnity: 740

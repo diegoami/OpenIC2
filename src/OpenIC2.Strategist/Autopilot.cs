@@ -8,7 +8,10 @@ namespace OpenIC2.Strategy;
 /// <param name="Exact">Reads the game's own numbers instead of what a player sees.</param>
 /// <param name="Arm">An experiment: "caution", "roles", "both", "specialists" or "combined", or "zero" and "one" to check it.</param>
 /// <param name="Council">Weighs fleets, taxes, defence and mercenary pay in the situation at hand. Without it fixed limits decide, as up to version 0.1.5.</param>
-public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool Council = true);
+public sealed record Manner(bool Careful = false, int General = 3, bool Exact = false, string Arm = "baseline", bool Council = true)
+{
+    public StrategistSettings? Settings { get; init; }
+}
 
 /// <summary>The strategist in the player's place: one nation, its orders and its battles.</summary>
 public sealed class Autopilot
@@ -24,7 +27,7 @@ public sealed class Autopilot
         this.m = m;
         Seat = new PlayerSeat(m, game, nation, selection, stage) { Exact = manner.Exact };
         General = manner.General == 0 ? null : new Focus(m, manner.General == 3, manner.Exact, () => game.Fixes);
-        StrategistSettings settings = manner.Careful ? new() { Credit = 0.55, HoldUnity = 790 } : new();
+        StrategistSettings settings = manner.Settings ?? StrategistSettings.ForPlanning(manner.Careful);
         player = new Strategist(settings, focusPlanning: General is not null)
         {
             UseFocusV3 = manner.General == 3, Preservation = manner.Careful ? ArmyPreservation.Conservative : ArmyPreservation.Standard,
