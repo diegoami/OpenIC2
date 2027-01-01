@@ -34,6 +34,7 @@ static class WatchCheck
                 shown.Close();
                 Directory.Delete(empty, true);
             }
+            ChooseBest(files, Expect);
             LookOn(files, pictures, Expect);
             Conquests(files, pictures, Expect);
         }
@@ -91,6 +92,63 @@ static class WatchCheck
         window.Show();
         Dispatcher.UIThread.RunJobs();
         return (view, window);
+    }
+
+    private static void ChooseBest(OriginalFiles files, Action<bool, string> expect)
+    {
+        string folder = Directory.CreateTempSubdirectory("openic2").FullName;
+        (MainView view, Window window) = Open(files, folder, new Settings(Speed: 0), hurry: true);
+        const int Numidia = 5;
+        bool submitted = false, started = false;
+        using var timer = DispatcherTimer.Run(() =>
+        {
+            if (view.Fault is { } fault && view.Modal is { } message)
+            {
+                expect(false, $"choosing a listed run failed with {fault.GetType().Name} ({fault.Message})");
+                Dispatcher.UIThread.Post(() => Press(message.GetVisualDescendants().OfType<Button>().First()));
+                return false;
+            }
+            if (!submitted && view.Modal is { Title: "Watch the strategist", Inside: Canvas choice })
+            {
+                submitted = true;
+                Dispatcher.UIThread.Post(() =>
+                {
+                    var nation = choice.Children.OfType<ComboBox>().Single();
+                    var list = choice.Children.OfType<ListBox>().Single();
+                    var seed = choice.Children.OfType<TextBox>().Single();
+                    var keep = choice.Children.OfType<CheckBox>().Single();
+                    foreach (var (index, number, towns) in new (int, string, int)[]
+                    {
+                        (13, "109", 321), (15, "135", 325), (6, "114", 267), (8, "118", 264), (Numidia, "128", 248),
+                    })
+                    {
+                        nation.SelectedIndex = index;
+                        expect(list.SelectedIndex == 0 && seed.Text == number
+                            && list.SelectedItem is string result && result.Contains($"{towns} cities after 20 years", StringComparison.Ordinal),
+                            $"nation {index} opens on its recorded {towns}-city finish");
+                    }
+                    nation.SelectedIndex = 3;
+                    int alternate = list.Items.Cast<string>().ToList().FindIndex(line => line.Contains("116 · Expansion", StringComparison.Ordinal));
+                    expect(alternate > 0, "another winning profile for the same seed is listed");
+                    if (alternate >= 0) list.SelectedIndex = alternate;
+                    expect(seed.Text == "116", "selecting another profile fills its seed");
+                    seed.Text = "117";
+                    expect(list.SelectedItem is "Custom game", "editing the seed switches to a custom game");
+                    nation.SelectedIndex = Numidia;
+                    expect(keep.IsChecked == false, "watching starts without keeping saves");
+                    Press(choice.Children.OfType<Button>().Single(b => b.Content is "OK"));
+                });
+            }
+            if (!view.Waits) return true;
+            started = Turn(view.Memory) == 0 && view.Memory.U8(Nation.At(Numidia) + Nation.Human) != 0
+                && view.Game.Fixes == Fixes.None && !view.Game.ComputerBattlesOnMap;
+            view.StopWatching();
+            return false;
+        }, TimeSpan.FromMilliseconds(20));
+        view.ChooseWatched();
+        expect(started && view.Game.Fixes == Fixes.All, "the menu starts Numidia at turn zero with its listed rules and restores the current rules when stopped");
+        window.Close();
+        Directory.Delete(folder, true);
     }
 
     /// <summary>A few turns at a speed one can follow: wait, look around, one more turn, take over in a battle, and hand the nation back.</summary>
@@ -189,13 +247,6 @@ static class WatchCheck
             Dispatcher.UIThread.Post(() =>
             {
                 Picture("watch choice");
-                var list = choice.Children.OfType<ListBox>().Single();
-                var seed = choice.Children.OfType<TextBox>().Single();
-                int alternate = Array.FindLastIndex(WatchedGame.All, g => g.Nation == 3 && g.Seed == 116);
-                list.SelectedIndex = alternate + 1;
-                expect(list.SelectedIndex == alternate + 1 && seed.Text == "116", "selecting another profile for the same seed keeps that entry selected");
-                seed.Text = "117";
-                expect(list.SelectedIndex == 0, "editing a listed seed switches to a custom game");
                 Press(choice.GetVisualDescendants().OfType<Button>().First(b => b.Content is "Cancel"));
             });
             return true;

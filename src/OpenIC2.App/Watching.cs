@@ -104,36 +104,41 @@ public sealed partial class MainView : IStage
         string[] names = [.. nations.Take(Addresses.NationCount).Select(n => CultureInfo.InvariantCulture.TextInfo.ToTitleCase(n.ToLowerInvariant()))];
         var nation = new ComboBox { ItemsSource = names, Width = 150, Height = 24 };
         var number = new TextBox { Width = 150, Height = 24, MaxLength = 10, Padding = new Thickness(3, 2), MinHeight = 0 };
-        var keep = new CheckBox { Width = 16, Height = 18, IsChecked = true };
+        var keep = new CheckBox { Width = 16, Height = 18 };
         var known = new ListBox
         {
             Width = ListWidth, Height = 16 * 8 + 4, FontSize = Look.LetterSize,
-            ItemsSource = new[] { "Custom game" }.Concat(WatchedGame.All.Select(g => Outcome(names[g.Nation], g))).ToArray(),
         };
+        WatchedGame[] campaigns = [];
         bool filling = false;
-        void Customize()
-        {
-            if (!filling && known.SelectedIndex > 0) known.SelectedIndex = 0;
-        }
         known.SelectionChanged += (_, _) =>
         {
-            if (known.SelectedIndex <= 0) return;
-            WatchedGame v = WatchedGame.All[known.SelectedIndex - 1];
+            if (known.SelectedIndex < 0 || known.SelectedIndex >= campaigns.Length) return;
             filling = true;
-            (nation.SelectedIndex, number.Text) = (v.Nation, v.Seed.ToString(CultureInfo.InvariantCulture));
+            number.Text = campaigns[known.SelectedIndex].Seed.ToString(CultureInfo.InvariantCulture);
             filling = false;
         };
-        nation.SelectionChanged += (_, _) => Customize();
-        number.TextChanging += (_, _) => Customize();
-        known.SelectedIndex = 1;
+        nation.SelectionChanged += (_, _) =>
+        {
+            if (nation.SelectedIndex < 0) return;
+            known.SelectedIndex = -1;
+            campaigns = WatchedGame.ForNation(nation.SelectedIndex);
+            known.ItemsSource = campaigns.Select(g => Outcome(names[g.Nation], g)).Append("Custom game").ToArray();
+            known.SelectedIndex = 0;
+        };
+        number.TextChanging += (_, _) =>
+        {
+            if (!filling && known.SelectedIndex >= 0) known.SelectedIndex = campaigns.Length;
+        };
+        nation.SelectedIndex = 0;
         bool start = false;
         var view = new Canvas { Width = ListWidth + 40, Height = 372, Background = Look.Face };
         void Add(Control c, double x, double y) => view.Children.Add(Look.At(c, x, y));
         void Text(string text, double x, double y, double width = ListWidth) => Add(new TextBlock { Text = text, Width = width, TextWrapping = TextWrapping.Wrap }, x, y);
-        Text("Choose a listed game to replay its strategist settings and rules.", 20, 10);
-        Add(known, 20, 48);
-        Text("Nation", 20, 198, 120);
-        Add(nation, 150, 194);
+        Text("Nation", 20, 20, 120);
+        Add(nation, 150, 16);
+        Text("The best recorded result for this nation is listed first.", 20, 53);
+        Add(known, 20, 76);
         Text("Random number", 20, 228, 120);
         Add(number, 150, 224);
         Add(keep, 20, 258);
@@ -155,9 +160,9 @@ public sealed partial class MainView : IStage
         if (!start || nation.SelectedIndex < 0) return;
         if (Playing && !Ask("Are you sure you want to start a new game ?")) return;
         string? folder = keep.IsChecked == true ? WatchRecord.DefaultFolder : null;
-        if (known.SelectedIndex > 0)
+        if (known.SelectedIndex >= 0 && known.SelectedIndex < campaigns.Length)
         {
-            WatchListedGame(WatchedGame.All[known.SelectedIndex - 1], folder);
+            WatchListedGame(campaigns[known.SelectedIndex], folder);
             return;
         }
         if (!uint.TryParse(number.Text, NumberStyles.None, CultureInfo.InvariantCulture, out uint seed)) seed = NewSeed() % 1_000_000;
@@ -494,6 +499,16 @@ public sealed partial record WatchedGame(int Nation, uint Seed, WatchedGame.Styl
     public bool ComputerBattlesOnMap { get; init; }
 
     public Manner Strategy => Profile ?? new(Careful: Way == Style.Careful);
+
+    /// <summary>Earlier wins first, then deadline finishes by final cities, then lost games by peak cities and duration.</summary>
+    public static WatchedGame[] ForNation(int nation) => [.. All.Where(game => game.Nation == nation).OrderBy(game => game.Rank)];
+
+    private (int Ending, int Score, int Duration) Rank => (Cities, Turn) switch
+    {
+        (City.Count, _) => (0, Turn, 0),
+        (_, >= 480) => (1, -Cities, 0),
+        _ => (2, -Peak, -Turn),
+    };
 
     /// <summary>For a custom start, use the historical style for a searched seed or the usual one for the nation.</summary>
     public static Manner MannerFor(int nation, uint? seed)

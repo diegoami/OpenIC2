@@ -7,9 +7,10 @@ what the original shows a player, see [the trial](strategist-trial.md#what-the-s
 
 The menu **Watch** has two entries:
 
-- **Watch the strategist play a new game** offers the two best games of 60 with each nation, plus selected games found with other profiles.
-  Choose an entry to use its seed, strategist settings and rules together. The same nation and seed can appear more than once.
-  Choose **Custom game**, or edit the nation or seed, to use your current Rules and Fixes.
+- **Watch the strategist play a new game** lets you choose a nation and shows its best recorded result first. Earlier wins come first,
+  followed by deadline finishes by final town count and lost games by peak town count. Choose an entry and press **OK** to start a new
+  campaign with its seed, strategist settings and rules. The same seed can appear more than once with different profiles.
+  Choose **Custom game**, or edit the seed, to use your current Rules and Fixes.
   The program restores your own rules when it finishes watching or when you take over.
 - **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
   It can lose: only a listed game, played from its start, is known to end as the list says.
@@ -45,7 +46,7 @@ the campaign, and without pauses it is over in about a minute.
 
 ## The record
 
-If you leave the box ticked, the game is kept in *OpenIC2/Watched games* in your documents:
+If you tick **Keep every turn as a saved game**, the game is kept in *OpenIC2/Watched games* in your documents:
 
 - `turn 000.sav` and so on: the game at the start of every turn, 134 KB each. They open in OpenIC2 and in the original. You can go on from any of them, or let the strategist do so.
   The game then takes another course, because the original's saved games do not contain the random numbers.
