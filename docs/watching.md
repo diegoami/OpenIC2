@@ -7,12 +7,20 @@ what the original shows a player, see [the trial](strategist-trial.md#what-the-s
 
 The menu **Watch** has two entries:
 
-- **Watch the strategist play a new game** asks for a nation and a random number. The same number gives the same game, as long as computer nations compare
-  strengths (menu *Rules*). The two best games of 60 with each nation are listed, also with those nations that the strategist never leads to victory.
+- **Watch the strategist play a new game** offers the two best games of 60 with each nation, plus selected games found with other profiles.
+  Choose an entry to use its seed, strategist settings and rules together. The same nation and seed can appear more than once.
+  Choose **Custom game**, or edit the nation or seed, to use your current Rules and Fixes.
+  The program restores your own rules when it finishes watching or when you take over.
 - **Let the strategist lead my nation from here** hands over the game you are playing. It has to be the only nation with a player.
   It can lose: only a listed game, played from its start, is known to end as the list says.
 
 The strategist waits until you press **Go on**, so that you can look around and choose a speed first. A new game opens with a large unit map.
+
+For example, Ptolemaic seed 116 has four winning entries. Standard won on turn 300, Mercenary recruiters on turn 352, Expansion on turn 370
+and Careful on turn 459. Mercenary recruiters uses two recruiters and sets the cash runway to 12 quarters. Expansion uses a credit share
+of 0.92, a unity threshold of 700 and a 14-unit marching stack. Macedonia seed 116 has a Standard win on turn 475 with fixes off. Its
+original all-fixes entry reached 325 towns. Bithynia seed 108 won on turn 474 with Capital strikes, which permits three concurrent
+strikes and considers a capital a prize from four towns.
 
 While it plays, a bar at the bottom says what it does and why:
 

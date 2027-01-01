@@ -247,8 +247,7 @@ public sealed partial class MainView : UserControl, IGameEvents
     /// <summary>How computer nations settle battles among themselves from now on, see <see cref="Game.ComputerBattlesOnMap"/>.</summary>
     public void SetComputerBattles(bool onMap)
     {
-        game.ComputerBattlesOnMap = onMap;
-        foreach (var (map, item) in computerItems) item.Icon = map == onMap ? new TextBlock { Text = "•" } : null;
+        ApplyComputerBattles(onMap);
         if (onMap == settings.ComputerBattlesOnMap) return;
         settings = settings with { Folder = files.Folder, ComputerBattlesOnMap = onMap };
         settings.Save(settingsFile);
@@ -257,12 +256,23 @@ public sealed partial class MainView : UserControl, IGameEvents
     /// <summary>Corrects faults of the original from now on, see docs/m7.md.</summary>
     public void SetFixes(Fixes fixes)
     {
-        game.Fixes = fixes;
-        foreach (var (fix, item) in fixItems)
-            item.Icon = (fix == Fixes.None ? fixes == fix : (fixes & fix) == fix) ? new TextBlock { Text = "✓" } : null;
+        ApplyFixes(fixes);
         if (fixes == settings.Fixes) return;
         settings = settings with { Folder = files.Folder, Fixes = fixes };
         settings.Save(settingsFile);
+    }
+
+    private void ApplyComputerBattles(bool onMap)
+    {
+        game.ComputerBattlesOnMap = onMap;
+        foreach (var (map, item) in computerItems) item.Icon = map == onMap ? new TextBlock { Text = "•" } : null;
+    }
+
+    private void ApplyFixes(Fixes fixes)
+    {
+        game.Fixes = fixes;
+        foreach (var (fix, item) in fixItems)
+            item.Icon = (fix == Fixes.None ? fixes == fix : (fixes & fix) == fix) ? new TextBlock { Text = "✓" } : null;
     }
 
     private void SetScale(int scale)

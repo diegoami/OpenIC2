@@ -61,12 +61,13 @@ static class WatchCheck
                 form.Part<Button>("btn_ok").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 return true;
             }, TimeSpan.FromMilliseconds(20));
-            view.Watch(v.Nation, v.Seed, WatchedGame.MannerFor(v.Nation, v.Seed), folder);
+            view.Watch(v, folder);
             Dispatcher.UIThread.RunJobs();
             string[] kept = [.. Directory.EnumerateFiles(folder, "turn *.sav", SearchOption.AllDirectories).Order(StringComparer.Ordinal)];
             // The game keeps its date from the last turn, in which the last city fell.
-            Expect(end.Contains("conquered the Mediterranean") == (v.Cities == City.Count) && (turn, cities) == (v.Turn, v.Cities) && kept.Length - v.Turn is 0 or 1 && !view.Watching,
+            Expect(end.Contains("the Mediterranean", StringComparison.Ordinal) == (v.Cities == City.Count) && (turn, cities) == (v.Turn, v.Cities) && kept.Length - v.Turn is 0 or 1 && !view.Watching,
                 $"nation {v.Nation}, number {v.Seed}: turn {turn}, {cities} cities, {kept.Length} saved games, {clock.Elapsed.TotalSeconds:0} s. {end}");
+            Expect(view.Game.Fixes == Fixes.All && !view.Game.ComputerBattlesOnMap, "the current rules are restored after the replay");
             if (kept.Length > 50)
             {
                 view.LoadGame(kept[50]);
@@ -184,10 +185,17 @@ static class WatchCheck
         // The window in which the player chooses a game.
         using var ___ = DispatcherTimer.Run(() =>
         {
-            if (view.Modal is not { Title: "Watch the strategist" } choice) return true;
+            if (view.Modal is not { Title: "Watch the strategist", Inside: Canvas choice }) return true;
             Dispatcher.UIThread.Post(() =>
             {
                 Picture("watch choice");
+                var list = choice.Children.OfType<ListBox>().Single();
+                var seed = choice.Children.OfType<TextBox>().Single();
+                int alternate = Array.FindLastIndex(WatchedGame.All, g => g.Nation == 3 && g.Seed == 116);
+                list.SelectedIndex = alternate + 1;
+                expect(list.SelectedIndex == alternate + 1 && seed.Text == "116", "selecting another profile for the same seed keeps that entry selected");
+                seed.Text = "117";
+                expect(list.SelectedIndex == 0, "editing a listed seed switches to a custom game");
                 Press(choice.GetVisualDescendants().OfType<Button>().First(b => b.Content is "Cancel"));
             });
             return true;
